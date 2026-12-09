@@ -86,12 +86,33 @@ private slots:
         QCOMPARE(pluralForm(QStringLiteral("fr"), 0), 0);
         QCOMPARE(pluralForm(QStringLiteral("fr"), 2), 1);
         QCOMPARE(pluralForm(QStringLiteral("ja"), 5), 0);
+        QCOMPARE(pluralForm(QStringLiteral("zh_CN"), 1), 0);
+        QCOMPARE(pluralForm(QStringLiteral("zh_TW"), 7), 0);
+        QCOMPARE(pluralForm(QStringLiteral("nl"), 1), 0);
+        QCOMPARE(pluralForm(QStringLiteral("da"), 2), 1);
         QCOMPARE(pluralForm(QStringLiteral("ru"), 21), 0);
         QCOMPARE(pluralForm(QStringLiteral("ru"), 23), 1);
         QCOMPARE(pluralForm(QStringLiteral("ru"), 12), 2);
         QCOMPARE(pluralForm(QStringLiteral("pl"), 1), 0);
         QCOMPARE(pluralForm(QStringLiteral("pl"), 22), 1);
         QCOMPARE(pluralForm(QStringLiteral("pl"), 21), 2);
+    }
+
+    // The system's UI language picks a shipped one: Chinese by script or region.
+    void systemLanguagesAreMatched()
+    {
+        const QStringList shipped = {"en", "de", "da", "nl", "zh_CN", "zh_TW"};
+        QCOMPARE(matchUiLanguage("de-AT", shipped), QStringLiteral("de"));
+        QCOMPARE(matchUiLanguage("nl-BE", shipped), QStringLiteral("nl"));
+        QCOMPARE(matchUiLanguage("da", shipped), QStringLiteral("da"));
+        QCOMPARE(matchUiLanguage("zh-CN", shipped), QStringLiteral("zh_CN"));
+        QCOMPARE(matchUiLanguage("zh-Hans-SG", shipped), QStringLiteral("zh_CN"));
+        QCOMPARE(matchUiLanguage("zh-TW", shipped), QStringLiteral("zh_TW"));
+        QCOMPARE(matchUiLanguage("zh-HK", shipped), QStringLiteral("zh_TW"));
+        QCOMPARE(matchUiLanguage("zh-Hant-TW", shipped), QStringLiteral("zh_TW"));
+        QCOMPARE(matchUiLanguage("zh", shipped), QStringLiteral("zh_CN"));
+        QCOMPARE(matchUiLanguage("fr-FR", shipped), QString());
+        QCOMPARE(matchUiLanguage("pt-BR", {"pt_BR", "pt"}), QStringLiteral("pt_BR"));
     }
 
     // The user's own translation: a .ts file read as it is, listed as a language.

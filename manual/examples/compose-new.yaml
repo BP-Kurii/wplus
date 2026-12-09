@@ -1,0 +1,28 @@
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    depends_on:
+      - api
+
+  api:
+    image: example/api:2.4
+    environment:
+      LOG_LEVEL: warning
+      DATABASE_URL: postgres://app@db/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+
+  db:
+    image: postgres:16
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

@@ -50,7 +50,7 @@ endif()
 # `python -I tools/translations_de.py` (tst_assistant fails while a text is untranslated).
 # The English file only holds the plural forms of %n texts.
 set(ASSISTANT_TS)
-foreach(language de es fr it pl ru ja) # the languages w+ ships
+foreach(language de es fr it pl ru ja zh_CN zh_TW da nl) # the languages w+ ships
     list(APPEND ASSISTANT_TS translations/org.wplus.assistant_${language}.ts)
 endforeach()
 set(ASSISTANT_PLURALS_TS translations/org.wplus.assistant_en.ts)

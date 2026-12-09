@@ -123,7 +123,7 @@ for type in platforms platformthemes platforminputcontexts xcbglintegrations egl
             imageformats iconengines tls printsupport; do
     [ -d "$qt_plugins/$type" ] && cp -a "$qt_plugins/$type" "$app/qt/"
 done
-for language in de es fr it pl ru ja; do
+for language in de es fr it pl ru ja zh_CN zh_TW da nl; do
     cp -a "$qt_translations/qtbase_$language.qm" "$app/qt/translations/" 2>/dev/null || true
     cp -a "$qt_translations/qt_$language.qm" "$app/qt/translations/" 2>/dev/null || true
 done

@@ -380,17 +380,17 @@ AppSettings::Values AppSettings::readFrom(QSettings &s, NetworkLock *lock) const
     v.zoomPercent = std::clamp(s.value(QStringLiteral("view/zoom"), defaults.zoomPercent).toInt(),
                                EditorView::kMinZoom, EditorView::kMaxZoom);
 
-    v.restoreSession = s.value(QStringLiteral("general/restoreSession"), defaults.restoreSession).toBool();
-    v.singleInstance = s.value(QStringLiteral("general/singleInstance"), defaults.singleInstance).toBool();
+    v.restoreSession = s.value(QStringLiteral("General/restoreSession"), defaults.restoreSession).toBool();
+    v.singleInstance = s.value(QStringLiteral("General/singleInstance"), defaults.singleInstance).toBool();
     v.remoteControl = s.value(QStringLiteral("remote/enabled"), defaults.remoteControl).toBool();
     v.remoteMask = s.value(QStringLiteral("remote/mask"), defaults.remoteMask).toBool();
-    v.backupDelaySeconds = std::clamp(s.value(QStringLiteral("general/backupDelaySeconds"), defaults.backupDelaySeconds).toInt(), 1, 600);
-    v.rememberMarks = s.value(QStringLiteral("general/rememberMarks"), defaults.rememberMarks).toBool();
+    v.backupDelaySeconds = std::clamp(s.value(QStringLiteral("General/backupDelaySeconds"), defaults.backupDelaySeconds).toInt(), 1, 600);
+    v.rememberMarks = s.value(QStringLiteral("General/rememberMarks"), defaults.rememberMarks).toBool();
     v.notesStorage = std::clamp(s.value(QStringLiteral("notes/storage"), defaults.notesStorage).toInt(), 0, 1);
     v.notesFolder = s.value(QStringLiteral("notes/folder"), defaults.notesFolder).toString();
     v.notesAuthor = s.value(QStringLiteral("notes/author"), defaults.notesAuthor).toString();
     v.markerColor = s.value(QStringLiteral("notes/markerColor"), defaults.markerColor).toString();
-    v.recentFilesCount = std::clamp(s.value(QStringLiteral("general/recentFilesCount"), defaults.recentFilesCount).toInt(), 0, 50);
+    v.recentFilesCount = std::clamp(s.value(QStringLiteral("General/recentFilesCount"), defaults.recentFilesCount).toInt(), 0, 50);
     v.rememberSearchOptions = s.value(QStringLiteral("searchDefaults/remember"), defaults.rememberSearchOptions).toBool();
     v.searchMode = std::clamp(s.value(QStringLiteral("searchDefaults/mode"), defaults.searchMode).toInt(), 0, 3);
     v.searchMatchCase = s.value(QStringLiteral("searchDefaults/matchCase"), defaults.searchMatchCase).toBool();
@@ -486,24 +486,24 @@ AppSettings::Values AppSettings::readFrom(QSettings &s, NetworkLock *lock) const
     }
     s.remove(QStringLiteral("clipboard/recordExternal")); // no longer an option (only copies made in w+)
     v.clipboardHistorySize = std::clamp(s.value(QStringLiteral("clipboard/size"), defaults.clipboardHistorySize).toInt(), 1, 500);
-    v.backupUnsaved = s.value(QStringLiteral("general/backupUnsaved"), defaults.backupUnsaved).toBool();
-    v.backupLimitMb = std::clamp(s.value(QStringLiteral("general/backupLimitMb"), defaults.backupLimitMb).toInt(),
+    v.backupUnsaved = s.value(QStringLiteral("General/backupUnsaved"), defaults.backupUnsaved).toBool();
+    v.backupLimitMb = std::clamp(s.value(QStringLiteral("General/backupLimitMb"), defaults.backupLimitMb).toInt(),
                                  kMinBackupLimitMb, kMaxBackupLimitMb);
-    v.language = s.value(QStringLiteral("general/language"), defaults.language).toString();
+    v.language = s.value(QStringLiteral("General/language"), defaults.language).toString();
     // Any language code: the user's own translation may be read only later.
     if (!v.language.isEmpty() && !isLanguageCode(v.language))
         v.language = defaults.language;
-    const QString lineEnding = s.value(QStringLiteral("general/newDocumentLineEnding")).toString();
+    const QString lineEnding = s.value(QStringLiteral("General/newDocumentLineEnding")).toString();
     v.newDocumentLineEnding = lineEnding == QLatin1String("crlf") ? Document::LineEnding::CRLF
                               : lineEnding == QLatin1String("lf") ? Document::LineEnding::LF
                               : lineEnding == QLatin1String("cr") ? Document::LineEnding::CR
                                                                    : defaults.newDocumentLineEnding;
-    v.newDocumentEncoding = encodingFromKey(s.value(QStringLiteral("general/newDocumentEncoding")).toString())
+    v.newDocumentEncoding = encodingFromKey(s.value(QStringLiteral("General/newDocumentEncoding")).toString())
                                 .value_or(defaults.newDocumentEncoding);
-    v.detectEncoding = s.value(QStringLiteral("general/detectEncoding"), defaults.detectEncoding).toBool();
-    v.autoReload = s.value(QStringLiteral("general/autoReload"), defaults.autoReload).toBool();
-    v.readOnlyLargeFiles = s.value(QStringLiteral("general/readOnlyLargeFiles"), defaults.readOnlyLargeFiles).toBool();
-    v.readOnlyLimitMb = std::clamp(s.value(QStringLiteral("general/readOnlyLimitMb"), defaults.readOnlyLimitMb).toInt(),
+    v.detectEncoding = s.value(QStringLiteral("General/detectEncoding"), defaults.detectEncoding).toBool();
+    v.autoReload = s.value(QStringLiteral("General/autoReload"), defaults.autoReload).toBool();
+    v.readOnlyLargeFiles = s.value(QStringLiteral("General/readOnlyLargeFiles"), defaults.readOnlyLargeFiles).toBool();
+    v.readOnlyLimitMb = std::clamp(s.value(QStringLiteral("General/readOnlyLimitMb"), defaults.readOnlyLimitMb).toInt(),
                                    kMinReadOnlyLimitMb, kMaxReadOnlyLimitMb);
     v.showToolbar = s.value(QStringLiteral("toolbar/visible"), defaults.showToolbar).toBool();
     v.toolbarIconSize = s.value(QStringLiteral("toolbar/iconSize"), defaults.toolbarIconSize).toInt();
@@ -611,17 +611,17 @@ void AppSettings::writeTo(QSettings &s, const Values &v, bool storage) const
     s.setValue(QStringLiteral("performance/noMinimapText"), e.largeFile.noMinimapText);
     s.setValue(QStringLiteral("performance/noOccurrences"), e.largeFile.noOccurrences);
 
-    s.setValue(QStringLiteral("general/restoreSession"), v.restoreSession);
-    s.setValue(QStringLiteral("general/singleInstance"), v.singleInstance);
+    s.setValue(QStringLiteral("General/restoreSession"), v.restoreSession);
+    s.setValue(QStringLiteral("General/singleInstance"), v.singleInstance);
     s.setValue(QStringLiteral("remote/enabled"), v.remoteControl);
     s.setValue(QStringLiteral("remote/mask"), v.remoteMask);
-    s.setValue(QStringLiteral("general/backupDelaySeconds"), v.backupDelaySeconds);
-    s.setValue(QStringLiteral("general/rememberMarks"), v.rememberMarks);
+    s.setValue(QStringLiteral("General/backupDelaySeconds"), v.backupDelaySeconds);
+    s.setValue(QStringLiteral("General/rememberMarks"), v.rememberMarks);
     s.setValue(QStringLiteral("notes/storage"), v.notesStorage);
     s.setValue(QStringLiteral("notes/folder"), v.notesFolder);
     s.setValue(QStringLiteral("notes/author"), v.notesAuthor);
     s.setValue(QStringLiteral("notes/markerColor"), v.markerColor);
-    s.setValue(QStringLiteral("general/recentFilesCount"), v.recentFilesCount);
+    s.setValue(QStringLiteral("General/recentFilesCount"), v.recentFilesCount);
     s.setValue(QStringLiteral("searchDefaults/remember"), v.rememberSearchOptions);
     s.setValue(QStringLiteral("searchDefaults/mode"), v.searchMode);
     s.setValue(QStringLiteral("searchDefaults/matchCase"), v.searchMatchCase);
@@ -700,18 +700,18 @@ void AppSettings::writeTo(QSettings &s, const Values &v, bool storage) const
         s.setValue(QStringLiteral("print/pdfPageSize"), p.pdfPageSize);
     }
     s.setValue(QStringLiteral("clipboard/size"), v.clipboardHistorySize);
-    s.setValue(QStringLiteral("general/backupUnsaved"), v.backupUnsaved);
-    s.setValue(QStringLiteral("general/backupLimitMb"), v.backupLimitMb);
-    s.setValue(QStringLiteral("general/language"), v.language);
-    s.setValue(QStringLiteral("general/newDocumentLineEnding"),
+    s.setValue(QStringLiteral("General/backupUnsaved"), v.backupUnsaved);
+    s.setValue(QStringLiteral("General/backupLimitMb"), v.backupLimitMb);
+    s.setValue(QStringLiteral("General/language"), v.language);
+    s.setValue(QStringLiteral("General/newDocumentLineEnding"),
                v.newDocumentLineEnding == Document::LineEnding::CRLF ? QStringLiteral("crlf")
                : v.newDocumentLineEnding == Document::LineEnding::CR ? QStringLiteral("cr")
                                                                        : QStringLiteral("lf"));
-    s.setValue(QStringLiteral("general/newDocumentEncoding"), encodingKey(v.newDocumentEncoding));
-    s.setValue(QStringLiteral("general/detectEncoding"), v.detectEncoding);
-    s.setValue(QStringLiteral("general/autoReload"), v.autoReload);
-    s.setValue(QStringLiteral("general/readOnlyLargeFiles"), v.readOnlyLargeFiles);
-    s.setValue(QStringLiteral("general/readOnlyLimitMb"), v.readOnlyLimitMb);
+    s.setValue(QStringLiteral("General/newDocumentEncoding"), encodingKey(v.newDocumentEncoding));
+    s.setValue(QStringLiteral("General/detectEncoding"), v.detectEncoding);
+    s.setValue(QStringLiteral("General/autoReload"), v.autoReload);
+    s.setValue(QStringLiteral("General/readOnlyLargeFiles"), v.readOnlyLargeFiles);
+    s.setValue(QStringLiteral("General/readOnlyLimitMb"), v.readOnlyLimitMb);
     s.setValue(QStringLiteral("toolbar/visible"), v.showToolbar);
     s.setValue(QStringLiteral("toolbar/iconSize"), v.toolbarIconSize);
     s.setValue(QStringLiteral("appearance/iconTheme"), v.iconTheme);

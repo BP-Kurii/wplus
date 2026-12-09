@@ -1,0 +1,472 @@
+2026-12-09 08:00:01.366 ERROR [http-2] POST /api/reports/daily 500 21 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:00:02.903 INFO  [http-2] PUT /health 200 12 ms user=jonas
+2026-12-09 08:00:03.229 INFO  [http-2] GET /health 200 18 ms user=svc-backup
+2026-12-09 08:00:03.522 INFO  [http-1] GET /api/reports/daily 200 59 ms user=mei
+2026-12-09 08:00:05.278 INFO  [http-3] GET /api/orders 200 146 ms user=svc-backup
+2026-12-09 08:00:07.657 DEBUG [pool] connection 3 returned after 143 ms
+2026-12-09 08:00:10.008 INFO  [http-7] POST /api/orders/9133 200 177 ms user=jonas
+2026-12-09 08:00:12.446 ERROR [http-3] POST /api/customers 500 66 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:00:13.485 INFO  [http-6] PUT /api/customers 200 129 ms user=mei
+2026-12-09 08:00:13.824 INFO  [http-3] PUT /api/reports/daily 200 90 ms user=jonas
+2026-12-09 08:00:14.024 ERROR [http-6] POST /api/orders 500 90 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:00:16.498 INFO  [http-5] PUT /api/reports/daily 200 26 ms user=anna
+2026-12-09 08:00:16.786 DEBUG [pool] connection 13 returned after 75 ms
+2026-12-09 08:00:18.247 INFO  [http-2] PUT /api/reports/daily 200 46 ms user=anna
+2026-12-09 08:00:19.180 DEBUG [pool] connection 13 returned after 104 ms
+2026-12-09 08:00:21.253 INFO  [http-5] GET /api/reports/daily 200 143 ms user=jonas
+2026-12-09 08:00:23.546 INFO  [http-7] GET /api/reports/daily 200 177 ms user=luis
+2026-12-09 08:00:23.925 INFO  [http-8] GET /api/orders/4822 200 6 ms user=mei
+2026-12-09 08:00:25.119 INFO  [http-6] GET /api/reports/daily 200 97 ms user=svc-backup
+2026-12-09 08:00:25.380 INFO  [http-7] PUT /api/login 200 104 ms user=anna
+2026-12-09 08:00:27.392 DEBUG [pool] connection 7 returned after 20 ms
+2026-12-09 08:00:29.236 INFO  [http-1] GET /api/customers 200 29 ms user=svc-backup
+2026-12-09 08:00:29.691 ERROR [http-4] POST /health 500 21 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:00:31.272 INFO  [http-6] PUT /api/customers 200 157 ms user=anna
+2026-12-09 08:00:31.784 WARN  [worker-2] slow query on /api/reports/daily: 2520 ms
+2026-12-09 08:00:32.242 DEBUG [pool] connection 6 returned after 125 ms
+2026-12-09 08:00:34.396 INFO  [http-1] POST /health 200 40 ms user=anna
+2026-12-09 08:00:35.505 INFO  [http-6] GET /api/orders/6827 200 60 ms user=svc-backup
+2026-12-09 08:00:36.344 WARN  [worker-3] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:00:36.502 ERROR [http-4] POST /api/customers 500 69 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:00:37.952 INFO  [http-2] GET /api/login 200 96 ms user=anna
+2026-12-09 08:00:38.921 INFO  [http-1] PUT /api/customers 200 126 ms user=mei
+2026-12-09 08:00:39.308 WARN  [worker-4] slow query on /api/orders: 1080 ms
+2026-12-09 08:00:40.709 INFO  [http-7] GET /api/login 200 121 ms user=luis
+2026-12-09 08:00:41.445 ERROR [http-8] POST /api/orders 500 154 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:00:42.083 INFO  [http-6] GET /health 200 171 ms user=svc-backup
+2026-12-09 08:00:44.368 INFO  [http-3] PUT /api/orders 200 137 ms user=luis
+2026-12-09 08:00:45.272 INFO  [http-4] POST /api/orders/5799 200 131 ms user=mei
+2026-12-09 08:00:47.541 INFO  [http-8] PUT /api/orders/1997 200 93 ms user=svc-backup
+2026-12-09 08:00:48.116 INFO  [http-8] GET /health 200 7 ms user=svc-backup
+2026-12-09 08:00:48.172 DEBUG [pool] connection 16 returned after 39 ms
+2026-12-09 08:00:48.704 INFO  [http-8] GET /api/customers 200 138 ms user=svc-backup
+2026-12-09 08:00:48.976 INFO  [http-8] GET /api/customers 200 28 ms user=anna
+2026-12-09 08:00:50.831 INFO  [http-5] PUT /health 200 54 ms user=svc-backup
+2026-12-09 08:00:53.055 WARN  [worker-2] cache miss rate 28 % over the last minute
+2026-12-09 08:00:54.928 INFO  [http-6] GET /api/orders 200 116 ms user=luis
+2026-12-09 08:00:56.722 INFO  [http-3] POST /api/login 200 34 ms user=luis
+2026-12-09 08:00:57.798 WARN  [worker-2] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:00:58.754 INFO  [http-6] PUT /api/reports/daily 200 106 ms user=luis
+2026-12-09 08:01:00.254 INFO  [http-6] PUT /api/login 200 7 ms user=jonas
+2026-12-09 08:01:00.368 INFO  [http-2] GET /health 200 134 ms user=luis
+2026-12-09 08:01:00.837 INFO  [http-5] GET /api/customers 200 49 ms user=jonas
+2026-12-09 08:01:01.936 INFO  [http-8] POST /health 200 149 ms user=anna
+2026-12-09 08:01:03.119 INFO  [http-2] POST /api/login 200 111 ms user=anna
+2026-12-09 08:01:03.521 WARN  [worker-4] slow query on /api/orders: 400 ms
+2026-12-09 08:01:03.608 INFO  [http-3] GET /health 200 71 ms user=svc-backup
+2026-12-09 08:01:04.624 ERROR [http-3] POST /api/orders/5290 500 15 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:01:05.490 ERROR [http-4] POST /api/login 500 138 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:01:06.717 INFO  [http-6] GET /api/login 200 72 ms user=mei
+2026-12-09 08:01:06.908 INFO  [http-4] PUT /api/login 200 144 ms user=luis
+2026-12-09 08:01:08.779 INFO  [http-8] PUT /api/login 200 171 ms user=svc-backup
+2026-12-09 08:01:10.079 DEBUG [pool] connection 5 returned after 53 ms
+2026-12-09 08:01:11.776 ERROR [http-2] POST /api/orders 500 6 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:01:12.862 INFO  [http-7] POST /api/orders 200 173 ms user=svc-backup
+2026-12-09 08:01:13.894 DEBUG [pool] connection 6 returned after 50 ms
+2026-12-09 08:01:15.035 INFO  [http-6] GET /api/customers 200 87 ms user=anna
+2026-12-09 08:01:16.342 INFO  [http-7] GET /api/orders/1017 200 88 ms user=jonas
+2026-12-09 08:01:17.524 INFO  [http-1] GET /api/orders/5066 200 132 ms user=mei
+2026-12-09 08:01:17.931 INFO  [http-1] POST /health 200 103 ms user=mei
+2026-12-09 08:01:18.924 INFO  [http-7] POST /health 200 171 ms user=jonas
+2026-12-09 08:01:19.576 INFO  [http-7] GET /health 200 14 ms user=svc-backup
+2026-12-09 08:01:21.681 INFO  [http-1] GET /api/orders 200 24 ms user=luis
+2026-12-09 08:01:23.198 ERROR [http-1] POST /api/reports/daily 500 145 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:01:23.315 DEBUG [pool] connection 9 returned after 128 ms
+2026-12-09 08:01:23.368 INFO  [http-2] GET /api/orders 200 140 ms user=jonas
+2026-12-09 08:01:24.440 WARN  [worker-4] cache miss rate 27 % over the last minute
+2026-12-09 08:01:26.503 WARN  [worker-2] slow query on /api/orders: 3560 ms
+2026-12-09 08:01:26.860 INFO  [http-5] GET /api/customers 200 169 ms user=anna
+2026-12-09 08:01:28.875 INFO  [http-4] PUT /api/customers 200 180 ms user=mei
+2026-12-09 08:01:31.030 INFO  [http-4] POST /api/reports/daily 200 33 ms user=anna
+2026-12-09 08:01:33.007 INFO  [http-8] POST /api/reports/daily 200 132 ms user=jonas
+2026-12-09 08:01:33.906 WARN  [worker-3] slow query on /api/orders/2222: 3020 ms
+2026-12-09 08:01:35.418 INFO  [http-2] POST /api/login 200 74 ms user=luis
+2026-12-09 08:01:37.497 WARN  [worker-4] slow query on /api/reports/daily: 180 ms
+2026-12-09 08:01:39.383 INFO  [http-6] PUT /api/login 200 109 ms user=mei
+2026-12-09 08:01:39.918 WARN  [worker-2] slow query on /api/orders: 1780 ms
+2026-12-09 08:01:40.006 WARN  [worker-4] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:01:42.459 INFO  [http-5] GET /api/reports/daily 200 15 ms user=anna
+2026-12-09 08:01:43.668 DEBUG [pool] connection 14 returned after 71 ms
+2026-12-09 08:01:45.800 INFO  [http-7] GET /api/customers 200 10 ms user=anna
+2026-12-09 08:01:46.042 ERROR [http-3] POST /api/reports/daily 500 160 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:01:47.254 INFO  [http-8] PUT /health 200 46 ms user=mei
+2026-12-09 08:01:48.448 INFO  [http-4] POST /api/login 200 106 ms user=jonas
+2026-12-09 08:01:50.770 DEBUG [pool] connection 6 returned after 167 ms
+2026-12-09 08:01:51.117 INFO  [http-6] PUT /api/reports/daily 200 118 ms user=jonas
+2026-12-09 08:01:51.728 INFO  [http-6] GET /api/orders/2486 200 47 ms user=mei
+2026-12-09 08:01:52.747 INFO  [http-7] PUT /health 200 8 ms user=jonas
+2026-12-09 08:01:54.933 INFO  [http-8] POST /api/customers 200 18 ms user=svc-backup
+2026-12-09 08:01:56.448 INFO  [http-4] GET /health 200 164 ms user=mei
+2026-12-09 08:01:57.505 INFO  [http-5] GET /api/login 200 113 ms user=luis
+2026-12-09 08:01:57.677 INFO  [http-2] PUT /api/reports/daily 200 3 ms user=svc-backup
+2026-12-09 08:01:59.634 ERROR [http-3] POST /api/orders/2786 500 60 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:02:00.296 INFO  [http-8] GET /api/login 200 168 ms user=svc-backup
+2026-12-09 08:02:00.497 INFO  [http-1] POST /api/orders/4810 200 148 ms user=luis
+2026-12-09 08:02:01.568 INFO  [http-2] POST /api/reports/daily 200 28 ms user=svc-backup
+2026-12-09 08:02:03.995 INFO  [http-1] GET /api/customers 200 156 ms user=svc-backup
+2026-12-09 08:02:05.270 ERROR [http-4] POST /api/customers 500 168 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:02:07.256 INFO  [http-7] POST /health 200 10 ms user=anna
+2026-12-09 08:02:07.385 INFO  [http-5] GET /api/login 200 23 ms user=jonas
+2026-12-09 08:02:08.941 INFO  [http-6] PUT /api/orders 200 110 ms user=luis
+2026-12-09 08:02:09.008 DEBUG [pool] connection 7 returned after 20 ms
+2026-12-09 08:02:11.078 ERROR [http-8] POST /api/customers 500 62 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:02:12.025 INFO  [http-8] GET /api/customers 200 162 ms user=luis
+2026-12-09 08:02:14.051 INFO  [http-3] PUT /api/login 200 155 ms user=anna
+2026-12-09 08:02:14.963 INFO  [http-1] GET /health 200 109 ms user=luis
+2026-12-09 08:02:16.614 INFO  [http-2] GET /api/login 200 31 ms user=mei
+2026-12-09 08:02:17.435 INFO  [http-5] PUT /health 200 11 ms user=mei
+2026-12-09 08:02:18.833 INFO  [http-5] GET /api/orders 200 23 ms user=mei
+2026-12-09 08:02:20.594 ERROR [http-6] POST /api/orders 500 100 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:02:21.898 WARN  [worker-2] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:02:23.464 INFO  [http-6] PUT /api/reports/daily 200 85 ms user=anna
+2026-12-09 08:02:25.186 INFO  [http-7] GET /api/login 200 13 ms user=jonas
+2026-12-09 08:02:25.482 WARN  [worker-3] slow query on /api/orders: 1040 ms
+2026-12-09 08:02:27.008 INFO  [http-6] POST /health 200 70 ms user=mei
+2026-12-09 08:02:27.063 DEBUG [pool] connection 8 returned after 9 ms
+2026-12-09 08:02:27.542 INFO  [http-7] PUT /api/reports/daily 200 67 ms user=luis
+2026-12-09 08:02:29.615 INFO  [http-3] GET /api/login 200 180 ms user=mei
+2026-12-09 08:02:30.963 INFO  [http-4] PUT /health 200 134 ms user=luis
+2026-12-09 08:02:32.015 INFO  [http-6] GET /api/login 200 126 ms user=jonas
+2026-12-09 08:02:32.485 ERROR [http-2] POST /api/customers 500 56 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:02:34.249 INFO  [http-4] GET /api/login 200 47 ms user=jonas
+2026-12-09 08:02:36.176 DEBUG [pool] connection 4 returned after 140 ms
+2026-12-09 08:02:37.419 INFO  [http-5] POST /health 200 98 ms user=luis
+2026-12-09 08:02:39.258 INFO  [http-5] GET /api/orders/4858 200 42 ms user=mei
+2026-12-09 08:02:39.563 INFO  [http-4] GET /api/orders/9312 200 137 ms user=jonas
+2026-12-09 08:02:39.754 INFO  [http-6] GET /api/reports/daily 200 117 ms user=mei
+2026-12-09 08:02:40.747 INFO  [http-6] GET /api/orders/4181 200 22 ms user=jonas
+2026-12-09 08:02:41.851 DEBUG [pool] connection 20 returned after 30 ms
+2026-12-09 08:02:43.323 INFO  [http-1] GET /api/customers 200 39 ms user=mei
+2026-12-09 08:02:43.519 INFO  [http-6] PUT /api/login 200 5 ms user=mei
+2026-12-09 08:02:44.317 DEBUG [pool] connection 16 returned after 11 ms
+2026-12-09 08:02:46.601 INFO  [http-3] GET /api/reports/daily 200 104 ms user=luis
+2026-12-09 08:02:48.270 DEBUG [pool] connection 10 returned after 173 ms
+2026-12-09 08:02:50.021 ERROR [http-7] POST /api/customers 500 109 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:02:50.135 WARN  [worker-2] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:02:50.199 INFO  [http-2] PUT /api/orders/7942 200 32 ms user=svc-backup
+2026-12-09 08:02:51.732 INFO  [http-1] GET /api/orders/3129 200 6 ms user=jonas
+2026-12-09 08:02:52.136 INFO  [http-3] POST /api/customers 200 46 ms user=mei
+2026-12-09 08:02:52.838 INFO  [http-8] GET /api/orders 200 101 ms user=mei
+2026-12-09 08:02:53.396 WARN  [worker-4] cache miss rate 21 % over the last minute
+2026-12-09 08:02:53.789 WARN  [worker-4] slow query on /health: 3320 ms
+2026-12-09 08:02:54.632 WARN  [worker-2] cache miss rate 32 % over the last minute
+2026-12-09 08:02:56.243 INFO  [http-1] GET /api/orders/5047 200 52 ms user=mei
+2026-12-09 08:02:56.765 INFO  [http-7] POST /api/reports/daily 200 169 ms user=svc-backup
+2026-12-09 08:02:57.825 INFO  [http-8] GET /api/login 200 117 ms user=anna
+2026-12-09 08:02:57.879 INFO  [http-8] PUT /api/reports/daily 200 63 ms user=luis
+2026-12-09 08:02:59.857 INFO  [http-7] POST /api/orders 200 94 ms user=anna
+2026-12-09 08:03:01.707 INFO  [http-3] GET /api/login 200 13 ms user=mei
+2026-12-09 08:03:03.842 INFO  [http-3] GET /health 200 170 ms user=anna
+2026-12-09 08:03:04.330 INFO  [http-4] GET /api/reports/daily 200 45 ms user=mei
+2026-12-09 08:03:05.403 INFO  [http-3] POST /health 200 119 ms user=svc-backup
+2026-12-09 08:03:07.409 INFO  [http-6] POST /api/customers 200 63 ms user=anna
+2026-12-09 08:03:08.263 INFO  [http-6] PUT /api/orders/5557 200 176 ms user=luis
+2026-12-09 08:03:09.385 INFO  [http-6] PUT /health 200 165 ms user=svc-backup
+2026-12-09 08:03:11.560 INFO  [http-7] POST /api/orders 200 140 ms user=mei
+2026-12-09 08:03:13.139 ERROR [http-6] POST /health 500 95 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:03:13.512 INFO  [http-5] POST /api/orders/1791 200 78 ms user=svc-backup
+2026-12-09 08:03:14.832 DEBUG [pool] connection 5 returned after 59 ms
+2026-12-09 08:03:16.063 INFO  [http-6] GET /api/reports/daily 200 134 ms user=luis
+2026-12-09 08:03:18.103 INFO  [http-1] GET /api/login 200 8 ms user=svc-backup
+2026-12-09 08:03:19.596 INFO  [http-4] PUT /health 200 139 ms user=svc-backup
+2026-12-09 08:03:20.869 INFO  [http-8] GET /api/orders/7000 200 162 ms user=luis
+2026-12-09 08:03:20.966 ERROR [http-2] POST /api/orders/3446 500 118 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:03:21.266 DEBUG [pool] connection 9 returned after 105 ms
+2026-12-09 08:03:21.353 INFO  [http-8] PUT /health 200 155 ms user=luis
+2026-12-09 08:03:22.069 WARN  [worker-2] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:03:23.082 INFO  [http-4] GET /api/orders 200 159 ms user=jonas
+2026-12-09 08:03:23.939 INFO  [http-7] GET /api/login 200 168 ms user=svc-backup
+2026-12-09 08:03:25.246 INFO  [http-1] PUT /api/login 200 125 ms user=jonas
+2026-12-09 08:03:27.191 INFO  [http-4] GET /api/login 200 47 ms user=mei
+2026-12-09 08:03:28.182 DEBUG [pool] connection 9 returned after 180 ms
+2026-12-09 08:03:28.437 INFO  [http-5] POST /health 200 178 ms user=luis
+2026-12-09 08:03:28.826 WARN  [worker-2] cache miss rate 27 % over the last minute
+2026-12-09 08:03:29.518 DEBUG [pool] connection 11 returned after 102 ms
+2026-12-09 08:03:30.537 INFO  [http-8] GET /api/login 200 123 ms user=anna
+2026-12-09 08:03:32.367 ERROR [http-7] POST /api/orders/6042 500 57 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:03:34.804 INFO  [http-1] GET /api/orders/3369 200 11 ms user=anna
+2026-12-09 08:03:35.506 INFO  [http-1] GET /api/orders/1470 200 10 ms user=anna
+2026-12-09 08:03:35.823 DEBUG [pool] connection 18 returned after 54 ms
+2026-12-09 08:03:36.133 WARN  [worker-2] slow query on /api/login: 600 ms
+2026-12-09 08:03:36.631 INFO  [http-5] PUT /api/login 200 164 ms user=anna
+2026-12-09 08:03:37.214 INFO  [http-6] POST /api/login 200 78 ms user=jonas
+2026-12-09 08:03:38.323 INFO  [http-6] POST /api/customers 200 15 ms user=svc-backup
+2026-12-09 08:03:40.426 INFO  [http-1] PUT /api/customers 200 108 ms user=svc-backup
+2026-12-09 08:03:40.868 INFO  [http-4] GET /api/login 200 140 ms user=svc-backup
+2026-12-09 08:03:42.084 INFO  [http-5] GET /api/orders 200 54 ms user=anna
+2026-12-09 08:03:43.548 INFO  [http-6] POST /api/reports/daily 200 129 ms user=svc-backup
+2026-12-09 08:03:44.238 INFO  [http-3] GET /api/orders/4793 200 130 ms user=anna
+2026-12-09 08:03:46.286 DEBUG [pool] connection 11 returned after 163 ms
+2026-12-09 08:03:47.782 INFO  [http-1] POST /api/reports/daily 200 111 ms user=luis
+2026-12-09 08:03:49.063 INFO  [http-7] GET /health 200 46 ms user=jonas
+2026-12-09 08:03:49.622 INFO  [http-6] GET /api/login 200 92 ms user=jonas
+2026-12-09 08:03:51.930 DEBUG [pool] connection 9 returned after 115 ms
+2026-12-09 08:03:54.342 INFO  [http-4] GET /api/customers 200 167 ms user=mei
+2026-12-09 08:03:55.616 DEBUG [pool] connection 8 returned after 42 ms
+2026-12-09 08:03:56.993 INFO  [http-6] GET /api/customers 200 63 ms user=mei
+2026-12-09 08:03:57.449 INFO  [http-7] GET /api/login 200 53 ms user=luis
+2026-12-09 08:03:58.726 DEBUG [pool] connection 4 returned after 53 ms
+2026-12-09 08:03:59.203 INFO  [http-1] PUT /api/reports/daily 200 11 ms user=jonas
+2026-12-09 08:04:00.154 INFO  [http-1] GET /api/login 200 121 ms user=mei
+2026-12-09 08:04:01.851 INFO  [http-7] GET /api/orders/8045 200 149 ms user=svc-backup
+2026-12-09 08:04:02.827 DEBUG [pool] connection 14 returned after 119 ms
+2026-12-09 08:04:04.149 INFO  [http-4] PUT /api/login 200 110 ms user=luis
+2026-12-09 08:04:05.213 WARN  [worker-2] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:04:06.596 DEBUG [pool] connection 2 returned after 30 ms
+2026-12-09 08:04:07.665 INFO  [http-6] GET /api/orders/4273 200 135 ms user=svc-backup
+2026-12-09 08:04:09.575 INFO  [http-1] POST /api/login 200 134 ms user=svc-backup
+2026-12-09 08:04:11.019 INFO  [http-3] PUT /api/reports/daily 200 178 ms user=svc-backup
+2026-12-09 08:04:11.560 DEBUG [pool] connection 2 returned after 166 ms
+2026-12-09 08:04:12.634 INFO  [http-2] PUT /api/reports/daily 200 6 ms user=jonas
+2026-12-09 08:04:14.116 INFO  [http-7] GET /api/orders 200 80 ms user=jonas
+2026-12-09 08:04:16.048 INFO  [http-4] PUT /api/orders/2128 200 165 ms user=svc-backup
+2026-12-09 08:04:17.013 WARN  [worker-4] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:04:18.258 DEBUG [pool] connection 12 returned after 123 ms
+2026-12-09 08:04:19.241 INFO  [http-3] PUT /api/reports/daily 200 112 ms user=anna
+2026-12-09 08:04:20.432 INFO  [http-8] PUT /api/login 200 85 ms user=jonas
+2026-12-09 08:04:20.821 DEBUG [pool] connection 13 returned after 80 ms
+2026-12-09 08:04:21.094 INFO  [http-6] GET /health 200 38 ms user=anna
+2026-12-09 08:04:21.993 ERROR [http-2] POST /api/login 500 67 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:04:24.402 INFO  [http-6] GET /api/orders/4041 200 118 ms user=luis
+2026-12-09 08:04:26.090 DEBUG [pool] connection 18 returned after 174 ms
+2026-12-09 08:04:27.346 INFO  [http-2] PUT /api/login 200 138 ms user=anna
+2026-12-09 08:04:29.659 INFO  [http-8] PUT /api/reports/daily 200 38 ms user=svc-backup
+2026-12-09 08:04:29.938 INFO  [http-8] GET /api/orders/9050 200 66 ms user=svc-backup
+2026-12-09 08:04:32.433 WARN  [worker-4] cache miss rate 34 % over the last minute
+2026-12-09 08:04:33.688 WARN  [worker-2] slow query on /api/customers: 2200 ms
+2026-12-09 08:04:35.204 DEBUG [pool] connection 2 returned after 159 ms
+2026-12-09 08:04:36.597 WARN  [worker-1] slow query on /api/orders: 2520 ms
+2026-12-09 08:04:37.510 DEBUG [pool] connection 4 returned after 89 ms
+2026-12-09 08:04:39.049 INFO  [http-7] POST /health 200 75 ms user=jonas
+2026-12-09 08:04:40.119 INFO  [http-8] PUT /api/customers 200 93 ms user=mei
+2026-12-09 08:04:42.222 ERROR [http-8] POST /health 500 55 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:04:42.745 INFO  [http-2] GET /api/customers 200 35 ms user=jonas
+2026-12-09 08:04:45.055 WARN  [worker-1] slow query on /health: 2100 ms
+2026-12-09 08:04:45.285 INFO  [http-7] GET /api/reports/daily 200 131 ms user=svc-backup
+2026-12-09 08:04:45.664 INFO  [http-3] GET /api/login 200 163 ms user=luis
+2026-12-09 08:04:45.855 INFO  [http-3] POST /api/orders 200 97 ms user=svc-backup
+2026-12-09 08:04:46.951 WARN  [worker-4] slow query on /api/orders/7910: 220 ms
+2026-12-09 08:04:49.310 DEBUG [pool] connection 17 returned after 148 ms
+2026-12-09 08:04:49.511 WARN  [worker-4] slow query on /api/reports/daily: 2340 ms
+2026-12-09 08:04:51.983 INFO  [http-7] GET /api/login 200 124 ms user=anna
+2026-12-09 08:04:53.957 INFO  [http-1] GET /api/orders/1254 200 112 ms user=anna
+2026-12-09 08:04:54.358 INFO  [http-1] POST /api/orders 200 123 ms user=svc-backup
+2026-12-09 08:04:55.390 INFO  [http-6] GET /api/login 200 15 ms user=anna
+2026-12-09 08:04:56.630 DEBUG [pool] connection 9 returned after 120 ms
+2026-12-09 08:04:56.885 DEBUG [pool] connection 20 returned after 6 ms
+2026-12-09 08:04:57.251 INFO  [http-1] POST /api/customers 200 127 ms user=mei
+2026-12-09 08:04:59.646 DEBUG [pool] connection 4 returned after 40 ms
+2026-12-09 08:05:01.173 ERROR [http-7] POST /api/orders/7847 500 125 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:05:03.067 ERROR [http-5] POST /health 500 77 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:05:03.355 DEBUG [pool] connection 1 returned after 158 ms
+2026-12-09 08:05:04.013 INFO  [http-7] PUT /api/customers 200 66 ms user=jonas
+2026-12-09 08:05:05.012 WARN  [worker-4] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:05:05.696 INFO  [http-3] POST /api/orders 200 39 ms user=svc-backup
+2026-12-09 08:05:07.783 INFO  [http-8] PUT /api/orders 200 144 ms user=luis
+2026-12-09 08:05:08.781 INFO  [http-4] POST /api/orders 200 122 ms user=svc-backup
+2026-12-09 08:05:08.859 DEBUG [pool] connection 18 returned after 25 ms
+2026-12-09 08:05:10.353 DEBUG [pool] connection 17 returned after 151 ms
+2026-12-09 08:05:11.456 WARN  [worker-2] cache miss rate 36 % over the last minute
+2026-12-09 08:05:12.270 INFO  [http-6] POST /api/orders 200 77 ms user=jonas
+2026-12-09 08:05:14.428 WARN  [worker-3] slow query on /api/orders/1730: 2580 ms
+2026-12-09 08:05:16.366 DEBUG [pool] connection 1 returned after 155 ms
+2026-12-09 08:05:17.818 INFO  [http-1] GET /health 200 27 ms user=svc-backup
+2026-12-09 08:05:19.849 INFO  [http-7] GET /api/orders/5286 200 74 ms user=jonas
+2026-12-09 08:05:22.318 WARN  [worker-2] slow query on /api/orders/5161: 240 ms
+2026-12-09 08:05:23.907 INFO  [http-6] PUT /api/orders 200 145 ms user=jonas
+2026-12-09 08:05:24.209 WARN  [worker-3] slow query on /api/login: 660 ms
+2026-12-09 08:05:25.554 INFO  [http-7] GET /api/login 200 174 ms user=jonas
+2026-12-09 08:05:26.248 INFO  [http-1] POST /api/orders/4632 200 47 ms user=mei
+2026-12-09 08:05:26.530 WARN  [worker-4] cache miss rate 45 % over the last minute
+2026-12-09 08:05:26.798 INFO  [http-5] PUT /api/customers 200 53 ms user=anna
+2026-12-09 08:05:28.766 INFO  [http-6] PUT /api/customers 200 34 ms user=jonas
+2026-12-09 08:05:29.496 INFO  [http-4] GET /api/orders/1206 200 122 ms user=luis
+2026-12-09 08:05:30.439 INFO  [http-8] GET /health 200 38 ms user=jonas
+2026-12-09 08:05:30.568 DEBUG [pool] connection 8 returned after 85 ms
+2026-12-09 08:05:32.563 INFO  [http-4] GET /api/customers 200 87 ms user=luis
+2026-12-09 08:05:34.451 INFO  [http-5] PUT /api/orders/8192 200 41 ms user=jonas
+2026-12-09 08:05:35.501 INFO  [http-3] POST /api/customers 200 88 ms user=jonas
+2026-12-09 08:05:35.988 INFO  [http-1] GET /api/reports/daily 200 42 ms user=svc-backup
+2026-12-09 08:05:37.983 WARN  [worker-3] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:05:39.000 ERROR [http-7] POST /api/orders 500 77 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:05:39.704 INFO  [http-1] PUT /api/login 200 39 ms user=svc-backup
+2026-12-09 08:05:41.140 INFO  [http-5] GET /api/reports/daily 200 137 ms user=mei
+2026-12-09 08:05:42.962 INFO  [http-3] GET /api/reports/daily 200 73 ms user=luis
+2026-12-09 08:05:45.138 DEBUG [pool] connection 20 returned after 53 ms
+2026-12-09 08:05:45.502 WARN  [worker-2] slow query on /health: 1460 ms
+2026-12-09 08:05:46.329 INFO  [http-7] GET /api/orders/1164 200 19 ms user=svc-backup
+2026-12-09 08:05:47.792 INFO  [http-1] PUT /api/login 200 26 ms user=jonas
+2026-12-09 08:05:48.377 WARN  [worker-1] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:05:49.086 DEBUG [pool] connection 17 returned after 94 ms
+2026-12-09 08:05:50.951 ERROR [http-4] POST /api/orders 500 94 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:05:52.305 DEBUG [pool] connection 4 returned after 77 ms
+2026-12-09 08:05:54.371 INFO  [http-3] GET /api/orders 200 140 ms user=luis
+2026-12-09 08:05:54.773 INFO  [http-5] POST /api/orders/3750 200 29 ms user=svc-backup
+2026-12-09 08:05:54.936 INFO  [http-1] PUT /api/login 200 69 ms user=svc-backup
+2026-12-09 08:05:55.952 DEBUG [pool] connection 6 returned after 27 ms
+2026-12-09 08:05:56.177 INFO  [http-5] GET /api/reports/daily 200 152 ms user=anna
+2026-12-09 08:05:56.714 INFO  [http-4] GET /api/orders/9873 200 154 ms user=luis
+2026-12-09 08:05:59.100 INFO  [http-7] PUT /api/reports/daily 200 7 ms user=svc-backup
+2026-12-09 08:06:01.292 INFO  [http-7] GET /api/orders 200 89 ms user=mei
+2026-12-09 08:06:03.116 WARN  [worker-3] slow query on /health: 2100 ms
+2026-12-09 08:06:05.275 INFO  [http-7] GET /api/login 200 66 ms user=mei
+2026-12-09 08:06:05.761 INFO  [http-4] GET /api/orders 200 113 ms user=luis
+2026-12-09 08:06:06.372 INFO  [http-1] GET /api/reports/daily 200 165 ms user=anna
+2026-12-09 08:06:07.500 WARN  [worker-1] slow query on /health: 3260 ms
+2026-12-09 08:06:08.566 INFO  [http-1] POST /api/orders 200 63 ms user=anna
+2026-12-09 08:06:09.856 INFO  [http-5] GET /api/orders/2972 200 18 ms user=jonas
+2026-12-09 08:06:12.313 INFO  [http-3] POST /api/orders/8208 200 34 ms user=jonas
+2026-12-09 08:06:14.717 INFO  [http-5] PUT /api/orders/2439 200 142 ms user=svc-backup
+2026-12-09 08:06:17.092 INFO  [http-6] PUT /api/reports/daily 200 143 ms user=svc-backup
+2026-12-09 08:06:18.375 INFO  [http-4] POST /api/reports/daily 200 10 ms user=luis
+2026-12-09 08:06:19.188 INFO  [http-6] GET /api/reports/daily 200 6 ms user=luis
+2026-12-09 08:06:20.554 INFO  [http-4] POST /api/reports/daily 200 75 ms user=anna
+2026-12-09 08:06:20.683 INFO  [http-1] PUT /api/orders 200 115 ms user=jonas
+2026-12-09 08:06:22.173 DEBUG [pool] connection 5 returned after 60 ms
+2026-12-09 08:06:23.920 INFO  [http-4] POST /api/customers 200 175 ms user=svc-backup
+2026-12-09 08:06:24.349 DEBUG [pool] connection 5 returned after 71 ms
+2026-12-09 08:06:26.080 WARN  [worker-4] slow query on /api/orders: 2860 ms
+2026-12-09 08:06:27.748 ERROR [http-5] POST /health 500 109 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:06:28.242 INFO  [http-6] POST /api/reports/daily 200 76 ms user=mei
+2026-12-09 08:06:29.882 INFO  [http-6] GET /health 200 168 ms user=jonas
+2026-12-09 08:06:31.481 INFO  [http-3] PUT /api/orders/9796 200 80 ms user=svc-backup
+2026-12-09 08:06:33.065 INFO  [http-4] POST /api/orders 200 85 ms user=luis
+2026-12-09 08:06:34.851 WARN  [worker-4] cache miss rate 28 % over the last minute
+2026-12-09 08:06:36.119 ERROR [http-7] POST /api/customers 500 161 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:06:38.278 WARN  [worker-1] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:06:40.753 DEBUG [pool] connection 3 returned after 176 ms
+2026-12-09 08:06:42.944 INFO  [http-7] GET /api/reports/daily 200 131 ms user=luis
+2026-12-09 08:06:44.709 INFO  [http-2] GET /api/reports/daily 200 180 ms user=mei
+2026-12-09 08:06:46.051 INFO  [http-3] GET /api/orders 200 134 ms user=mei
+2026-12-09 08:06:47.497 WARN  [worker-3] cache miss rate 25 % over the last minute
+2026-12-09 08:06:49.632 INFO  [http-1] GET /api/orders/7754 200 49 ms user=mei
+2026-12-09 08:06:52.006 ERROR [http-7] POST /api/login 500 180 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:06:52.089 DEBUG [pool] connection 13 returned after 80 ms
+2026-12-09 08:06:52.532 INFO  [http-3] PUT /api/login 200 53 ms user=svc-backup
+2026-12-09 08:06:54.894 INFO  [http-3] GET /api/login 200 134 ms user=jonas
+2026-12-09 08:06:55.431 INFO  [http-1] GET /health 200 30 ms user=anna
+2026-12-09 08:06:56.169 ERROR [http-7] POST /api/reports/daily 500 159 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:06:56.463 DEBUG [pool] connection 8 returned after 39 ms
+2026-12-09 08:06:57.952 INFO  [http-2] GET /api/orders 200 163 ms user=mei
+2026-12-09 08:06:58.777 INFO  [http-4] PUT /api/reports/daily 200 16 ms user=svc-backup
+2026-12-09 08:06:58.996 INFO  [http-4] GET /health 200 66 ms user=luis
+2026-12-09 08:07:01.440 WARN  [worker-3] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:07:03.509 ERROR [http-7] POST /api/orders 500 176 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:07:05.944 INFO  [http-1] GET /api/customers 200 127 ms user=anna
+2026-12-09 08:07:06.694 INFO  [http-5] PUT /api/reports/daily 200 4 ms user=svc-backup
+2026-12-09 08:07:08.220 INFO  [http-7] GET /health 200 88 ms user=anna
+2026-12-09 08:07:09.989 WARN  [worker-3] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:07:11.439 INFO  [http-1] POST /api/orders 200 173 ms user=luis
+2026-12-09 08:07:12.469 DEBUG [pool] connection 18 returned after 72 ms
+2026-12-09 08:07:13.032 INFO  [http-6] POST /api/reports/daily 200 43 ms user=luis
+2026-12-09 08:07:14.731 INFO  [http-8] GET /health 200 79 ms user=luis
+2026-12-09 08:07:16.625 DEBUG [pool] connection 15 returned after 155 ms
+2026-12-09 08:07:19.071 ERROR [http-4] POST /health 500 106 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:07:19.625 WARN  [worker-4] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:07:19.782 DEBUG [pool] connection 1 returned after 82 ms
+2026-12-09 08:07:21.419 DEBUG [pool] connection 11 returned after 62 ms
+2026-12-09 08:07:22.230 DEBUG [pool] connection 12 returned after 146 ms
+2026-12-09 08:07:24.319 DEBUG [pool] connection 3 returned after 82 ms
+2026-12-09 08:07:25.286 INFO  [http-6] PUT /api/login 200 75 ms user=jonas
+2026-12-09 08:07:25.867 ERROR [http-6] POST /api/orders/1484 500 96 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:07:27.596 INFO  [http-7] POST /api/login 200 66 ms user=anna
+2026-12-09 08:07:28.380 INFO  [http-1] PUT /api/customers 200 176 ms user=anna
+2026-12-09 08:07:29.083 INFO  [http-1] POST /api/customers 200 100 ms user=luis
+2026-12-09 08:07:31.435 WARN  [worker-3] retrying payment provider (attempt 2 of 3)
+2026-12-09 08:07:31.478 INFO  [http-1] GET /api/login 200 13 ms user=anna
+2026-12-09 08:07:31.670 DEBUG [pool] connection 14 returned after 25 ms
+2026-12-09 08:07:33.322 ERROR [http-2] POST /health 500 74 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:07:34.791 ERROR [http-8] POST /api/reports/daily 500 90 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:07:36.914 INFO  [http-3] PUT /api/login 200 112 ms user=luis
+2026-12-09 08:07:37.132 ERROR [http-3] POST /health 500 47 ms: database connection timed out
+    at app.db.Pool.acquire(Pool.java:118)
+    at app.orders.OrderService.save(OrderService.java:57)
+2026-12-09 08:07:38.138 INFO  [http-6] POST /api/orders/1972 200 46 ms user=jonas
+2026-12-09 08:07:38.557 INFO  [http-8] PUT /api/customers 200 37 ms user=luis
+2026-12-09 08:07:39.587 INFO  [http-6] POST /api/login 200 37 ms user=luis
+2026-12-09 08:07:40.208 INFO  [http-2] PUT /api/orders/6465 200 164 ms user=luis
+2026-12-09 08:07:40.882 INFO  [http-2] POST /api/reports/daily 200 55 ms user=anna
+2026-12-09 08:07:42.398 INFO  [http-5] GET /api/orders 200 74 ms user=anna
+2026-12-09 08:07:43.703 INFO  [http-8] PUT /api/orders 200 86 ms user=svc-backup
+2026-12-09 08:07:45.229 INFO  [http-1] PUT /health 200 14 ms user=jonas
+2026-12-09 08:07:45.612 DEBUG [pool] connection 16 returned after 30 ms
+2026-12-09 08:07:47.430 INFO  [http-6] GET /health 200 5 ms user=mei
+2026-12-09 08:07:48.499 DEBUG [pool] connection 1 returned after 10 ms
+2026-12-09 08:07:50.158 WARN  [worker-2] cache miss rate 40 % over the last minute
+2026-12-09 08:07:50.616 DEBUG [pool] connection 6 returned after 100 ms
+2026-12-09 08:07:52.115 INFO  [http-6] POST /api/customers 200 144 ms user=luis
+2026-12-09 08:07:52.391 INFO  [http-4] PUT /health 200 15 ms user=jonas
+2026-12-09 08:07:54.477 DEBUG [pool] connection 8 returned after 39 ms
+2026-12-09 08:07:55.187 INFO  [http-1] PUT /api/login 200 25 ms user=jonas
+2026-12-09 08:07:56.008 INFO  [http-7] GET /api/customers 200 11 ms user=mei
+2026-12-09 08:07:56.342 DEBUG [pool] connection 3 returned after 89 ms

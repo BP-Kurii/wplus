@@ -825,7 +825,7 @@ QString markdown()
         "(edit insert/replace) are put back to their values.\n"
         "- Every change is one undo step. Commands that may lose data (closing a document with unsaved changes, saving over "
         "another file) ask the user in w+ first.\n"
-        "- w+ shows each command in its status bar.\n\n"
+        "- w+ shows each command in its status bar (except screenshot, so the picture does not show it).\n\n"
         "## Answers\n\n"
         "Text by default: a command that returns text prints it as it is, others print `name: value` lines (lists one line "
         "per entry). `--json` prints `{\"ok\": true, \"result\": ...}` or `{\"ok\": false, \"error\": \"...\"}`.\n\n"

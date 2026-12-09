@@ -144,6 +144,13 @@ private slots:
         QVERIFY(!refused.value("ok").toBool());
         QVERIFY(refused.value("refused").toBool());
         QVERIFY(!QFile::exists(m_dir->filePath("no.png")));
+
+        // A comparison on screen is no document, but the window can still be taken; a secret on
+        // either side still refuses it.
+        m_window->compareFiles(test::writeFile(*m_dir, "left.txt", "one\ntwo\n"), test::writeFile(*m_dir, "right.txt", "one\nthree\n"));
+        QVERIFY(ok("screenshot", {{"file", m_dir->filePath("compare.png")}}).value("width").toInt() > 100);
+        m_window->compareFiles(m_dir->filePath("left.txt"), m_dir->filePath("app.yaml"));
+        QVERIFY(answer("screenshot", {{"file", m_dir->filePath("no2.png")}}).value("refused").toBool());
     }
 
     void waitUntilIdle()

@@ -184,7 +184,7 @@ if(WIN32)
     # Plugins in qt\<type>, translations in qt\translations (German, English); no Direct3D
     # shader compiler (dxcompiler/dxil, only for Qt Quick), no touch or network-information plugins.
     set(WPLUS_DEPLOY_OPTIONS --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
-        --skip-plugin-types generic,networkinformation --translations de,en,es,fr,it,pl,ru,ja)
+        --skip-plugin-types generic,networkinformation --translations de,en,es,fr,it,pl,ru,ja,zh_CN,zh_TW,da,nl)
     add_custom_command(TARGET wplus POST_BUILD
         COMMAND "${_qt_bin}/windeployqt.exe" --no-compiler-runtime ${WPLUS_DEPLOY_OPTIONS}
                 --plugindir "$<TARGET_FILE_DIR:wplus>/qt" --translationdir "$<TARGET_FILE_DIR:wplus>/qt/translations"

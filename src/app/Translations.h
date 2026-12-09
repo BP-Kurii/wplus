@@ -27,6 +27,11 @@ bool isLanguageCode(const QString &code);
 // The language to use: `setting` if not empty, otherwise the best match for the system's UI languages.
 QString resolveLanguage(const QString &setting);
 
+// The language of `available` for one of the system's UI languages ("de-AT", "zh-Hant-HK"):
+// the same code with its region ("zh_TW"), Chinese by script or region (Traditional for Hant,
+// TW, HK, MO, else Simplified), else the bare code ("de"). Empty if none fits.
+QString matchUiLanguage(const QString &uiLanguage, const QStringList &available);
+
 // The user's own translation `<base>_<language>` from the user's folder: a .qm, or a .ts read as
 // it is (no lrelease needed). nullptr if there is none.
 std::unique_ptr<QTranslator> loadUserTranslation(const QString &base, const QString &language);

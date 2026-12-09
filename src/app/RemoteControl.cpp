@@ -179,7 +179,9 @@ void RemoteControl::handle(const QJsonObject &request, const Reply &reply, std::
         reply(failure(QStringLiteral("Unknown command \"%1\"; this w+ may be older than the command line.").arg(id)));
         return;
     }
-    m_window->statusBar()->showMessage(tr("Command line: %1").arg(command->words()), 3000);
+    // A screenshot shows the window as the user left it, without the note about itself.
+    if (id != QLatin1String("screenshot"))
+        m_window->statusBar()->showMessage(tr("Command line: %1").arg(command->words()), 3000);
     Call call{id, request.value(QStringLiteral("args")).toObject(), request.value(QStringLiteral("cwd")).toString(), {}, false};
     call.reply = reply;
     call.alive = alive ? std::move(alive) : std::function<bool()>([] { return true; });

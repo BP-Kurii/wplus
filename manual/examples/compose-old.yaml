@@ -1,0 +1,25 @@
+services:
+  web:
+    image: nginx:1.25
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    depends_on:
+      - api
+
+  api:
+    image: example/api:2.3
+    environment:
+      LOG_LEVEL: info
+      DATABASE_URL: postgres://app@db/app
+      CACHE_TTL: 300
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

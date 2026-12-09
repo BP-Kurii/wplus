@@ -29,7 +29,9 @@ const std::vector<std::pair<QString, QString>> &shippedLanguages()
         {QStringLiteral("en"), QStringLiteral("English")},  {QStringLiteral("de"), QStringLiteral("Deutsch")},
         {QStringLiteral("es"), QStringLiteral("Español")},  {QStringLiteral("fr"), QStringLiteral("Français")},
         {QStringLiteral("it"), QStringLiteral("Italiano")}, {QStringLiteral("pl"), QStringLiteral("Polski")},
-        {QStringLiteral("ru"), QStringLiteral("Русский")},  {QStringLiteral("ja"), QStringLiteral("日本語")}};
+        {QStringLiteral("ru"), QStringLiteral("Русский")},  {QStringLiteral("ja"), QStringLiteral("日本語")},
+        {QStringLiteral("zh_CN"), QStringLiteral("简体中文")}, {QStringLiteral("zh_TW"), QStringLiteral("繁體中文")},
+        {QStringLiteral("da"), QStringLiteral("Dansk")},    {QStringLiteral("nl"), QStringLiteral("Nederlands")}};
     return languages;
 }
 
@@ -173,15 +175,39 @@ QString resolveLanguage(const QString &setting)
 {
     if (!setting.isEmpty())
         return setting;
-    const auto languages = availableLanguages();
+    QStringList codes;
+    for (const auto &[available, name] : availableLanguages())
+        codes << available;
     for (const QString &uiLanguage : QLocale::system().uiLanguages()) {
-        const QString code = uiLanguage.section(QLatin1Char('-'), 0, 0).toLower();
-        for (const auto &[available, name] : languages) {
-            if (code == available)
-                return available;
-        }
+        const QString code = matchUiLanguage(uiLanguage, codes);
+        if (!code.isEmpty())
+            return code;
     }
     return QStringLiteral("en");
+}
+
+QString matchUiLanguage(const QString &uiLanguage, const QStringList &available)
+{
+    const QStringList parts = QString(uiLanguage).replace(QLatin1Char('_'), QLatin1Char('-')).split(QLatin1Char('-'));
+    const QString base = parts.value(0).toLower();
+    QString region;
+    QString script;
+    for (int i = 1; i < parts.size(); ++i) {
+        if (parts[i].size() == 4)
+            script = parts[i].toLower();
+        else if (parts[i].size() == 2)
+            region = parts[i].toUpper();
+    }
+    if (base == QLatin1String("zh")) {
+        const bool traditional = script == QLatin1String("hant")
+            || (script.isEmpty() && (region == QLatin1String("TW") || region == QLatin1String("HK") || region == QLatin1String("MO")));
+        const QString code = traditional ? QStringLiteral("zh_TW") : QStringLiteral("zh_CN");
+        if (available.contains(code))
+            return code;
+    }
+    if (!region.isEmpty() && available.contains(base + QLatin1Char('_') + region))
+        return base + QLatin1Char('_') + region;
+    return available.contains(base) ? base : QString();
 }
 
 int pluralForm(const QString &language, int n)

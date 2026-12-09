@@ -86,6 +86,23 @@ private slots:
         QCOMPARE(open()->values(), values);
     }
 
+    void generalValuesAreReadFromTheFile()
+    {
+        // Qt writes the group "general" as [%General] and reads it back only as "General":
+        // with "general/..." keys the language and every other general setting fell back to
+        // its default at each start (Linux, portable mode). Within one process the cache hid it,
+        // so the file is written here as Qt leaves it on disk.
+        {
+            QFile file(m_path);
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            file.write("[%General]\nlanguage=de\nrestoreSession=false\nrecentFilesCount=4\n");
+        }
+        const AppSettingsValues values = open()->values();
+        QCOMPARE(values.language, QStringLiteral("de"));
+        QCOMPARE(values.restoreSession, false);
+        QCOMPARE(values.recentFilesCount, 4);
+    }
+
     void unchangedValuesDoNotNotify()
     {
         auto settings = open();

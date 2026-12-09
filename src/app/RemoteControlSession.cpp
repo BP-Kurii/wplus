@@ -174,12 +174,15 @@ QJsonObject RemoteControl::point(Call &call)
 
 QJsonObject RemoteControl::screenshot(Call &call)
 {
-    int tab = -1;
-    EditorView *view = target(call, &tab);
-    if (!view)
-        return {};
-    if (call.has("doc") && tab >= 0)
-        m_window->m_tabs->setCurrentIndex(tab);
+    // Without --doc the tab on screen, whatever it is (also a comparison); the secret check
+    // below covers every editor that is visible.
+    if (call.has("doc")) {
+        int tab = -1;
+        if (!target(call, &tab))
+            return {};
+        if (tab >= 0)
+            m_window->m_tabs->setCurrentIndex(tab);
+    }
     QWidget *widget = call.flag("view") ? m_window->m_tabs->currentWidget() : static_cast<QWidget *>(m_window);
     if (!widget)
         return call.fail(QStringLiteral("There is nothing to take a picture of."));

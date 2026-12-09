@@ -7,34 +7,53 @@ last session, and opens files of many gigabytes at once.
 
 w+ runs on Windows and Linux. It is written in C++ with Qt 6; the editor widget is its own.
 
+![w+ showing a JSON file with its outline and the path of the cursor](manual/images/json.png)
+
 ## What it does
 
-- **Structured formats**: colors per token kind, folding, the enclosing block tinted, the path at
-  the caret in the status bar (`$.users[3].name`, XPath, INI section), an outline, JSONPath/XPath
-  queries, completion of keys learned from the file or a JSON Schema / XSD, and syntax errors
-  marked where they are.
-- **Markdown** shown rendered (headings, links, images, task lists, tables), still edited as text.
-- **Large files**: never loaded whole; a piece table over the file on disk and a line index built
-  in the background. Search, log filter and statistics stream through the file. "Follow" works like
-  `tail -f`.
+- **[Structured formats](manual/structured-formats.md)**: colors per token kind, folding, the
+  enclosing block tinted, the path at the cursor in the status bar (`$.members[2].email`, XPath,
+  INI section), an outline, JSONPath/XPath queries, completion of keys learned from the file or a
+  JSON Schema / XSD, conversion between formats, and syntax errors marked where they are.
+- **[Markdown](manual/markdown.md)** shown rendered (headings, links, images, task lists, tables,
+  alerts), still edited as text; printed and exported as PDF or HTML.
+- **[Large files and logs](manual/large-files-and-logs.md)**: never loaded whole; a piece table
+  over the file on disk and a line index built in the background. Search, log filter and
+  statistics stream through the file. "Follow" works like `tail -f`.
 - **Every byte is kept**: control characters and bytes invalid in the encoding are shown and saved
   back unchanged. Encodings are detected (UTF-8/16/32, single-byte code pages, DOS, EBCDIC).
-- **Search and replace** (normal, extended, regular expressions), Find in Files, several cursors,
-  a command palette, macros, bookmarks, notes.
-- **Compare** files and folders side by side, text or bytes; Git blame and history through the
-  installed `git`.
-- **Hex view** with a data inspector, binary formats described in JSON (about 90 included),
-  C structures and 010 Editor templates, strings, entropy, an x86/x64 disassembler, YARA rules,
-  archive contents (ZIP, 7z, RAR, CAB, MSI, ISO/UDF, TAR and compressed streams, installers)
-  with its own decoders.
-- **API requests** (REST) with environments, secrets kept in the system's keychain or an
-  encrypted vault, OAuth2, import from Postman and OpenAPI.
+- **[Search and editing](manual/editing.md)**: find and replace (normal, extended, regular
+  expressions), Find in Files, several cursors, a command palette, macros, bookmarks, highlights
+  and notes kept beside the file.
+- **[Compare](manual/compare.md)** files and folders side by side, text or bytes; Git blame and
+  history through the installed `git`.
+- **[Hex view](manual/hex-and-binary.md)** with a data inspector, binary formats described in JSON
+  (about 90 included), C structures and 010 Editor templates, strings, entropy, an x86/x64
+  disassembler, YARA rules, archive contents (ZIP, 7z, RAR, CAB, MSI, ISO/UDF, TAR and compressed
+  streams, installers) with its own decoders.
+- **[API requests](manual/api-requests.md)** (REST) with environments, secrets kept in the
+  system's keychain or an encrypted vault, OAuth2, import from Postman and OpenAPI.
 - **Spell checking** with Hunspell dictionaries (German and English included), read without an
   extra library.
-- **Command line** (`wplus`): control the running w+ from scripts and tools, also as an MCP server.
-- **Plugins**: formats, languages and tools are plugins against a small header-only API
-  (`src/pluginapi/wplus/PluginApi.h`).
-- Translated into English, German, Spanish, French, Italian, Polish, Russian and Japanese.
+- **[Command line](manual/command-line.md)** (`wplus`): control the running w+ from scripts and
+  AI tools, also as an MCP server.
+- **[Plugins, themes and settings](manual/settings-and-plugins.md)**: formats, languages and tools
+  are plugins against a small header-only API; programming languages and binary formats can also
+  be described in JSON. Light and dark themes and your own, settings per document type, a portable
+  mode.
+- Translated into English, German, Spanish, French, Italian, Polish, Russian, Japanese, Chinese
+  (Simplified and Traditional), Danish and Dutch.
+
+## Screenshots
+
+| | |
+|---|---|
+| [![Markdown](manual/images/markdown.png)](manual/markdown.md) | [![Hex view](manual/images/hex.png)](manual/hex-and-binary.md) |
+| Markdown, rendered while you edit it | An ELF program in the hex view with its parts and the data inspector |
+| [![Compare](manual/images/compare.png)](manual/compare.md) | [![Log filter](manual/images/log.png)](manual/large-files-and-logs.md) |
+| Two versions of a file compared | A log with the log filter, dark theme |
+
+More in the [manual](manual/README.md).
 
 ## Building
 

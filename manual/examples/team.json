@@ -1,0 +1,49 @@
+{
+  "team": "Platform",
+  "updated": "2026-12-09T08:30:00Z",
+  "settings": {
+    "timezone": "Europe/Berlin",
+    "workingHours": { "start": "08:00", "end": "17:00" },
+    "notifications": ["email", "chat"]
+  },
+  "members": [
+    {
+      "id": 1,
+      "name": "Anna Berger",
+      "email": "anna.berger@example.org",
+      "role": "lead",
+      "active": true,
+      "skills": ["C++", "Qt", "CMake"]
+    },
+    {
+      "id": 2,
+      "name": "Luis Moreno",
+      "email": "luis.moreno@example.org",
+      "role": "developer",
+      "active": true,
+      "skills": ["Python", "SQL"]
+    },
+    {
+      "id": 3,
+      "name": "Mei Tanaka",
+      "email": "mei.tanaka@example.org",
+      "role": "developer",
+      "active": false,
+      "skills": ["Rust", "WebAssembly"],
+      "leave": { "from": "2026-12-01", "until": "2027-01-15" }
+    },
+    {
+      "id": 4,
+      "name": "Jonas Weber",
+      "email": "jonas.weber@example.org",
+      "role": "tester",
+      "active": true,
+      "skills": ["Playwright", "pytest"]
+    }
+  ],
+  "services": {
+    "api": { "url": "https://api.example.org", "port": 443, "replicas": 3 },
+    "worker": { "queue": "jobs", "replicas": 2, "timeoutSeconds": 120.5 },
+    "cache": null
+  }
+}

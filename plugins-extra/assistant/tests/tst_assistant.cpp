@@ -606,7 +606,7 @@ private slots:
         // Every language w+ ships has a file.
         const QDir folder(QStringLiteral(ASSISTANT_SOURCE_DIR "/translations"));
         const QStringList names = folder.entryList({QStringLiteral("org.wplus.assistant_*.ts")}, QDir::Files);
-        QCOMPARE(names.size(), 8);
+        QCOMPARE(names.size(), 12);
         for (const QString &name : names) {
             const QString path = folder.filePath(name);
             QFile file(path);
