@@ -1,0 +1,836 @@
+{
+  "id": "nsis",
+  "name": "NSIS / NSISBI",
+  "extensions": [
+    "nsi",
+    "nsh"
+  ],
+  "caseSensitive": false,
+  "identifier": "[A-Za-z_][\\w.]*",
+  "lineComments": [
+    ";",
+    "#"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\",
+      "interpolate": true
+    },
+    {
+      "open": "'",
+      "escape": "\\",
+      "interpolate": true
+    },
+    {
+      "open": "`",
+      "escape": "\\",
+      "interpolate": true
+    }
+  ],
+  "rules": [
+    {
+      "match": "\\$\\{(?:If|IfNot|ElseIf|ElseIfNot|Else|EndIf|Unless|ElseUnless|EndUnless|AndIf|AndIfNot|OrIf|OrIfNot|AndUnless|OrUnless|Select|Case|Case2|Case3|Case4|Case5|CaseElse|Case_Else|Default|EndSelect|Switch|EndSwitch|Do|DoWhile|DoUntil|Loop|LoopWhile|LoopUntil|While|EndWhile|For|ForEach|Next|ExitDo|ExitFor|ExitWhile|Continue|Break|IfThen|IfNotThen|IfCmd)\\}",
+      "kind": "keyword"
+    },
+    {
+      "match": "(?<![\\w$])[A-Za-z_][\\w]*::[A-Za-z_][\\w]*",
+      "kind": "builtin"
+    },
+    {
+      "match": "![A-Za-z_]+",
+      "kind": "directive"
+    },
+    {
+      "match": "\\$\\{[^}]+\\}",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "\\$\\([^)]+\\)",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "\\$\\\\[nrt\\\"'`$]",
+      "kind": "operator",
+      "inStrings": true
+    },
+    {
+      "match": "\\$[A-Za-z0-9_]+",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "(?<![\\w])/[A-Za-z][A-Za-z0-9_]*",
+      "kind": "attribute"
+    },
+    {
+      "match": "(?<![^\\s])[A-Za-z_.][\\w.]*:(?![\\w:/\\\\])",
+      "kind": "label"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "Function",
+      "FunctionEnd",
+      "Section",
+      "SectionEnd",
+      "SectionGroup",
+      "SectionGroupEnd",
+      "PageEx",
+      "PageExEnd",
+      "PageCallbacks"
+    ],
+    "builtin": [
+      "Abort",
+      "AddBrandingImage",
+      "AddSize",
+      "AllowRootDirInstall",
+      "AllowSkipFiles",
+      "AutoCloseWindow",
+      "BGFont",
+      "BGGradient",
+      "BrandingText",
+      "BringToFront",
+      "Call",
+      "CallInstDLL",
+      "Caption",
+      "ChangeUI",
+      "CheckBitmap",
+      "ClearErrors",
+      "CompletedText",
+      "ComponentText",
+      "CopyFiles",
+      "CPU",
+      "CRCCheck",
+      "CreateDirectory",
+      "CreateFont",
+      "CreateShortCut",
+      "Delete",
+      "DeleteINISec",
+      "DeleteINIStr",
+      "DeleteRegKey",
+      "DeleteRegValue",
+      "DetailPrint",
+      "DetailsButtonText",
+      "DirText",
+      "DirVar",
+      "DirVerify",
+      "EnableWindow",
+      "EnumRegKey",
+      "EnumRegValue",
+      "Exch",
+      "Exec",
+      "ExecShell",
+      "ExecShellWait",
+      "ExecWait",
+      "ExpandEnvStrings",
+      "File",
+      "FileBufSize",
+      "FileClose",
+      "FileErrorText",
+      "FileOpen",
+      "FileRead",
+      "FileReadByte",
+      "FileReadUTF16LE",
+      "FileReadWord",
+      "FileSeek",
+      "FileWrite",
+      "FileWriteByte",
+      "FileWriteUTF16LE",
+      "FileWriteWord",
+      "FindClose",
+      "FindFirst",
+      "FindNext",
+      "FindWindow",
+      "FlushINI",
+      "GetCurInstType",
+      "GetCurrentAddress",
+      "GetDlgItem",
+      "GetDLLVersion",
+      "GetDLLVersionLocal",
+      "GetErrorLevel",
+      "GetFileTime",
+      "GetFileTimeLocal",
+      "GetFullPathName",
+      "GetFunctionAddress",
+      "GetInstDirError",
+      "GetKnownFolderPath",
+      "GetLabelAddress",
+      "GetTempFileName",
+      "GetWinVer",
+      "Goto",
+      "HideWindow",
+      "Icon",
+      "IfAbort",
+      "IfErrors",
+      "IfFileExists",
+      "IfRebootFlag",
+      "IfRtlLanguage",
+      "IfShellVarContextAll",
+      "IfSilent",
+      "InitPluginsDir",
+      "InstallButtonText",
+      "InstallColors",
+      "InstallDir",
+      "InstallDirRegKey",
+      "InstProgressFlags",
+      "InstType",
+      "InstTypeGetText",
+      "InstTypeSetText",
+      "Int64Cmp",
+      "Int64CmpU",
+      "Int64Fmt",
+      "IntCmp",
+      "IntCmpU",
+      "IntFmt",
+      "IntOp",
+      "IntPtrCmp",
+      "IntPtrCmpU",
+      "IntPtrOp",
+      "IsWindow",
+      "LangString",
+      "LicenseBkColor",
+      "LicenseData",
+      "LicenseForceSelection",
+      "LicenseLangString",
+      "LicenseText",
+      "LoadAndSetImage",
+      "LoadLanguageFile",
+      "LockWindow",
+      "LogSet",
+      "LogText",
+      "ManifestDPIAware",
+      "ManifestLongPathAware",
+      "ManifestMaxVersionTested",
+      "ManifestSupportedOS",
+      "MessageBox",
+      "MiscButtonText",
+      "Name",
+      "Nop",
+      "OutFile",
+      "PEAddResource",
+      "PEDllCharacteristics",
+      "PERemoveResource",
+      "PESubsysVer",
+      "Pop",
+      "Push",
+      "Quit",
+      "ReadEnvStr",
+      "ReadINIStr",
+      "ReadRegDWORD",
+      "ReadRegStr",
+      "Reboot",
+      "RegDLL",
+      "Rename",
+      "RequestExecutionLevel",
+      "ReserveFile",
+      "Return",
+      "RMDir",
+      "SearchPath",
+      "SectionGetFlags",
+      "SectionGetInstTypes",
+      "SectionGetSize",
+      "SectionGetText",
+      "SectionIn",
+      "SectionInstType",
+      "SectionSetFlags",
+      "SectionSetInstTypes",
+      "SectionSetSize",
+      "SectionSetText",
+      "SendMessage",
+      "SetAutoClose",
+      "SetBrandingImage",
+      "SetCompress",
+      "SetCompressor",
+      "SetCompressorDictSize",
+      "SetCtlColors",
+      "SetCurInstType",
+      "SetDatablockOptimize",
+      "SetDateSave",
+      "SetDetailsPrint",
+      "SetDetailsView",
+      "SetErrorLevel",
+      "SetErrors",
+      "SetFileAttributes",
+      "SetFont",
+      "SetOutPath",
+      "SetOverwrite",
+      "SetRebootFlag",
+      "SetRegView",
+      "SetShellVarContext",
+      "SetSilent",
+      "ShowInstDetails",
+      "ShowUninstDetails",
+      "ShowWindow",
+      "SilentInstall",
+      "SilentUnInstall",
+      "Sleep",
+      "SpaceTexts",
+      "StrCmp",
+      "StrCmpS",
+      "StrCpy",
+      "StrLen",
+      "SubCaption",
+      "Target",
+      "Unicode",
+      "UninstallButtonText",
+      "UninstallCaption",
+      "UninstallIcon",
+      "UninstallSubCaption",
+      "UninstallText",
+      "UninstPage",
+      "UnRegDLL",
+      "Var",
+      "VIAddVersionKey",
+      "VIFileVersion",
+      "VIProductVersion",
+      "WindowIcon",
+      "WriteINIStr",
+      "WriteRegBin",
+      "WriteRegDWORD",
+      "WriteRegExpandStr",
+      "WriteRegMultiStr",
+      "WriteRegNone",
+      "WriteRegStr",
+      "WriteUninstaller",
+      "XPStyle",
+      "Page"
+    ],
+    "constant": [
+      "MB_OK",
+      "MB_OKCANCEL",
+      "MB_YESNO",
+      "MB_YESNOCANCEL",
+      "MB_ABORTRETRYIGNORE",
+      "MB_RETRYCANCEL",
+      "MB_ICONINFORMATION",
+      "MB_ICONEXCLAMATION",
+      "MB_ICONQUESTION",
+      "MB_ICONSTOP",
+      "MB_TOPMOST",
+      "MB_SETFOREGROUND",
+      "MB_DEFBUTTON1",
+      "MB_DEFBUTTON2",
+      "IDOK",
+      "IDCANCEL",
+      "IDYES",
+      "IDNO",
+      "IDABORT",
+      "IDRETRY",
+      "IDIGNORE",
+      "HKLM",
+      "HKCU",
+      "HKCR",
+      "HKU",
+      "HKCC",
+      "HKDD",
+      "HKPD",
+      "SHCTX",
+      "HKEY_LOCAL_MACHINE",
+      "HKEY_CURRENT_USER",
+      "HKEY_CLASSES_ROOT",
+      "true",
+      "false",
+      "on",
+      "off",
+      "try",
+      "ifnewer",
+      "ifdiff",
+      "lastused",
+      "admin",
+      "user",
+      "highest",
+      "none",
+      "current",
+      "all",
+      "both",
+      "normal",
+      "hide",
+      "show",
+      "auto",
+      "force",
+      "zlib",
+      "bzip2",
+      "lzma",
+      "license",
+      "components",
+      "directory",
+      "instfiles",
+      "uninstConfirm",
+      "SW_HIDE",
+      "SW_SHOW",
+      "SW_SHOWNORMAL",
+      "SW_SHOWMAXIMIZED",
+      "SW_SHOWMINIMIZED"
+    ]
+  },
+  "brackets": "{}()",
+  "operators": "=<>!&|+-*/%",
+  "folding": {
+    "brackets": "",
+    "blocks": [
+      {
+        "open": "Function",
+        "close": "FunctionEnd",
+        "atLineStart": true
+      },
+      {
+        "open": "Section",
+        "close": "SectionEnd",
+        "atLineStart": true
+      },
+      {
+        "open": "SectionGroup",
+        "close": "SectionGroupEnd",
+        "atLineStart": true
+      },
+      {
+        "open": "PageEx",
+        "close": "PageExEnd",
+        "atLineStart": true
+      },
+      {
+        "open": "!macro",
+        "close": "!macroend",
+        "atLineStart": true
+      },
+      {
+        "open": "!ifdef",
+        "close": "!endif",
+        "atLineStart": true
+      },
+      {
+        "open": "!ifndef",
+        "close": "!endif",
+        "atLineStart": true
+      },
+      {
+        "open": "!if",
+        "close": "!endif",
+        "atLineStart": true
+      },
+      {
+        "open": "!ifmacrodef",
+        "close": "!endif",
+        "atLineStart": true
+      },
+      {
+        "open": "${If}",
+        "close": "${EndIf}",
+        "atLineStart": true
+      },
+      {
+        "open": "${IfNot}",
+        "close": "${EndIf}",
+        "atLineStart": true
+      },
+      {
+        "open": "${Unless}",
+        "close": "${EndUnless}",
+        "atLineStart": true
+      },
+      {
+        "open": "${Do}",
+        "close": "${Loop}",
+        "atLineStart": true
+      },
+      {
+        "open": "${DoWhile}",
+        "close": "${Loop}",
+        "atLineStart": true
+      },
+      {
+        "open": "${DoUntil}",
+        "close": "${Loop}",
+        "atLineStart": true
+      },
+      {
+        "open": "${For}",
+        "close": "${Next}",
+        "atLineStart": true
+      },
+      {
+        "open": "${ForEach}",
+        "close": "${Next}",
+        "atLineStart": true
+      },
+      {
+        "open": "${While}",
+        "close": "${EndWhile}",
+        "atLineStart": true
+      },
+      {
+        "open": "${Select}",
+        "close": "${EndSelect}",
+        "atLineStart": true
+      },
+      {
+        "open": "${Switch}",
+        "close": "${EndSwitch}",
+        "atLineStart": true
+      }
+    ]
+  },
+  "variables": {
+    "use": "\\$(?<name>[A-Za-z_]\\w*)",
+    "definitions": [
+      "^\\s*Var\\s+(?:/GLOBAL\\s+)?(?<name>\\w+)"
+    ],
+    "builtins": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "INSTDIR",
+      "OUTDIR",
+      "CMDLINE",
+      "LANGUAGE",
+      "PROGRAMFILES",
+      "PROGRAMFILES32",
+      "PROGRAMFILES64",
+      "COMMONFILES",
+      "COMMONFILES32",
+      "COMMONFILES64",
+      "DESKTOP",
+      "EXEDIR",
+      "EXEFILE",
+      "EXEPATH",
+      "WINDIR",
+      "SYSDIR",
+      "TEMP",
+      "STARTMENU",
+      "SMPROGRAMS",
+      "SMSTARTUP",
+      "QUICKLAUNCH",
+      "DOCUMENTS",
+      "SENDTO",
+      "RECENT",
+      "FAVORITES",
+      "MUSIC",
+      "PICTURES",
+      "VIDEOS",
+      "NETHOOD",
+      "FONTS",
+      "TEMPLATES",
+      "APPDATA",
+      "LOCALAPPDATA",
+      "PRINTHOOD",
+      "INTERNET_CACHE",
+      "COOKIES",
+      "HISTORY",
+      "PROFILE",
+      "ADMINTOOLS",
+      "RESOURCES",
+      "RESOURCES_LOCALIZED",
+      "CDBURN_AREA",
+      "HWNDPARENT",
+      "PLUGINSDIR",
+      "NSISDIR"
+    ],
+    "check": true,
+    "completion": [
+      {
+        "prefix": "$"
+      }
+    ]
+  },
+  "symbols": {
+    "functions": [
+      "^\\s*Function\\s+(?<name>[\\w.]+)",
+      "^\\s*!macro\\s+(?<name>\\w+)(?<params>[^;#\\r\\n]*)",
+      "^\\s*!define\\s+(?<name>\\w+)\\s+[\"\\']?(?<params>!insertmacro\\s+\\w+)"
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*Function\\s+(?<name>[\\w.]+)$",
+      "text": "\n\t${caret}\nFunctionEnd"
+    }
+  ],
+  "programs": {
+    "commands": [
+      "^\\s*(?<name>[A-Za-z_]\\w*::[A-Za-z_]\\w*|!?[A-Za-z_][\\w.]*|\\$\\{[A-Za-z_]\\w*\\})"
+    ]
+  },
+  "labels": {
+    "definition": "^\\s*(?<name>[A-Za-z_.][\\w.]*):(?=\\s|;|#|$)",
+    "uses": [
+      "\\bGoto\\s+(?<name>[A-Za-z_.][\\w.]*)",
+      "\\bID(?:OK|CANCEL|ABORT|RETRY|IGNORE|YES|NO)\\s+(?<name>[A-Za-z_.][\\w.]*)"
+    ],
+    "jumps": true,
+    "complete": [
+      "\\bGoto\\s+(?<name>[\\w.]*)$"
+    ]
+  },
+  "includes": {
+    "rules": [
+      {
+        "match": "^\\s*!include\\s+(?!/NONFATAL)(?:/CHARSET=\\S+\\s+)?(?<name>\"[^\"]+\"|\\'[^\\']+\\'|\\S+)",
+        "severity": "warning",
+        "system": true,
+        "macros": true
+      }
+    ],
+    "dirs": "^\\s*!addincludedir\\s+(?<name>\"[^\"]+\"|\\'[^\\']+\\'|\\S+)",
+    "systemDirs": [
+      "%ProgramFiles(x86)%/NSIS/Include",
+      "%ProgramFiles%/NSIS/Include",
+      "/usr/share/nsis/Include",
+      "/usr/local/share/nsis/Include",
+      "/opt/homebrew/share/nsis/Include"
+    ],
+    "standard": [
+      "LogicLib.nsh",
+      "MUI.nsh",
+      "MUI2.nsh",
+      "x64.nsh",
+      "FileFunc.nsh",
+      "WordFunc.nsh",
+      "TextFunc.nsh",
+      "Sections.nsh",
+      "WinVer.nsh",
+      "nsDialogs.nsh",
+      "StrFunc.nsh",
+      "WinMessages.nsh",
+      "Library.nsh",
+      "Memento.nsh",
+      "UpgradeDLL.nsh",
+      "Util.nsh",
+      "InstallOptions.nsh",
+      "VB6RunTime.nsh",
+      "Integration.nsh",
+      "Colors.nsh",
+      "WinCore.nsh",
+      "Win\\COM.nsh",
+      "Win\\Propkey.nsh",
+      "Win\\WinDef.nsh",
+      "Win\\WinError.nsh",
+      "Win\\WinNT.nsh",
+      "Win\\WinUser.nsh"
+    ]
+  },
+  "macros": {
+    "definition": "^\\s*!macro\\s+(?<name>\\S+)(?<params>.*)$",
+    "use": "^\\s*!insertmacro\\s+(?<name>\\S+)(?<args>.*)$"
+  },
+  "conditions": {
+    "match": "^\\s*\\$\\{(?:If|IfNot|ElseIf|ElseIfNot|Unless|ElseUnless|While|Until|DoWhile|DoUntil|LoopWhile|LoopUntil|AndIf|AndIfNot|OrIf|OrIfNot|AndUnless|OrUnless|IfThen|IfNotThen|IfCmd|Select)\\}\\s+(?<left>\"[^\"]*\"|\\'[^\\']*\\'|\\S+)\\s+(?<op>\\S+)\\s+(?<right>\"[^\"]*\"|\\'[^\\']*\\'|\\S+)",
+    "text": [
+      "==",
+      "!=",
+      "S==",
+      "S!="
+    ],
+    "number": [
+      "=",
+      "<>",
+      "<",
+      "<=",
+      ">",
+      ">=",
+      "L=",
+      "L<>",
+      "L<",
+      "L<=",
+      "L>",
+      "L>=",
+      "U<",
+      "U<=",
+      "U>",
+      "U>="
+    ]
+  },
+  "spellIgnore": [
+    "cmd",
+    "php",
+    "powershell",
+    "pwsh",
+    "regsvr32",
+    "msiexec",
+    "rundll32",
+    "reg",
+    "regedit",
+    "net",
+    "sc",
+    "taskkill",
+    "tasklist",
+    "xcopy",
+    "robocopy",
+    "icacls",
+    "netsh",
+    "schtasks",
+    "wscript",
+    "cscript",
+    "mysql",
+    "mysqldump",
+    "java",
+    "javaw",
+    "python",
+    "node",
+    "npm",
+    "git",
+    "curl",
+    "exe",
+    "dll",
+    "nsis",
+    "makensis",
+    "json",
+    "xml",
+    "yaml",
+    "html",
+    "css",
+    "http",
+    "https",
+    "url",
+    "uri",
+    "api",
+    "sql",
+    "utf",
+    "ascii",
+    "localhost",
+    "config",
+    "admin",
+    "login",
+    "logout",
+    "username",
+    "email",
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "svg",
+    "pdf",
+    "csv",
+    "txt",
+    "id",
+    "ok",
+    "todo",
+    "fixme",
+    "regex",
+    "stdout",
+    "stderr",
+    "stdin",
+    "async",
+    "await",
+    "boolean",
+    "bool",
+    "int",
+    "enum",
+    "struct",
+    "namespace",
+    "param",
+    "params",
+    "args",
+    "argv",
+    "null",
+    "nullptr",
+    "getter",
+    "setter",
+    "callback",
+    "timestamp",
+    "datetime",
+    "uuid",
+    "guid",
+    "tcp",
+    "udp",
+    "ip",
+    "dns",
+    "ssl",
+    "tls",
+    "ssh",
+    "ftp",
+    "smtp",
+    "oauth",
+    "jwt",
+    "cors",
+    "crud",
+    "repo",
+    "dev",
+    "prod",
+    "env"
+  ],
+  "statements": [
+    {
+      "match": "^\\s*!macro\\s+(?<name>[^\\s;#]+)(?<params>[^;#\\r\\n]*)",
+      "parts": {
+        "name": {
+          "kind": "type"
+        },
+        "params": {
+          "kind": "variable"
+        }
+      }
+    },
+    {
+      "match": "^\\s*!insertmacro\\s+(?<name>[^\\s;#]+)",
+      "parts": {
+        "name": {
+          "kind": "type"
+        }
+      }
+    },
+    {
+      "match": "^\\s*!define\\s+(?:/(?:ifndef|redef|date|utcdate|math|file|intfmt)\\s+)*(?<name>[^\\s;#]+)",
+      "parts": {
+        "name": {
+          "kind": "constant"
+        }
+      }
+    },
+    {
+      "match": "^\\s*!undef\\s+(?<name>[^\\s;#]+)",
+      "parts": {
+        "name": {
+          "kind": "constant"
+        }
+      }
+    },
+    {
+      "match": "^\\s*Var\\s+(?:/GLOBAL\\s+)?(?<name>\\w+)",
+      "parts": {
+        "name": {
+          "kind": "variable"
+        }
+      }
+    },
+    {
+      "match": "^\\s*Function\\s+(?<name>[^\\s;#]+)",
+      "parts": {
+        "name": {
+          "kind": "type"
+        }
+      }
+    },
+    {
+      "match": "\\bCall\\s+(?<name>:?[^\\s;#$\"]+)",
+      "parts": {
+        "name": {
+          "kind": "type"
+        }
+      }
+    },
+    {
+      "match": "\\bGetFunctionAddress\\s+\\S+\\s+(?<name>[^\\s;#$\"]+)",
+      "parts": {
+        "name": {
+          "kind": "type"
+        }
+      }
+    }
+  ]
+}

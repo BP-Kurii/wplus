@@ -1,0 +1,130 @@
+{
+  "id": "go",
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "name": "Go",
+  "extensions": [
+    "go"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "`",
+      "multiLine": true
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "break",
+      "case",
+      "chan",
+      "const",
+      "continue",
+      "default",
+      "defer",
+      "else",
+      "fallthrough",
+      "for",
+      "func",
+      "go",
+      "goto",
+      "if",
+      "import",
+      "interface",
+      "map",
+      "package",
+      "range",
+      "return",
+      "select",
+      "struct",
+      "switch",
+      "type",
+      "var"
+    ],
+    "type": [
+      "bool",
+      "byte",
+      "complex64",
+      "complex128",
+      "error",
+      "float32",
+      "float64",
+      "int",
+      "int8",
+      "int16",
+      "int32",
+      "int64",
+      "rune",
+      "string",
+      "uint",
+      "uint8",
+      "uint16",
+      "uint32",
+      "uint64",
+      "uintptr",
+      "any",
+      "comparable"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "iota",
+      "nil"
+    ],
+    "builtin": [
+      "append",
+      "cap",
+      "clear",
+      "close",
+      "complex",
+      "copy",
+      "delete",
+      "imag",
+      "len",
+      "make",
+      "max",
+      "min",
+      "new",
+      "panic",
+      "print",
+      "println",
+      "real",
+      "recover"
+    ]
+  },
+  "folding": {
+    "brackets": "{}("
+  },
+  "symbols": {
+    "classes": "^\\s*type\\s+(?<name>[A-Za-z_]\\w*)\\s+(?:struct|interface)\\b",
+    "functions": [
+      {
+        "match": "^\\s*func\\s+(?:\\([^)]*\\)\\s*)?(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      }
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*func\\s+(?:\\([^)]*\\)\\s*)?(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret}) {\n}"
+    }
+  ],
+  "spellIgnore": ["go", "gofmt", "goroutine", "gopath", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

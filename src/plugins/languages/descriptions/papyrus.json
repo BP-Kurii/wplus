@@ -1,0 +1,360 @@
+{
+  "id": "papyrus",
+  "syntaxChecks": {"brackets": true, "strings": true, "blocks": true},
+  "name": "Papyrus",
+  "extensions": [
+    "psc"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    ";"
+  ],
+  "blockComments": [
+    [
+      ";/",
+      "/;"
+    ],
+    [
+      "{",
+      "}"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    }
+  ],
+  "rules": [
+    {
+      "match": "\\b(?:Function|Event)[ \\t]+[A-Za-z_][\\w:.]*(?=[ \\t]*\\([^)\\r\\n]*\\)[^;\\r\\n]*\\bNative\\b)",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bProperty[ \\t]+[A-Za-z_]\\w*(?=[^;\\r\\n]*\\bAuto(?:ReadOnly)?\\b)",
+      "kind": "keyword"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "Scriptname",
+      "Extends",
+      "Import",
+      "Function",
+      "EndFunction",
+      "Event",
+      "EndEvent",
+      "If",
+      "ElseIf",
+      "Else",
+      "EndIf",
+      "While",
+      "EndWhile",
+      "State",
+      "EndState",
+      "Auto",
+      "Property",
+      "EndProperty",
+      "AutoReadOnly",
+      "Return",
+      "Global",
+      "Native",
+      "Conditional",
+      "Hidden",
+      "New",
+      "As",
+      "Length",
+      "Self",
+      "Parent",
+      "Struct",
+      "EndStruct",
+      "Group",
+      "EndGroup",
+      "Is",
+      "CustomEvent",
+      "Const",
+      "Mandatory",
+      "Collapsed",
+      "CollapsedOnRef",
+      "CollapsedOnBase",
+      "DebugOnly",
+      "BetaOnly"
+    ],
+    "type": [
+      "Int",
+      "Float",
+      "Bool",
+      "String",
+      "Var",
+      "Form",
+      "ObjectReference",
+      "Actor",
+      "ActorBase",
+      "Quest",
+      "Spell",
+      "Weapon",
+      "Armor",
+      "Keyword",
+      "GlobalVariable",
+      "Message",
+      "Sound",
+      "Faction",
+      "MiscObject",
+      "Potion",
+      "Ingredient",
+      "Book",
+      "Scroll",
+      "Ammo",
+      "Key",
+      "Container",
+      "Door",
+      "Activator",
+      "Furniture",
+      "Light",
+      "Static",
+      "Cell",
+      "WorldSpace",
+      "Location",
+      "LocationRefType",
+      "ReferenceAlias",
+      "LocationAlias",
+      "Alias",
+      "Scene",
+      "Topic",
+      "TopicInfo",
+      "Package",
+      "Idle",
+      "Race",
+      "Outfit",
+      "LeveledItem",
+      "LeveledActor",
+      "FormList",
+      "MagicEffect",
+      "ActiveMagicEffect",
+      "Enchantment",
+      "Shout",
+      "WordOfPower",
+      "Perk",
+      "ImageSpaceModifier",
+      "VisualEffect",
+      "EffectShader",
+      "Explosion",
+      "Projectile",
+      "Hazard",
+      "ImpactDataSet",
+      "SoundCategory",
+      "Weather",
+      "ActorValue",
+      "ScriptObject",
+      "Holotape",
+      "Component",
+      "ObjectMod",
+      "InstanceNamingRules",
+      "Terminal",
+      "Debug",
+      "Utility",
+      "Game",
+      "Math",
+      "Input",
+      "StringUtil",
+      "SKSE",
+      "UI",
+      "ConsoleUtil"
+    ],
+    "constant": [
+      "True",
+      "False",
+      "None"
+    ],
+    "builtin": [
+      "Trace",
+      "TraceStack",
+      "TraceAndBox",
+      "Notification",
+      "MessageBox",
+      "OpenUserLog",
+      "TraceUser",
+      "Wait",
+      "WaitMenuMode",
+      "WaitGameTime",
+      "RandomInt",
+      "RandomFloat",
+      "GetCurrentGameTime",
+      "GetCurrentRealTime",
+      "GetPlayer",
+      "GetForm",
+      "GetFormFromFile",
+      "IsPluginInstalled",
+      "RegisterForSingleUpdate",
+      "RegisterForUpdate",
+      "UnregisterForUpdate",
+      "RegisterForSingleUpdateGameTime",
+      "RegisterForUpdateGameTime",
+      "UnregisterForUpdateGameTime",
+      "RegisterForAnimationEvent",
+      "UnregisterForAnimationEvent",
+      "RegisterForRemoteEvent",
+      "UnregisterForRemoteEvent",
+      "RegisterForCustomEvent",
+      "UnregisterForCustomEvent",
+      "SendCustomEvent",
+      "RegisterForKey",
+      "UnregisterForKey",
+      "RegisterForMenu",
+      "UnregisterForMenu",
+      "StartTimer",
+      "CancelTimer",
+      "StartTimerGameTime",
+      "CancelTimerGameTime",
+      "GotoState",
+      "GetState",
+      "CallFunction",
+      "CallGlobalFunction",
+      "GetStage",
+      "SetStage",
+      "GetStageDone",
+      "SetObjectiveDisplayed",
+      "SetObjectiveCompleted",
+      "IsObjectiveDisplayed",
+      "IsObjectiveCompleted",
+      "IsStageDone",
+      "IsRunning",
+      "IsEnabled",
+      "IsDisabled",
+      "Is3DLoaded",
+      "PlaceAtMe",
+      "PlaceActorAtMe",
+      "GetItemCount",
+      "RemoveAllItems",
+      "EquipItem",
+      "UnequipItem",
+      "GetActorValue",
+      "SetActorValue",
+      "ModActorValue",
+      "DamageActorValue",
+      "RestoreActorValue",
+      "GetValueInt",
+      "BlockActivation",
+      "GetBaseObject",
+      "GetActorReference",
+      "ForceRefTo",
+      "AddSpell",
+      "RemoveSpell",
+      "HasKeyword",
+      "HasPerk",
+      "AddPerk",
+      "RemovePerk",
+      "IsInFaction",
+      "AddToFaction",
+      "RemoveFromFaction",
+      "GetFactionRank",
+      "SetFactionRank",
+      "EvaluatePackage",
+      "StartCombat",
+      "StopCombat",
+      "GetFormID"
+    ]
+  },
+  "brackets": "()[]",
+  "operators": "+-*/%=<>!&|",
+  "folding": {
+    "brackets": "",
+    "blocks": [
+      {
+        "open": "Scriptname",
+        "close": "\u0001EndScriptname",
+        "atLineStart": true
+      },
+      {
+        "open": "Function",
+        "close": "EndFunction"
+      },
+      {
+        "open": "Event",
+        "close": "EndEvent",
+        "atLineStart": true
+      },
+      {
+        "open": "If",
+        "close": "EndIf",
+        "atLineStart": true
+      },
+      {
+        "open": "While",
+        "close": "EndWhile",
+        "atLineStart": true
+      },
+      {
+        "open": "State",
+        "close": "EndState"
+      },
+      {
+        "open": "Property",
+        "close": "EndProperty"
+      },
+      {
+        "open": "Struct",
+        "close": "EndStruct",
+        "atLineStart": true
+      },
+      {
+        "open": "Group",
+        "close": "EndGroup",
+        "atLineStart": true
+      }
+    ]
+  },
+  "variables": {
+    "definitions": [
+      "^\\s*(?!(?:Return|Import|Extends|Scriptname|If|ElseIf|Else|While|EndIf|EndWhile|EndFunction|EndEvent|EndState|EndProperty|EndStruct|EndGroup|Auto|State|Group|Struct|Event|Function|CustomEvent)\\b)[A-Za-z_][\\w:]*(?:\\[\\])?\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:=(?!=)|;|$)",
+      {
+        "match": "\\b(?:Function|Event)\\s+[A-Za-z_][\\w:.]*\\s*\\((?<names>[^)]*)",
+        "names": "(?:^|,)\\s*[A-Za-z_][\\w:]*(?:\\[\\])?\\s+(?<name>[A-Za-z_]\\w*)"
+      }
+    ],
+    "builtins": [
+      "Self",
+      "Parent"
+    ]
+  },
+  "symbols": {
+    "classes": "\\bScriptname\\s+(?<name>[A-Za-z_][\\w:]*)",
+    "namespaces": "^(?:State|Group)\\b",
+    "functions": [
+      {
+        "match": "^\\s*(?:(?<type>[A-Za-z_][\\w:]*(?:\\[\\])?)\\s+)?Function\\s+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      },
+      {
+        "match": "^\\s*Event\\s+(?:[A-Za-z_][\\w:]*\\.)?(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      }
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?<type>[A-Za-z_][\\w:]*(?:\\[\\])?)\\s+Property\\s+(?<name>[A-Za-z_]\\w*)",
+        "where": "class"
+      },
+      {
+        "match": "^\\s*(?<type>[A-Za-z_][\\w:]*(?:\\[\\])?)\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:=(?!=)|;|$)",
+        "where": "class"
+      }
+    ],
+    "memberAccess": [
+      "Self."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:(?<type>[A-Za-z_][\\w:]*(?:\\[\\])?)\\s+)?Function\\s+(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret})\n\t\nEndFunction"
+    },
+    {
+      "match": "^\\s*Event\\s+(?<name>[A-Za-z_][\\w:]*(?:\\.[A-Za-z_]\\w*)?)$",
+      "where": "body",
+      "text": "(${caret})\n\t\nEndEvent"
+    }
+  ],
+  "spellIgnore": ["papyrus", "skyrim", "fallout", "bethesda", "skse", "f4se", "esp", "esm", "esl", "pex", "psc", "mcm", "npc", "npcs", "ref", "refs", "akactor", "aktarget", "aksender", "akactionref", "akbaseobject", "akakitem", "aiitemcount", "auiid", "abvalue", "afvalue", "asstring", "int", "bool", "args", "param", "params", "null", "callback", "enum", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "utf", "ascii", "config", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "id", "ok", "todo", "fixme"]
+}

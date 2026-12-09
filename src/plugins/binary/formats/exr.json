@@ -1,0 +1,69 @@
+{
+  "id": "exr",
+  "name": "OpenEXR image",
+  "extensions": ["exr"],
+  "magic": [{"offset": 0, "hex": "762F3101"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Magic and version",
+      "category": "signature",
+      "items": [
+        {"field": "Magic", "type": "u32", "show": "hex"},
+        {"field": "Version", "type": "u8"},
+        {"field": "Flags", "type": "u24", "show": "hex"}
+      ]
+    },
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {
+          "repeat": "while",
+          "while": "peek(here, 1) != 0",
+          "section": "{attrName} ({attrType})",
+          "items": [
+            {"field": "Name", "type": "cstring", "id": "attrName"},
+            {"field": "Type", "type": "cstring", "id": "attrType"},
+            {"field": "Size", "type": "i32", "id": "attrSize"},
+            {
+              "switch": "attrType",
+              "cases": {
+                "string": [{"field": "Value", "type": "char[attrSize]"}],
+                "int": [{"field": "Value", "type": "i32"}],
+                "float": [{"field": "Value", "type": "f32"}],
+                "compression": [
+                  {
+                    "field": "Value",
+                    "type": "u8",
+                    "enum": {
+                      "0": "none",
+                      "1": "RLE",
+                      "2": "ZIPS",
+                      "3": "ZIP",
+                      "4": "PIZ",
+                      "5": "PXR24",
+                      "6": "B44",
+                      "7": "B44A",
+                      "8": "DWAA",
+                      "9": "DWAB"
+                    }
+                  }
+                ],
+                "box2i": [
+                  {"field": "XMin", "type": "i32"},
+                  {"field": "YMin", "type": "i32"},
+                  {"field": "XMax", "type": "i32"},
+                  {"field": "YMax", "type": "i32"}
+                ],
+                "default": [{"field": "Value", "type": "bytes[attrSize]"}]
+              }
+            }
+          ]
+        },
+        {"field": "End", "type": "u8"}
+      ]
+    },
+    {"section": "Offset table and pixel data", "size": "rest", "category": "data", "items": []}
+  ]
+}

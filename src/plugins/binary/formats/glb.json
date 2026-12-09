@@ -1,0 +1,29 @@
+{
+  "id": "glb",
+  "name": "glTF binary (GLB)",
+  "extensions": ["glb", "vrm"],
+  "magic": [{"offset": 0, "text": "glTF"}],
+  "byteOrder": "little",
+  "trailing": "After the file",
+  "items": [
+    {"section": "Header", "category": "header", "items": [
+      {"field": "Magic", "type": "char[4]"},
+      {"field": "Version", "type": "u32"},
+      {"field": "Length", "type": "u32", "id": "length"}
+    ]},
+    {"section": "Chunks", "category": "data", "size": "length - 12", "items": [
+      {"repeat": "toEnd", "section": "{chunkType} chunk", "local": ["chunkLength", "chunkType"],
+       "categoryBy": {"id": "chunkType", "map": {"JSON": "text"}, "default": "data"},
+       "items": [
+        {"field": "ChunkLength", "type": "u32", "id": "chunkLength"},
+        {"field": "ChunkType", "type": "char[4]", "id": "chunkType", "enum": {"JSON": "JSON (scene)", "BIN": "BIN (buffer)"}},
+        {"section": "Data", "size": "chunkLength", "items": [
+          {"switch": "chunkType", "cases": {
+            "JSON": [{"field": "JSON", "type": "utf8[min(rest, 4096)]"}],
+            "default": [{"field": "Buffer", "type": "bytes[rest]"}]
+          }}
+        ], "rest": "JSON (continued)"}
+      ]}
+    ]}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "unrealpak",
+  "name": "Unreal Engine package archive (.pak)",
+  "extensions": ["pak"],
+  "byteOrder": "little",
+  "items": [
+    {"let": "footer", "value": "findLast(x'E1126F5A')"},
+    {
+      "if": "footer > 0",
+      "items": [
+        {"let": "pakVersion", "value": "peekle(footer + 4, 4)"},
+        {"let": "indexOffset", "value": "peekle(footer + 8, 8)"},
+        {"let": "indexSize", "value": "peekle(footer + 16, 8)"},
+        {"let": "footerStart", "value": "pakVersion >= 7 ? footer - 17 : footer"},
+        {"section": "File data", "end": "min(indexOffset, footerStart)", "category": "data", "items": []},
+        {
+          "section": "Index",
+          "offset": "indexOffset",
+          "size": "indexSize",
+          "category": "index",
+          "return": true,
+          "items": []
+        },
+        {
+          "section": "Footer",
+          "offset": "footerStart",
+          "end": "size",
+          "category": "header",
+          "items": [
+            {
+              "if": "pakVersion >= 7",
+              "items": [{"field": "EncryptionKeyGuid", "type": "guid"}, {"field": "Encrypted", "type": "u8"}]
+            },
+            {"field": "Magic", "type": "u32", "show": "hex"},
+            {"field": "Version", "type": "i32"},
+            {"field": "IndexOffset", "type": "i64"},
+            {"field": "IndexSize", "type": "i64"},
+            {"field": "IndexHash", "type": "bytes[20]"},
+            {
+              "if": "pakVersion >= 9",
+              "items": [{"field": "Frozen", "type": "u8"}]
+            },
+            {
+              "if": "pakVersion >= 8",
+              "items": [{"repeat": "min(5, rest / 32)", "items": [{"field": "CompressionMethod", "type": "char[32]"}]}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

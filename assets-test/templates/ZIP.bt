@@ -1,0 +1,147 @@
+//------------------------------------------------
+//--- 010 Editor style Binary Template, written for w+'s tests
+//
+//      File: ZIP.bt
+//   Purpose: ZIP archives: local files, data descriptors, the central
+//            directory and the end record, walked by their signatures.
+//  Category: Archive
+// File Mask: *.zip;*.jar;*.apk
+//  ID Bytes: 50 4B
+//------------------------------------------------
+LittleEndian();
+RequiresVersion(10.0);
+
+#define SIG_LOCAL      0x04034B50
+#define SIG_DESCRIPTOR 0x08074B50
+#define SIG_DIRECTORY  0x02014B50
+#define SIG_END        0x06054B50
+
+typedef enum <ushort> {
+    STORED = 0, SHRUNK, REDUCED1, REDUCED2, REDUCED3, REDUCED4, IMPLODED,
+    DEFLATED = 8, DEFLATE64, BZIP2 = 12, LZMA = 14, ZSTD = 93, XZ = 95
+} COMPTYPE;
+
+// DOS time in two-second steps.
+typedef struct {
+    ushort second : 5;
+    ushort minute : 6;
+    ushort hour   : 5;
+} ZIPTIME <read=ReadZipTime>;
+
+string ReadZipTime(ZIPTIME &t)
+{
+    return Str("%02d:%02d:%02d", t.hour, t.minute, t.second * 2);
+}
+
+typedef struct {
+    uint signature <format=hex>;
+    uint crc <format=hex>;
+    uint compressedSize;
+    uint uncompressedSize;
+} DESCRIPTOR;
+
+typedef struct {
+    char     signature[4];
+    ushort   version;
+    ushort   flags <format=hex>;
+    COMPTYPE method;
+    ZIPTIME  time;
+    DOSDATE  date;
+    uint     crc <format=hex>;
+    uint     compressedSize;
+    uint     uncompressedSize;
+    ushort   nameLength;
+    ushort   extraLength;
+    if (nameLength > 0)
+        char name[nameLength];
+    if (extraLength > 0)
+        uchar extra[extraLength];
+    if ((flags & 8) && compressedSize == 0) {
+        // Streamed: the sizes follow the data in a descriptor.
+        local int64 next = FindFirst("PK\x07\x08", true, false, 0, 0.0, 1, FTell());
+        if (next < 0)
+            next = FileSize();
+        if (next > FTell())
+            uchar data[next - FTell()] <comment="compressed, sizes in the descriptor">;
+    } else if (compressedSize > 0) {
+        uchar data[compressedSize];
+    }
+} LOCALFILE <read=ReadLocalName>;
+
+string ReadLocalName(LOCALFILE &f)
+{
+    if (exists(f.name))
+        return f.name + " (" + EnumToString(f.method) + ")";
+    return "";
+}
+
+typedef struct {
+    char     signature[4];
+    ushort   versionMadeBy;
+    ushort   versionNeeded;
+    ushort   flags <format=hex>;
+    COMPTYPE method;
+    ZIPTIME  time;
+    DOSDATE  date;
+    uint     crc <format=hex>;
+    uint     compressedSize;
+    uint     uncompressedSize;
+    ushort   nameLength;
+    ushort   extraLength;
+    ushort   commentLength;
+    ushort   diskStart;
+    ushort   internalAttributes;
+    uint     externalAttributes <format=hex>;
+    uint     localHeaderOffset;
+    if (nameLength > 0)
+        char name[nameLength];
+    if (extraLength > 0)
+        uchar extra[extraLength];
+    if (commentLength > 0)
+        char comment[commentLength];
+} DIRENTRY <read=ReadDirName>;
+
+string ReadDirName(DIRENTRY &e)
+{
+    return exists(e.name) ? e.name : "";
+}
+
+typedef struct {
+    char   signature[4];
+    ushort disk;
+    ushort directoryDisk;
+    ushort entriesOnDisk;
+    ushort entries;
+    uint   directorySize;
+    uint   directoryOffset;
+    ushort commentLength;
+    if (commentLength > 0)
+        char comment[commentLength];
+} ENDRECORD;
+
+local int files = 0;
+local int entries = 0;
+local uint tag;
+while (!FEof()) {
+    tag = ReadUInt(FTell());
+    switch (tag) {
+    case SIG_LOCAL:
+        LOCALFILE file;
+        files++;
+        break;
+    case SIG_DESCRIPTOR:
+        DESCRIPTOR descriptor;
+        break;
+    case SIG_DIRECTORY:
+        DIRENTRY entry;
+        entries++;
+        break;
+    case SIG_END:
+        ENDRECORD end;
+        break;
+    default:
+        Warning("Unknown block at offset %Ld", FTell());
+        Exit(-1);
+    }
+}
+Printf("%d files, %d directory entries\n", files, entries);

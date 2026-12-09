@@ -1,0 +1,735 @@
+{
+  "commands": {
+    "7z": {
+      "syntax": "7z <command> [<switches>...] <archive> [<files>...]",
+      "summary": {
+        "en": "Packs and unpacks archives (7z, ZIP, tar, gzip, RAR ...); switch values follow without a space.",
+        "de": "Packt und entpackt Archive (7z, ZIP, tar, gzip, RAR ...); Werte folgen ohne Leerzeichen direkt auf den Schalter."
+      },
+      "parameters": {
+        "-o": {
+          "en": "Output folder (written right after: -oC:\\out)",
+          "de": "Ausgabeordner (direkt dahinter: -oC:\\out)",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-p": {
+          "en": "Password (written right after: -psecret)",
+          "de": "Passwort (direkt dahinter: -pgeheim)",
+          "value": {
+            "en": "password",
+            "de": "Passwort"
+          }
+        },
+        "-t": {
+          "en": "Archive type: 7z, zip, tar, gzip, xz ... (-tzip)",
+          "de": "Archivtyp: 7z, zip, tar, gzip, xz ... (-tzip)",
+          "value": {
+            "en": "type",
+            "de": "Typ"
+          }
+        },
+        "-r": {
+          "en": "Include subfolders",
+          "de": "Unterordner einbeziehen"
+        },
+        "-y": {
+          "en": "Answer yes to all questions",
+          "de": "Alle Fragen mit Ja beantworten"
+        },
+        "-x": {
+          "en": "Leave out files (-x!*.tmp)",
+          "de": "Dateien weglassen (-x!*.tmp)",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "-i": {
+          "en": "Include files (-i!*.txt)",
+          "de": "Dateien einbeziehen (-i!*.txt)",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "-mx": {
+          "en": "Compression level 0-9 (-mx9)",
+          "de": "Kompressionsstufe 0-9 (-mx9)",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        },
+        "-m": {
+          "en": "Method parameters, e.g. -mhe=on",
+          "de": "Methodenparameter, z.B. -mhe=on",
+          "value": {
+            "en": "value",
+            "de": "Wert"
+          }
+        },
+        "-v": {
+          "en": "Split into volumes of this size (-v100m)",
+          "de": "In Teile dieser Größe aufteilen (-v100m)",
+          "value": {
+            "en": "size",
+            "de": "Größe"
+          }
+        },
+        "-sfx": {
+          "en": "Make a self-extracting archive",
+          "de": "Ein selbstentpackendes Archiv erstellen"
+        },
+        "-ao": {
+          "en": "Overwrite mode: a (all), s (skip), u (rename new), t (rename old)",
+          "de": "Überschreibmodus: a (alle), s (überspringen), u (neue umbenennen), t (alte umbenennen)",
+          "value": {
+            "en": "mode",
+            "de": "Modus"
+          }
+        },
+        "-bb": {
+          "en": "Output level 0-3",
+          "de": "Ausgabestufe 0-3",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        },
+        "-slt": {
+          "en": "Show technical details",
+          "de": "Technische Details zeigen"
+        },
+        "-so": {
+          "en": "Write to standard output",
+          "de": "Auf die Standardausgabe schreiben"
+        },
+        "-si": {
+          "en": "Read from standard input",
+          "de": "Von der Standardeingabe lesen"
+        },
+        "-w": {
+          "en": "Working folder for temporary files",
+          "de": "Arbeitsordner für temporäre Dateien",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        }
+      },
+      "subcommands": {
+        "a": {
+          "syntax": "7z a [switches] <archive> [<files>...]",
+          "summary": {
+            "en": "Adds files to an archive (creates it if needed).",
+            "de": "Fügt Dateien einem Archiv hinzu (legt es bei Bedarf an)."
+          },
+          "parameters": {
+            "-t": {
+              "en": "Archive type: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "de": "Archivtyp: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "-r": {
+              "en": "Include subfolders",
+              "de": "Unterordner einbeziehen"
+            },
+            "-p": {
+              "en": "Password (written right after: -psecret)",
+              "de": "Passwort (direkt dahinter: -pgeheim)",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "-mx": {
+              "en": "Compression level 0-9 (-mx9)",
+              "de": "Kompressionsstufe 0-9 (-mx9)",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            },
+            "-m": {
+              "en": "Method parameters, e.g. -mhe=on",
+              "de": "Methodenparameter, z.B. -mhe=on",
+              "value": {
+                "en": "value",
+                "de": "Wert"
+              }
+            },
+            "-v": {
+              "en": "Split into volumes of this size (-v100m)",
+              "de": "In Teile dieser Größe aufteilen (-v100m)",
+              "value": {
+                "en": "size",
+                "de": "Größe"
+              }
+            },
+            "-x": {
+              "en": "Leave out files (-x!*.tmp)",
+              "de": "Dateien weglassen (-x!*.tmp)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-i": {
+              "en": "Include files (-i!*.txt)",
+              "de": "Dateien einbeziehen (-i!*.txt)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-sfx": {
+              "en": "Make a self-extracting archive",
+              "de": "Ein selbstentpackendes Archiv erstellen"
+            },
+            "-y": {
+              "en": "Answer yes to all questions",
+              "de": "Alle Fragen mit Ja beantworten"
+            },
+            "-bb": {
+              "en": "Output level 0-3",
+              "de": "Ausgabestufe 0-3",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            },
+            "-si": {
+              "en": "Read from standard input",
+              "de": "Von der Standardeingabe lesen"
+            },
+            "-w": {
+              "en": "Working folder for temporary files",
+              "de": "Arbeitsordner für temporäre Dateien",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the archive",
+              "de": "das Archiv",
+              "label": {
+                "en": "archive",
+                "de": "Archiv"
+              }
+            },
+            {
+              "en": "files or folders (wildcards allowed)",
+              "de": "Dateien oder Ordner (Platzhalter erlaubt)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "x": {
+          "syntax": "7z x [switches] <archive> [<files>...]",
+          "summary": {
+            "en": "Unpacks an archive with its folders.",
+            "de": "Entpackt ein Archiv mit seinen Ordnern."
+          },
+          "parameters": {
+            "-o": {
+              "en": "Output folder (written right after: -oC:\\out)",
+              "de": "Ausgabeordner (direkt dahinter: -oC:\\out)",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-p": {
+              "en": "Password (written right after: -psecret)",
+              "de": "Passwort (direkt dahinter: -pgeheim)",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "-r": {
+              "en": "Include subfolders",
+              "de": "Unterordner einbeziehen"
+            },
+            "-y": {
+              "en": "Answer yes to all questions",
+              "de": "Alle Fragen mit Ja beantworten"
+            },
+            "-x": {
+              "en": "Leave out files (-x!*.tmp)",
+              "de": "Dateien weglassen (-x!*.tmp)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-i": {
+              "en": "Include files (-i!*.txt)",
+              "de": "Dateien einbeziehen (-i!*.txt)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-ao": {
+              "en": "Overwrite mode: a (all), s (skip), u (rename new), t (rename old)",
+              "de": "Überschreibmodus: a (alle), s (überspringen), u (neue umbenennen), t (alte umbenennen)",
+              "value": {
+                "en": "mode",
+                "de": "Modus"
+              }
+            },
+            "-t": {
+              "en": "Archive type: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "de": "Archivtyp: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "-so": {
+              "en": "Write to standard output",
+              "de": "Auf die Standardausgabe schreiben"
+            },
+            "-bb": {
+              "en": "Output level 0-3",
+              "de": "Ausgabestufe 0-3",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the archive",
+              "de": "das Archiv",
+              "label": {
+                "en": "archive",
+                "de": "Archiv"
+              }
+            },
+            {
+              "en": "files or folders (wildcards allowed)",
+              "de": "Dateien oder Ordner (Platzhalter erlaubt)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "e": {
+          "syntax": "7z e [switches] <archive> [<files>...]",
+          "summary": {
+            "en": "Unpacks all files into one folder (without the folders).",
+            "de": "Entpackt alle Dateien in einen Ordner (ohne die Ordner)."
+          },
+          "parameters": {
+            "-o": {
+              "en": "Output folder (written right after: -oC:\\out)",
+              "de": "Ausgabeordner (direkt dahinter: -oC:\\out)",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-p": {
+              "en": "Password (written right after: -psecret)",
+              "de": "Passwort (direkt dahinter: -pgeheim)",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "-r": {
+              "en": "Include subfolders",
+              "de": "Unterordner einbeziehen"
+            },
+            "-y": {
+              "en": "Answer yes to all questions",
+              "de": "Alle Fragen mit Ja beantworten"
+            },
+            "-x": {
+              "en": "Leave out files (-x!*.tmp)",
+              "de": "Dateien weglassen (-x!*.tmp)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-i": {
+              "en": "Include files (-i!*.txt)",
+              "de": "Dateien einbeziehen (-i!*.txt)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-ao": {
+              "en": "Overwrite mode: a (all), s (skip), u (rename new), t (rename old)",
+              "de": "Überschreibmodus: a (alle), s (überspringen), u (neue umbenennen), t (alte umbenennen)",
+              "value": {
+                "en": "mode",
+                "de": "Modus"
+              }
+            },
+            "-t": {
+              "en": "Archive type: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "de": "Archivtyp: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "-so": {
+              "en": "Write to standard output",
+              "de": "Auf die Standardausgabe schreiben"
+            },
+            "-bb": {
+              "en": "Output level 0-3",
+              "de": "Ausgabestufe 0-3",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the archive",
+              "de": "das Archiv",
+              "label": {
+                "en": "archive",
+                "de": "Archiv"
+              }
+            },
+            {
+              "en": "files or folders (wildcards allowed)",
+              "de": "Dateien oder Ordner (Platzhalter erlaubt)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "l": {
+          "syntax": "7z l [switches] <archive> [<files>...]",
+          "summary": {
+            "en": "Lists the content of an archive.",
+            "de": "Listet den Inhalt eines Archivs."
+          },
+          "parameters": {
+            "-p": {
+              "en": "Password (written right after: -psecret)",
+              "de": "Passwort (direkt dahinter: -pgeheim)",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "-r": {
+              "en": "Include subfolders",
+              "de": "Unterordner einbeziehen"
+            },
+            "-x": {
+              "en": "Leave out files (-x!*.tmp)",
+              "de": "Dateien weglassen (-x!*.tmp)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-i": {
+              "en": "Include files (-i!*.txt)",
+              "de": "Dateien einbeziehen (-i!*.txt)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-t": {
+              "en": "Archive type: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "de": "Archivtyp: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "-slt": {
+              "en": "Show technical details",
+              "de": "Technische Details zeigen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the archive",
+              "de": "das Archiv",
+              "label": {
+                "en": "archive",
+                "de": "Archiv"
+              }
+            },
+            {
+              "en": "files or folders (wildcards allowed)",
+              "de": "Dateien oder Ordner (Platzhalter erlaubt)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "t": {
+          "syntax": "7z t [switches] <archive> [<files>...]",
+          "summary": {
+            "en": "Tests the integrity of an archive.",
+            "de": "Prüft die Unversehrtheit eines Archivs."
+          },
+          "parameters": {
+            "-p": {
+              "en": "Password (written right after: -psecret)",
+              "de": "Passwort (direkt dahinter: -pgeheim)",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "-r": {
+              "en": "Include subfolders",
+              "de": "Unterordner einbeziehen"
+            },
+            "-x": {
+              "en": "Leave out files (-x!*.tmp)",
+              "de": "Dateien weglassen (-x!*.tmp)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-i": {
+              "en": "Include files (-i!*.txt)",
+              "de": "Dateien einbeziehen (-i!*.txt)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-t": {
+              "en": "Archive type: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "de": "Archivtyp: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "-bb": {
+              "en": "Output level 0-3",
+              "de": "Ausgabestufe 0-3",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the archive",
+              "de": "das Archiv",
+              "label": {
+                "en": "archive",
+                "de": "Archiv"
+              }
+            },
+            {
+              "en": "files or folders (wildcards allowed)",
+              "de": "Dateien oder Ordner (Platzhalter erlaubt)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "u": {
+          "syntax": "7z u [switches] <archive> [<files>...]",
+          "summary": {
+            "en": "Updates changed files in an archive.",
+            "de": "Aktualisiert geänderte Dateien in einem Archiv."
+          },
+          "parameters": {
+            "-t": {
+              "en": "Archive type: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "de": "Archivtyp: 7z, zip, tar, gzip, xz ... (-tzip)",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "-r": {
+              "en": "Include subfolders",
+              "de": "Unterordner einbeziehen"
+            },
+            "-p": {
+              "en": "Password (written right after: -psecret)",
+              "de": "Passwort (direkt dahinter: -pgeheim)",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "-mx": {
+              "en": "Compression level 0-9 (-mx9)",
+              "de": "Kompressionsstufe 0-9 (-mx9)",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            },
+            "-m": {
+              "en": "Method parameters, e.g. -mhe=on",
+              "de": "Methodenparameter, z.B. -mhe=on",
+              "value": {
+                "en": "value",
+                "de": "Wert"
+              }
+            },
+            "-x": {
+              "en": "Leave out files (-x!*.tmp)",
+              "de": "Dateien weglassen (-x!*.tmp)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-i": {
+              "en": "Include files (-i!*.txt)",
+              "de": "Dateien einbeziehen (-i!*.txt)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-y": {
+              "en": "Answer yes to all questions",
+              "de": "Alle Fragen mit Ja beantworten"
+            },
+            "-w": {
+              "en": "Working folder for temporary files",
+              "de": "Arbeitsordner für temporäre Dateien",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the archive",
+              "de": "das Archiv",
+              "label": {
+                "en": "archive",
+                "de": "Archiv"
+              }
+            },
+            {
+              "en": "files or folders (wildcards allowed)",
+              "de": "Dateien oder Ordner (Platzhalter erlaubt)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "d": {
+          "syntax": "7z d [switches] <archive> [<files>...]",
+          "summary": {
+            "en": "Deletes files from an archive.",
+            "de": "Löscht Dateien aus einem Archiv."
+          },
+          "parameters": {
+            "-r": {
+              "en": "Include subfolders",
+              "de": "Unterordner einbeziehen"
+            },
+            "-p": {
+              "en": "Password (written right after: -psecret)",
+              "de": "Passwort (direkt dahinter: -pgeheim)",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "-x": {
+              "en": "Leave out files (-x!*.tmp)",
+              "de": "Dateien weglassen (-x!*.tmp)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-i": {
+              "en": "Include files (-i!*.txt)",
+              "de": "Dateien einbeziehen (-i!*.txt)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-y": {
+              "en": "Answer yes to all questions",
+              "de": "Alle Fragen mit Ja beantworten"
+            },
+            "-w": {
+              "en": "Working folder for temporary files",
+              "de": "Arbeitsordner für temporäre Dateien",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the archive",
+              "de": "das Archiv",
+              "label": {
+                "en": "archive",
+                "de": "Archiv"
+              }
+            },
+            {
+              "en": "files or folders (wildcards allowed)",
+              "de": "Dateien oder Ordner (Platzhalter erlaubt)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

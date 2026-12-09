@@ -1,0 +1,88 @@
+{
+  "id": "sqlite",
+  "name": "SQLite database",
+  "extensions": ["sqlite", "sqlite3", "db", "db3"],
+  "magic": [{"offset": 0, "text": "SQLite format 3"}],
+  "byteOrder": "big",
+  "types": {
+    "page": {
+      "section": "Page {pageNumber}: {pageKind}",
+      "size": "pageSize",
+      "rest": "Content",
+      "categoryBy": {"id": "pageType", "default": "other", "map": {"13": "data", "10": "data", "5": "index", "2": "index"}},
+      "items": [
+        {
+          "let": "pageKind",
+          "value": "peek(here, 1)",
+          "map": {"2": "index interior", "5": "table interior", "10": "index leaf", "13": "table leaf"},
+          "default": "overflow or free"
+        },
+        {"let": "pageType", "value": "peek(here, 1)"},
+        {
+          "if": "pageType == 2 || pageType == 5 || pageType == 10 || pageType == 13",
+          "items": [
+            {
+              "section": "B-tree page header",
+              "category": "header",
+              "items": [
+                {"field": "PageType", "type": "u8"},
+                {"field": "FirstFreeblock", "type": "u16"},
+                {"field": "Cells", "type": "u16", "id": "cellCount"},
+                {"field": "CellContentStart", "type": "u16"},
+                {"field": "FragmentedFreeBytes", "type": "u8"},
+                {
+                  "if": "pageType == 2 || pageType == 5",
+                  "items": [{"field": "RightChild", "type": "u32"}]
+                }
+              ]
+            },
+            {
+              "section": "Cell pointers",
+              "category": "index",
+              "items": [{"field": "Pointer", "type": "u16", "count": "cellCount"}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "section": "Database header",
+      "size": 100,
+      "category": "header",
+      "items": [
+        {"field": "HeaderString", "type": "char[16]"},
+        {"field": "PageSize", "type": "u16", "id": "rawPageSize", "enum": {"1": "65536"}},
+        {"field": "WriteVersion", "type": "u8", "enum": {"1": "legacy", "2": "WAL"}},
+        {"field": "ReadVersion", "type": "u8", "enum": {"1": "legacy", "2": "WAL"}},
+        {"field": "ReservedSpace", "type": "u8"},
+        {"field": "MaxPayloadFraction", "type": "u8"},
+        {"field": "MinPayloadFraction", "type": "u8"},
+        {"field": "LeafPayloadFraction", "type": "u8"},
+        {"field": "ChangeCounter", "type": "u32"},
+        {"field": "DatabasePages", "type": "u32", "id": "pageCount"},
+        {"field": "FirstFreelistPage", "type": "u32"},
+        {"field": "FreelistPages", "type": "u32"},
+        {"field": "SchemaCookie", "type": "u32"},
+        {"field": "SchemaFormat", "type": "u32"},
+        {"field": "DefaultCacheSize", "type": "u32"},
+        {"field": "LargestRootPage", "type": "u32"},
+        {"field": "TextEncoding", "type": "u32", "enum": {"1": "UTF-8", "2": "UTF-16le", "3": "UTF-16be"}},
+        {"field": "UserVersion", "type": "u32"},
+        {"field": "IncrementalVacuum", "type": "u32"},
+        {"field": "ApplicationId", "type": "u32", "show": "hex"},
+        {"field": "Reserved", "type": "bytes[20]"},
+        {"field": "VersionValidFor", "type": "u32"},
+        {"field": "SQLiteVersion", "type": "u32"}
+      ]
+    },
+    {"let": "pageSize", "value": "rawPageSize == 1 ? 65536 : rawPageSize"},
+    {"let": "pageNumber", "value": "1"},
+    {"use": "page", "size": "pageSize - 100", "section": "Page 1: {pageKind} (schema)"},
+    {
+      "repeat": "pageCount - 1",
+      "items": [{"let": "pageNumber", "value": "index + 2"}, {"use": "page"}]
+    }
+  ]
+}

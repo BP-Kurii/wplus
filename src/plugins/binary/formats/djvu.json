@@ -1,0 +1,98 @@
+{
+  "id": "djvu",
+  "name": "DjVu document",
+  "extensions": ["djvu", "djv"],
+  "magic": [{"offset": 0, "text": "AT&TFORM"}],
+  "byteOrder": "big",
+  "types": {
+    "chunk": {
+      "section": "{chunkId}",
+      "categoryBy": {
+        "id": "chunkId",
+        "default": "other",
+        "map": {
+          "Sjbz": "data",
+          "BG44": "data",
+          "FG44": "data",
+          "FGbz": "data",
+          "Smmr": "data",
+          "TXTz": "metadata",
+          "ANTz": "metadata",
+          "NAVM": "metadata",
+          "INFO": "header",
+          "DIRM": "header",
+          "FORM": "index"
+        }
+      },
+      "items": [
+        {
+          "field": "ChunkId",
+          "type": "char[4]",
+          "id": "chunkId",
+          "enum": {
+            "INFO": "INFO (page info)",
+            "Sjbz": "Sjbz (bitonal image)",
+            "BG44": "BG44 (background)",
+            "FG44": "FG44 (foreground)",
+            "TXTz": "TXTz (hidden text)",
+            "ANTz": "ANTz (annotations)",
+            "DIRM": "DIRM (directory)",
+            "NAVM": "NAVM (outline)",
+            "INCL": "INCL (include)"
+          }
+        },
+        {"field": "Size", "type": "u32", "id": "chunkSize"},
+        {
+          "switch": "chunkId",
+          "cases": {
+            "FORM": [
+              {
+                "field": "FormType",
+                "type": "char[4]",
+                "id": "formType",
+                "enum": {"DJVU": "single page", "DJVM": "multi-page document", "DJVI": "shared data", "THUM": "thumbnails"}
+              },
+              {"rename": "FORM {formType}"},
+              {
+                "section": "Chunks",
+                "size": "chunkSize - 4",
+                "items": [{"repeat": "toEnd", "align": 2, "use": "chunk"}]
+              }
+            ],
+            "default": [
+              {
+                "section": "Data",
+                "size": "chunkSize",
+                "rest": "Data",
+                "items": [
+                  {
+                    "switch": "chunkId",
+                    "cases": {
+                      "INFO": [
+                        {"field": "Width", "type": "u16"},
+                        {"field": "Height", "type": "u16"},
+                        {"field": "MinorVersion", "type": "u8"},
+                        {"field": "MajorVersion", "type": "u8"},
+                        {"field": "Dpi", "type": "u16le"},
+                        {"field": "Gamma", "type": "u8"},
+                        {"field": "Flags", "type": "u8"}
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "section": "Signature",
+      "category": "signature",
+      "items": [{"field": "Magic", "type": "char[4]"}]
+    },
+    {"use": "chunk"}
+  ]
+}

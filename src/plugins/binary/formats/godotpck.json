@@ -1,0 +1,81 @@
+{
+  "id": "godotpck",
+  "name": "Godot resource pack",
+  "extensions": ["pck"],
+  "magic": [{"offset": 0, "text": "GDPC"}],
+  "byteOrder": "little",
+  "types": {
+    "entry": {
+      "section": "{path}",
+      "category": "index",
+      "items": [
+        {"field": "PathLength", "type": "u32", "id": "pathLength"},
+        {"field": "Path", "type": "utf8[pathLength]", "id": "path"},
+        {"field": "Offset", "type": "u64", "id": "fileOffset"},
+        {"field": "Size", "type": "u64", "id": "fileSize"},
+        {"field": "MD5", "type": "bytes[16]"},
+        {
+          "if": "pckVersion >= 2",
+          "items": [{"field": "Flags", "type": "u32", "show": "hex"}]
+        },
+        {
+          "if": "fileSize > 0",
+          "items": [
+            {
+              "section": "Data {path}",
+              "offset": "filesBase + fileOffset",
+              "size": "fileSize",
+              "root": true,
+              "category": "data",
+              "return": true,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "char[4]"},
+        {"field": "FormatVersion", "type": "u32", "id": "pckVersion"},
+        {"field": "GodotMajor", "type": "u32"},
+        {"field": "GodotMinor", "type": "u32"},
+        {"field": "GodotPatch", "type": "u32"},
+        {"let": "filesBase", "value": "0"},
+        {"let": "directoryOffset", "value": "0"},
+        {
+          "if": "pckVersion >= 2",
+          "items": [{"field": "Flags", "type": "u32", "show": "hex"}, {"field": "FilesBase", "type": "u64", "id": "filesBase"}]
+        },
+        {
+          "if": "pckVersion >= 3",
+          "items": [{"field": "DirectoryOffset", "type": "u64", "id": "directoryOffset"}]
+        },
+        {"field": "Reserved", "type": "bytes[64]"}
+      ]
+    },
+    {
+      "if": "directoryOffset > 0",
+      "items": [
+        {
+          "section": "Directory",
+          "offset": "directoryOffset",
+          "category": "index",
+          "return": true,
+          "items": [{"field": "Files", "type": "u32", "id": "fileCount"}, {"repeat": "fileCount", "use": "entry"}]
+        }
+      ],
+      "else": [
+        {
+          "section": "Directory",
+          "category": "index",
+          "items": [{"field": "Files", "type": "u32", "id": "fileCount"}, {"repeat": "fileCount", "use": "entry"}]
+        }
+      ]
+    }
+  ]
+}

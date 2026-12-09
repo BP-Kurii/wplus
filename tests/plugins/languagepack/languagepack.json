@@ -1,0 +1,5 @@
+{
+    "id": "org.wplus.test.languagepack",
+    "name": "Language Pack",
+    "description": "A language pack used by the tests: Toy from descriptions, Toy Plus from the engine with a check of its own."
+}

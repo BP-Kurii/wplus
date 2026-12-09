@@ -1,0 +1,64 @@
+{
+  "id": "zstd",
+  "name": "Zstandard archive",
+  "extensions": ["zst", "zstd", "tzst"],
+  "magic": [{"offset": 0, "hex": "28B52FFD"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "repeat": "toEnd",
+      "section": "Frame",
+      "category": "data",
+      "items": [
+        {
+          "section": "Frame header",
+          "category": "header",
+          "items": [
+            {"field": "Magic", "type": "u32", "show": "hex"},
+            {"field": "Descriptor", "type": "u8", "id": "fhd", "show": "hex"},
+            {"let": "singleSegment", "value": "(fhd >> 5) & 1"},
+            {"let": "hasChecksum", "value": "(fhd >> 2) & 1"},
+            {"let": "dictSize", "value": "fhd & 3", "map": {"0": 0, "1": 1, "2": 2, "3": 4}},
+            {
+              "let": "fcsSize",
+              "value": "(fhd >> 6) * 2 + singleSegment",
+              "map": {"0": 0, "1": 1, "2": 2, "3": 2, "4": 4, "5": 4, "6": 8, "7": 8}
+            },
+            {
+              "if": "!singleSegment",
+              "items": [{"field": "WindowDescriptor", "type": "u8"}]
+            },
+            {
+              "if": "dictSize > 0",
+              "items": [{"field": "DictionaryId", "type": "uvar[dictSize]"}]
+            },
+            {
+              "if": "fcsSize > 0",
+              "items": [{"field": "ContentSize", "type": "uvar[fcsSize]"}]
+            }
+          ]
+        },
+        {
+          "repeat": "toEnd",
+          "section": "{blockType} block",
+          "until": "lastBlock",
+          "items": [
+            {"field": "BlockHeader", "type": "u24", "id": "blockHeader", "show": "hex"},
+            {"let": "lastBlock", "value": "blockHeader & 1"},
+            {
+              "let": "blockType",
+              "value": "(blockHeader >> 1) & 3",
+              "map": {"0": "raw", "1": "RLE", "2": "compressed", "3": "reserved"}
+            },
+            {"let": "blockKind", "value": "(blockHeader >> 1) & 3"},
+            {"section": "Content", "size": "blockKind == 1 ? 1 : blockHeader >> 3", "items": []}
+          ]
+        },
+        {
+          "if": "hasChecksum",
+          "items": [{"field": "Checksum", "type": "u32", "show": "hex"}]
+        }
+      ]
+    }
+  ]
+}

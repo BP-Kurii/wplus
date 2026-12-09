@@ -1,0 +1,53 @@
+{
+  "id": "png",
+  "name": "PNG",
+  "extensions": ["png", "apng"],
+  "magic": [{"offset": 0, "hex": "89504E470D0A1A0A"}],
+  "byteOrder": "big",
+  "items": [
+    {"section": "Signature", "category": "signature", "items": [
+      {"field": "Signature", "type": "bytes[8]"}
+    ]},
+    {"repeat": "toEnd", "section": "{type} chunk", "local": ["keyword", "text"], "category": "other",
+     "categoryBy": {"id": "type", "default": "other", "map": {
+       "IHDR": "header", "PLTE": "index", "tRNS": "index", "IDAT": "data", "fdAT": "data", "IEND": "signature",
+       "tEXt": "metadata", "iTXt": "metadata", "zTXt": "metadata", "eXIf": "metadata", "tIME": "metadata",
+       "pHYs": "header", "gAMA": "header", "cHRM": "header", "sRGB": "header", "iCCP": "metadata", "acTL": "header", "fcTL": "header"}},
+     "items": [
+      {"field": "Length", "type": "u32", "id": "length"},
+      {"field": "Type", "type": "char[4]", "id": "type"},
+      {"section": "Data", "size": "length", "items": [
+        {"switch": "type", "cases": {
+          "IHDR": [
+            {"field": "Width", "type": "u32"},
+            {"field": "Height", "type": "u32"},
+            {"field": "BitDepth", "type": "u8"},
+            {"field": "ColorType", "type": "u8", "enum": {"0": "grayscale", "2": "RGB", "3": "palette", "4": "grayscale + alpha", "6": "RGBA"}},
+            {"field": "Compression", "type": "u8"},
+            {"field": "Filter", "type": "u8"},
+            {"field": "Interlace", "type": "u8", "enum": {"0": "none", "1": "Adam7"}}
+          ],
+          "tEXt": [
+            {"field": "Keyword", "type": "cstring", "id": "keyword"},
+            {"field": "Text", "type": "char[rest]", "id": "text"},
+            {"inspect": [["Keyword", "{keyword}"], ["Text", "{text}"]]}
+          ],
+          "tIME": [
+            {"field": "Year", "type": "u16"}, {"field": "Month", "type": "u8"}, {"field": "Day", "type": "u8"},
+            {"field": "Hour", "type": "u8"}, {"field": "Minute", "type": "u8"}, {"field": "Second", "type": "u8"},
+            {"inspect": [["Modified", "{Year}-{Month}-{Day} {Hour}:{Minute}:{Second} UTC"]]}
+          ],
+          "pHYs": [
+            {"field": "PixelsPerUnitX", "type": "u32"},
+            {"field": "PixelsPerUnitY", "type": "u32"},
+            {"field": "Unit", "type": "u8", "enum": {"0": "unknown", "1": "meter"}}
+          ],
+          "default": [
+            {"field": "Data", "type": "bytes[rest]"}
+          ]
+        }}
+      ]},
+      {"field": "CRC", "type": "u32"}
+    ]}
+  ]
+}

@@ -1,0 +1,727 @@
+{
+  "id": "vbnet",
+  "syntaxChecks": {"brackets": true, "strings": true, "blocks": true},
+  "name": "VB.NET",
+  "extensions": [
+    "vb"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    "'",
+    {
+      "start": "REM",
+      "word": true
+    }
+  ],
+  "strings": [
+    {
+      "open": "$\"",
+      "close": "\"",
+      "interpolate": true
+    },
+    {
+      "open": "\"",
+      "close": "\""
+    }
+  ],
+  "rules": [
+    {
+      "match": "#(?:If|ElseIf|Else|End[ \\t]+If|Region|End[ \\t]+Region|Const|ExternalSource|End[ \\t]+ExternalSource|ExternalChecksum|Disable|Enable)\\b",
+      "kind": "directive"
+    },
+    {
+      "match": "#[ \\t]*(?:\\d{1,4}[-/]\\d{1,2}[-/]\\d{1,4}(?:[ \\t]+\\d{1,2}(?::\\d{2}){1,2}(?:[ \\t]*[AP]M)?)?|\\d{1,2}(?::\\d{2}){1,2}(?:[ \\t]*[AP]M)?)[ \\t]*#",
+      "kind": "number"
+    },
+    {
+      "match": "&[HOB][0-9A-F_]+(?:US|UI|UL|S|I|L)?\\b",
+      "kind": "number"
+    },
+    {
+      "match": "(?<![\\w)\\]])<(?:(?:Assembly|Module):[ \\t]*)?[A-Z_][\\w.]*(?:\\([^()]*\\))?(?:[ \\t]*,[ \\t]*[A-Z_][\\w.]*(?:\\([^()]*\\))?)*>(?=\\s|$|_)",
+      "kind": "directive"
+    },
+    {
+      "match": "\\bEnd[ \\t]+(?:Sub|Function|Class|Module|Structure|Interface|Enum|Namespace|Property|Get|Set|If|Select|Try|Using|With|While|SyncLock|Operator|Event|AddHandler|RemoveHandler|RaiseEvent)\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\b(?:Exit[ \\t]+(?:Sub|Function|Property|For|Do|While|Select|Try)|Continue[ \\t]+(?:For|Do|While))\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\b(?:Declare(?:[ \\t]+(?:Ansi|Unicode|Auto))?|Delegate|MustOverride(?:[ \\t]+(?:Overloads|Overrides|Shadows|Public|Protected|Friend|Private))*)[ \\t]+(?:Sub|Function|Property)\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bCustom[ \\t]+Event\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bSelect[ \\t]+Case\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bAs[ \\t]+(?:Class|Structure)\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\b(?:Sub|Function) (?=[ \\t]*\\[?[A-Za-z_])",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bIf (?=(?:\\\"[^\\\"]*\\\"|[^'\\\"])*?\\bThen[ \\t]*(?:'.*)?\\r?$)",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\.(?:Next|Loop|Class|Module|Structure|Interface|Enum|Operator)\\b",
+      "kind": "punctuation"
+    },
+    {
+      "match": "\\[[A-Za-z_]\\w*\\]",
+      "kind": "type"
+    },
+    {
+      "match": "\\{[^{}\\\"]*\\}",
+      "kind": "variable",
+      "inStrings": true
+    }
+  ],
+  "words": {
+    "keyword": [
+      "AddHandler",
+      "AddressOf",
+      "Aggregate",
+      "Alias",
+      "And",
+      "AndAlso",
+      "Ansi",
+      "As",
+      "Ascending",
+      "Assembly",
+      "Async",
+      "Auto",
+      "Await",
+      "By",
+      "ByRef",
+      "ByVal",
+      "Call",
+      "Case",
+      "Catch",
+      "Class",
+      "Const",
+      "Continue",
+      "Custom",
+      "Declare",
+      "Default",
+      "Delegate",
+      "Descending",
+      "Dim",
+      "Distinct",
+      "Do",
+      "Each",
+      "Else",
+      "ElseIf",
+      "End",
+      "Enum",
+      "Erase",
+      "Error",
+      "Event",
+      "Exit",
+      "Explicit",
+      "Finally",
+      "For",
+      "Friend",
+      "From",
+      "Function",
+      "Get",
+      "GetType",
+      "GetXmlNamespace",
+      "Global",
+      "GoTo",
+      "Group",
+      "Handles",
+      "If",
+      "Implements",
+      "Imports",
+      "In",
+      "Infer",
+      "Inherits",
+      "Interface",
+      "Into",
+      "Is",
+      "IsNot",
+      "Iterator",
+      "Let",
+      "Lib",
+      "Like",
+      "Loop",
+      "Me",
+      "Mod",
+      "Module",
+      "MustInherit",
+      "MustOverride",
+      "MyBase",
+      "MyClass",
+      "NameOf",
+      "Namespace",
+      "Narrowing",
+      "New",
+      "Next",
+      "Not",
+      "NotInheritable",
+      "NotOverridable",
+      "Of",
+      "Off",
+      "On",
+      "Operator",
+      "Option",
+      "Optional",
+      "Or",
+      "Order",
+      "OrElse",
+      "Overloads",
+      "Overridable",
+      "Overrides",
+      "ParamArray",
+      "Partial",
+      "Preserve",
+      "Private",
+      "Property",
+      "Protected",
+      "Public",
+      "RaiseEvent",
+      "ReadOnly",
+      "ReDim",
+      "RemoveHandler",
+      "Resume",
+      "Return",
+      "Select",
+      "Set",
+      "Shadows",
+      "Shared",
+      "Static",
+      "Step",
+      "Stop",
+      "Strict",
+      "Structure",
+      "Sub",
+      "SyncLock",
+      "Then",
+      "Throw",
+      "To",
+      "Try",
+      "TypeOf",
+      "Unicode",
+      "Until",
+      "Using",
+      "When",
+      "Where",
+      "While",
+      "Widening",
+      "With",
+      "WithEvents",
+      "WriteOnly",
+      "Xor",
+      "Yield"
+    ],
+    "type": [
+      "Integer",
+      "Long",
+      "Short",
+      "Byte",
+      "SByte",
+      "UInteger",
+      "ULong",
+      "UShort",
+      "Single",
+      "Double",
+      "Decimal",
+      "Boolean",
+      "Char",
+      "String",
+      "Object",
+      "Date",
+      "DateTime",
+      "TimeSpan",
+      "Int16",
+      "Int32",
+      "Int64",
+      "UInt16",
+      "UInt32",
+      "UInt64",
+      "IntPtr",
+      "Guid",
+      "Variant",
+      "List",
+      "Dictionary",
+      "IEnumerable",
+      "Exception",
+      "Task"
+    ],
+    "builtin": [
+      "MsgBox",
+      "InputBox",
+      "Len",
+      "Left",
+      "Right",
+      "Mid",
+      "InStr",
+      "InStrRev",
+      "Replace",
+      "Split",
+      "Join",
+      "Trim",
+      "LTrim",
+      "RTrim",
+      "UCase",
+      "LCase",
+      "StrComp",
+      "StrReverse",
+      "StrConv",
+      "Space",
+      "StrDup",
+      "Format",
+      "FormatNumber",
+      "FormatCurrency",
+      "FormatDateTime",
+      "FormatPercent",
+      "CInt",
+      "CLng",
+      "CShort",
+      "CDbl",
+      "CSng",
+      "CDec",
+      "CStr",
+      "CBool",
+      "CDate",
+      "CByte",
+      "CChar",
+      "CObj",
+      "CUInt",
+      "CULng",
+      "CSByte",
+      "CUShort",
+      "CType",
+      "DirectCast",
+      "TryCast",
+      "IIf",
+      "IsNothing",
+      "IsNumeric",
+      "IsDate",
+      "IsArray",
+      "IsDBNull",
+      "IsError",
+      "Val",
+      "Str",
+      "Chr",
+      "ChrW",
+      "Asc",
+      "AscW",
+      "Hex",
+      "Oct",
+      "Now",
+      "Today",
+      "DateAdd",
+      "DateDiff",
+      "DatePart",
+      "DateSerial",
+      "TimeSerial",
+      "DateValue",
+      "TimeValue",
+      "Year",
+      "Month",
+      "Day",
+      "Hour",
+      "Minute",
+      "Second",
+      "Weekday",
+      "MonthName",
+      "WeekdayName",
+      "Timer",
+      "Rnd",
+      "Randomize",
+      "Int",
+      "Fix",
+      "UBound",
+      "LBound",
+      "Filter",
+      "Environ",
+      "Command",
+      "Shell",
+      "AppActivate",
+      "Beep",
+      "Dir",
+      "FileLen",
+      "FileDateTime",
+      "GetAttr",
+      "SetAttr",
+      "Kill",
+      "MkDir",
+      "RmDir",
+      "ChDir",
+      "ChDrive",
+      "CurDir",
+      "FileCopy",
+      "Rename",
+      "FreeFile",
+      "FileOpen",
+      "FileClose",
+      "LineInput",
+      "PrintLine",
+      "Print",
+      "Input",
+      "InputString",
+      "EOF",
+      "LOF",
+      "Seek",
+      "GetSetting",
+      "SaveSetting",
+      "DeleteSetting",
+      "CallByName",
+      "CreateObject",
+      "GetObject",
+      "TypeName",
+      "VarType",
+      "RGB",
+      "QBColor",
+      "Choose",
+      "Switch",
+      "Partition",
+      "LSet",
+      "RSet",
+      "Console",
+      "Math",
+      "Convert",
+      "File",
+      "Directory",
+      "Path",
+      "Environment",
+      "MessageBox",
+      "Application",
+      "Debug",
+      "Trace",
+      "Regex",
+      "Process",
+      "Thread",
+      "My"
+    ],
+    "constant": [
+      "True",
+      "False",
+      "Nothing",
+      "vbCrLf",
+      "vbCr",
+      "vbLf",
+      "vbTab",
+      "vbNewLine",
+      "vbNullString",
+      "vbNullChar",
+      "vbBack",
+      "vbFormFeed",
+      "vbVerticalTab",
+      "vbYes",
+      "vbNo",
+      "vbOK",
+      "vbCancel",
+      "vbAbort",
+      "vbRetry",
+      "vbIgnore",
+      "vbOKOnly",
+      "vbOKCancel",
+      "vbAbortRetryIgnore",
+      "vbYesNo",
+      "vbYesNoCancel",
+      "vbRetryCancel",
+      "vbInformation",
+      "vbExclamation",
+      "vbCritical",
+      "vbQuestion",
+      "vbDefaultButton1",
+      "vbDefaultButton2",
+      "vbDefaultButton3",
+      "vbMsgBoxSetForeground",
+      "vbBinaryCompare",
+      "vbTextCompare"
+    ]
+  },
+  "brackets": "()[]{}",
+  "operators": "+-*/\\^&=<>:",
+  "folding": {
+    "brackets": "{",
+    "blocks": [
+      {
+        "open": "#Region",
+        "close": "#End Region",
+        "atLineStart": true
+      },
+      {
+        "open": "#If",
+        "close": "#End If",
+        "atLineStart": true
+      },
+      {
+        "open": "Namespace",
+        "close": "End Namespace",
+        "atLineStart": true
+      },
+      {
+        "open": "Module",
+        "close": "End Module",
+        "atLineStart": false
+      },
+      {
+        "open": "Class",
+        "close": "End Class",
+        "atLineStart": false
+      },
+      {
+        "open": "Structure",
+        "close": "End Structure",
+        "atLineStart": false
+      },
+      {
+        "open": "Interface",
+        "close": "End Interface",
+        "atLineStart": false
+      },
+      {
+        "open": "Enum",
+        "close": "End Enum",
+        "atLineStart": false
+      },
+      {
+        "open": "Sub ",
+        "close": "End Sub",
+        "atLineStart": false,
+        "unless": "(?i)\\b(?:MustOverride|Declare)\\b|\\bPartial\\s+(?:(?:Private|Public|Protected|Friend)\\s+)?Sub\\b|\\b(?:Function|Sub)\\s*\\((?:[^()]|\\([^()]*\\))*\\)(?!\\s*(?:As\\s+[\\w.]+(?:\\([^()]*\\))?\\s*)?(?:'.*)?$)",
+        "notInside": "End Interface"
+      },
+      {
+        "open": "Function ",
+        "close": "End Function",
+        "atLineStart": false,
+        "unless": "(?i)\\b(?:MustOverride|Declare)\\b|\\bPartial\\s+(?:(?:Private|Public|Protected|Friend)\\s+)?Sub\\b|\\b(?:Function|Sub)\\s*\\((?:[^()]|\\([^()]*\\))*\\)(?!\\s*(?:As\\s+[\\w.]+(?:\\([^()]*\\))?\\s*)?(?:'.*)?$)",
+        "notInside": "End Interface"
+      },
+      {
+        "open": "Operator",
+        "close": "End Operator",
+        "atLineStart": false
+      },
+      {
+        "open": "Custom Event",
+        "close": "End Event",
+        "atLineStart": false
+      },
+      {
+        "open": "Get",
+        "close": "End Get",
+        "atLineStart": true
+      },
+      {
+        "open": "Set",
+        "close": "End Set",
+        "atLineStart": true
+      },
+      {
+        "open": "If ",
+        "close": "End If",
+        "atLineStart": true,
+        "unless": "(?i)\\bThen\\s+[^\\s']"
+      },
+      {
+        "open": "Select Case",
+        "close": "End Select",
+        "atLineStart": true
+      },
+      {
+        "open": "Try",
+        "close": "End Try",
+        "atLineStart": true
+      },
+      {
+        "open": "Using",
+        "close": "End Using",
+        "atLineStart": true
+      },
+      {
+        "open": "With",
+        "close": "End With",
+        "atLineStart": true
+      },
+      {
+        "open": "While",
+        "close": "End While",
+        "atLineStart": true
+      },
+      {
+        "open": "SyncLock",
+        "close": "End SyncLock",
+        "atLineStart": true
+      },
+      {
+        "open": "For",
+        "close": "Next",
+        "atLineStart": true
+      },
+      {
+        "open": "Do",
+        "close": "Loop",
+        "atLineStart": true
+      }
+    ]
+  },
+  "variables": {
+    "definitions": [
+      {
+        "match": "^\\s*(?:(?:Dim|Const|Static|Private|Public|Protected|Friend|Shared|ReadOnly|WithEvents|Shadows)\\s+)+(?!(?:Sub|Function|Property|Class|Module|Structure|Interface|Enum|Event|Operator|Declare|Delegate|Custom|Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\b)(?<names>[^='\\r\\n]*)",
+        "names": "(?:^|,)\\s*(?<name>[A-Za-z_]\\w*)(?=\\s*(?:\\(\\s*[\\d,\\s]*\\))?\\s*(?:As\\b|,|=|$))"
+      },
+      {
+        "match": "\\b(?:Sub|Function|Property)\\s+[A-Za-z_]\\w*\\s*(?:\\(Of[^)]*\\)\\s*)?\\((?<names>[^)]*)",
+        "names": "(?:^|,)\\s*(?:(?:ByVal|ByRef|Optional|ParamArray)\\s+)*(?<name>[A-Za-z_]\\w*)"
+      },
+      "^\\s*For\\s+(?:Each\\s+)?(?<name>[A-Za-z_]\\w*)\\b",
+      "^\\s*Using\\s+(?<name>[A-Za-z_]\\w*)\\s+As\\b",
+      "\\bCatch\\s+(?<name>[A-Za-z_]\\w*)\\s+As\\b"
+    ],
+    "builtins": [
+      "Me",
+      "MyBase",
+      "MyClass",
+      "My",
+      "value"
+    ]
+  },
+  "symbols": {
+    "classes": "\\b(?:Class|Structure|Module|Interface|Enum)\\s+(?<name>[A-Za-z_]\\w*)",
+    "namespaces": "^\\s*Namespace\\b",
+    "functions": [
+      {
+        "match": "^\\s*(?:<[^>]*>\\s*)*(?:(?:Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\s+)*(?:Sub|Function)\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:\\(Of[^)]*\\)\\s*)?(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      },
+      {
+        "match": "^\\s*(?:(?:Public|Private|Friend)\\s+)?Declare\\s+(?:(?:Ansi|Unicode|Auto)\\s+)?(?:Sub|Function)\\s+(?<name>[A-Za-z_]\\w*)\\s+Lib\\s+\\\"[^\\\"]*\\\"\\s*(?:Alias\\s+\\\"[^\\\"]*\\\"\\s*)?(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      }
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:<[^>]*>\\s*)*(?:(?:Public|Private|Protected|Friend|Shared|ReadOnly|Const|Dim|WithEvents|Shadows)\\s+)+(?!(?:Sub|Function|Property|Class|Module|Structure|Interface|Enum|Event|Operator|Declare|Delegate|Custom|Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\b)(?<name>[A-Za-z_]\\w*)\\s*(?:\\(\\s*[\\d,\\s]*\\)\\s*)?(?:As\\b|=)",
+        "where": "class"
+      },
+      {
+        "match": "^\\s*(?:<[^>]*>\\s*)*(?:(?:Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\s+)*Property\\s+(?<name>[A-Za-z_]\\w*)",
+        "where": "class"
+      }
+    ],
+    "memberAccess": [
+      "Me."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:<[^>]*>\\s*)*(?:(?:Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\s+)*Sub\\s+(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret})\n\t\nEnd Sub"
+    },
+    {
+      "match": "^\\s*(?:<[^>]*>\\s*)*(?:(?:Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\s+)*Function\\s+(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret})\n\t\nEnd Function"
+    },
+    {
+      "match": "^\\s*(?:<[^>]*>\\s*)*(?:(?:Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\s+)*Sub\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:\\(Of[^)]*\\)\\s*)?\\([^()]*\\)(?:\\s+Handles\\s+[\\w.,\\s]+)?$",
+      "where": "body",
+      "text": "\n\t${caret}\nEnd Sub"
+    },
+    {
+      "match": "^\\s*(?:<[^>]*>\\s*)*(?:(?:Public|Private|Protected|Friend|Shared|Overrides|Overridable|NotOverridable|MustOverride|Overloads|Shadows|Static|Async|Iterator|Partial|Default|Widening|Narrowing|ReadOnly|WriteOnly)\\s+)*Function\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:\\(Of[^)]*\\)\\s*)?\\([^()]*\\)(?:\\s+As\\s+[\\w.()]+(?:\\(Of[^)]*\\))?)?$",
+      "where": "body",
+      "text": "\n\t${caret}\nEnd Function"
+    }
+  ],
+  "spellIgnore": [
+    "dotnet",
+    "nuget",
+    "msbuild",
+    "vbproj",
+    "linq",
+    "winforms",
+    "wpf",
+    "xaml",
+    "asp",
+    "vba",
+    "vb",
+    "vbs",
+    "json",
+    "xml",
+    "yaml",
+    "html",
+    "css",
+    "http",
+    "https",
+    "url",
+    "uri",
+    "api",
+    "sql",
+    "utf",
+    "ascii",
+    "localhost",
+    "config",
+    "admin",
+    "login",
+    "logout",
+    "username",
+    "email",
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "svg",
+    "pdf",
+    "csv",
+    "txt",
+    "exe",
+    "dll",
+    "id",
+    "ok",
+    "todo",
+    "fixme",
+    "regex",
+    "stdout",
+    "stderr",
+    "stdin",
+    "boolean",
+    "enum",
+    "namespace",
+    "param",
+    "params",
+    "args",
+    "null",
+    "getter",
+    "setter",
+    "callback",
+    "timestamp",
+    "datetime",
+    "uuid",
+    "guid",
+    "tcp",
+    "udp",
+    "ip",
+    "dns",
+    "ssl",
+    "tls",
+    "ssh",
+    "ftp",
+    "smtp",
+    "oauth",
+    "jwt",
+    "repo",
+    "dev",
+    "prod",
+    "env"
+  ]
+}

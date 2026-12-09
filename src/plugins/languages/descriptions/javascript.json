@@ -1,0 +1,169 @@
+{
+  "id": "javascript",
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "name": "JavaScript",
+  "extensions": [
+    "js",
+    "mjs",
+    "cjs",
+    "jsx"
+  ],
+  "shebang": [
+    "node"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    },
+    {
+      "open": "`",
+      "escape": "\\",
+      "multiLine": true,
+      "interpolate": true,
+      "hole": "${"
+    }
+  ],
+  "identifier": "[A-Za-z_$][A-Za-z0-9_$]*",
+  "rules": [
+    {"match": "/(?![/*])(?:[^/\\\\\\[\\n]|\\\\.|\\[(?:[^\\]\\\\\\n]|\\\\.)*\\])+/[dgimsuvy]*", "kind": "string", "afterOperator": true},
+    {
+      "match": "\\$\\{[^}]*\\}",
+      "kind": "variable",
+      "inStrings": true
+    }
+  ],
+  "words": {
+    "keyword": [
+      "async",
+      "await",
+      "break",
+      "case",
+      "catch",
+      "class",
+      "const",
+      "continue",
+      "debugger",
+      "default",
+      "delete",
+      "do",
+      "else",
+      "export",
+      "extends",
+      "finally",
+      "for",
+      "from",
+      "function",
+      "get",
+      "if",
+      "import",
+      "in",
+      "instanceof",
+      "let",
+      "new",
+      "of",
+      "return",
+      "set",
+      "static",
+      "super",
+      "switch",
+      "this",
+      "throw",
+      "try",
+      "typeof",
+      "var",
+      "void",
+      "while",
+      "with",
+      "yield"
+    ],
+    "builtin": [
+      "console",
+      "window",
+      "document",
+      "Math",
+      "JSON",
+      "Object",
+      "Array",
+      "String",
+      "Number",
+      "Boolean",
+      "Promise",
+      "Map",
+      "Set",
+      "WeakMap",
+      "WeakSet",
+      "Symbol",
+      "Date",
+      "RegExp",
+      "Error",
+      "TypeError",
+      "fetch",
+      "setTimeout",
+      "setInterval",
+      "clearTimeout",
+      "clearInterval",
+      "parseInt",
+      "parseFloat",
+      "require",
+      "module",
+      "exports",
+      "process",
+      "globalThis"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "null",
+      "undefined",
+      "NaN",
+      "Infinity"
+    ]
+  },
+  "folding": {
+    "brackets": "{}[]("
+  },
+  "symbols": {
+    "classes": "\\bclass\\s+(?<name>[A-Za-z_$][\\w$]*)",
+    "functions": [
+      "\\bfunction\\s*\\*?\\s*(?<name>[A-Za-z_$][\\w$]*)\\s*(?:<[^>]*>)?\\s*(?<params>\\([^)]*\\)?)",
+      "\\b(?:const|let|var)\\s+(?<name>[A-Za-z_$][\\w$]*)\\s*(?::[^=]+)?=\\s*(?:async\\s+)?(?<params>\\([^)]*\\))\\s*(?::[^=]+)?=>",
+      {
+        "match": "^\\s*(?:(?:static|async|get|set|public|private|protected|readonly|override|abstract)\\s+)*\\*?(?<name>[A-Za-z_$#][\\w$]*)\\s*(?:<[^>]*>)?\\s*(?<params>\\([^)]*\\)?)\\s*(?::[^{]*)?\\{?\\s*$",
+        "where": "class"
+      }
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:(?:static|public|private|protected|readonly|declare|override)\\s+)*(?<name>[A-Za-z_$#][\\w$]*)\\s*[?!]?\\s*(?::[^=;(]+)?(?:=(?!>)|;)",
+        "where": "class"
+      }
+    ],
+    "members": [
+      "\\bthis\\.(?<name>[A-Za-z_$#][\\w$]*)\\s*=(?![=>])"
+    ],
+    "memberAccess": [
+      "this."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:export\\s+)?(?:default\\s+)?(?:async\\s+)?function\\s*\\*?\\s*(?<name>[A-Za-z_$][\\w$]*)$",
+      "text": "(${caret}) {\n}"
+    }
+  ],
+  "spellIgnore": ["node", "npm", "npx", "yarn", "pnpm", "webpack", "vite", "eslint", "jsx", "dom", "xhr", "fetch", "promise", "callback", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

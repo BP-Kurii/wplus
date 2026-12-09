@@ -1,0 +1,33 @@
+# Sample YAML configuration
+server:
+  host: localhost
+  port: 8080
+  tls: true
+  timeout: 2.5
+database:
+  url: "postgres://user@db:5432/app"
+  pool: { min: 1, max: 10 }
+users:
+  - id: 1
+    name: Anna
+    roles: [admin, dev]
+  - id: 2
+    name: Bernd
+    roles: []
+description: |
+  Mehrzeiliger Text
+  mit Umlauten: äöü ß
+folded: >
+  this is folded
+  into one line
+empty:
+nothing: null
+anchors:
+  base: &base
+    retries: 3
+  derived:
+    <<: *base
+    retries: 5
+---
+second: document
+...

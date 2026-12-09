@@ -1,0 +1,160 @@
+{
+  "commands": {
+    "node": {
+      "syntax": "node [options] [<script> [<args>...]]",
+      "summary": {
+        "en": "Runs JavaScript with Node.js.",
+        "de": "Führt JavaScript mit Node.js aus."
+      },
+      "parameters": {
+        "-e": {
+          "en": "Run this code",
+          "de": "Diesen Code ausführen",
+          "value": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        "--eval": {
+          "en": "Run this code",
+          "de": "Diesen Code ausführen",
+          "value": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        "-p": {
+          "en": "Run this code and print the result",
+          "de": "Diesen Code ausführen und das Ergebnis ausgeben",
+          "value": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        "--print": {
+          "en": "Run this code and print the result",
+          "de": "Diesen Code ausführen und das Ergebnis ausgeben",
+          "value": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        "-r": {
+          "en": "Load this module first",
+          "de": "Dieses Modul vorher laden",
+          "value": {
+            "en": "module",
+            "de": "Modul"
+          }
+        },
+        "--require": {
+          "en": "Load this module first",
+          "de": "Dieses Modul vorher laden",
+          "value": {
+            "en": "module",
+            "de": "Modul"
+          }
+        },
+        "--import": {
+          "en": "Load this ES module first",
+          "de": "Dieses ES-Modul vorher laden",
+          "value": {
+            "en": "module",
+            "de": "Modul"
+          }
+        },
+        "-i": {
+          "en": "Start the REPL",
+          "de": "Die REPL starten"
+        },
+        "--interactive": {
+          "en": "Start the REPL",
+          "de": "Die REPL starten"
+        },
+        "-c": {
+          "en": "Only check the syntax",
+          "de": "Nur die Syntax prüfen"
+        },
+        "--check": {
+          "en": "Only check the syntax",
+          "de": "Nur die Syntax prüfen"
+        },
+        "--inspect": {
+          "en": "Start the debugger ([host:]port)",
+          "de": "Den Debugger starten ([host:]port)"
+        },
+        "--inspect-brk": {
+          "en": "Start the debugger and stop at the start",
+          "de": "Den Debugger starten und am Anfang anhalten"
+        },
+        "--watch": {
+          "en": "Restart when files change",
+          "de": "Bei Dateiänderungen neu starten"
+        },
+        "--test": {
+          "en": "Run the tests",
+          "de": "Die Tests ausführen"
+        },
+        "--env-file": {
+          "en": "Load environment variables from this file",
+          "de": "Umgebungsvariablen aus dieser Datei laden",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--max-old-space-size": {
+          "en": "Heap size in MB",
+          "de": "Heap-Größe in MB",
+          "value": {
+            "en": "size",
+            "de": "Größe"
+          }
+        },
+        "--enable-source-maps": {
+          "en": "Use source maps in stack traces",
+          "de": "Source Maps in Stacktraces verwenden"
+        },
+        "--no-warnings": {
+          "en": "Hide warnings",
+          "de": "Warnungen ausblenden"
+        },
+        "-v": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the script file",
+          "de": "die Skriptdatei",
+          "label": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        {
+          "en": "arguments for the script",
+          "de": "Argumente für das Skript",
+          "label": {
+            "en": "arguments",
+            "de": "Argumente"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

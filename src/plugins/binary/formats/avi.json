@@ -1,0 +1,108 @@
+{
+  "id": "avi",
+  "name": "AVI video",
+  "extensions": ["avi"],
+  "magic": [{"offset": 0, "hex": "52494646"}, {"offset": 8, "text": "AVI "}],
+  "byteOrder": "little",
+  "types": {
+    "chunk": {
+      "section": "{chunkId}",
+      "categoryBy": {
+        "id": "chunkId",
+        "default": "other",
+        "map": {
+          "00dc": "data",
+          "01wb": "data",
+          "00db": "data",
+          "00wb": "data",
+          "01dc": "data",
+          "ISFT": "metadata",
+          "INAM": "metadata",
+          "strn": "metadata",
+          "avih": "header",
+          "strh": "header",
+          "strf": "header",
+          "LIST": "index"
+        }
+      },
+      "items": [
+        {
+          "field": "ChunkId",
+          "type": "char[4]",
+          "id": "chunkId",
+          "enum": {
+            "avih": "avih (main header)",
+            "strh": "strh (stream header)",
+            "strf": "strf (stream format)",
+            "idx1": "idx1 (index)",
+            "JUNK": "JUNK (padding)",
+            "strn": "strn (stream name)",
+            "ISFT": "ISFT (software)",
+            "INAM": "INAM (title)"
+          }
+        },
+        {"field": "Size", "type": "u32", "id": "chunkSize"},
+        {
+          "switch": "chunkId",
+          "cases": {
+            "LIST": [
+              {"field": "ListType", "type": "char[4]", "id": "listType"},
+              {"rename": "LIST {listType}"},
+              {
+                "section": "Chunks",
+                "size": "chunkSize - 4",
+                "items": [{"repeat": "toEnd", "align": 2, "use": "chunk"}]
+              }
+            ],
+            "default": [
+              {
+                "section": "Data",
+                "size": "chunkSize",
+                "rest": "Data",
+                "items": [
+                  {
+                    "switch": "chunkId",
+                    "cases": {
+                      "avih": [
+                        {"field": "MicroSecondsPerFrame", "type": "u32"},
+                        {"field": "MaxBytesPerSecond", "type": "u32"},
+                        {"field": "PaddingGranularity", "type": "u32"},
+                        {"field": "Flags", "type": "u32", "show": "hex"},
+                        {"field": "TotalFrames", "type": "u32"},
+                        {"field": "InitialFrames", "type": "u32"},
+                        {"field": "Streams", "type": "u32"},
+                        {"field": "SuggestedBufferSize", "type": "u32"},
+                        {"field": "Width", "type": "u32"},
+                        {"field": "Height", "type": "u32"}
+                      ],
+                      "strh": [
+                        {"field": "Type", "type": "char[4]", "enum": {"vids": "video", "auds": "audio", "txts": "subtitles"}},
+                        {"field": "Handler", "type": "char[4]"},
+                        {"field": "Flags", "type": "u32", "show": "hex"},
+                        {"field": "Priority", "type": "u16"},
+                        {"field": "Language", "type": "u16"},
+                        {"field": "InitialFrames", "type": "u32"},
+                        {"field": "Scale", "type": "u32"},
+                        {"field": "Rate", "type": "u32"},
+                        {"field": "Start", "type": "u32"},
+                        {"field": "Length", "type": "u32"}
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "section": "RIFF header",
+      "category": "header",
+      "items": [{"field": "Id", "type": "char[4]"}, {"field": "Size", "type": "u32"}, {"field": "Form", "type": "char[4]"}]
+    },
+    {"repeat": "toEnd", "align": 2, "use": "chunk"}
+  ]
+}

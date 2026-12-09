@@ -1,0 +1,36 @@
+{
+  "id": "flv",
+  "name": "Flash video (FLV)",
+  "extensions": ["flv", "f4v"],
+  "magic": [{"offset": 0, "text": "FLV"}],
+  "when": "peek(3, 1) == 1",
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "size": "flvHeaderSize",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[3]"},
+        {"field": "Version", "type": "u8"},
+        {"field": "Flags", "type": "u8", "enum": {"1": "video", "4": "audio", "5": "audio and video"}},
+        {"field": "HeaderSize", "type": "u32", "id": "flvHeaderSize"}
+      ]
+    },
+    {"field": "PreviousTagSize0", "type": "u32"},
+    {
+      "repeat": "toEnd",
+      "section": "{flvType} tag",
+      "items": [
+        {"field": "Type", "type": "u8", "id": "flvType", "enum": {"8": "audio", "9": "video", "18": "script data"}},
+        {"field": "DataSize", "type": "u24", "id": "flvSize"},
+        {"field": "Timestamp", "type": "u24"},
+        {"field": "TimestampExtended", "type": "u8"},
+        {"field": "StreamId", "type": "u24"},
+        {"section": "Data", "size": "flvSize", "items": []},
+        {"field": "PreviousTagSize", "type": "u32"}
+      ],
+      "categoryBy": {"id": "flvType", "default": "data", "map": {"18": "metadata"}}
+    }
+  ]
+}

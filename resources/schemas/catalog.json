@@ -1,0 +1,238 @@
+{
+  "note": "The schemas that come with w+: entries from the SchemaStore catalog (https://www.schemastore.org) and the local file of each URL. \"xsd\": XML Schemas for XML files; \"anyNamespace\": compare local names only (SDK-style MSBuild projects have no namespace, nuspec.xsd is a template). \"lenientAttributes\": unknown attributes are fine (MSBuild metadata as attributes). \"rootKey\": a JSON/YAML document whose top-level object has this key gets the schema; \"namespace\": an XML document whose root element is in this namespace gets the XSD.",
+  "schemas": [
+    {
+      "name": "appsettings.json",
+      "description": "ASP.NET Core's configuration file",
+      "fileMatch": [
+        "appsettings.json",
+        "appsettings.*.json"
+      ],
+      "url": "https://www.schemastore.org/appsettings.json"
+    },
+    {
+      "name": "babelrc.json",
+      "description": "Babel configuration file",
+      "fileMatch": [
+        ".babelrc",
+        ".babelrc.json",
+        "babel.config.json"
+      ],
+      "url": "https://www.schemastore.org/babelrc.json"
+    },
+    {
+      "name": "composer.json",
+      "description": "PHP Composer configuration file",
+      "fileMatch": [
+        "composer.json"
+      ],
+      "url": "https://getcomposer.org/schema.json"
+    },
+    {
+      "name": "dependabot-v2.json",
+      "description": "Dependabot v2 configuration files",
+      "fileMatch": [
+        "**/.azuredevops/dependabot.yml",
+        "**/.azuredevops/dependabot.yaml",
+        "**/.github/dependabot.yml",
+        "**/.github/dependabot.yaml"
+      ],
+      "url": "https://www.schemastore.org/dependabot-2.0.json"
+    },
+    {
+      "name": ".eslintrc",
+      "description": "ESLint configuration files",
+      "fileMatch": [
+        ".eslintrc",
+        ".eslintrc.json",
+        ".eslintrc.yml",
+        ".eslintrc.yaml"
+      ],
+      "url": "https://www.schemastore.org/eslintrc.json"
+    },
+    {
+      "name": "GitHub Action",
+      "description": "YAML GitHub Actions",
+      "fileMatch": [
+        "action.yml",
+        "action.yaml"
+      ],
+      "url": "https://www.schemastore.org/github-action.json"
+    },
+    {
+      "name": "GitHub Workflow",
+      "description": "YAML GitHub Workflow",
+      "fileMatch": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+      ],
+      "url": "https://www.schemastore.org/github-workflow.json"
+    },
+    {
+      "name": "gitlab-ci",
+      "description": "GitLab CI Configuration file",
+      "fileMatch": [
+        "**/.gitlab-ci.yml",
+        "**/.gitlab-ci.yaml",
+        "**/*.gitlab-ci.yml",
+        "**/*.gitlab-ci.yaml",
+        "**/.gitlab/ci/*.yml",
+        "**/.gitlab/ci/*.yaml"
+      ],
+      "url": "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json"
+    },
+    {
+      "name": "jsconfig.json",
+      "description": "JavaScript project configuration file",
+      "fileMatch": [
+        "jsconfig.json"
+      ],
+      "url": "https://www.schemastore.org/jsconfig.json"
+    },
+    {
+      "name": "launchsettings.json",
+      "description": "A the ASP.NET LaunchSettings.json files",
+      "fileMatch": [
+        "launchsettings.json"
+      ],
+      "url": "https://www.schemastore.org/launchsettings.json"
+    },
+    {
+      "name": "package.json",
+      "description": "NPM configuration file",
+      "fileMatch": [
+        "package.json"
+      ],
+      "url": "https://www.schemastore.org/package.json"
+    },
+    {
+      "name": "prettierrc.json",
+      "description": ".prettierrc configuration file",
+      "fileMatch": [
+        ".prettierrc",
+        ".prettierrc.json",
+        ".prettierrc.yml",
+        ".prettierrc.yaml"
+      ],
+      "url": "https://www.schemastore.org/prettierrc.json"
+    },
+    {
+      "name": "tsconfig.json",
+      "description": "TypeScript compiler configuration file",
+      "fileMatch": [
+        "tsconfig*.json"
+      ],
+      "url": "https://www.schemastore.org/tsconfig.json"
+    },
+    {
+      "name": "docker-compose.yml",
+      "description": "The Compose specification establishes a standard for the definition of multi-container platform-agnostic applications",
+      "fileMatch": [
+        "**/docker-compose.yml",
+        "**/docker-compose.yaml",
+        "**/docker-compose.*.yml",
+        "**/docker-compose.*.yaml",
+        "**/compose.yml",
+        "**/compose.yaml",
+        "**/compose.*.yml",
+        "**/compose.*.yaml"
+      ],
+      "url": "https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json"
+    },
+    {
+      "name": "FHIR R4 resource",
+      "description": "HL7 FHIR R4 (4.0.1): any resource, found by \"resourceType\" at the top",
+      "fileMatch": [
+        "*.fhir.json",
+        "*.fhir.yaml",
+        "*.fhir.yml"
+      ],
+      "rootKey": "resourceType",
+      "url": "http://hl7.org/fhir/json-schema/4.0"
+    }
+  ],
+  "files": {
+    "https://www.schemastore.org/appsettings.json": "appsettings.json",
+    "https://www.schemastore.org/babelrc.json": "babelrc.json",
+    "https://getcomposer.org/schema.json": "composer.json",
+    "https://www.schemastore.org/dependabot-2.0.json": "dependabot-2.0.json",
+    "https://www.schemastore.org/eslintrc.json": "eslintrc.json",
+    "https://www.schemastore.org/github-action.json": "github-action.json",
+    "https://www.schemastore.org/github-workflow.json": "github-workflow.json",
+    "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json": "gitlab-ci.json",
+    "https://www.schemastore.org/jsconfig.json": "jsconfig.json",
+    "https://www.schemastore.org/launchsettings.json": "launchsettings.json",
+    "https://www.schemastore.org/package.json": "package.json",
+    "https://www.schemastore.org/prettierrc.json": "prettierrc.json",
+    "https://www.schemastore.org/tsconfig.json": "tsconfig.json",
+    "https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json": "compose-spec.json",
+    "https://www.schemastore.org/partial-eslint-plugins.json": "partial-eslint-plugins.json",
+    "https://www.schemastore.org/stylelintrc.json": "stylelintrc.json",
+    "https://www.schemastore.org/semantic-release.json": "semantic-release.json",
+    "https://www.schemastore.org/quikrun.json": "quikrun.json",
+    "https://www.schemastore.org/jscpd.json": "jscpd.json",
+    "https://www.schemastore.org/ava.json": "ava.json",
+    "https://www.schemastore.org/nodemon.json": "nodemon.json",
+    "https://www.schemastore.org/madge.json": "madge.json",
+    "https://maven.apache.org/xsd/maven-4.0.0.xsd": "xsd/maven-4.0.0.xsd",
+    "http://www.w3.org/2002/08/xhtml/xhtml1-transitional.xsd": "xsd/xhtml/xhtml1-transitional.xsd",
+    "http://www.w3.org/2002/08/xhtml/xhtml1-strict.xsd": "xsd/xhtml/xhtml1-strict.xsd",
+    "http://www.w3.org/2001/xml.xsd": "xsd/xhtml/xml.xsd",
+    "http://hl7.org/fhir/json-schema/4.0": "fhir/fhir-r4.schema.json",
+    "https://hl7.org/fhir/R4/fhir.schema.json": "fhir/fhir-r4.schema.json"
+  },
+  "xsd": [
+    {
+      "name": "pom.xml (Maven)",
+      "fileMatch": [
+        "pom.xml",
+        "**/*.pom"
+      ],
+      "file": "xsd/maven-4.0.0.xsd",
+      "url": "https://maven.apache.org/xsd/maven-4.0.0.xsd"
+    },
+    {
+      "name": "MSBuild project",
+      "fileMatch": [
+        "*.csproj",
+        "*.vbproj",
+        "*.fsproj",
+        "*.vcxproj",
+        "*.proj",
+        "*.props",
+        "*.targets"
+      ],
+      "file": "xsd/msbuild/Microsoft.Build.xsd",
+      "anyNamespace": true,
+      "lenientAttributes": true
+    },
+    {
+      "name": ".nuspec (NuGet)",
+      "fileMatch": [
+        "*.nuspec"
+      ],
+      "file": "xsd/nuspec.xsd",
+      "anyNamespace": true
+    },
+    {
+      "name": "XHTML 1.0",
+      "fileMatch": [
+        "*.xhtml"
+      ],
+      "file": "xsd/xhtml/xhtml1-transitional.xsd",
+      "url": "http://www.w3.org/2002/08/xhtml/xhtml1-transitional.xsd"
+    },
+    {
+      "name": "FHIR R4 resource",
+      "fileMatch": [
+        "*.fhir.xml"
+      ],
+      "namespace": "http://hl7.org/fhir",
+      "file": "xsd/fhir/fhir-single.xsd"
+    }
+  ]
+}

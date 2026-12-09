@@ -1,0 +1,124 @@
+{
+  "commands": {
+    "printtext": {
+      "syntax": "PrintText [options] <text>... | <command> | PrintText [options] [<template>] | PrintText <chapter> -?",
+      "summary": {
+        "en": "Prints formatted text to the console: colors (<col=red>), variables ($date.now), math ((:1+2)), tables, bars and boxes. Options must come before the text.",
+        "de": "Gibt formatierten Text auf der Konsole aus: Farben (<col=red>), Variablen ($date.now), Rechnen ((:1+2)), Tabellen, Balken und Boxen. Optionen müssen vor dem Text stehen."
+      },
+      "parameters": {
+        "-b": {
+          "en": "Print inside a border box",
+          "de": "In einem Rahmen ausgeben"
+        },
+        "--box": {
+          "en": "Print inside a border box",
+          "de": "In einem Rahmen ausgeben"
+        },
+        "-f": {
+          "en": "Read the text from this template file (then the text arguments are not used)",
+          "de": "Den Text aus dieser Vorlagendatei lesen (die Textargumente werden dann nicht verwendet)",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--file": {
+          "en": "Read the text from this template file (then the text arguments are not used)",
+          "de": "Den Text aus dieser Vorlagendatei lesen (die Textargumente werden dann nicht verwendet)",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-rl": {
+          "en": "Erase the previous line (and print the text in its place)",
+          "de": "Die vorherige Zeile löschen (und den Text an ihrer Stelle ausgeben)"
+        },
+        "--removeline": {
+          "en": "Erase the previous line (and print the text in its place)",
+          "de": "Die vorherige Zeile löschen (und den Text an ihrer Stelle ausgeben)"
+        },
+        "-ol": {
+          "en": "Overwrite the line this many rows above the cursor; the cursor returns",
+          "de": "Die Zeile so viele Zeilen über dem Cursor überschreiben; der Cursor kehrt zurück",
+          "value": {
+            "en": "rows up",
+            "de": "Zeilen nach oben"
+          }
+        },
+        "--overrideline": {
+          "en": "Overwrite the line this many rows above the cursor; the cursor returns",
+          "de": "Die Zeile so viele Zeilen über dem Cursor überschreiben; der Cursor kehrt zurück",
+          "value": {
+            "en": "rows up",
+            "de": "Zeilen nach oben"
+          }
+        },
+        "-cl": {
+          "en": "Clear from the cursor to the end of the line (after the text)",
+          "de": "Vom Cursor bis zum Zeilenende löschen (nach dem Text)"
+        },
+        "--clearline": {
+          "en": "Clear from the cursor to the end of the line (after the text)",
+          "de": "Vom Cursor bis zum Zeilenende löschen (nach dem Text)"
+        },
+        "-v": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "/version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-?": {
+          "en": "Show the help; a following word picks a chapter (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)",
+          "de": "Die Hilfe anzeigen; ein folgendes Wort wählt ein Kapitel (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)"
+        },
+        "-h": {
+          "en": "Show the help; a following word picks a chapter (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)",
+          "de": "Die Hilfe anzeigen; ein folgendes Wort wählt ein Kapitel (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)"
+        },
+        "--help": {
+          "en": "Show the help; a following word picks a chapter (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)",
+          "de": "Die Hilfe anzeigen; ein folgendes Wort wählt ein Kapitel (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)"
+        },
+        "--?": {
+          "en": "Show the help; a following word picks a chapter (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)",
+          "de": "Die Hilfe anzeigen; ein folgendes Wort wählt ein Kapitel (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)"
+        },
+        "/?": {
+          "en": "Show the help; a following word picks a chapter (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)",
+          "de": "Die Hilfe anzeigen; ein folgendes Wort wählt ein Kapitel (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)"
+        },
+        "/help": {
+          "en": "Show the help; a following word picks a chapter (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)",
+          "de": "Die Hilfe anzeigen; ein folgendes Wort wählt ein Kapitel (colors, variables, hash, base64, url, stdin, math, logic, numbers, strings, format, options)"
+        },
+        "--dump-locale": {
+          "en": "Show the detected locale and number format",
+          "de": "Die erkannte Locale und das Zahlenformat anzeigen"
+        },
+        "--locale": {
+          "en": "Show the detected locale and number format",
+          "de": "Die erkannte Locale und das Zahlenformat anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the text to print; all remaining words are joined with spaces (\\n and \\t are escapes); with piped input $stdin holds it",
+          "de": "der auszugebende Text; alle weiteren Wörter werden mit Leerzeichen verbunden (\\n und \\t sind Escapes); bei Pipe-Eingabe enthält $stdin diese",
+          "label": {
+            "en": "text",
+            "de": "Text"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

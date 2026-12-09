@@ -1,0 +1,127 @@
+{
+  "id": "msgpack",
+  "name": "MessagePack",
+  "extensions": ["msgpack", "mpk", "msgpck"],
+  "byteOrder": "big",
+  "types": {
+    "value": {
+      "section": "{mpName}",
+      "items": [
+        {"let": "b", "value": "peek(here, 1)"},
+        {
+          "let": "mpKind",
+          "value": "b <= 0x7F ? 1 : b <= 0x8F ? 2 : b <= 0x9F ? 3 : b <= 0xBF ? 4 : b == 0xC0 ? 5 : b == 0xC2 || b == 0xC3 ? 6 : b >= 0xC4 && b <= 0xC6 ? 7 : b >= 0xC7 && b <= 0xC9 ? 8 : b == 0xCA ? 9 : b == 0xCB ? 10 : b >= 0xCC && b <= 0xCF ? 11 : b >= 0xD0 && b <= 0xD3 ? 12 : b >= 0xD4 && b <= 0xD8 ? 13 : b >= 0xD9 && b <= 0xDB ? 4 : b == 0xDC || b == 0xDD ? 3 : b == 0xDE || b == 0xDF ? 2 : b >= 0xE0 ? 14 : 0"
+        },
+        {
+          "let": "mpName",
+          "value": "b <= 0x7F ? 1 : b <= 0x8F ? 2 : b <= 0x9F ? 3 : b <= 0xBF ? 4 : b == 0xC0 ? 5 : b == 0xC2 || b == 0xC3 ? 6 : b >= 0xC4 && b <= 0xC6 ? 7 : b >= 0xC7 && b <= 0xC9 ? 8 : b == 0xCA ? 9 : b == 0xCB ? 10 : b >= 0xCC && b <= 0xCF ? 11 : b >= 0xD0 && b <= 0xD3 ? 12 : b >= 0xD4 && b <= 0xD8 ? 13 : b >= 0xD9 && b <= 0xDB ? 4 : b == 0xDC || b == 0xDD ? 3 : b == 0xDE || b == 0xDF ? 2 : b >= 0xE0 ? 14 : 0",
+          "map": {
+            "1": "integer",
+            "2": "map",
+            "3": "array",
+            "4": "string",
+            "5": "nil",
+            "6": "boolean",
+            "7": "binary",
+            "8": "extension",
+            "9": "float32",
+            "10": "float64",
+            "11": "unsigned",
+            "12": "signed",
+            "13": "fixed extension",
+            "14": "negative integer"
+          },
+          "default": "reserved"
+        },
+        {"field": "Type", "type": "u8", "id": "mpType", "show": "hex"},
+        {
+          "switch": "mpKind",
+          "cases": {
+            "2": [
+              {"let": "mpCount", "value": "mpType <= 0x8F ? mpType & 15 : 0"},
+              {
+                "if": "mpType == 0xDE",
+                "items": [{"field": "Count", "type": "u16", "id": "mpCount"}]
+              },
+              {
+                "if": "mpType == 0xDF",
+                "items": [{"field": "Count", "type": "u32", "id": "mpCount"}]
+              },
+              {"repeat": "mpCount * 2", "use": "value"}
+            ],
+            "3": [
+              {"let": "mpCount", "value": "mpType <= 0x9F ? mpType & 15 : 0"},
+              {
+                "if": "mpType == 0xDC",
+                "items": [{"field": "Count", "type": "u16", "id": "mpCount"}]
+              },
+              {
+                "if": "mpType == 0xDD",
+                "items": [{"field": "Count", "type": "u32", "id": "mpCount"}]
+              },
+              {"repeat": "mpCount", "use": "value"}
+            ],
+            "4": [
+              {"let": "mpLength", "value": "mpType <= 0xBF ? mpType & 31 : 0"},
+              {
+                "if": "mpType == 0xD9",
+                "items": [{"field": "Length", "type": "u8", "id": "mpLength"}]
+              },
+              {
+                "if": "mpType == 0xDA",
+                "items": [{"field": "Length", "type": "u16", "id": "mpLength"}]
+              },
+              {
+                "if": "mpType == 0xDB",
+                "items": [{"field": "Length", "type": "u32", "id": "mpLength"}]
+              },
+              {"field": "Text", "type": "utf8[mpLength]", "id": "mpText"},
+              {"rename": "string \"{mpText}\""}
+            ],
+            "7": [
+              {
+                "if": "mpType == 0xC4",
+                "items": [{"field": "Length", "type": "u8", "id": "mpLength"}]
+              },
+              {
+                "if": "mpType == 0xC5",
+                "items": [{"field": "Length", "type": "u16", "id": "mpLength"}]
+              },
+              {
+                "if": "mpType == 0xC6",
+                "items": [{"field": "Length", "type": "u32", "id": "mpLength"}]
+              },
+              {"field": "Bytes", "type": "bytes[mpLength]"}
+            ],
+            "8": [
+              {
+                "if": "mpType == 0xC7",
+                "items": [{"field": "Length", "type": "u8", "id": "mpLength"}]
+              },
+              {
+                "if": "mpType == 0xC8",
+                "items": [{"field": "Length", "type": "u16", "id": "mpLength"}]
+              },
+              {
+                "if": "mpType == 0xC9",
+                "items": [{"field": "Length", "type": "u32", "id": "mpLength"}]
+              },
+              {"field": "ExtType", "type": "i8"},
+              {"field": "Bytes", "type": "bytes[mpLength]"}
+            ],
+            "9": [{"field": "Value", "type": "f32"}],
+            "10": [{"field": "Value", "type": "f64"}],
+            "11": [
+              {"let": "mpWidth", "value": "1 << (mpType - 0xCC)"},
+              {"field": "Value", "type": "uvar[mpWidth]", "id": "mpNumber"},
+              {"rename": "unsigned {mpNumber}"}
+            ],
+            "12": [{"let": "mpWidth", "value": "1 << (mpType - 0xD0)"}, {"field": "Value", "type": "uvar[mpWidth]"}],
+            "13": [{"field": "ExtType", "type": "i8"}, {"field": "Bytes", "type": "bytes[1 << (mpType - 0xD4)]"}]
+          }
+        }
+      ]
+    }
+  },
+  "items": [{"repeat": "toEnd", "use": "value"}]
+}

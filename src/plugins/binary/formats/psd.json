@@ -1,0 +1,120 @@
+{
+  "id": "psd",
+  "name": "Photoshop document",
+  "extensions": ["psd", "psb"],
+  "magic": [{"offset": 0, "hex": "38425053"}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Version", "type": "u16", "id": "psdVersion", "enum": {"1": "PSD", "2": "PSB (large document)"}},
+        {"field": "Reserved", "type": "bytes[6]"},
+        {"field": "Channels", "type": "u16"},
+        {"field": "Height", "type": "u32"},
+        {"field": "Width", "type": "u32"},
+        {"field": "Depth", "type": "u16"},
+        {
+          "field": "ColorMode",
+          "type": "u16",
+          "enum": {
+            "0": "bitmap",
+            "1": "grayscale",
+            "2": "indexed",
+            "3": "RGB",
+            "4": "CMYK",
+            "7": "multichannel",
+            "8": "duotone",
+            "9": "Lab"
+          }
+        }
+      ]
+    },
+    {
+      "section": "Color mode data",
+      "category": "other",
+      "items": [{"field": "Length", "type": "u32", "id": "colorLength"}, {"field": "Data", "type": "bytes[colorLength]"}]
+    },
+    {
+      "section": "Image resources",
+      "category": "metadata",
+      "items": [
+        {"field": "Length", "type": "u32", "id": "resourcesLength"},
+        {
+          "section": "Resources",
+          "size": "resourcesLength",
+          "items": [
+            {
+              "repeat": "toEnd",
+              "align": 2,
+              "section": "Resource {resourceId}",
+              "items": [
+                {"field": "Signature", "type": "char[4]"},
+                {
+                  "field": "ID",
+                  "type": "u16",
+                  "id": "resourceId",
+                  "enum": {
+                    "1005": "resolution",
+                    "1028": "IPTC",
+                    "1033": "thumbnail (old)",
+                    "1036": "thumbnail",
+                    "1039": "ICC profile",
+                    "1058": "EXIF",
+                    "1060": "XMP",
+                    "1061": "caption digest",
+                    "1062": "print scale",
+                    "1064": "pixel aspect ratio",
+                    "1077": "display info",
+                    "1010": "background color",
+                    "1011": "print flags",
+                    "1037": "global angle",
+                    "1049": "global altitude",
+                    "1050": "slices",
+                    "1054": "URL list",
+                    "1057": "version info"
+                  }
+                },
+                {"let": "nameLength", "value": "peek(here, 1)"},
+                {"field": "Name", "type": "pstring"},
+                {
+                  "if": "(nameLength + 1) % 2 == 1",
+                  "items": [{"field": "Pad", "type": "u8"}]
+                },
+                {"field": "DataSize", "type": "u32", "id": "resourceSize"},
+                {"field": "Data", "type": "bytes[resourceSize]"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Layer and mask information",
+      "category": "index",
+      "items": [
+        {
+          "if": "psdVersion == 2",
+          "items": [{"field": "Length", "type": "u64", "id": "layerLength"}],
+          "else": [{"field": "Length", "type": "u32", "id": "layerLength"}]
+        },
+        {"field": "Data", "type": "bytes[layerLength]"}
+      ]
+    },
+    {
+      "section": "Image data",
+      "size": "rest",
+      "category": "data",
+      "rest": "Pixels",
+      "items": [
+        {
+          "field": "Compression",
+          "type": "u16",
+          "enum": {"0": "raw", "1": "RLE", "2": "ZIP", "3": "ZIP with prediction"}
+        }
+      ]
+    }
+  ]
+}

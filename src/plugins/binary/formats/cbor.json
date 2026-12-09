@@ -1,0 +1,83 @@
+{
+  "id": "cbor",
+  "name": "CBOR",
+  "extensions": ["cbor"],
+  "byteOrder": "big",
+  "types": {
+    "item": {
+      "section": "{cborMajor}",
+      "category": "data",
+      "items": [
+        {"field": "InitialByte", "type": "u8", "id": "ib", "show": "hex"},
+        {
+          "let": "cborMajor",
+          "value": "ib >> 5",
+          "map": {
+            "0": "unsigned",
+            "1": "negative",
+            "2": "byte string",
+            "3": "text string",
+            "4": "array",
+            "5": "map",
+            "6": "tag",
+            "7": "simple / float"
+          }
+        },
+        {"let": "major", "value": "ib >> 5"},
+        {"let": "ai", "value": "ib & 31"},
+        {"let": "argument", "value": "ai"},
+        {
+          "if": "ai == 24",
+          "items": [{"field": "Argument", "type": "u8", "id": "argument"}]
+        },
+        {
+          "if": "ai == 25",
+          "items": [{"field": "Argument", "type": "u16", "id": "argument"}]
+        },
+        {
+          "if": "ai == 26",
+          "items": [{"field": "Argument", "type": "u32", "id": "argument"}]
+        },
+        {
+          "if": "ai == 27",
+          "items": [{"field": "Argument", "type": "u64", "id": "argument"}]
+        },
+        {
+          "switch": "major",
+          "cases": {
+            "2": [
+              {
+                "if": "ai == 31",
+                "items": [{"repeat": "while", "while": "peek(here, 1) != 0xFF", "use": "item"}, {"field": "Break", "type": "u8"}],
+                "else": [{"field": "Bytes", "type": "bytes[argument]"}]
+              }
+            ],
+            "3": [
+              {
+                "if": "ai == 31",
+                "items": [{"repeat": "while", "while": "peek(here, 1) != 0xFF", "use": "item"}, {"field": "Break", "type": "u8"}],
+                "else": [{"field": "Text", "type": "utf8[argument]", "id": "cborText"}, {"rename": "text \"{cborText}\""}]
+              }
+            ],
+            "4": [
+              {
+                "if": "ai == 31",
+                "items": [{"repeat": "while", "while": "peek(here, 1) != 0xFF", "use": "item"}, {"field": "Break", "type": "u8"}],
+                "else": [{"repeat": "argument", "use": "item"}]
+              }
+            ],
+            "5": [
+              {
+                "if": "ai == 31",
+                "items": [{"repeat": "while", "while": "peek(here, 1) != 0xFF", "use": "item"}, {"field": "Break", "type": "u8"}],
+                "else": [{"repeat": "argument * 2", "use": "item"}]
+              }
+            ],
+            "6": [{"use": "item"}]
+          }
+        }
+      ]
+    }
+  },
+  "items": [{"repeat": "toEnd", "use": "item"}]
+}

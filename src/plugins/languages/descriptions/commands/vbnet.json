@@ -1,0 +1,5061 @@
+{
+  "functions": {
+    "Console.Write": {
+      "signatures": [
+        "(string value)",
+        "(object value)",
+        "(string format, object arg0)",
+        "(string format, params object[] arg)"
+      ],
+      "summary": {
+        "en": "Writes the value to the console without a line break.",
+        "de": "Schreibt den Wert ohne Zeilenumbruch in die Konsole."
+      }
+    },
+    "Console.WriteLine": {
+      "signatures": [
+        "()",
+        "(string value)",
+        "(object value)",
+        "(string format, object arg0)",
+        "(string format, params object[] arg)"
+      ],
+      "summary": {
+        "en": "Writes the value and a line break to the console.",
+        "de": "Schreibt den Wert und einen Zeilenumbruch in die Konsole."
+      }
+    },
+    "Console.ReadLine": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next line from the console.",
+        "de": "Liest die nächste Zeile von der Konsole."
+      }
+    },
+    "Console.Read": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next character from the console.",
+        "de": "Liest das nächste Zeichen von der Konsole."
+      }
+    },
+    "Console.ReadKey": {
+      "signatures": [
+        "()",
+        "(bool intercept)"
+      ],
+      "summary": {
+        "en": "Waits for a key press and returns it.",
+        "de": "Wartet auf einen Tastendruck und gibt ihn zurück."
+      }
+    },
+    "Console.Clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Clears the console window.",
+        "de": "Leert das Konsolenfenster."
+      }
+    },
+    "Console.SetCursorPosition": {
+      "signatures": [
+        "(int left, int top)"
+      ],
+      "summary": {
+        "en": "Moves the cursor to a column and row.",
+        "de": "Setzt den Cursor auf eine Spalte und Zeile."
+      }
+    },
+    "Console.GetCursorPosition": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the cursor's column and row.",
+        "de": "Gibt Spalte und Zeile des Cursors zurück."
+      }
+    },
+    "Console.Beep": {
+      "signatures": [
+        "()",
+        "(int frequency, int duration)"
+      ],
+      "summary": {
+        "en": "Plays a beep through the console speaker.",
+        "de": "Spielt einen Signalton ab."
+      }
+    },
+    "Console.ResetColor": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Restores the default console colors.",
+        "de": "Stellt die Standardfarben der Konsole wieder her."
+      }
+    },
+    "Console.SetWindowSize": {
+      "signatures": [
+        "(int width, int height)"
+      ],
+      "summary": {
+        "en": "Sets the size of the console window.",
+        "de": "Legt die Größe des Konsolenfensters fest."
+      }
+    },
+    "Console.SetBufferSize": {
+      "signatures": [
+        "(int width, int height)"
+      ],
+      "summary": {
+        "en": "Sets the size of the screen buffer.",
+        "de": "Legt die Größe des Bildschirmpuffers fest."
+      }
+    },
+    "Console.SetOut": {
+      "signatures": [
+        "(TextWriter newOut)"
+      ],
+      "summary": {
+        "en": "Redirects the standard output.",
+        "de": "Leitet die Standardausgabe um."
+      }
+    },
+    "Console.SetIn": {
+      "signatures": [
+        "(TextReader newIn)"
+      ],
+      "summary": {
+        "en": "Redirects the standard input.",
+        "de": "Leitet die Standardeingabe um."
+      }
+    },
+    "Console.SetError": {
+      "signatures": [
+        "(TextWriter newError)"
+      ],
+      "summary": {
+        "en": "Redirects the standard error output.",
+        "de": "Leitet die Standardfehlerausgabe um."
+      }
+    },
+    "Console.OpenStandardInput": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the standard input stream.",
+        "de": "Gibt den Standardeingabestream zurück."
+      }
+    },
+    "Console.OpenStandardOutput": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the standard output stream.",
+        "de": "Gibt den Standardausgabestream zurück."
+      }
+    },
+    "Console.OpenStandardError": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the standard error stream.",
+        "de": "Gibt den Standardfehlerstream zurück."
+      }
+    },
+    "Math.Sqrt": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the square root.",
+        "de": "Gibt die Quadratwurzel zurück."
+      }
+    },
+    "Math.Cbrt": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the cube root.",
+        "de": "Gibt die Kubikwurzel zurück."
+      }
+    },
+    "Math.Exp": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns e raised to the power.",
+        "de": "Gibt e hoch die Zahl zurück."
+      }
+    },
+    "Math.Log10": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the base 10 logarithm.",
+        "de": "Gibt den Zehnerlogarithmus zurück."
+      }
+    },
+    "Math.Log2": {
+      "signatures": [
+        "(double x)"
+      ],
+      "summary": {
+        "en": "Returns the base 2 logarithm.",
+        "de": "Gibt den Zweierlogarithmus zurück."
+      }
+    },
+    "Math.Sin": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the sine of an angle in radians.",
+        "de": "Gibt den Sinus eines Winkels im Bogenmaß zurück."
+      }
+    },
+    "Math.Cos": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the cosine of an angle in radians.",
+        "de": "Gibt den Kosinus eines Winkels im Bogenmaß zurück."
+      }
+    },
+    "Math.Tan": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the tangent of an angle in radians.",
+        "de": "Gibt den Tangens eines Winkels im Bogenmaß zurück."
+      }
+    },
+    "Math.Asin": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the angle whose sine is the number.",
+        "de": "Gibt den Winkel zurück, dessen Sinus die Zahl ist."
+      }
+    },
+    "Math.Acos": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the angle whose cosine is the number.",
+        "de": "Gibt den Winkel zurück, dessen Kosinus die Zahl ist."
+      }
+    },
+    "Math.Atan": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the angle whose tangent is the number.",
+        "de": "Gibt den Winkel zurück, dessen Tangens die Zahl ist."
+      }
+    },
+    "Math.Sinh": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns the hyperbolic sine.",
+        "de": "Gibt den Sinus hyperbolicus zurück."
+      }
+    },
+    "Math.Cosh": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns the hyperbolic cosine.",
+        "de": "Gibt den Kosinus hyperbolicus zurück."
+      }
+    },
+    "Math.Tanh": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns the hyperbolic tangent.",
+        "de": "Gibt den Tangens hyperbolicus zurück."
+      }
+    },
+    "Math.Abs": {
+      "signatures": [
+        "(int value)",
+        "(double value)",
+        "(decimal value)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value.",
+        "de": "Gibt den Betrag zurück."
+      }
+    },
+    "Math.Max": {
+      "signatures": [
+        "(int val1, int val2)",
+        "(double val1, double val2)",
+        "(decimal val1, decimal val2)"
+      ],
+      "summary": {
+        "en": "Returns the larger of two numbers.",
+        "de": "Gibt die größere von zwei Zahlen zurück."
+      }
+    },
+    "Math.Min": {
+      "signatures": [
+        "(int val1, int val2)",
+        "(double val1, double val2)",
+        "(decimal val1, decimal val2)"
+      ],
+      "summary": {
+        "en": "Returns the smaller of two numbers.",
+        "de": "Gibt die kleinere von zwei Zahlen zurück."
+      }
+    },
+    "Math.Pow": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Raises a number to a power.",
+        "de": "Potenziert eine Zahl."
+      }
+    },
+    "Math.Round": {
+      "signatures": [
+        "(double a)",
+        "(double value, int digits)",
+        "(double value, MidpointRounding mode)",
+        "(double value, int digits, MidpointRounding mode)"
+      ],
+      "summary": {
+        "en": "Rounds to the nearest integer or number of decimals.",
+        "de": "Rundet auf die nächste ganze Zahl oder Anzahl Nachkommastellen."
+      }
+    },
+    "Math.Floor": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Rounds down to the next integer.",
+        "de": "Rundet auf die nächste ganze Zahl ab."
+      }
+    },
+    "Math.Ceiling": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Rounds up to the next integer.",
+        "de": "Rundet auf die nächste ganze Zahl auf."
+      }
+    },
+    "Math.Truncate": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Cuts off the decimal places.",
+        "de": "Schneidet die Nachkommastellen ab."
+      }
+    },
+    "Math.Sign": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns -1, 0 or 1 by the sign of the number.",
+        "de": "Gibt je nach Vorzeichen -1, 0 oder 1 zurück."
+      }
+    },
+    "Math.Clamp": {
+      "signatures": [
+        "(int value, int min, int max)",
+        "(double value, double min, double max)"
+      ],
+      "summary": {
+        "en": "Limits a value to a range.",
+        "de": "Begrenzt einen Wert auf einen Bereich."
+      }
+    },
+    "Math.Log": {
+      "signatures": [
+        "(double d)",
+        "(double a, double newBase)"
+      ],
+      "summary": {
+        "en": "Returns the natural logarithm or one to a base.",
+        "de": "Gibt den natürlichen Logarithmus oder den zu einer Basis zurück."
+      }
+    },
+    "Math.Atan2": {
+      "signatures": [
+        "(double y, double x)"
+      ],
+      "summary": {
+        "en": "Returns the angle of the point (x, y).",
+        "de": "Gibt den Winkel des Punkts (x, y) zurück."
+      }
+    },
+    "Math.DivRem": {
+      "signatures": [
+        "(int left, int right)",
+        "(int a, int b, out int result)"
+      ],
+      "summary": {
+        "en": "Returns quotient and remainder of a division.",
+        "de": "Gibt Quotient und Rest einer Division zurück."
+      }
+    },
+    "Math.BigMul": {
+      "signatures": [
+        "(int a, int b)"
+      ],
+      "summary": {
+        "en": "Multiplies two integers into a 64-bit result.",
+        "de": "Multipliziert zwei Ganzzahlen zu einem 64-Bit-Ergebnis."
+      }
+    },
+    "Math.IEEERemainder": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Returns the IEEE remainder of a division.",
+        "de": "Gibt den IEEE-Rest einer Division zurück."
+      }
+    },
+    "Math.FusedMultiplyAdd": {
+      "signatures": [
+        "(double x, double y, double z)"
+      ],
+      "summary": {
+        "en": "Returns (x * y) + z rounded once.",
+        "de": "Gibt (x * y) + z mit nur einer Rundung zurück."
+      }
+    },
+    "Math.CopySign": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Returns x with the sign of y.",
+        "de": "Gibt x mit dem Vorzeichen von y zurück."
+      }
+    },
+    "Convert.ToInt32": {
+      "signatures": [
+        "(object value)",
+        "(string value)",
+        "(string value, int fromBase)",
+        "(string value, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts a value to a 32-bit integer.",
+        "de": "Wandelt einen Wert in eine 32-Bit-Ganzzahl um."
+      }
+    },
+    "Convert.ToInt64": {
+      "signatures": [
+        "(object value)",
+        "(string value)",
+        "(string value, int fromBase)"
+      ],
+      "summary": {
+        "en": "Converts a value to a 64-bit integer.",
+        "de": "Wandelt einen Wert in eine 64-Bit-Ganzzahl um."
+      }
+    },
+    "Convert.ToInt16": {
+      "signatures": [
+        "(object value)",
+        "(string value, int fromBase)"
+      ],
+      "summary": {
+        "en": "Converts a value to a 16-bit integer.",
+        "de": "Wandelt einen Wert in eine 16-Bit-Ganzzahl um."
+      }
+    },
+    "Convert.ToByte": {
+      "signatures": [
+        "(object value)",
+        "(string value, int fromBase)"
+      ],
+      "summary": {
+        "en": "Converts a value to a byte.",
+        "de": "Wandelt einen Wert in ein Byte um."
+      }
+    },
+    "Convert.ToChar": {
+      "signatures": [
+        "(object value)"
+      ],
+      "summary": {
+        "en": "Converts a value to a character.",
+        "de": "Wandelt einen Wert in ein Zeichen um."
+      }
+    },
+    "Convert.ToString": {
+      "signatures": [
+        "(object value)",
+        "(object value, IFormatProvider provider)",
+        "(int value, int toBase)"
+      ],
+      "summary": {
+        "en": "Converts a value to its text.",
+        "de": "Wandelt einen Wert in Text um."
+      }
+    },
+    "Convert.ToDouble": {
+      "signatures": [
+        "(object value)",
+        "(string value)",
+        "(string value, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts a value to a double.",
+        "de": "Wandelt einen Wert in eine Gleitkommazahl (double) um."
+      }
+    },
+    "Convert.ToSingle": {
+      "signatures": [
+        "(object value)",
+        "(string value, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts a value to a float.",
+        "de": "Wandelt einen Wert in eine Gleitkommazahl (float) um."
+      }
+    },
+    "Convert.ToDecimal": {
+      "signatures": [
+        "(object value)",
+        "(string value, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts a value to a decimal.",
+        "de": "Wandelt einen Wert in eine Dezimalzahl um."
+      }
+    },
+    "Convert.ToBoolean": {
+      "signatures": [
+        "(object value)",
+        "(string value)"
+      ],
+      "summary": {
+        "en": "Converts a value to true or false.",
+        "de": "Wandelt einen Wert in true oder false um."
+      }
+    },
+    "Convert.ToDateTime": {
+      "signatures": [
+        "(object value)",
+        "(string value)",
+        "(string value, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts a value to a date and time.",
+        "de": "Wandelt einen Wert in Datum und Uhrzeit um."
+      }
+    },
+    "Convert.ChangeType": {
+      "signatures": [
+        "(object value, Type conversionType)",
+        "(object value, Type conversionType, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts a value to the given type.",
+        "de": "Wandelt einen Wert in den angegebenen Typ um."
+      }
+    },
+    "Convert.ToBase64String": {
+      "signatures": [
+        "(byte[] inArray)",
+        "(byte[] inArray, Base64FormattingOptions options)",
+        "(byte[] inArray, int offset, int length)"
+      ],
+      "summary": {
+        "en": "Encodes bytes as Base64 text.",
+        "de": "Kodiert Bytes als Base64-Text."
+      }
+    },
+    "Convert.FromBase64String": {
+      "signatures": [
+        "(string s)"
+      ],
+      "summary": {
+        "en": "Decodes Base64 text into bytes.",
+        "de": "Dekodiert Base64-Text in Bytes."
+      }
+    },
+    "Convert.ToHexString": {
+      "signatures": [
+        "(byte[] inArray)",
+        "(byte[] inArray, int offset, int length)"
+      ],
+      "summary": {
+        "en": "Encodes bytes as upper-case hex text.",
+        "de": "Kodiert Bytes als Hex-Text in Großbuchstaben."
+      }
+    },
+    "Convert.FromHexString": {
+      "signatures": [
+        "(string s)"
+      ],
+      "summary": {
+        "en": "Decodes hex text into bytes.",
+        "de": "Dekodiert Hex-Text in Bytes."
+      }
+    },
+    "File.ReadAllText": {
+      "signatures": [
+        "(string path)",
+        "(string path, Encoding encoding)"
+      ],
+      "summary": {
+        "en": "Reads a whole text file into a string.",
+        "de": "Liest eine ganze Textdatei in einen String."
+      }
+    },
+    "File.ReadAllLines": {
+      "signatures": [
+        "(string path)",
+        "(string path, Encoding encoding)"
+      ],
+      "summary": {
+        "en": "Reads all lines of a text file into an array.",
+        "de": "Liest alle Zeilen einer Textdatei in ein Array."
+      }
+    },
+    "File.ReadAllBytes": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Reads a whole file into a byte array.",
+        "de": "Liest eine ganze Datei in ein Byte-Array."
+      }
+    },
+    "File.ReadLines": {
+      "signatures": [
+        "(string path)",
+        "(string path, Encoding encoding)"
+      ],
+      "summary": {
+        "en": "Reads the lines of a text file one by one.",
+        "de": "Liest die Zeilen einer Textdatei nacheinander."
+      }
+    },
+    "File.WriteAllText": {
+      "signatures": [
+        "(string path, string contents)",
+        "(string path, string contents, Encoding encoding)"
+      ],
+      "summary": {
+        "en": "Writes a string to a file, replacing it.",
+        "de": "Schreibt einen String in eine Datei und ersetzt sie."
+      }
+    },
+    "File.WriteAllLines": {
+      "signatures": [
+        "(string path, IEnumerable<string> contents)",
+        "(string path, IEnumerable<string> contents, Encoding encoding)"
+      ],
+      "summary": {
+        "en": "Writes lines to a file, replacing it.",
+        "de": "Schreibt Zeilen in eine Datei und ersetzt sie."
+      }
+    },
+    "File.WriteAllBytes": {
+      "signatures": [
+        "(string path, byte[] bytes)"
+      ],
+      "summary": {
+        "en": "Writes bytes to a file, replacing it.",
+        "de": "Schreibt Bytes in eine Datei und ersetzt sie."
+      }
+    },
+    "File.AppendAllText": {
+      "signatures": [
+        "(string path, string contents)",
+        "(string path, string contents, Encoding encoding)"
+      ],
+      "summary": {
+        "en": "Appends a string to a file.",
+        "de": "Hängt einen String an eine Datei an."
+      }
+    },
+    "File.AppendAllLines": {
+      "signatures": [
+        "(string path, IEnumerable<string> contents)",
+        "(string path, IEnumerable<string> contents, Encoding encoding)"
+      ],
+      "summary": {
+        "en": "Appends lines to a file.",
+        "de": "Hängt Zeilen an eine Datei an."
+      }
+    },
+    "File.Exists": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Tells whether a file exists.",
+        "de": "Prüft, ob eine Datei existiert."
+      }
+    },
+    "File.Delete": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Deletes a file.",
+        "de": "Löscht eine Datei."
+      }
+    },
+    "File.Copy": {
+      "signatures": [
+        "(string sourceFileName, string destFileName)",
+        "(string sourceFileName, string destFileName, bool overwrite)"
+      ],
+      "summary": {
+        "en": "Copies a file.",
+        "de": "Kopiert eine Datei."
+      }
+    },
+    "File.Move": {
+      "signatures": [
+        "(string sourceFileName, string destFileName)",
+        "(string sourceFileName, string destFileName, bool overwrite)"
+      ],
+      "summary": {
+        "en": "Moves or renames a file.",
+        "de": "Verschiebt oder benennt eine Datei um."
+      }
+    },
+    "File.Replace": {
+      "signatures": [
+        "(string sourceFileName, string destinationFileName, string destinationBackupFileName)"
+      ],
+      "summary": {
+        "en": "Replaces a file with another and keeps a backup.",
+        "de": "Ersetzt eine Datei durch eine andere und behält eine Sicherung."
+      }
+    },
+    "File.Open": {
+      "signatures": [
+        "(string path, FileMode mode)",
+        "(string path, FileMode mode, FileAccess access)",
+        "(string path, FileMode mode, FileAccess access, FileShare share)"
+      ],
+      "summary": {
+        "en": "Opens a file as a FileStream.",
+        "de": "Öffnet eine Datei als FileStream."
+      }
+    },
+    "File.OpenRead": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Opens a file for reading.",
+        "de": "Öffnet eine Datei zum Lesen."
+      }
+    },
+    "File.OpenWrite": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Opens or creates a file for writing.",
+        "de": "Öffnet oder erstellt eine Datei zum Schreiben."
+      }
+    },
+    "File.OpenText": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Opens a UTF-8 text file for reading.",
+        "de": "Öffnet eine UTF-8-Textdatei zum Lesen."
+      }
+    },
+    "File.CreateText": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Creates or replaces a UTF-8 text file for writing.",
+        "de": "Erstellt oder ersetzt eine UTF-8-Textdatei zum Schreiben."
+      }
+    },
+    "File.AppendText": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Opens a UTF-8 text file for appending.",
+        "de": "Öffnet eine UTF-8-Textdatei zum Anhängen."
+      }
+    },
+    "File.Create": {
+      "signatures": [
+        "(string path)",
+        "(string path, int bufferSize)",
+        "(string path, int bufferSize, FileOptions options)"
+      ],
+      "summary": {
+        "en": "Creates or replaces a file.",
+        "de": "Erstellt oder ersetzt eine Datei."
+      }
+    },
+    "File.GetAttributes": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns the attributes of a file.",
+        "de": "Gibt die Attribute einer Datei zurück."
+      }
+    },
+    "File.SetAttributes": {
+      "signatures": [
+        "(string path, FileAttributes fileAttributes)"
+      ],
+      "summary": {
+        "en": "Sets the attributes of a file.",
+        "de": "Setzt die Attribute einer Datei."
+      }
+    },
+    "File.GetLastWriteTime": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns when the file was last written.",
+        "de": "Gibt zurück, wann die Datei zuletzt geschrieben wurde."
+      }
+    },
+    "File.SetLastWriteTime": {
+      "signatures": [
+        "(string path, DateTime lastWriteTime)"
+      ],
+      "summary": {
+        "en": "Sets when the file was last written.",
+        "de": "Setzt, wann die Datei zuletzt geschrieben wurde."
+      }
+    },
+    "File.GetCreationTime": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns when the file was created.",
+        "de": "Gibt zurück, wann die Datei erstellt wurde."
+      }
+    },
+    "File.ReadAllTextAsync": {
+      "signatures": [
+        "(string path, CancellationToken cancellationToken = default)",
+        "(string path, Encoding encoding, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Reads a whole text file asynchronously.",
+        "de": "Liest eine ganze Textdatei asynchron."
+      }
+    },
+    "File.WriteAllTextAsync": {
+      "signatures": [
+        "(string path, string contents, CancellationToken cancellationToken = default)",
+        "(string path, string contents, Encoding encoding, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Writes a string to a file asynchronously.",
+        "de": "Schreibt einen String asynchron in eine Datei."
+      }
+    },
+    "File.AppendAllTextAsync": {
+      "signatures": [
+        "(string path, string contents, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Appends a string to a file asynchronously.",
+        "de": "Hängt einen String asynchron an eine Datei an."
+      }
+    },
+    "File.ReadAllLinesAsync": {
+      "signatures": [
+        "(string path, CancellationToken cancellationToken = default)",
+        "(string path, Encoding encoding, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Reads all lines of a text file asynchronously.",
+        "de": "Liest alle Zeilen einer Textdatei asynchron."
+      }
+    },
+    "File.WriteAllLinesAsync": {
+      "signatures": [
+        "(string path, IEnumerable<string> contents, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Writes lines to a file asynchronously.",
+        "de": "Schreibt Zeilen asynchron in eine Datei."
+      }
+    },
+    "File.ReadAllBytesAsync": {
+      "signatures": [
+        "(string path, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Reads a whole file into bytes asynchronously.",
+        "de": "Liest eine ganze Datei asynchron in Bytes."
+      }
+    },
+    "File.WriteAllBytesAsync": {
+      "signatures": [
+        "(string path, byte[] bytes, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Writes bytes to a file asynchronously.",
+        "de": "Schreibt Bytes asynchron in eine Datei."
+      }
+    },
+    "Directory.CreateDirectory": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Creates a folder and all missing parent folders.",
+        "de": "Erstellt einen Ordner samt fehlender übergeordneter Ordner."
+      }
+    },
+    "Directory.Delete": {
+      "signatures": [
+        "(string path)",
+        "(string path, bool recursive)"
+      ],
+      "summary": {
+        "en": "Deletes a folder, with recursive also its contents.",
+        "de": "Löscht einen Ordner, mit recursive auch seinen Inhalt."
+      }
+    },
+    "Directory.Exists": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Tells whether a folder exists.",
+        "de": "Prüft, ob ein Ordner existiert."
+      }
+    },
+    "Directory.GetFiles": {
+      "signatures": [
+        "(string path)",
+        "(string path, string searchPattern)",
+        "(string path, string searchPattern, SearchOption searchOption)"
+      ],
+      "summary": {
+        "en": "Returns the files of a folder.",
+        "de": "Gibt die Dateien eines Ordners zurück."
+      }
+    },
+    "Directory.GetDirectories": {
+      "signatures": [
+        "(string path)",
+        "(string path, string searchPattern)",
+        "(string path, string searchPattern, SearchOption searchOption)"
+      ],
+      "summary": {
+        "en": "Returns the subfolders of a folder.",
+        "de": "Gibt die Unterordner eines Ordners zurück."
+      }
+    },
+    "Directory.GetFileSystemEntries": {
+      "signatures": [
+        "(string path)",
+        "(string path, string searchPattern)",
+        "(string path, string searchPattern, SearchOption searchOption)"
+      ],
+      "summary": {
+        "en": "Returns the files and subfolders of a folder.",
+        "de": "Gibt die Dateien und Unterordner eines Ordners zurück."
+      }
+    },
+    "Directory.EnumerateFiles": {
+      "signatures": [
+        "(string path)",
+        "(string path, string searchPattern)",
+        "(string path, string searchPattern, SearchOption searchOption)"
+      ],
+      "summary": {
+        "en": "Enumerates the files of a folder lazily.",
+        "de": "Zählt die Dateien eines Ordners nach und nach auf."
+      }
+    },
+    "Directory.EnumerateDirectories": {
+      "signatures": [
+        "(string path)",
+        "(string path, string searchPattern)",
+        "(string path, string searchPattern, SearchOption searchOption)"
+      ],
+      "summary": {
+        "en": "Enumerates the subfolders of a folder lazily.",
+        "de": "Zählt die Unterordner eines Ordners nach und nach auf."
+      }
+    },
+    "Directory.EnumerateFileSystemEntries": {
+      "signatures": [
+        "(string path)",
+        "(string path, string searchPattern)",
+        "(string path, string searchPattern, SearchOption searchOption)"
+      ],
+      "summary": {
+        "en": "Enumerates files and subfolders lazily.",
+        "de": "Zählt Dateien und Unterordner nach und nach auf."
+      }
+    },
+    "Directory.GetCurrentDirectory": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current working folder.",
+        "de": "Gibt den aktuellen Arbeitsordner zurück."
+      }
+    },
+    "Directory.SetCurrentDirectory": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Changes the current working folder.",
+        "de": "Wechselt den aktuellen Arbeitsordner."
+      }
+    },
+    "Directory.Move": {
+      "signatures": [
+        "(string sourceDirName, string destDirName)"
+      ],
+      "summary": {
+        "en": "Moves or renames a folder.",
+        "de": "Verschiebt oder benennt einen Ordner um."
+      }
+    },
+    "Directory.GetParent": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns the parent folder.",
+        "de": "Gibt den übergeordneten Ordner zurück."
+      }
+    },
+    "Directory.GetLastWriteTime": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns when the folder was last written.",
+        "de": "Gibt zurück, wann der Ordner zuletzt geändert wurde."
+      }
+    },
+    "Directory.GetLogicalDrives": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the drive names of the computer.",
+        "de": "Gibt die Laufwerksnamen des Computers zurück."
+      }
+    },
+    "Directory.CreateTempSubdirectory": {
+      "signatures": [
+        "(string? prefix = null)"
+      ],
+      "summary": {
+        "en": "Creates a new unique folder in the temp folder.",
+        "de": "Erstellt einen neuen eindeutigen Ordner im Temp-Ordner."
+      }
+    },
+    "Path.Combine": {
+      "signatures": [
+        "(string path1, string path2)",
+        "(string path1, string path2, string path3)",
+        "(params string[] paths)"
+      ],
+      "summary": {
+        "en": "Combines parts into a path.",
+        "de": "Setzt Teile zu einem Pfad zusammen."
+      }
+    },
+    "Path.Join": {
+      "signatures": [
+        "(string path1, string path2)",
+        "(string path1, string path2, string path3)",
+        "(params string[] paths)"
+      ],
+      "summary": {
+        "en": "Joins parts into a path without checks.",
+        "de": "Verbindet Teile ohne Prüfung zu einem Pfad."
+      }
+    },
+    "Path.GetFileName": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns the file name with extension.",
+        "de": "Gibt den Dateinamen mit Endung zurück."
+      }
+    },
+    "Path.GetFileNameWithoutExtension": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns the file name without extension.",
+        "de": "Gibt den Dateinamen ohne Endung zurück."
+      }
+    },
+    "Path.GetExtension": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns the extension with the dot.",
+        "de": "Gibt die Endung mit Punkt zurück."
+      }
+    },
+    "Path.GetDirectoryName": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns the folder part of a path.",
+        "de": "Gibt den Ordnerteil eines Pfads zurück."
+      }
+    },
+    "Path.GetFullPath": {
+      "signatures": [
+        "(string path)",
+        "(string path, string basePath)"
+      ],
+      "summary": {
+        "en": "Returns the absolute path.",
+        "de": "Gibt den absoluten Pfad zurück."
+      }
+    },
+    "Path.GetPathRoot": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Returns the root of a path, e.g. C:\\.",
+        "de": "Gibt die Wurzel eines Pfads zurück, z. B. C:\\."
+      }
+    },
+    "Path.GetTempPath": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the temp folder.",
+        "de": "Gibt den Temp-Ordner zurück."
+      }
+    },
+    "Path.GetTempFileName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates an empty temp file and returns its path.",
+        "de": "Erstellt eine leere temporäre Datei und gibt ihren Pfad zurück."
+      }
+    },
+    "Path.GetRandomFileName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a random file name.",
+        "de": "Gibt einen zufälligen Dateinamen zurück."
+      }
+    },
+    "Path.ChangeExtension": {
+      "signatures": [
+        "(string path, string extension)"
+      ],
+      "summary": {
+        "en": "Changes the extension of a path.",
+        "de": "Ändert die Endung eines Pfads."
+      }
+    },
+    "Path.HasExtension": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Tells whether the path has an extension.",
+        "de": "Prüft, ob der Pfad eine Endung hat."
+      }
+    },
+    "Path.IsPathRooted": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Tells whether the path has a root.",
+        "de": "Prüft, ob der Pfad eine Wurzel hat."
+      }
+    },
+    "Path.IsPathFullyQualified": {
+      "signatures": [
+        "(string path)"
+      ],
+      "summary": {
+        "en": "Tells whether the path is absolute.",
+        "de": "Prüft, ob der Pfad absolut ist."
+      }
+    },
+    "Path.GetRelativePath": {
+      "signatures": [
+        "(string relativeTo, string path)"
+      ],
+      "summary": {
+        "en": "Returns a path relative to another.",
+        "de": "Gibt einen Pfad relativ zu einem anderen zurück."
+      }
+    },
+    "Path.GetInvalidFileNameChars": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the characters not allowed in file names.",
+        "de": "Gibt die in Dateinamen unzulässigen Zeichen zurück."
+      }
+    },
+    "Path.GetInvalidPathChars": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the characters not allowed in paths.",
+        "de": "Gibt die in Pfaden unzulässigen Zeichen zurück."
+      }
+    },
+    "Path.Exists": {
+      "signatures": [
+        "(string? path)"
+      ],
+      "summary": {
+        "en": "Tells whether a file or folder exists (.NET 7).",
+        "de": "Prüft, ob eine Datei oder ein Ordner existiert (.NET 7)."
+      }
+    },
+    "String.Format": {
+      "signatures": [
+        "(string format, object arg0)",
+        "(string format, object arg0, object arg1)",
+        "(string format, params object[] args)",
+        "(IFormatProvider provider, string format, params object[] args)"
+      ],
+      "summary": {
+        "en": "Inserts values into the {0} placeholders of a text.",
+        "de": "Setzt Werte in die Platzhalter {0} eines Textes ein."
+      }
+    },
+    "String.Join": {
+      "signatures": [
+        "(string separator, IEnumerable<string> values)",
+        "(string separator, params string[] value)",
+        "(string separator, params object[] values)"
+      ],
+      "summary": {
+        "en": "Joins values with a separator.",
+        "de": "Verbindet Werte mit einem Trennzeichen."
+      }
+    },
+    "String.Concat": {
+      "signatures": [
+        "(string str0, string str1)",
+        "(string str0, string str1, string str2)",
+        "(params string[] values)"
+      ],
+      "summary": {
+        "en": "Concatenates strings.",
+        "de": "Hängt Strings aneinander."
+      }
+    },
+    "String.IsNullOrEmpty": {
+      "signatures": [
+        "(string value)"
+      ],
+      "summary": {
+        "en": "Tells whether a string is null or empty.",
+        "de": "Prüft, ob ein String null oder leer ist."
+      }
+    },
+    "String.IsNullOrWhiteSpace": {
+      "signatures": [
+        "(string value)"
+      ],
+      "summary": {
+        "en": "Tells whether a string is null, empty or only white space.",
+        "de": "Prüft, ob ein String null, leer oder nur Leerraum ist."
+      }
+    },
+    "String.Compare": {
+      "signatures": [
+        "(string strA, string strB)",
+        "(string strA, string strB, bool ignoreCase)",
+        "(string strA, string strB, StringComparison comparisonType)"
+      ],
+      "summary": {
+        "en": "Compares two strings; returns <0, 0 or >0.",
+        "de": "Vergleicht zwei Strings; gibt <0, 0 oder >0 zurück."
+      }
+    },
+    "String.CompareOrdinal": {
+      "signatures": [
+        "(string strA, string strB)"
+      ],
+      "summary": {
+        "en": "Compares two strings by their character codes.",
+        "de": "Vergleicht zwei Strings nach ihren Zeichencodes."
+      }
+    },
+    "String.Equals": {
+      "signatures": [
+        "(string a, string b)",
+        "(string a, string b, StringComparison comparisonType)"
+      ],
+      "summary": {
+        "en": "Tells whether two strings are equal.",
+        "de": "Prüft, ob zwei Strings gleich sind."
+      }
+    },
+    "String.Copy": {
+      "signatures": [
+        "(string str)"
+      ],
+      "summary": {
+        "en": "Returns a copy of the string (obsolete).",
+        "de": "Gibt eine Kopie des Strings zurück (veraltet)."
+      }
+    },
+    "Int32.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to int; throws when it is no number.",
+        "de": "Wandelt Text in einen int-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Integer.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to int; throws when it is no number.",
+        "de": "Wandelt Text in einen int-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Int32.TryParse": {
+      "signatures": [
+        "(string s, out int result)",
+        "(string s, IFormatProvider provider, out int result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out int result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to int; returns false on failure.",
+        "de": "Versucht, Text in einen int-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Integer.TryParse": {
+      "signatures": [
+        "(string s, out int result)",
+        "(string s, IFormatProvider provider, out int result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out int result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to int; returns false on failure.",
+        "de": "Versucht, Text in einen int-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Int64.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to long; throws when it is no number.",
+        "de": "Wandelt Text in einen long-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Long.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to long; throws when it is no number.",
+        "de": "Wandelt Text in einen long-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Int64.TryParse": {
+      "signatures": [
+        "(string s, out long result)",
+        "(string s, IFormatProvider provider, out long result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out long result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to long; returns false on failure.",
+        "de": "Versucht, Text in einen long-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Long.TryParse": {
+      "signatures": [
+        "(string s, out long result)",
+        "(string s, IFormatProvider provider, out long result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out long result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to long; returns false on failure.",
+        "de": "Versucht, Text in einen long-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Int16.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to short; throws when it is no number.",
+        "de": "Wandelt Text in einen short-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Short.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to short; throws when it is no number.",
+        "de": "Wandelt Text in einen short-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Int16.TryParse": {
+      "signatures": [
+        "(string s, out short result)",
+        "(string s, IFormatProvider provider, out short result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out short result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to short; returns false on failure.",
+        "de": "Versucht, Text in einen short-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Short.TryParse": {
+      "signatures": [
+        "(string s, out short result)",
+        "(string s, IFormatProvider provider, out short result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out short result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to short; returns false on failure.",
+        "de": "Versucht, Text in einen short-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Byte.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to byte; throws when it is no number.",
+        "de": "Wandelt Text in einen byte-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Byte.TryParse": {
+      "signatures": [
+        "(string s, out byte result)",
+        "(string s, IFormatProvider provider, out byte result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out byte result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to byte; returns false on failure.",
+        "de": "Versucht, Text in einen byte-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Double.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to double; throws when it is no number.",
+        "de": "Wandelt Text in einen double-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Double.TryParse": {
+      "signatures": [
+        "(string s, out double result)",
+        "(string s, IFormatProvider provider, out double result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out double result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to double; returns false on failure.",
+        "de": "Versucht, Text in einen double-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Single.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to float; throws when it is no number.",
+        "de": "Wandelt Text in einen float-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Single.TryParse": {
+      "signatures": [
+        "(string s, out float result)",
+        "(string s, IFormatProvider provider, out float result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out float result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to float; returns false on failure.",
+        "de": "Versucht, Text in einen float-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Decimal.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, NumberStyles style, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to decimal; throws when it is no number.",
+        "de": "Wandelt Text in einen decimal-Wert um; wirft eine Ausnahme, wenn es keine Zahl ist."
+      }
+    },
+    "Decimal.TryParse": {
+      "signatures": [
+        "(string s, out decimal result)",
+        "(string s, IFormatProvider provider, out decimal result)",
+        "(string s, NumberStyles style, IFormatProvider provider, out decimal result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to decimal; returns false on failure.",
+        "de": "Versucht, Text in einen decimal-Wert umzuwandeln; gibt bei Fehlern false zurück."
+      }
+    },
+    "Double.IsNaN": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Tells whether the value is NaN (not a number).",
+        "de": "Prüft, ob der Wert NaN (keine Zahl) ist."
+      }
+    },
+    "Double.IsInfinity": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Tells whether the value is infinite.",
+        "de": "Prüft, ob der Wert unendlich ist."
+      }
+    },
+    "Double.IsFinite": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Tells whether the value is finite.",
+        "de": "Prüft, ob der Wert endlich ist."
+      }
+    },
+    "Single.IsNaN": {
+      "signatures": [
+        "(float d)"
+      ],
+      "summary": {
+        "en": "Tells whether the value is NaN (not a number).",
+        "de": "Prüft, ob der Wert NaN (keine Zahl) ist."
+      }
+    },
+    "Single.IsInfinity": {
+      "signatures": [
+        "(float d)"
+      ],
+      "summary": {
+        "en": "Tells whether the value is infinite.",
+        "de": "Prüft, ob der Wert unendlich ist."
+      }
+    },
+    "Single.IsFinite": {
+      "signatures": [
+        "(float d)"
+      ],
+      "summary": {
+        "en": "Tells whether the value is finite.",
+        "de": "Prüft, ob der Wert endlich ist."
+      }
+    },
+    "Decimal.Round": {
+      "signatures": [
+        "(decimal d)",
+        "(decimal d, int decimals)",
+        "(decimal d, int decimals, MidpointRounding mode)"
+      ],
+      "summary": {
+        "en": "Rounds a decimal.",
+        "de": "Rundet eine Dezimalzahl."
+      }
+    },
+    "Decimal.Truncate": {
+      "signatures": [
+        "(decimal d)"
+      ],
+      "summary": {
+        "en": "Cuts off the decimal places.",
+        "de": "Schneidet die Nachkommastellen ab."
+      }
+    },
+    "Decimal.Floor": {
+      "signatures": [
+        "(decimal d)"
+      ],
+      "summary": {
+        "en": "Rounds down to the next integer.",
+        "de": "Rundet auf die nächste ganze Zahl ab."
+      }
+    },
+    "Decimal.Ceiling": {
+      "signatures": [
+        "(decimal d)"
+      ],
+      "summary": {
+        "en": "Rounds up to the next integer.",
+        "de": "Rundet auf die nächste ganze Zahl auf."
+      }
+    },
+    "Boolean.Parse": {
+      "signatures": [
+        "(string value)"
+      ],
+      "summary": {
+        "en": "Converts \"True\" or \"False\" to a bool.",
+        "de": "Wandelt \"True\" oder \"False\" in einen bool-Wert um."
+      }
+    },
+    "Boolean.TryParse": {
+      "signatures": [
+        "(string value, out bool result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to a bool.",
+        "de": "Versucht, Text in einen bool-Wert umzuwandeln."
+      }
+    },
+    "Char.IsDigit": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Tells whether the character is a decimal digit.",
+        "de": "Prüft, ob das Zeichen eine Dezimalziffer ist."
+      }
+    },
+    "Char.IsLetter": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Tells whether the character is a letter.",
+        "de": "Prüft, ob das Zeichen ein Buchstabe ist."
+      }
+    },
+    "Char.IsLetterOrDigit": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Tells whether the character is a letter or digit.",
+        "de": "Prüft, ob das Zeichen ein Buchstabe oder eine Ziffer ist."
+      }
+    },
+    "Char.IsWhiteSpace": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Tells whether the character is white space.",
+        "de": "Prüft, ob das Zeichen Leerraum ist."
+      }
+    },
+    "Char.IsUpper": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Tells whether the character is upper case.",
+        "de": "Prüft, ob das Zeichen ein Großbuchstabe ist."
+      }
+    },
+    "Char.IsLower": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Tells whether the character is lower case.",
+        "de": "Prüft, ob das Zeichen ein Kleinbuchstabe ist."
+      }
+    },
+    "Char.IsPunctuation": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Tells whether the character is punctuation.",
+        "de": "Prüft, ob das Zeichen ein Satzzeichen ist."
+      }
+    },
+    "Char.ToUpper": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Returns the character in upper case.",
+        "de": "Gibt das Zeichen als Großbuchstaben zurück."
+      }
+    },
+    "Char.ToLower": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Returns the character in lower case.",
+        "de": "Gibt das Zeichen als Kleinbuchstaben zurück."
+      }
+    },
+    "Char.ConvertFromUtf32": {
+      "signatures": [
+        "(int utf32)"
+      ],
+      "summary": {
+        "en": "Returns the string of a Unicode code point.",
+        "de": "Gibt den String eines Unicode-Codepoints zurück."
+      }
+    },
+    "Guid.NewGuid": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a new random GUID.",
+        "de": "Erzeugt eine neue zufällige GUID."
+      }
+    },
+    "Guid.CreateVersion7": {
+      "signatures": [
+        "()",
+        "(DateTimeOffset timestamp)"
+      ],
+      "summary": {
+        "en": "Creates a time-ordered GUID (version 7, .NET 9).",
+        "de": "Erzeugt eine zeitlich sortierbare GUID (Version 7, .NET 9)."
+      }
+    },
+    "Guid.Parse": {
+      "signatures": [
+        "(string input)"
+      ],
+      "summary": {
+        "en": "Converts text to a GUID.",
+        "de": "Wandelt Text in eine GUID um."
+      }
+    },
+    "Guid.TryParse": {
+      "signatures": [
+        "(string input, out Guid result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to a GUID.",
+        "de": "Versucht, Text in eine GUID umzuwandeln."
+      }
+    },
+    "DateTime.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, IFormatProvider provider, DateTimeStyles styles)"
+      ],
+      "summary": {
+        "en": "Converts text to a date and time.",
+        "de": "Wandelt Text in Datum und Uhrzeit um."
+      }
+    },
+    "Date.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)",
+        "(string s, IFormatProvider provider, DateTimeStyles styles)"
+      ],
+      "summary": {
+        "en": "Converts text to a date and time.",
+        "de": "Wandelt Text in Datum und Uhrzeit um."
+      }
+    },
+    "DateTime.ParseExact": {
+      "signatures": [
+        "(string s, string format, IFormatProvider provider)",
+        "(string s, string format, IFormatProvider provider, DateTimeStyles style)"
+      ],
+      "summary": {
+        "en": "Converts text in an exact format to a date.",
+        "de": "Wandelt Text in einem genauen Format in ein Datum um."
+      }
+    },
+    "Date.ParseExact": {
+      "signatures": [
+        "(string s, string format, IFormatProvider provider)",
+        "(string s, string format, IFormatProvider provider, DateTimeStyles style)"
+      ],
+      "summary": {
+        "en": "Converts text in an exact format to a date.",
+        "de": "Wandelt Text in einem genauen Format in ein Datum um."
+      }
+    },
+    "DateTime.TryParse": {
+      "signatures": [
+        "(string s, out DateTime result)",
+        "(string s, IFormatProvider provider, DateTimeStyles styles, out DateTime result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to a date and time.",
+        "de": "Versucht, Text in Datum und Uhrzeit umzuwandeln."
+      }
+    },
+    "Date.TryParse": {
+      "signatures": [
+        "(string s, out DateTime result)",
+        "(string s, IFormatProvider provider, DateTimeStyles styles, out DateTime result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to a date and time.",
+        "de": "Versucht, Text in Datum und Uhrzeit umzuwandeln."
+      }
+    },
+    "DateTime.TryParseExact": {
+      "signatures": [
+        "(string s, string format, IFormatProvider provider, DateTimeStyles style, out DateTime result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text in an exact format to a date.",
+        "de": "Versucht, Text in einem genauen Format in ein Datum umzuwandeln."
+      }
+    },
+    "Date.TryParseExact": {
+      "signatures": [
+        "(string s, string format, IFormatProvider provider, DateTimeStyles style, out DateTime result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text in an exact format to a date.",
+        "de": "Versucht, Text in einem genauen Format in ein Datum umzuwandeln."
+      }
+    },
+    "DateTime.DaysInMonth": {
+      "signatures": [
+        "(int year, int month)"
+      ],
+      "summary": {
+        "en": "Returns the number of days of a month.",
+        "de": "Gibt die Anzahl der Tage eines Monats zurück."
+      }
+    },
+    "Date.DaysInMonth": {
+      "signatures": [
+        "(int year, int month)"
+      ],
+      "summary": {
+        "en": "Returns the number of days of a month.",
+        "de": "Gibt die Anzahl der Tage eines Monats zurück."
+      }
+    },
+    "DateTime.IsLeapYear": {
+      "signatures": [
+        "(int year)"
+      ],
+      "summary": {
+        "en": "Tells whether a year is a leap year.",
+        "de": "Prüft, ob ein Jahr ein Schaltjahr ist."
+      }
+    },
+    "Date.IsLeapYear": {
+      "signatures": [
+        "(int year)"
+      ],
+      "summary": {
+        "en": "Tells whether a year is a leap year.",
+        "de": "Prüft, ob ein Jahr ein Schaltjahr ist."
+      }
+    },
+    "DateTime.FromFileTime": {
+      "signatures": [
+        "(long fileTime)"
+      ],
+      "summary": {
+        "en": "Converts a Windows file time to local time.",
+        "de": "Wandelt eine Windows-Dateizeit in Ortszeit um."
+      }
+    },
+    "Date.FromFileTime": {
+      "signatures": [
+        "(long fileTime)"
+      ],
+      "summary": {
+        "en": "Converts a Windows file time to local time.",
+        "de": "Wandelt eine Windows-Dateizeit in Ortszeit um."
+      }
+    },
+    "DateTime.FromFileTimeUtc": {
+      "signatures": [
+        "(long fileTime)"
+      ],
+      "summary": {
+        "en": "Converts a Windows file time to UTC.",
+        "de": "Wandelt eine Windows-Dateizeit in UTC um."
+      }
+    },
+    "Date.FromFileTimeUtc": {
+      "signatures": [
+        "(long fileTime)"
+      ],
+      "summary": {
+        "en": "Converts a Windows file time to UTC.",
+        "de": "Wandelt eine Windows-Dateizeit in UTC um."
+      }
+    },
+    "DateTime.FromOADate": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Converts an OLE Automation date (Excel).",
+        "de": "Wandelt ein OLE-Automation-Datum (Excel) um."
+      }
+    },
+    "Date.FromOADate": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Converts an OLE Automation date (Excel).",
+        "de": "Wandelt ein OLE-Automation-Datum (Excel) um."
+      }
+    },
+    "DateTime.SpecifyKind": {
+      "signatures": [
+        "(DateTime value, DateTimeKind kind)"
+      ],
+      "summary": {
+        "en": "Returns the date marked as local, UTC or unspecified.",
+        "de": "Gibt das Datum als lokal, UTC oder unbestimmt markiert zurück."
+      }
+    },
+    "Date.SpecifyKind": {
+      "signatures": [
+        "(DateTime value, DateTimeKind kind)"
+      ],
+      "summary": {
+        "en": "Returns the date marked as local, UTC or unspecified.",
+        "de": "Gibt das Datum als lokal, UTC oder unbestimmt markiert zurück."
+      }
+    },
+    "DateTime.Compare": {
+      "signatures": [
+        "(DateTime t1, DateTime t2)"
+      ],
+      "summary": {
+        "en": "Compares two dates; returns <0, 0 or >0.",
+        "de": "Vergleicht zwei Datumswerte; gibt <0, 0 oder >0 zurück."
+      }
+    },
+    "Date.Compare": {
+      "signatures": [
+        "(DateTime t1, DateTime t2)"
+      ],
+      "summary": {
+        "en": "Compares two dates; returns <0, 0 or >0.",
+        "de": "Vergleicht zwei Datumswerte; gibt <0, 0 oder >0 zurück."
+      }
+    },
+    "DateTimeOffset.Parse": {
+      "signatures": [
+        "(string input)",
+        "(string input, IFormatProvider formatProvider)"
+      ],
+      "summary": {
+        "en": "Converts text to a date with offset.",
+        "de": "Wandelt Text in ein Datum mit Zeitzonenversatz um."
+      }
+    },
+    "DateTimeOffset.TryParse": {
+      "signatures": [
+        "(string input, out DateTimeOffset result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to a date with offset.",
+        "de": "Versucht, Text in ein Datum mit Zeitzonenversatz umzuwandeln."
+      }
+    },
+    "DateTimeOffset.FromUnixTimeSeconds": {
+      "signatures": [
+        "(long seconds)"
+      ],
+      "summary": {
+        "en": "Converts Unix seconds to a date.",
+        "de": "Wandelt Unix-Sekunden in ein Datum um."
+      }
+    },
+    "DateTimeOffset.FromUnixTimeMilliseconds": {
+      "signatures": [
+        "(long milliseconds)"
+      ],
+      "summary": {
+        "en": "Converts Unix milliseconds to a date.",
+        "de": "Wandelt Unix-Millisekunden in ein Datum um."
+      }
+    },
+    "DateOnly.FromDateTime": {
+      "signatures": [
+        "(DateTime dateTime)"
+      ],
+      "summary": {
+        "en": "Returns the date part of a DateTime.",
+        "de": "Gibt den Datumsteil eines DateTime zurück."
+      }
+    },
+    "DateOnly.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string s, IFormatProvider provider)"
+      ],
+      "summary": {
+        "en": "Converts text to a date.",
+        "de": "Wandelt Text in ein Datum um."
+      }
+    },
+    "TimeSpan.Parse": {
+      "signatures": [
+        "(string s)",
+        "(string input, IFormatProvider formatProvider)"
+      ],
+      "summary": {
+        "en": "Converts text like 01:30:00 to a time span.",
+        "de": "Wandelt Text wie 01:30:00 in eine Zeitspanne um."
+      }
+    },
+    "TimeSpan.ParseExact": {
+      "signatures": [
+        "(string input, string format, IFormatProvider formatProvider)"
+      ],
+      "summary": {
+        "en": "Converts text in an exact format to a time span.",
+        "de": "Wandelt Text in einem genauen Format in eine Zeitspanne um."
+      }
+    },
+    "TimeSpan.TryParse": {
+      "signatures": [
+        "(string s, out TimeSpan result)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to a time span.",
+        "de": "Versucht, Text in eine Zeitspanne umzuwandeln."
+      }
+    },
+    "TimeSpan.FromMilliseconds": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns a time span of the given milliseconds.",
+        "de": "Gibt eine Zeitspanne aus der Anzahl Millisekunden zurück."
+      }
+    },
+    "TimeSpan.FromSeconds": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns a time span of the given seconds.",
+        "de": "Gibt eine Zeitspanne aus der Anzahl Sekunden zurück."
+      }
+    },
+    "TimeSpan.FromMinutes": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns a time span of the given minutes.",
+        "de": "Gibt eine Zeitspanne aus der Anzahl Minuten zurück."
+      }
+    },
+    "TimeSpan.FromHours": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns a time span of the given hours.",
+        "de": "Gibt eine Zeitspanne aus der Anzahl Stunden zurück."
+      }
+    },
+    "TimeSpan.FromDays": {
+      "signatures": [
+        "(double value)"
+      ],
+      "summary": {
+        "en": "Returns a time span of the given days.",
+        "de": "Gibt eine Zeitspanne aus der Anzahl Tagen zurück."
+      }
+    },
+    "TimeSpan.FromTicks": {
+      "signatures": [
+        "(long value)"
+      ],
+      "summary": {
+        "en": "Returns a time span of the given ticks (100 ns).",
+        "de": "Gibt eine Zeitspanne aus Ticks (100 ns) zurück."
+      }
+    },
+    "Enum.Parse": {
+      "signatures": [
+        "(Type enumType, string value)",
+        "(Type enumType, string value, bool ignoreCase)"
+      ],
+      "summary": {
+        "en": "Converts a name or number to an enum value.",
+        "de": "Wandelt einen Namen oder eine Zahl in einen Enum-Wert um."
+      }
+    },
+    "Enum.TryParse": {
+      "signatures": [
+        "(string value, out TEnum result)",
+        "(string value, bool ignoreCase, out TEnum result)"
+      ],
+      "summary": {
+        "en": "Tries to convert a name to an enum value.",
+        "de": "Versucht, einen Namen in einen Enum-Wert umzuwandeln."
+      }
+    },
+    "Enum.GetNames": {
+      "signatures": [
+        "(Type enumType)"
+      ],
+      "summary": {
+        "en": "Returns the names of an enum.",
+        "de": "Gibt die Namen eines Enums zurück."
+      }
+    },
+    "Enum.GetValues": {
+      "signatures": [
+        "(Type enumType)"
+      ],
+      "summary": {
+        "en": "Returns the values of an enum.",
+        "de": "Gibt die Werte eines Enums zurück."
+      }
+    },
+    "Enum.GetName": {
+      "signatures": [
+        "(Type enumType, object value)"
+      ],
+      "summary": {
+        "en": "Returns the name of an enum value.",
+        "de": "Gibt den Namen eines Enum-Werts zurück."
+      }
+    },
+    "Enum.IsDefined": {
+      "signatures": [
+        "(Type enumType, object value)"
+      ],
+      "summary": {
+        "en": "Tells whether the enum has the value.",
+        "de": "Prüft, ob das Enum den Wert enthält."
+      }
+    },
+    "Enum.GetUnderlyingType": {
+      "signatures": [
+        "(Type enumType)"
+      ],
+      "summary": {
+        "en": "Returns the integer type of an enum.",
+        "de": "Gibt den Ganzzahltyp eines Enums zurück."
+      }
+    },
+    "Enum.ToObject": {
+      "signatures": [
+        "(Type enumType, object value)"
+      ],
+      "summary": {
+        "en": "Converts a number to an enum value.",
+        "de": "Wandelt eine Zahl in einen Enum-Wert um."
+      }
+    },
+    "Array.Sort": {
+      "signatures": [
+        "(Array array)",
+        "(T[] array, Comparison<T> comparison)",
+        "(Array keys, Array items)",
+        "(Array array, int index, int length)"
+      ],
+      "summary": {
+        "en": "Sorts an array in place.",
+        "de": "Sortiert ein Array direkt."
+      }
+    },
+    "Array.Reverse": {
+      "signatures": [
+        "(Array array)",
+        "(Array array, int index, int length)"
+      ],
+      "summary": {
+        "en": "Reverses the order of an array.",
+        "de": "Kehrt die Reihenfolge eines Arrays um."
+      }
+    },
+    "Array.IndexOf": {
+      "signatures": [
+        "(Array array, object value)",
+        "(Array array, object value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Returns the index of a value or -1.",
+        "de": "Gibt den Index eines Werts oder -1 zurück."
+      }
+    },
+    "Array.LastIndexOf": {
+      "signatures": [
+        "(Array array, object value)"
+      ],
+      "summary": {
+        "en": "Returns the last index of a value or -1.",
+        "de": "Gibt den letzten Index eines Werts oder -1 zurück."
+      }
+    },
+    "Array.Resize": {
+      "signatures": [
+        "(ref T[] array, int newSize)"
+      ],
+      "summary": {
+        "en": "Changes the size of an array.",
+        "de": "Ändert die Größe eines Arrays."
+      }
+    },
+    "Array.Copy": {
+      "signatures": [
+        "(Array sourceArray, Array destinationArray, int length)",
+        "(Array sourceArray, int sourceIndex, Array destinationArray, int destinationIndex, int length)"
+      ],
+      "summary": {
+        "en": "Copies elements between arrays.",
+        "de": "Kopiert Elemente zwischen Arrays."
+      }
+    },
+    "Array.Clear": {
+      "signatures": [
+        "(Array array)",
+        "(Array array, int index, int length)"
+      ],
+      "summary": {
+        "en": "Resets elements to their default value.",
+        "de": "Setzt Elemente auf ihren Standardwert zurück."
+      }
+    },
+    "Array.Fill": {
+      "signatures": [
+        "(T[] array, T value)",
+        "(T[] array, T value, int startIndex, int count)"
+      ],
+      "summary": {
+        "en": "Fills an array with a value.",
+        "de": "Füllt ein Array mit einem Wert."
+      }
+    },
+    "Array.Find": {
+      "signatures": [
+        "(T[] array, Predicate<T> match)"
+      ],
+      "summary": {
+        "en": "Returns the first element that matches.",
+        "de": "Gibt das erste passende Element zurück."
+      }
+    },
+    "Array.FindAll": {
+      "signatures": [
+        "(T[] array, Predicate<T> match)"
+      ],
+      "summary": {
+        "en": "Returns all elements that match.",
+        "de": "Gibt alle passenden Elemente zurück."
+      }
+    },
+    "Array.FindIndex": {
+      "signatures": [
+        "(T[] array, Predicate<T> match)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first match or -1.",
+        "de": "Gibt den Index des ersten Treffers oder -1 zurück."
+      }
+    },
+    "Array.Exists": {
+      "signatures": [
+        "(T[] array, Predicate<T> match)"
+      ],
+      "summary": {
+        "en": "Tells whether any element matches.",
+        "de": "Prüft, ob ein Element passt."
+      }
+    },
+    "Array.TrueForAll": {
+      "signatures": [
+        "(T[] array, Predicate<T> match)"
+      ],
+      "summary": {
+        "en": "Tells whether all elements match.",
+        "de": "Prüft, ob alle Elemente passen."
+      }
+    },
+    "Array.ForEach": {
+      "signatures": [
+        "(T[] array, Action<T> action)"
+      ],
+      "summary": {
+        "en": "Runs an action for each element.",
+        "de": "Führt eine Aktion für jedes Element aus."
+      }
+    },
+    "Array.ConvertAll": {
+      "signatures": [
+        "(TInput[] array, Converter<TInput, TOutput> converter)"
+      ],
+      "summary": {
+        "en": "Converts every element into a new array.",
+        "de": "Wandelt jedes Element in ein neues Array um."
+      }
+    },
+    "Array.BinarySearch": {
+      "signatures": [
+        "(Array array, object value)",
+        "(Array array, int index, int length, object value)"
+      ],
+      "summary": {
+        "en": "Searches a sorted array; returns the index.",
+        "de": "Durchsucht ein sortiertes Array und gibt den Index zurück."
+      }
+    },
+    "Array.Empty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an empty array.",
+        "de": "Gibt ein leeres Array zurück."
+      }
+    },
+    "Array.AsReadOnly": {
+      "signatures": [
+        "(T[] array)"
+      ],
+      "summary": {
+        "en": "Returns a read-only view of an array.",
+        "de": "Gibt eine schreibgeschützte Sicht auf ein Array zurück."
+      }
+    },
+    "Array.CreateInstance": {
+      "signatures": [
+        "(Type elementType, int length)",
+        "(Type elementType, params int[] lengths)"
+      ],
+      "summary": {
+        "en": "Creates an array of a type.",
+        "de": "Erstellt ein Array eines Typs."
+      }
+    },
+    "Environment.GetEnvironmentVariable": {
+      "signatures": [
+        "(string variable)",
+        "(string variable, EnvironmentVariableTarget target)"
+      ],
+      "summary": {
+        "en": "Returns an environment variable or null.",
+        "de": "Gibt eine Umgebungsvariable oder null zurück."
+      }
+    },
+    "Environment.SetEnvironmentVariable": {
+      "signatures": [
+        "(string variable, string value)",
+        "(string variable, string value, EnvironmentVariableTarget target)"
+      ],
+      "summary": {
+        "en": "Sets or removes an environment variable.",
+        "de": "Setzt oder entfernt eine Umgebungsvariable."
+      }
+    },
+    "Environment.GetEnvironmentVariables": {
+      "signatures": [
+        "()",
+        "(EnvironmentVariableTarget target)"
+      ],
+      "summary": {
+        "en": "Returns all environment variables.",
+        "de": "Gibt alle Umgebungsvariablen zurück."
+      }
+    },
+    "Environment.ExpandEnvironmentVariables": {
+      "signatures": [
+        "(string name)"
+      ],
+      "summary": {
+        "en": "Replaces %VARIABLES% in a text.",
+        "de": "Ersetzt %VARIABLEN% in einem Text."
+      }
+    },
+    "Environment.GetFolderPath": {
+      "signatures": [
+        "(Environment.SpecialFolder folder)",
+        "(Environment.SpecialFolder folder, Environment.SpecialFolderOption option)"
+      ],
+      "summary": {
+        "en": "Returns a special folder like Desktop or AppData.",
+        "de": "Gibt einen Spezialordner wie Desktop oder AppData zurück."
+      }
+    },
+    "Environment.GetCommandLineArgs": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the command line arguments.",
+        "de": "Gibt die Befehlszeilenargumente zurück."
+      }
+    },
+    "Environment.Exit": {
+      "signatures": [
+        "(int exitCode)"
+      ],
+      "summary": {
+        "en": "Ends the process with an exit code.",
+        "de": "Beendet den Prozess mit einem Exitcode."
+      }
+    },
+    "Environment.FailFast": {
+      "signatures": [
+        "(string message)"
+      ],
+      "summary": {
+        "en": "Ends the process at once and logs the message.",
+        "de": "Beendet den Prozess sofort und protokolliert die Meldung."
+      }
+    },
+    "Environment.GetLogicalDrives": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the drive names of the computer.",
+        "de": "Gibt die Laufwerksnamen des Computers zurück."
+      }
+    },
+    "Process.Start": {
+      "signatures": [
+        "(string fileName)",
+        "(ProcessStartInfo startInfo)",
+        "(string fileName, string arguments)",
+        "(string fileName, IEnumerable<string> arguments)"
+      ],
+      "summary": {
+        "en": "Starts a program or opens a file.",
+        "de": "Startet ein Programm oder öffnet eine Datei."
+      }
+    },
+    "Process.GetProcesses": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns all running processes.",
+        "de": "Gibt alle laufenden Prozesse zurück."
+      }
+    },
+    "Process.GetProcessesByName": {
+      "signatures": [
+        "(string processName)"
+      ],
+      "summary": {
+        "en": "Returns the processes with a name.",
+        "de": "Gibt die Prozesse mit einem Namen zurück."
+      }
+    },
+    "Process.GetProcessById": {
+      "signatures": [
+        "(int processId)"
+      ],
+      "summary": {
+        "en": "Returns the process with an id.",
+        "de": "Gibt den Prozess mit einer ID zurück."
+      }
+    },
+    "Process.GetCurrentProcess": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current process.",
+        "de": "Gibt den aktuellen Prozess zurück."
+      }
+    },
+    "Thread.Sleep": {
+      "signatures": [
+        "(int millisecondsTimeout)",
+        "(TimeSpan timeout)"
+      ],
+      "summary": {
+        "en": "Pauses the current thread.",
+        "de": "Hält den aktuellen Thread an."
+      }
+    },
+    "Thread.Yield": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Lets another thread run.",
+        "de": "Lässt einen anderen Thread laufen."
+      }
+    },
+    "Thread.SpinWait": {
+      "signatures": [
+        "(int iterations)"
+      ],
+      "summary": {
+        "en": "Waits busily for a number of iterations.",
+        "de": "Wartet aktiv eine Anzahl von Durchläufen."
+      }
+    },
+    "Task.Run": {
+      "signatures": [
+        "(Action action)",
+        "(Func<TResult> function)",
+        "(Func<Task> function, CancellationToken cancellationToken)"
+      ],
+      "summary": {
+        "en": "Runs work on the thread pool.",
+        "de": "Führt Arbeit im Threadpool aus."
+      }
+    },
+    "Task.Delay": {
+      "signatures": [
+        "(int millisecondsDelay)",
+        "(TimeSpan delay)",
+        "(int millisecondsDelay, CancellationToken cancellationToken)"
+      ],
+      "summary": {
+        "en": "Returns a task that completes after a time.",
+        "de": "Gibt einen Task zurück, der nach einer Zeit fertig ist."
+      }
+    },
+    "Task.WhenAll": {
+      "signatures": [
+        "(params Task[] tasks)",
+        "(IEnumerable<Task> tasks)"
+      ],
+      "summary": {
+        "en": "Waits until all tasks are done.",
+        "de": "Wartet, bis alle Tasks fertig sind."
+      }
+    },
+    "Task.WhenAny": {
+      "signatures": [
+        "(params Task[] tasks)",
+        "(IEnumerable<Task> tasks)"
+      ],
+      "summary": {
+        "en": "Waits until one of the tasks is done.",
+        "de": "Wartet, bis einer der Tasks fertig ist."
+      }
+    },
+    "Task.WaitAll": {
+      "signatures": [
+        "(params Task[] tasks)"
+      ],
+      "summary": {
+        "en": "Blocks until all tasks are done.",
+        "de": "Blockiert, bis alle Tasks fertig sind."
+      }
+    },
+    "Task.FromResult": {
+      "signatures": [
+        "(TResult result)"
+      ],
+      "summary": {
+        "en": "Returns a completed task with a result.",
+        "de": "Gibt einen fertigen Task mit Ergebnis zurück."
+      }
+    },
+    "Task.FromException": {
+      "signatures": [
+        "(Exception exception)"
+      ],
+      "summary": {
+        "en": "Returns a failed task.",
+        "de": "Gibt einen fehlgeschlagenen Task zurück."
+      }
+    },
+    "Task.FromCanceled": {
+      "signatures": [
+        "(CancellationToken cancellationToken)"
+      ],
+      "summary": {
+        "en": "Returns a canceled task.",
+        "de": "Gibt einen abgebrochenen Task zurück."
+      }
+    },
+    "Task.Yield": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Yields back to the caller asynchronously.",
+        "de": "Gibt asynchron an den Aufrufer zurück."
+      }
+    },
+    "Parallel.For": {
+      "signatures": [
+        "(int fromInclusive, int toExclusive, Action<int> body)",
+        "(int fromInclusive, int toExclusive, ParallelOptions parallelOptions, Action<int> body)"
+      ],
+      "summary": {
+        "en": "Runs a loop body in parallel.",
+        "de": "Führt einen Schleifenrumpf parallel aus."
+      }
+    },
+    "Parallel.ForEach": {
+      "signatures": [
+        "(IEnumerable<TSource> source, Action<TSource> body)",
+        "(IEnumerable<TSource> source, ParallelOptions parallelOptions, Action<TSource> body)"
+      ],
+      "summary": {
+        "en": "Runs an action for each element in parallel.",
+        "de": "Führt eine Aktion parallel für jedes Element aus."
+      }
+    },
+    "Parallel.ForEachAsync": {
+      "signatures": [
+        "(IEnumerable<TSource> source, Func<TSource, CancellationToken, ValueTask> body)"
+      ],
+      "summary": {
+        "en": "Runs an async action for each element in parallel.",
+        "de": "Führt eine asynchrone Aktion parallel für jedes Element aus."
+      }
+    },
+    "Parallel.Invoke": {
+      "signatures": [
+        "(params Action[] actions)",
+        "(ParallelOptions parallelOptions, params Action[] actions)"
+      ],
+      "summary": {
+        "en": "Runs several actions in parallel.",
+        "de": "Führt mehrere Aktionen parallel aus."
+      }
+    },
+    "Interlocked.Increment": {
+      "signatures": [
+        "(ref int location)"
+      ],
+      "summary": {
+        "en": "Increases a variable by one atomically.",
+        "de": "Erhöht eine Variable atomar um eins."
+      }
+    },
+    "Interlocked.Decrement": {
+      "signatures": [
+        "(ref int location)"
+      ],
+      "summary": {
+        "en": "Decreases a variable by one atomically.",
+        "de": "Verringert eine Variable atomar um eins."
+      }
+    },
+    "Interlocked.Add": {
+      "signatures": [
+        "(ref int location1, int value)"
+      ],
+      "summary": {
+        "en": "Adds to a variable atomically.",
+        "de": "Addiert atomar zu einer Variablen."
+      }
+    },
+    "Interlocked.Exchange": {
+      "signatures": [
+        "(ref T location1, T value)"
+      ],
+      "summary": {
+        "en": "Sets a variable atomically and returns the old value.",
+        "de": "Setzt eine Variable atomar und gibt den alten Wert zurück."
+      }
+    },
+    "Interlocked.CompareExchange": {
+      "signatures": [
+        "(ref T location1, T value, T comparand)"
+      ],
+      "summary": {
+        "en": "Sets a variable atomically if it equals comparand.",
+        "de": "Setzt eine Variable atomar, wenn sie comparand entspricht."
+      }
+    },
+    "Interlocked.Read": {
+      "signatures": [
+        "(ref long location)"
+      ],
+      "summary": {
+        "en": "Reads a 64-bit value atomically.",
+        "de": "Liest einen 64-Bit-Wert atomar."
+      }
+    },
+    "Monitor.Enter": {
+      "signatures": [
+        "(object obj)",
+        "(object obj, ref bool lockTaken)"
+      ],
+      "summary": {
+        "en": "Takes the lock of an object.",
+        "de": "Übernimmt die Sperre eines Objekts."
+      }
+    },
+    "Monitor.Exit": {
+      "signatures": [
+        "(object obj)"
+      ],
+      "summary": {
+        "en": "Releases the lock of an object.",
+        "de": "Gibt die Sperre eines Objekts frei."
+      }
+    },
+    "Monitor.TryEnter": {
+      "signatures": [
+        "(object obj)",
+        "(object obj, int millisecondsTimeout)",
+        "(object obj, TimeSpan timeout)"
+      ],
+      "summary": {
+        "en": "Tries to take the lock of an object.",
+        "de": "Versucht, die Sperre eines Objekts zu übernehmen."
+      }
+    },
+    "Monitor.Wait": {
+      "signatures": [
+        "(object obj)",
+        "(object obj, int millisecondsTimeout)"
+      ],
+      "summary": {
+        "en": "Releases the lock and waits for a pulse.",
+        "de": "Gibt die Sperre frei und wartet auf ein Signal."
+      }
+    },
+    "Monitor.Pulse": {
+      "signatures": [
+        "(object obj)"
+      ],
+      "summary": {
+        "en": "Wakes one thread waiting on the object.",
+        "de": "Weckt einen Thread, der auf das Objekt wartet."
+      }
+    },
+    "Monitor.PulseAll": {
+      "signatures": [
+        "(object obj)"
+      ],
+      "summary": {
+        "en": "Wakes all threads waiting on the object.",
+        "de": "Weckt alle Threads, die auf das Objekt warten."
+      }
+    },
+    "Regex.IsMatch": {
+      "signatures": [
+        "(string input, string pattern)",
+        "(string input, string pattern, RegexOptions options)"
+      ],
+      "summary": {
+        "en": "Tells whether the pattern matches the text.",
+        "de": "Prüft, ob das Muster auf den Text passt."
+      }
+    },
+    "Regex.Match": {
+      "signatures": [
+        "(string input, string pattern)",
+        "(string input, string pattern, RegexOptions options)"
+      ],
+      "summary": {
+        "en": "Returns the first match of the pattern.",
+        "de": "Gibt den ersten Treffer des Musters zurück."
+      }
+    },
+    "Regex.Matches": {
+      "signatures": [
+        "(string input, string pattern)",
+        "(string input, string pattern, RegexOptions options)"
+      ],
+      "summary": {
+        "en": "Returns all matches of the pattern.",
+        "de": "Gibt alle Treffer des Musters zurück."
+      }
+    },
+    "Regex.Count": {
+      "signatures": [
+        "(string input, string pattern)",
+        "(string input, string pattern, RegexOptions options)"
+      ],
+      "summary": {
+        "en": "Counts the matches of the pattern (.NET 7).",
+        "de": "Zählt die Treffer des Musters (.NET 7)."
+      }
+    },
+    "Regex.Replace": {
+      "signatures": [
+        "(string input, string pattern, string replacement)",
+        "(string input, string pattern, MatchEvaluator evaluator)",
+        "(string input, string pattern, string replacement, RegexOptions options)"
+      ],
+      "summary": {
+        "en": "Replaces the matches of the pattern.",
+        "de": "Ersetzt die Treffer des Musters."
+      }
+    },
+    "Regex.Split": {
+      "signatures": [
+        "(string input, string pattern)",
+        "(string input, string pattern, RegexOptions options)"
+      ],
+      "summary": {
+        "en": "Splits the text at the matches.",
+        "de": "Teilt den Text an den Treffern auf."
+      }
+    },
+    "Regex.Escape": {
+      "signatures": [
+        "(string str)"
+      ],
+      "summary": {
+        "en": "Escapes the special characters of a pattern.",
+        "de": "Maskiert die Sonderzeichen eines Musters."
+      }
+    },
+    "Regex.Unescape": {
+      "signatures": [
+        "(string str)"
+      ],
+      "summary": {
+        "en": "Removes the escapes from a pattern.",
+        "de": "Entfernt die Maskierungen aus einem Muster."
+      }
+    },
+    "Encoding.GetEncoding": {
+      "signatures": [
+        "(int codepage)",
+        "(string name)"
+      ],
+      "summary": {
+        "en": "Returns the encoding of a code page or name.",
+        "de": "Gibt die Kodierung einer Codepage oder eines Namens zurück."
+      }
+    },
+    "Encoding.Convert": {
+      "signatures": [
+        "(Encoding srcEncoding, Encoding dstEncoding, byte[] bytes)"
+      ],
+      "summary": {
+        "en": "Converts bytes from one encoding to another.",
+        "de": "Wandelt Bytes von einer Kodierung in eine andere um."
+      }
+    },
+    "Encoding.RegisterProvider": {
+      "signatures": [
+        "(EncodingProvider provider)"
+      ],
+      "summary": {
+        "en": "Registers more encodings, e.g. CodePagesEncodingProvider.",
+        "de": "Registriert weitere Kodierungen, z. B. CodePagesEncodingProvider."
+      }
+    },
+    "JsonSerializer.Serialize": {
+      "signatures": [
+        "(TValue value, JsonSerializerOptions? options = null)",
+        "(object? value, Type inputType, JsonSerializerOptions? options = null)"
+      ],
+      "summary": {
+        "en": "Converts an object to JSON text.",
+        "de": "Wandelt ein Objekt in JSON-Text um."
+      }
+    },
+    "JsonSerializer.SerializeToUtf8Bytes": {
+      "signatures": [
+        "(TValue value, JsonSerializerOptions? options = null)"
+      ],
+      "summary": {
+        "en": "Converts an object to UTF-8 JSON bytes.",
+        "de": "Wandelt ein Objekt in UTF-8-JSON-Bytes um."
+      }
+    },
+    "JsonSerializer.Deserialize": {
+      "signatures": [
+        "(string json, JsonSerializerOptions? options = null)",
+        "(string json, Type returnType, JsonSerializerOptions? options = null)"
+      ],
+      "summary": {
+        "en": "Converts JSON text to an object.",
+        "de": "Wandelt JSON-Text in ein Objekt um."
+      }
+    },
+    "JsonSerializer.SerializeAsync": {
+      "signatures": [
+        "(Stream utf8Json, TValue value, JsonSerializerOptions? options = null, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Writes an object as JSON to a stream.",
+        "de": "Schreibt ein Objekt als JSON in einen Stream."
+      }
+    },
+    "JsonSerializer.DeserializeAsync": {
+      "signatures": [
+        "(Stream utf8Json, JsonSerializerOptions? options = null, CancellationToken cancellationToken = default)"
+      ],
+      "summary": {
+        "en": "Reads an object from JSON in a stream.",
+        "de": "Liest ein Objekt aus JSON in einem Stream."
+      }
+    },
+    "JsonDocument.Parse": {
+      "signatures": [
+        "(string json, JsonDocumentOptions options = default)"
+      ],
+      "summary": {
+        "en": "Parses JSON text into a read-only document.",
+        "de": "Liest JSON-Text in ein schreibgeschütztes Dokument."
+      }
+    },
+    "JsonNode.Parse": {
+      "signatures": [
+        "(string json, JsonNodeOptions? nodeOptions = null, JsonDocumentOptions documentOptions = default)"
+      ],
+      "summary": {
+        "en": "Parses JSON text into an editable node tree.",
+        "de": "Liest JSON-Text in einen bearbeitbaren Knotenbaum."
+      }
+    },
+    "Activator.CreateInstance": {
+      "signatures": [
+        "(Type type)",
+        "(Type type, params object[] args)"
+      ],
+      "summary": {
+        "en": "Creates an object of a type.",
+        "de": "Erstellt ein Objekt eines Typs."
+      }
+    },
+    "Type.GetType": {
+      "signatures": [
+        "(string typeName)",
+        "(string typeName, bool throwOnError)"
+      ],
+      "summary": {
+        "en": "Returns the type with a name.",
+        "de": "Gibt den Typ mit einem Namen zurück."
+      }
+    },
+    "Nullable.GetUnderlyingType": {
+      "signatures": [
+        "(Type nullableType)"
+      ],
+      "summary": {
+        "en": "Returns T of Nullable<T>, else null.",
+        "de": "Gibt T von Nullable<T> zurück, sonst null."
+      }
+    },
+    "Debug.WriteLine": {
+      "signatures": [
+        "(string message)",
+        "(object value)",
+        "(string message, string category)",
+        "(string format, params object[] args)"
+      ],
+      "summary": {
+        "en": "Writes a line to the debug output (Debug builds only).",
+        "de": "Schreibt eine Zeile in die Debug-Ausgabe (nur Debug-Builds)."
+      }
+    },
+    "Debug.Write": {
+      "signatures": [
+        "(string message)",
+        "(object value)",
+        "(string message, string category)"
+      ],
+      "summary": {
+        "en": "Writes to the debug output.",
+        "de": "Schreibt in die Debug-Ausgabe."
+      }
+    },
+    "Debug.WriteIf": {
+      "signatures": [
+        "(bool condition, string message)"
+      ],
+      "summary": {
+        "en": "Writes to the debug output if the condition holds.",
+        "de": "Schreibt in die Debug-Ausgabe, wenn die Bedingung gilt."
+      }
+    },
+    "Debug.WriteLineIf": {
+      "signatures": [
+        "(bool condition, string message)"
+      ],
+      "summary": {
+        "en": "Writes a line to the debug output if the condition holds.",
+        "de": "Schreibt eine Zeile in die Debug-Ausgabe, wenn die Bedingung gilt."
+      }
+    },
+    "Debug.Print": {
+      "signatures": [
+        "(string message)",
+        "(string format, params object[] args)"
+      ],
+      "summary": {
+        "en": "Writes a line to the debug output.",
+        "de": "Schreibt eine Zeile in die Debug-Ausgabe."
+      }
+    },
+    "Debug.Assert": {
+      "signatures": [
+        "(bool condition)",
+        "(bool condition, string message)",
+        "(bool condition, string message, string detailMessage)"
+      ],
+      "summary": {
+        "en": "Shows a message when the condition is false.",
+        "de": "Zeigt eine Meldung, wenn die Bedingung falsch ist."
+      }
+    },
+    "Debug.Fail": {
+      "signatures": [
+        "(string message)",
+        "(string message, string detailMessage)"
+      ],
+      "summary": {
+        "en": "Reports a failure.",
+        "de": "Meldet einen Fehler."
+      }
+    },
+    "Trace.WriteLine": {
+      "signatures": [
+        "(string message)",
+        "(object value)",
+        "(string message, string category)"
+      ],
+      "summary": {
+        "en": "Writes a line to the trace listeners.",
+        "de": "Schreibt eine Zeile an die Trace-Listener."
+      }
+    },
+    "Trace.Write": {
+      "signatures": [
+        "(string message)",
+        "(object value)",
+        "(string message, string category)"
+      ],
+      "summary": {
+        "en": "Writes to the trace listeners.",
+        "de": "Schreibt an die Trace-Listener."
+      }
+    },
+    "Trace.TraceError": {
+      "signatures": [
+        "(string message)",
+        "(string format, params object[] args)"
+      ],
+      "summary": {
+        "en": "Writes an error message to the trace listeners.",
+        "de": "Schreibt eine Fehlermeldung an die Trace-Listener."
+      }
+    },
+    "Trace.TraceWarning": {
+      "signatures": [
+        "(string message)",
+        "(string format, params object[] args)"
+      ],
+      "summary": {
+        "en": "Writes a warning to the trace listeners.",
+        "de": "Schreibt eine Warnung an die Trace-Listener."
+      }
+    },
+    "Trace.TraceInformation": {
+      "signatures": [
+        "(string message)",
+        "(string format, params object[] args)"
+      ],
+      "summary": {
+        "en": "Writes an information to the trace listeners.",
+        "de": "Schreibt eine Information an die Trace-Listener."
+      }
+    },
+    "Trace.Assert": {
+      "signatures": [
+        "(bool condition)",
+        "(bool condition, string message)"
+      ],
+      "summary": {
+        "en": "Reports when the condition is false.",
+        "de": "Meldet, wenn die Bedingung falsch ist."
+      }
+    },
+    "Stopwatch.StartNew": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates and starts a stopwatch.",
+        "de": "Erstellt und startet eine Stoppuhr."
+      }
+    },
+    "Stopwatch.GetTimestamp": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current timer ticks.",
+        "de": "Gibt die aktuellen Zeitgeber-Ticks zurück."
+      }
+    },
+    "Stopwatch.GetElapsedTime": {
+      "signatures": [
+        "(long startingTimestamp)",
+        "(long startingTimestamp, long endingTimestamp)"
+      ],
+      "summary": {
+        "en": "Returns the time since a timestamp (.NET 7).",
+        "de": "Gibt die Zeit seit einem Zeitstempel zurück (.NET 7)."
+      }
+    },
+    "GC.Collect": {
+      "signatures": [
+        "()",
+        "(int generation)"
+      ],
+      "summary": {
+        "en": "Forces a garbage collection.",
+        "de": "Erzwingt eine Speicherbereinigung."
+      }
+    },
+    "GC.SuppressFinalize": {
+      "signatures": [
+        "(object obj)"
+      ],
+      "summary": {
+        "en": "Tells the runtime not to call the finalizer.",
+        "de": "Verhindert den Aufruf des Finalizers."
+      }
+    },
+    "GC.KeepAlive": {
+      "signatures": [
+        "(object obj)"
+      ],
+      "summary": {
+        "en": "Keeps an object alive up to this point.",
+        "de": "Hält ein Objekt bis zu dieser Stelle am Leben."
+      }
+    },
+    "GC.WaitForPendingFinalizers": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Waits until the finalizers have run.",
+        "de": "Wartet, bis die Finalizer gelaufen sind."
+      }
+    },
+    "GC.GetTotalMemory": {
+      "signatures": [
+        "(bool forceFullCollection)"
+      ],
+      "summary": {
+        "en": "Returns the bytes currently allocated.",
+        "de": "Gibt die aktuell belegten Bytes zurück."
+      }
+    },
+    "MessageBox.Show": {
+      "signatures": [
+        "(string text)",
+        "(string text, string caption)",
+        "(string text, string caption, MessageBoxButtons buttons)",
+        "(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon)",
+        "(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton)"
+      ],
+      "summary": {
+        "en": "Shows a message box and returns the button pressed (WinForms).",
+        "de": "Zeigt ein Meldungsfenster und gibt die gedrückte Schaltfläche zurück (WinForms)."
+      }
+    },
+    "Application.Run": {
+      "signatures": [
+        "()",
+        "(Form mainForm)",
+        "(ApplicationContext context)"
+      ],
+      "summary": {
+        "en": "Runs the message loop, usually with the main form.",
+        "de": "Startet die Nachrichtenschleife, meist mit dem Hauptformular."
+      }
+    },
+    "Application.Exit": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes all windows and ends the message loop.",
+        "de": "Schließt alle Fenster und beendet die Nachrichtenschleife."
+      }
+    },
+    "Application.Restart": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Ends the application and starts it again.",
+        "de": "Beendet die Anwendung und startet sie neu."
+      }
+    },
+    "Application.EnableVisualStyles": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Enables the visual styles of the system.",
+        "de": "Aktiviert die visuellen Stile des Systems."
+      }
+    },
+    "Application.SetCompatibleTextRenderingDefault": {
+      "signatures": [
+        "(bool defaultValue)"
+      ],
+      "summary": {
+        "en": "Chooses GDI+ (true) or GDI (false) text rendering.",
+        "de": "Wählt Textdarstellung mit GDI+ (true) oder GDI (false)."
+      }
+    },
+    "Application.SetHighDpiMode": {
+      "signatures": [
+        "(HighDpiMode highDpiMode)"
+      ],
+      "summary": {
+        "en": "Sets the high DPI mode of the process.",
+        "de": "Legt den High-DPI-Modus des Prozesses fest."
+      }
+    },
+    "Application.DoEvents": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Processes the pending window messages.",
+        "de": "Verarbeitet die anstehenden Fenstermeldungen."
+      }
+    },
+    "ApplicationConfiguration.Initialize": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Applies the project's WinForms settings (styles, DPI, font).",
+        "de": "Wendet die WinForms-Einstellungen des Projekts an (Stile, DPI, Schrift)."
+      }
+    },
+    "Marshal.SizeOf": {
+      "signatures": [
+        "(Type t)",
+        "(object structure)"
+      ],
+      "summary": {
+        "en": "Returns the unmanaged size of a type in bytes.",
+        "de": "Gibt die nicht verwaltete Größe eines Typs in Bytes zurück."
+      }
+    },
+    "Marshal.PtrToStringUni": {
+      "signatures": [
+        "(IntPtr ptr)",
+        "(IntPtr ptr, int len)"
+      ],
+      "summary": {
+        "en": "Reads a UTF-16 string from a pointer.",
+        "de": "Liest einen UTF-16-String von einem Zeiger."
+      }
+    },
+    "Marshal.PtrToStringAnsi": {
+      "signatures": [
+        "(IntPtr ptr)",
+        "(IntPtr ptr, int len)"
+      ],
+      "summary": {
+        "en": "Reads an ANSI string from a pointer.",
+        "de": "Liest einen ANSI-String von einem Zeiger."
+      }
+    },
+    "Marshal.PtrToStringUTF8": {
+      "signatures": [
+        "(IntPtr ptr)",
+        "(IntPtr ptr, int byteLen)"
+      ],
+      "summary": {
+        "en": "Reads a UTF-8 string from a pointer.",
+        "de": "Liest einen UTF-8-String von einem Zeiger."
+      }
+    },
+    "Marshal.PtrToStringAuto": {
+      "signatures": [
+        "(IntPtr ptr)"
+      ],
+      "summary": {
+        "en": "Reads a platform string from a pointer.",
+        "de": "Liest einen Plattform-String von einem Zeiger."
+      }
+    },
+    "Marshal.StringToHGlobalUni": {
+      "signatures": [
+        "(string s)"
+      ],
+      "summary": {
+        "en": "Copies a string as UTF-16 into unmanaged memory.",
+        "de": "Kopiert einen String als UTF-16 in nicht verwalteten Speicher."
+      }
+    },
+    "Marshal.StringToHGlobalAnsi": {
+      "signatures": [
+        "(string s)"
+      ],
+      "summary": {
+        "en": "Copies a string as ANSI into unmanaged memory.",
+        "de": "Kopiert einen String als ANSI in nicht verwalteten Speicher."
+      }
+    },
+    "Marshal.AllocHGlobal": {
+      "signatures": [
+        "(int cb)"
+      ],
+      "summary": {
+        "en": "Allocates unmanaged memory.",
+        "de": "Reserviert nicht verwalteten Speicher."
+      }
+    },
+    "Marshal.FreeHGlobal": {
+      "signatures": [
+        "(IntPtr hglobal)"
+      ],
+      "summary": {
+        "en": "Frees memory from AllocHGlobal.",
+        "de": "Gibt Speicher von AllocHGlobal frei."
+      }
+    },
+    "Marshal.GetLastWin32Error": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the error code of the last P/Invoke call.",
+        "de": "Gibt den Fehlercode des letzten P/Invoke-Aufrufs zurück."
+      }
+    },
+    "Marshal.GetLastPInvokeError": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the last P/Invoke error (.NET 6).",
+        "de": "Gibt den letzten P/Invoke-Fehler zurück (.NET 6)."
+      }
+    },
+    "Marshal.Copy": {
+      "signatures": [
+        "(byte[] source, int startIndex, IntPtr destination, int length)",
+        "(IntPtr source, byte[] destination, int startIndex, int length)"
+      ],
+      "summary": {
+        "en": "Copies between managed arrays and unmanaged memory.",
+        "de": "Kopiert zwischen verwalteten Arrays und nicht verwaltetem Speicher."
+      }
+    },
+    "Marshal.PtrToStructure": {
+      "signatures": [
+        "(IntPtr ptr, Type structureType)"
+      ],
+      "summary": {
+        "en": "Reads a structure from unmanaged memory.",
+        "de": "Liest eine Struktur aus nicht verwaltetem Speicher."
+      }
+    },
+    "Marshal.StructureToPtr": {
+      "signatures": [
+        "(object structure, IntPtr ptr, bool fDeleteOld)"
+      ],
+      "summary": {
+        "en": "Writes a structure to unmanaged memory.",
+        "de": "Schreibt eine Struktur in nicht verwalteten Speicher."
+      }
+    },
+    "Marshal.ReadInt32": {
+      "signatures": [
+        "(IntPtr ptr)",
+        "(IntPtr ptr, int ofs)"
+      ],
+      "summary": {
+        "en": "Reads a 32-bit integer from unmanaged memory.",
+        "de": "Liest eine 32-Bit-Ganzzahl aus nicht verwaltetem Speicher."
+      }
+    },
+    "Marshal.WriteInt32": {
+      "signatures": [
+        "(IntPtr ptr, int val)",
+        "(IntPtr ptr, int ofs, int val)"
+      ],
+      "summary": {
+        "en": "Writes a 32-bit integer to unmanaged memory.",
+        "de": "Schreibt eine 32-Bit-Ganzzahl in nicht verwalteten Speicher."
+      }
+    },
+    "Marshal.ReleaseComObject": {
+      "signatures": [
+        "(object o)"
+      ],
+      "summary": {
+        "en": "Releases a COM object.",
+        "de": "Gibt ein COM-Objekt frei."
+      }
+    },
+    "ArgumentNullException.ThrowIfNull": {
+      "signatures": [
+        "(object? argument, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the argument is null.",
+        "de": "Wirft eine Ausnahme, wenn das Argument null ist."
+      }
+    },
+    "ArgumentException.ThrowIfNullOrEmpty": {
+      "signatures": [
+        "(string? argument, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the string is null or empty.",
+        "de": "Wirft eine Ausnahme, wenn der String null oder leer ist."
+      }
+    },
+    "ArgumentException.ThrowIfNullOrWhiteSpace": {
+      "signatures": [
+        "(string? argument, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the string is null, empty or white space.",
+        "de": "Wirft eine Ausnahme, wenn der String null, leer oder Leerraum ist."
+      }
+    },
+    "ArgumentOutOfRangeException.ThrowIfNegative": {
+      "signatures": [
+        "(T value, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the value is negative.",
+        "de": "Wirft eine Ausnahme, wenn der Wert negativ ist."
+      }
+    },
+    "ArgumentOutOfRangeException.ThrowIfZero": {
+      "signatures": [
+        "(T value, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the value is zero.",
+        "de": "Wirft eine Ausnahme, wenn der Wert null ist."
+      }
+    },
+    "ArgumentOutOfRangeException.ThrowIfNegativeOrZero": {
+      "signatures": [
+        "(T value, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the value is negative or zero.",
+        "de": "Wirft eine Ausnahme, wenn der Wert negativ oder null ist."
+      }
+    },
+    "ArgumentOutOfRangeException.ThrowIfGreaterThan": {
+      "signatures": [
+        "(T value, T other, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the value is greater than other.",
+        "de": "Wirft eine Ausnahme, wenn der Wert größer als other ist."
+      }
+    },
+    "ArgumentOutOfRangeException.ThrowIfLessThan": {
+      "signatures": [
+        "(T value, T other, string? paramName = null)"
+      ],
+      "summary": {
+        "en": "Throws if the value is less than other.",
+        "de": "Wirft eine Ausnahme, wenn der Wert kleiner als other ist."
+      }
+    },
+    "ObjectDisposedException.ThrowIf": {
+      "signatures": [
+        "(bool condition, object instance)",
+        "(bool condition, Type type)"
+      ],
+      "summary": {
+        "en": "Throws if the object is already disposed.",
+        "de": "Wirft eine Ausnahme, wenn das Objekt schon freigegeben ist."
+      }
+    },
+    "BitConverter.GetBytes": {
+      "signatures": [
+        "(int value)",
+        "(long value)",
+        "(double value)",
+        "(bool value)"
+      ],
+      "summary": {
+        "en": "Returns the bytes of a value.",
+        "de": "Gibt die Bytes eines Werts zurück."
+      }
+    },
+    "BitConverter.ToInt16": {
+      "signatures": [
+        "(byte[] value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Reads a 16-bit integer from bytes.",
+        "de": "Liest eine 16-Bit-Ganzzahl aus Bytes."
+      }
+    },
+    "BitConverter.ToUInt16": {
+      "signatures": [
+        "(byte[] value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Reads a 16-bit unsigned integer from bytes.",
+        "de": "Liest eine vorzeichenlose 16-Bit-Ganzzahl aus Bytes."
+      }
+    },
+    "BitConverter.ToInt32": {
+      "signatures": [
+        "(byte[] value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Reads a 32-bit integer from bytes.",
+        "de": "Liest eine 32-Bit-Ganzzahl aus Bytes."
+      }
+    },
+    "BitConverter.ToUInt32": {
+      "signatures": [
+        "(byte[] value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Reads a 32-bit unsigned integer from bytes.",
+        "de": "Liest eine vorzeichenlose 32-Bit-Ganzzahl aus Bytes."
+      }
+    },
+    "BitConverter.ToInt64": {
+      "signatures": [
+        "(byte[] value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Reads a 64-bit integer from bytes.",
+        "de": "Liest eine 64-Bit-Ganzzahl aus Bytes."
+      }
+    },
+    "BitConverter.ToDouble": {
+      "signatures": [
+        "(byte[] value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Reads a double from bytes.",
+        "de": "Liest einen double-Wert aus Bytes."
+      }
+    },
+    "BitConverter.ToBoolean": {
+      "signatures": [
+        "(byte[] value, int startIndex)"
+      ],
+      "summary": {
+        "en": "Reads a bool from bytes.",
+        "de": "Liest einen bool-Wert aus Bytes."
+      }
+    },
+    "BitConverter.ToString": {
+      "signatures": [
+        "(byte[] value)",
+        "(byte[] value, int startIndex, int length)"
+      ],
+      "summary": {
+        "en": "Returns bytes as hex like 4A-2F.",
+        "de": "Gibt Bytes als Hex wie 4A-2F zurück."
+      }
+    },
+    "Buffer.BlockCopy": {
+      "signatures": [
+        "(Array src, int srcOffset, Array dst, int dstOffset, int count)"
+      ],
+      "summary": {
+        "en": "Copies bytes between arrays of primitives.",
+        "de": "Kopiert Bytes zwischen Arrays primitiver Typen."
+      }
+    },
+    "Uri.EscapeDataString": {
+      "signatures": [
+        "(string stringToEscape)"
+      ],
+      "summary": {
+        "en": "Percent-encodes a text for URLs.",
+        "de": "Kodiert einen Text für URLs mit Prozentzeichen."
+      }
+    },
+    "Uri.UnescapeDataString": {
+      "signatures": [
+        "(string stringToUnescape)"
+      ],
+      "summary": {
+        "en": "Decodes percent-encoded text.",
+        "de": "Dekodiert mit Prozentzeichen kodierten Text."
+      }
+    },
+    "Uri.TryCreate": {
+      "signatures": [
+        "(string uriString, UriKind uriKind, out Uri result)",
+        "(Uri baseUri, string relativeUri, out Uri result)"
+      ],
+      "summary": {
+        "en": "Tries to create a Uri.",
+        "de": "Versucht, eine Uri zu erstellen."
+      }
+    },
+    "Uri.IsWellFormedUriString": {
+      "signatures": [
+        "(string uriString, UriKind uriKind)"
+      ],
+      "summary": {
+        "en": "Tells whether a text is a well-formed URI.",
+        "de": "Prüft, ob ein Text eine gültige URI ist."
+      }
+    },
+    "WebUtility.HtmlEncode": {
+      "signatures": [
+        "(string value)"
+      ],
+      "summary": {
+        "en": "Encodes <, >, & and quotes as HTML entities.",
+        "de": "Kodiert <, >, & und Anführungszeichen als HTML-Entitäten."
+      }
+    },
+    "WebUtility.HtmlDecode": {
+      "signatures": [
+        "(string value)"
+      ],
+      "summary": {
+        "en": "Decodes HTML entities.",
+        "de": "Dekodiert HTML-Entitäten."
+      }
+    },
+    "WebUtility.UrlEncode": {
+      "signatures": [
+        "(string value)"
+      ],
+      "summary": {
+        "en": "Encodes a text for URLs (space as +).",
+        "de": "Kodiert einen Text für URLs (Leerzeichen als +)."
+      }
+    },
+    "WebUtility.UrlDecode": {
+      "signatures": [
+        "(string encodedValue)"
+      ],
+      "summary": {
+        "en": "Decodes a URL-encoded text.",
+        "de": "Dekodiert einen URL-kodierten Text."
+      }
+    },
+    "IPAddress.Parse": {
+      "signatures": [
+        "(string ipString)"
+      ],
+      "summary": {
+        "en": "Converts text to an IP address.",
+        "de": "Wandelt Text in eine IP-Adresse um."
+      }
+    },
+    "IPAddress.TryParse": {
+      "signatures": [
+        "(string ipString, out IPAddress address)"
+      ],
+      "summary": {
+        "en": "Tries to convert text to an IP address.",
+        "de": "Versucht, Text in eine IP-Adresse umzuwandeln."
+      }
+    },
+    "Dns.GetHostAddresses": {
+      "signatures": [
+        "(string hostNameOrAddress)"
+      ],
+      "summary": {
+        "en": "Returns the IP addresses of a host.",
+        "de": "Gibt die IP-Adressen eines Hosts zurück."
+      }
+    },
+    "Dns.GetHostAddressesAsync": {
+      "signatures": [
+        "(string hostNameOrAddress)"
+      ],
+      "summary": {
+        "en": "Returns the IP addresses of a host asynchronously.",
+        "de": "Gibt die IP-Adressen eines Hosts asynchron zurück."
+      }
+    },
+    "Dns.GetHostEntry": {
+      "signatures": [
+        "(string hostNameOrAddress)"
+      ],
+      "summary": {
+        "en": "Returns name and addresses of a host.",
+        "de": "Gibt Name und Adressen eines Hosts zurück."
+      }
+    },
+    "Dns.GetHostName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the name of this computer.",
+        "de": "Gibt den Namen dieses Computers zurück."
+      }
+    },
+    "Enumerable.Range": {
+      "signatures": [
+        "(int start, int count)"
+      ],
+      "summary": {
+        "en": "Returns a sequence of consecutive integers.",
+        "de": "Gibt eine Folge aufeinanderfolgender Ganzzahlen zurück."
+      }
+    },
+    "Enumerable.Repeat": {
+      "signatures": [
+        "(TResult element, int count)"
+      ],
+      "summary": {
+        "en": "Returns a sequence repeating one value.",
+        "de": "Gibt eine Folge mit einem wiederholten Wert zurück."
+      }
+    },
+    "Enumerable.Empty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an empty sequence.",
+        "de": "Gibt eine leere Folge zurück."
+      }
+    },
+    "CultureInfo.GetCultureInfo": {
+      "signatures": [
+        "(string name)"
+      ],
+      "summary": {
+        "en": "Returns a cached culture like \"de-DE\".",
+        "de": "Gibt eine zwischengespeicherte Kultur wie \"de-DE\" zurück."
+      }
+    },
+    "CultureInfo.CreateSpecificCulture": {
+      "signatures": [
+        "(string name)"
+      ],
+      "summary": {
+        "en": "Creates a specific culture from a name.",
+        "de": "Erstellt eine bestimmte Kultur aus einem Namen."
+      }
+    },
+    "Tuple.Create": {
+      "signatures": [
+        "(T1 item1)",
+        "(T1 item1, T2 item2)",
+        "(T1 item1, T2 item2, T3 item3)"
+      ],
+      "summary": {
+        "en": "Creates a tuple.",
+        "de": "Erstellt ein Tupel."
+      }
+    },
+    "KeyValuePair.Create": {
+      "signatures": [
+        "(TKey key, TValue value)"
+      ],
+      "summary": {
+        "en": "Creates a key-value pair.",
+        "de": "Erstellt ein Schlüssel-Wert-Paar."
+      }
+    },
+    "Object.ReferenceEquals": {
+      "signatures": [
+        "(object objA, object objB)"
+      ],
+      "summary": {
+        "en": "Tells whether two references are the same object.",
+        "de": "Prüft, ob zwei Verweise dasselbe Objekt sind."
+      }
+    },
+    "MsgBox": {
+      "signatures": [
+        "(Object Prompt, MsgBoxStyle Buttons = OkOnly, Object Title = Nothing)"
+      ],
+      "summary": {
+        "en": "Shows a message box and returns the button pressed.",
+        "de": "Zeigt ein Meldungsfenster und gibt die gedrückte Schaltfläche zurück."
+      }
+    },
+    "InputBox": {
+      "signatures": [
+        "(String Prompt, String Title = \"\", String DefaultResponse = \"\", Integer XPos = -1, Integer YPos = -1)"
+      ],
+      "summary": {
+        "en": "Asks the user for a text in a dialog.",
+        "de": "Fragt den Benutzer in einem Dialog nach einem Text."
+      }
+    },
+    "Len": {
+      "signatures": [
+        "(Object Expression)"
+      ],
+      "summary": {
+        "en": "Returns the number of characters of a string.",
+        "de": "Gibt die Anzahl der Zeichen eines Strings zurück."
+      }
+    },
+    "Left": {
+      "signatures": [
+        "(String Str, Integer Length)"
+      ],
+      "summary": {
+        "en": "Returns characters from the left of a string.",
+        "de": "Gibt Zeichen vom linken Ende eines Strings zurück."
+      }
+    },
+    "Right": {
+      "signatures": [
+        "(String Str, Integer Length)"
+      ],
+      "summary": {
+        "en": "Returns characters from the right of a string.",
+        "de": "Gibt Zeichen vom rechten Ende eines Strings zurück."
+      }
+    },
+    "Mid": {
+      "signatures": [
+        "(String Str, Integer Start)",
+        "(String Str, Integer Start, Integer Length)"
+      ],
+      "summary": {
+        "en": "Returns a part of a string (Start counts from 1).",
+        "de": "Gibt einen Teil eines Strings zurück (Start zählt ab 1)."
+      }
+    },
+    "InStr": {
+      "signatures": [
+        "(String String1, String String2)",
+        "(Integer Start, String String1, String String2, CompareMethod Compare = Binary)"
+      ],
+      "summary": {
+        "en": "Returns the position (from 1) of String2 in String1, or 0.",
+        "de": "Gibt die Position (ab 1) von String2 in String1 zurück, sonst 0."
+      }
+    },
+    "InStrRev": {
+      "signatures": [
+        "(String StringCheck, String StringMatch, Integer Start = -1, CompareMethod Compare = Binary)"
+      ],
+      "summary": {
+        "en": "Searches from the end; returns the position or 0.",
+        "de": "Sucht vom Ende her; gibt die Position oder 0 zurück."
+      }
+    },
+    "Replace": {
+      "signatures": [
+        "(String Expression, String Find, String Replacement, Integer Start = 1, Integer Count = -1, CompareMethod Compare = Binary)"
+      ],
+      "summary": {
+        "en": "Replaces occurrences of a text.",
+        "de": "Ersetzt Vorkommen eines Textes."
+      }
+    },
+    "Split": {
+      "signatures": [
+        "(String Expression, String Delimiter = \" \", Integer Limit = -1, CompareMethod Compare = Binary)"
+      ],
+      "summary": {
+        "en": "Splits a string into an array.",
+        "de": "Teilt einen String in ein Array auf."
+      }
+    },
+    "Join": {
+      "signatures": [
+        "(Object() SourceArray, String Delimiter = \" \")"
+      ],
+      "summary": {
+        "en": "Joins the elements of an array with a delimiter.",
+        "de": "Verbindet die Elemente eines Arrays mit einem Trennzeichen."
+      }
+    },
+    "Trim": {
+      "signatures": [
+        "(String Str)"
+      ],
+      "summary": {
+        "en": "Removes leading and trailing spaces.",
+        "de": "Entfernt führende und nachfolgende Leerzeichen."
+      }
+    },
+    "LTrim": {
+      "signatures": [
+        "(String Str)"
+      ],
+      "summary": {
+        "en": "Removes leading spaces.",
+        "de": "Entfernt führende Leerzeichen."
+      }
+    },
+    "RTrim": {
+      "signatures": [
+        "(String Str)"
+      ],
+      "summary": {
+        "en": "Removes trailing spaces.",
+        "de": "Entfernt nachfolgende Leerzeichen."
+      }
+    },
+    "UCase": {
+      "signatures": [
+        "(String Value)"
+      ],
+      "summary": {
+        "en": "Returns the string in upper case.",
+        "de": "Gibt den String in Großbuchstaben zurück."
+      }
+    },
+    "LCase": {
+      "signatures": [
+        "(String Value)"
+      ],
+      "summary": {
+        "en": "Returns the string in lower case.",
+        "de": "Gibt den String in Kleinbuchstaben zurück."
+      }
+    },
+    "StrComp": {
+      "signatures": [
+        "(String String1, String String2, CompareMethod Compare = Binary)"
+      ],
+      "summary": {
+        "en": "Compares two strings; returns -1, 0 or 1.",
+        "de": "Vergleicht zwei Strings; gibt -1, 0 oder 1 zurück."
+      }
+    },
+    "StrReverse": {
+      "signatures": [
+        "(String Expression)"
+      ],
+      "summary": {
+        "en": "Returns the string reversed.",
+        "de": "Gibt den String umgekehrt zurück."
+      }
+    },
+    "StrConv": {
+      "signatures": [
+        "(String Str, VbStrConv Conversion, Integer LocaleID = 0)"
+      ],
+      "summary": {
+        "en": "Converts a string, e.g. to proper case.",
+        "de": "Wandelt einen String um, z. B. in Großschreibung der Anfangsbuchstaben."
+      }
+    },
+    "Space": {
+      "signatures": [
+        "(Integer Number)"
+      ],
+      "summary": {
+        "en": "Returns a string of spaces.",
+        "de": "Gibt einen String aus Leerzeichen zurück."
+      }
+    },
+    "StrDup": {
+      "signatures": [
+        "(Integer Number, Char Character)"
+      ],
+      "summary": {
+        "en": "Returns a character repeated a number of times.",
+        "de": "Gibt ein Zeichen mehrfach wiederholt zurück."
+      }
+    },
+    "LSet": {
+      "signatures": [
+        "(String Source, Integer Length)"
+      ],
+      "summary": {
+        "en": "Left-aligns a string in a field of a length.",
+        "de": "Richtet einen String linksbündig in einer Feldlänge aus."
+      }
+    },
+    "RSet": {
+      "signatures": [
+        "(String Source, Integer Length)"
+      ],
+      "summary": {
+        "en": "Right-aligns a string in a field of a length.",
+        "de": "Richtet einen String rechtsbündig in einer Feldlänge aus."
+      }
+    },
+    "Filter": {
+      "signatures": [
+        "(String() Source, String Match, Boolean Include = True, CompareMethod Compare = Binary)"
+      ],
+      "summary": {
+        "en": "Returns the array elements that contain a text.",
+        "de": "Gibt die Array-Elemente zurück, die einen Text enthalten."
+      }
+    },
+    "Format": {
+      "signatures": [
+        "(Object Expression, String Style = \"\")"
+      ],
+      "summary": {
+        "en": "Formats a value with a format string.",
+        "de": "Formatiert einen Wert mit einem Formatstring."
+      }
+    },
+    "FormatNumber": {
+      "signatures": [
+        "(Object Expression, Integer NumDigitsAfterDecimal = -1, TriState IncludeLeadingDigit = UseDefault, TriState UseParensForNegativeNumbers = UseDefault, TriState GroupDigits = UseDefault)"
+      ],
+      "summary": {
+        "en": "Formats a number.",
+        "de": "Formatiert eine Zahl."
+      }
+    },
+    "FormatCurrency": {
+      "signatures": [
+        "(Object Expression, Integer NumDigitsAfterDecimal = -1, TriState IncludeLeadingDigit = UseDefault, TriState UseParensForNegativeNumbers = UseDefault, TriState GroupDigits = UseDefault)"
+      ],
+      "summary": {
+        "en": "Formats a number as currency.",
+        "de": "Formatiert eine Zahl als Währung."
+      }
+    },
+    "FormatPercent": {
+      "signatures": [
+        "(Object Expression, Integer NumDigitsAfterDecimal = -1, TriState IncludeLeadingDigit = UseDefault, TriState UseParensForNegativeNumbers = UseDefault, TriState GroupDigits = UseDefault)"
+      ],
+      "summary": {
+        "en": "Formats a number as a percentage.",
+        "de": "Formatiert eine Zahl als Prozentwert."
+      }
+    },
+    "FormatDateTime": {
+      "signatures": [
+        "(DateTime Expression, DateFormat NamedFormat = GeneralDate)"
+      ],
+      "summary": {
+        "en": "Formats a date or time.",
+        "de": "Formatiert ein Datum oder eine Uhrzeit."
+      }
+    },
+    "Chr": {
+      "signatures": [
+        "(Integer CharCode)"
+      ],
+      "summary": {
+        "en": "Returns the character of a code (ANSI).",
+        "de": "Gibt das Zeichen eines Codes zurück (ANSI)."
+      }
+    },
+    "ChrW": {
+      "signatures": [
+        "(Integer CharCode)"
+      ],
+      "summary": {
+        "en": "Returns the character of a Unicode code.",
+        "de": "Gibt das Zeichen eines Unicode-Codes zurück."
+      }
+    },
+    "Asc": {
+      "signatures": [
+        "(String String)"
+      ],
+      "summary": {
+        "en": "Returns the code of the first character (ANSI).",
+        "de": "Gibt den Code des ersten Zeichens zurück (ANSI)."
+      }
+    },
+    "AscW": {
+      "signatures": [
+        "(String String)"
+      ],
+      "summary": {
+        "en": "Returns the Unicode code of the first character.",
+        "de": "Gibt den Unicode-Code des ersten Zeichens zurück."
+      }
+    },
+    "Val": {
+      "signatures": [
+        "(String InputStr)"
+      ],
+      "summary": {
+        "en": "Returns the number at the start of a string.",
+        "de": "Gibt die Zahl am Anfang eines Strings zurück."
+      }
+    },
+    "Str": {
+      "signatures": [
+        "(Object Number)"
+      ],
+      "summary": {
+        "en": "Returns the text of a number.",
+        "de": "Gibt den Text einer Zahl zurück."
+      }
+    },
+    "Hex": {
+      "signatures": [
+        "(Object Number)"
+      ],
+      "summary": {
+        "en": "Returns the hexadecimal text of a number.",
+        "de": "Gibt den Hexadezimaltext einer Zahl zurück."
+      }
+    },
+    "Oct": {
+      "signatures": [
+        "(Object Number)"
+      ],
+      "summary": {
+        "en": "Returns the octal text of a number.",
+        "de": "Gibt den Oktaltext einer Zahl zurück."
+      }
+    },
+    "CInt": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Integer.",
+        "de": "Wandelt den Ausdruck in Integer um."
+      }
+    },
+    "CLng": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Long.",
+        "de": "Wandelt den Ausdruck in Long um."
+      }
+    },
+    "CShort": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Short.",
+        "de": "Wandelt den Ausdruck in Short um."
+      }
+    },
+    "CDbl": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Double.",
+        "de": "Wandelt den Ausdruck in Double um."
+      }
+    },
+    "CSng": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Single.",
+        "de": "Wandelt den Ausdruck in Single um."
+      }
+    },
+    "CDec": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Decimal.",
+        "de": "Wandelt den Ausdruck in Decimal um."
+      }
+    },
+    "CStr": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to String.",
+        "de": "Wandelt den Ausdruck in String um."
+      }
+    },
+    "CBool": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Boolean.",
+        "de": "Wandelt den Ausdruck in Boolean um."
+      }
+    },
+    "CDate": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Date.",
+        "de": "Wandelt den Ausdruck in Date um."
+      }
+    },
+    "CByte": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Byte.",
+        "de": "Wandelt den Ausdruck in Byte um."
+      }
+    },
+    "CChar": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Char.",
+        "de": "Wandelt den Ausdruck in Char um."
+      }
+    },
+    "CObj": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to Object.",
+        "de": "Wandelt den Ausdruck in Object um."
+      }
+    },
+    "CUInt": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to UInteger.",
+        "de": "Wandelt den Ausdruck in UInteger um."
+      }
+    },
+    "CULng": {
+      "signatures": [
+        "(Object expression)"
+      ],
+      "summary": {
+        "en": "Converts the expression to ULong.",
+        "de": "Wandelt den Ausdruck in ULong um."
+      }
+    },
+    "CType": {
+      "signatures": [
+        "(Object expression, Type typename)"
+      ],
+      "summary": {
+        "en": "Converts the expression to the given type.",
+        "de": "Wandelt den Ausdruck in den angegebenen Typ um."
+      }
+    },
+    "DirectCast": {
+      "signatures": [
+        "(Object expression, Type typename)"
+      ],
+      "summary": {
+        "en": "Casts to a type without conversion (inheritance only).",
+        "de": "Wandelt ohne Konvertierung in einen Typ um (nur Vererbung)."
+      }
+    },
+    "TryCast": {
+      "signatures": [
+        "(Object expression, Type typename)"
+      ],
+      "summary": {
+        "en": "Casts to a type or returns Nothing.",
+        "de": "Wandelt in einen Typ um oder gibt Nothing zurück."
+      }
+    },
+    "Int": {
+      "signatures": [
+        "(Double Number)"
+      ],
+      "summary": {
+        "en": "Rounds down to an integer.",
+        "de": "Rundet auf eine ganze Zahl ab."
+      }
+    },
+    "Fix": {
+      "signatures": [
+        "(Double Number)"
+      ],
+      "summary": {
+        "en": "Cuts off the decimal places.",
+        "de": "Schneidet die Nachkommastellen ab."
+      }
+    },
+    "IIf": {
+      "signatures": [
+        "(Boolean Expression, Object TruePart, Object FalsePart)"
+      ],
+      "summary": {
+        "en": "Returns one of two values; evaluates both (prefer If()).",
+        "de": "Gibt einen von zwei Werten zurück; wertet beide aus (besser If())."
+      }
+    },
+    "IsNothing": {
+      "signatures": [
+        "(Object Expression)"
+      ],
+      "summary": {
+        "en": "Tells whether the expression is Nothing.",
+        "de": "Prüft, ob der Ausdruck Nothing ist."
+      }
+    },
+    "IsNumeric": {
+      "signatures": [
+        "(Object Expression)"
+      ],
+      "summary": {
+        "en": "Tells whether the expression is a number.",
+        "de": "Prüft, ob der Ausdruck eine Zahl ist."
+      }
+    },
+    "IsDate": {
+      "signatures": [
+        "(Object Expression)"
+      ],
+      "summary": {
+        "en": "Tells whether the expression is a date.",
+        "de": "Prüft, ob der Ausdruck ein Datum ist."
+      }
+    },
+    "IsArray": {
+      "signatures": [
+        "(Object VarName)"
+      ],
+      "summary": {
+        "en": "Tells whether the variable is an array.",
+        "de": "Prüft, ob die Variable ein Array ist."
+      }
+    },
+    "IsDBNull": {
+      "signatures": [
+        "(Object Expression)"
+      ],
+      "summary": {
+        "en": "Tells whether the expression is DBNull.",
+        "de": "Prüft, ob der Ausdruck DBNull ist."
+      }
+    },
+    "IsError": {
+      "signatures": [
+        "(Object Expression)"
+      ],
+      "summary": {
+        "en": "Tells whether the expression is an exception.",
+        "de": "Prüft, ob der Ausdruck eine Ausnahme ist."
+      }
+    },
+    "TypeName": {
+      "signatures": [
+        "(Object VarName)"
+      ],
+      "summary": {
+        "en": "Returns the type name of a variable.",
+        "de": "Gibt den Typnamen einer Variablen zurück."
+      }
+    },
+    "VarType": {
+      "signatures": [
+        "(Object VarName)"
+      ],
+      "summary": {
+        "en": "Returns the VariantType of a variable.",
+        "de": "Gibt den VariantType einer Variablen zurück."
+      }
+    },
+    "UBound": {
+      "signatures": [
+        "(Array Array, Integer Rank = 1)"
+      ],
+      "summary": {
+        "en": "Returns the highest index of an array dimension.",
+        "de": "Gibt den höchsten Index einer Array-Dimension zurück."
+      }
+    },
+    "LBound": {
+      "signatures": [
+        "(Array Array, Integer Rank = 1)"
+      ],
+      "summary": {
+        "en": "Returns the lowest index of an array dimension.",
+        "de": "Gibt den niedrigsten Index einer Array-Dimension zurück."
+      }
+    },
+    "RGB": {
+      "signatures": [
+        "(Integer Red, Integer Green, Integer Blue)"
+      ],
+      "summary": {
+        "en": "Returns a color value from red, green and blue.",
+        "de": "Gibt einen Farbwert aus Rot, Grün und Blau zurück."
+      }
+    },
+    "QBColor": {
+      "signatures": [
+        "(Integer Color)"
+      ],
+      "summary": {
+        "en": "Returns the RGB value of a QBasic color (0-15).",
+        "de": "Gibt den RGB-Wert einer QBasic-Farbe (0-15) zurück."
+      }
+    },
+    "Choose": {
+      "signatures": [
+        "(Double Index, params Object[] Choice)"
+      ],
+      "summary": {
+        "en": "Returns the value at a position (from 1) of a list.",
+        "de": "Gibt den Wert an einer Position (ab 1) einer Liste zurück."
+      }
+    },
+    "Switch": {
+      "signatures": [
+        "(params Object[] VarExpr)"
+      ],
+      "summary": {
+        "en": "Returns the value after the first true condition.",
+        "de": "Gibt den Wert nach der ersten wahren Bedingung zurück."
+      }
+    },
+    "Partition": {
+      "signatures": [
+        "(Long Number, Long Start, Long Stop, Long Interval)"
+      ],
+      "summary": {
+        "en": "Returns the range a number falls into, e.g. \" 10: 19\".",
+        "de": "Gibt den Bereich zurück, in dem eine Zahl liegt, z. B. \" 10: 19\"."
+      }
+    },
+    "CallByName": {
+      "signatures": [
+        "(Object ObjectRef, String ProcName, CallType UseCallType, params Object[] Args)"
+      ],
+      "summary": {
+        "en": "Calls a member by its name.",
+        "de": "Ruft ein Element über seinen Namen auf."
+      }
+    },
+    "CreateObject": {
+      "signatures": [
+        "(String ProgId, String ServerName = \"\")"
+      ],
+      "summary": {
+        "en": "Creates a COM object.",
+        "de": "Erstellt ein COM-Objekt."
+      }
+    },
+    "GetObject": {
+      "signatures": [
+        "(String PathName = Nothing, String Class = Nothing)"
+      ],
+      "summary": {
+        "en": "Returns a COM object from a file or a running instance.",
+        "de": "Gibt ein COM-Objekt aus einer Datei oder laufenden Instanz zurück."
+      }
+    },
+    "Now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current date and time.",
+        "de": "Gibt das aktuelle Datum und die Uhrzeit zurück."
+      }
+    },
+    "Today": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current date.",
+        "de": "Gibt das aktuelle Datum zurück."
+      }
+    },
+    "Timer": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the seconds since midnight.",
+        "de": "Gibt die Sekunden seit Mitternacht zurück."
+      }
+    },
+    "DateAdd": {
+      "signatures": [
+        "(DateInterval Interval, Double Number, DateTime DateValue)"
+      ],
+      "summary": {
+        "en": "Adds an interval to a date.",
+        "de": "Addiert ein Intervall zu einem Datum."
+      }
+    },
+    "DateDiff": {
+      "signatures": [
+        "(DateInterval Interval, DateTime Date1, DateTime Date2, FirstDayOfWeek DayOfWeek = Sunday, FirstWeekOfYear WeekOfYear = Jan1)"
+      ],
+      "summary": {
+        "en": "Returns the number of intervals between two dates.",
+        "de": "Gibt die Anzahl der Intervalle zwischen zwei Datumswerten zurück."
+      }
+    },
+    "DatePart": {
+      "signatures": [
+        "(DateInterval Interval, DateTime DateValue, FirstDayOfWeek FirstDayOfWeekValue = Sunday, FirstWeekOfYear FirstWeekOfYearValue = Jan1)"
+      ],
+      "summary": {
+        "en": "Returns a part of a date, e.g. the quarter.",
+        "de": "Gibt einen Teil eines Datums zurück, z. B. das Quartal."
+      }
+    },
+    "DateSerial": {
+      "signatures": [
+        "(Integer Year, Integer Month, Integer Day)"
+      ],
+      "summary": {
+        "en": "Returns the date of a year, month and day.",
+        "de": "Gibt das Datum zu Jahr, Monat und Tag zurück."
+      }
+    },
+    "TimeSerial": {
+      "signatures": [
+        "(Integer Hour, Integer Minute, Integer Second)"
+      ],
+      "summary": {
+        "en": "Returns the time of an hour, minute and second.",
+        "de": "Gibt die Uhrzeit zu Stunde, Minute und Sekunde zurück."
+      }
+    },
+    "DateValue": {
+      "signatures": [
+        "(String StringDate)"
+      ],
+      "summary": {
+        "en": "Returns the date part of a text.",
+        "de": "Gibt den Datumsteil eines Textes zurück."
+      }
+    },
+    "TimeValue": {
+      "signatures": [
+        "(String StringTime)"
+      ],
+      "summary": {
+        "en": "Returns the time part of a text.",
+        "de": "Gibt den Uhrzeitteil eines Textes zurück."
+      }
+    },
+    "Year": {
+      "signatures": [
+        "(DateTime DateValue)"
+      ],
+      "summary": {
+        "en": "Returns the year of a date.",
+        "de": "Gibt das Jahr eines Datums zurück."
+      }
+    },
+    "Month": {
+      "signatures": [
+        "(DateTime DateValue)"
+      ],
+      "summary": {
+        "en": "Returns the month (1-12) of a date.",
+        "de": "Gibt den Monat (1-12) eines Datums zurück."
+      }
+    },
+    "Day": {
+      "signatures": [
+        "(DateTime DateValue)"
+      ],
+      "summary": {
+        "en": "Returns the day of the month of a date.",
+        "de": "Gibt den Tag im Monat eines Datums zurück."
+      }
+    },
+    "Hour": {
+      "signatures": [
+        "(DateTime TimeValue)"
+      ],
+      "summary": {
+        "en": "Returns the hour of a time.",
+        "de": "Gibt die Stunde einer Uhrzeit zurück."
+      }
+    },
+    "Minute": {
+      "signatures": [
+        "(DateTime TimeValue)"
+      ],
+      "summary": {
+        "en": "Returns the minute of a time.",
+        "de": "Gibt die Minute einer Uhrzeit zurück."
+      }
+    },
+    "Second": {
+      "signatures": [
+        "(DateTime TimeValue)"
+      ],
+      "summary": {
+        "en": "Returns the second of a time.",
+        "de": "Gibt die Sekunde einer Uhrzeit zurück."
+      }
+    },
+    "Weekday": {
+      "signatures": [
+        "(DateTime DateValue, FirstDayOfWeek DayOfWeek = Sunday)"
+      ],
+      "summary": {
+        "en": "Returns the day of the week (1-7).",
+        "de": "Gibt den Wochentag (1-7) zurück."
+      }
+    },
+    "MonthName": {
+      "signatures": [
+        "(Integer Month, Boolean Abbreviate = False)"
+      ],
+      "summary": {
+        "en": "Returns the name of a month.",
+        "de": "Gibt den Namen eines Monats zurück."
+      }
+    },
+    "WeekdayName": {
+      "signatures": [
+        "(Integer Weekday, Boolean Abbreviate = False, FirstDayOfWeek FirstDayOfWeekValue = System)"
+      ],
+      "summary": {
+        "en": "Returns the name of a weekday.",
+        "de": "Gibt den Namen eines Wochentags zurück."
+      }
+    },
+    "Rnd": {
+      "signatures": [
+        "()",
+        "(Single Number)"
+      ],
+      "summary": {
+        "en": "Returns a random number from 0 up to below 1.",
+        "de": "Gibt eine Zufallszahl von 0 bis unter 1 zurück."
+      }
+    },
+    "Randomize": {
+      "signatures": [
+        "()",
+        "(Double Number)"
+      ],
+      "summary": {
+        "en": "Initializes the random number generator of Rnd.",
+        "de": "Initialisiert den Zufallszahlengenerator von Rnd."
+      }
+    },
+    "Abs": {
+      "signatures": [
+        "(Double value)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value (Math.Abs via Imports System.Math).",
+        "de": "Gibt den Betrag zurück (Math.Abs über Imports System.Math)."
+      }
+    },
+    "Sgn": {
+      "signatures": [
+        "(Double Number)"
+      ],
+      "summary": {
+        "en": "Returns the sign -1, 0 or 1 (VB6/VBA; in VB.NET Math.Sign).",
+        "de": "Gibt das Vorzeichen -1, 0 oder 1 zurück (VB6/VBA; in VB.NET Math.Sign)."
+      }
+    },
+    "Sqr": {
+      "signatures": [
+        "(Double Number)"
+      ],
+      "summary": {
+        "en": "Returns the square root (VB6/VBA; in VB.NET Math.Sqrt).",
+        "de": "Gibt die Quadratwurzel zurück (VB6/VBA; in VB.NET Math.Sqrt)."
+      }
+    },
+    "Array": {
+      "signatures": [
+        "(params Object[] ArgList)"
+      ],
+      "summary": {
+        "en": "Returns an array of the values (VB6/VBA; in VB.NET {a, b}).",
+        "de": "Gibt ein Array der Werte zurück (VB6/VBA; in VB.NET {a, b})."
+      }
+    },
+    "Environ": {
+      "signatures": [
+        "(String Expression)",
+        "(Integer Expression)"
+      ],
+      "summary": {
+        "en": "Returns an environment variable.",
+        "de": "Gibt eine Umgebungsvariable zurück."
+      }
+    },
+    "Command": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the command line arguments as one text.",
+        "de": "Gibt die Befehlszeilenargumente als einen Text zurück."
+      }
+    },
+    "Shell": {
+      "signatures": [
+        "(String PathName, AppWinStyle Style = MinimizedFocus, Boolean Wait = False, Integer Timeout = -1)"
+      ],
+      "summary": {
+        "en": "Runs a program and returns its process id.",
+        "de": "Startet ein Programm und gibt seine Prozess-ID zurück."
+      }
+    },
+    "AppActivate": {
+      "signatures": [
+        "(Integer ProcessId)",
+        "(String Title)"
+      ],
+      "summary": {
+        "en": "Activates the window of a program.",
+        "de": "Aktiviert das Fenster eines Programms."
+      }
+    },
+    "Beep": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Plays a beep.",
+        "de": "Spielt einen Signalton ab."
+      }
+    },
+    "GetSetting": {
+      "signatures": [
+        "(String AppName, String Section, String Key, String Default = \"\")"
+      ],
+      "summary": {
+        "en": "Reads a value from the program's registry settings.",
+        "de": "Liest einen Wert aus den Registry-Einstellungen des Programms."
+      }
+    },
+    "SaveSetting": {
+      "signatures": [
+        "(String AppName, String Section, String Key, String Setting)"
+      ],
+      "summary": {
+        "en": "Saves a value in the program's registry settings.",
+        "de": "Speichert einen Wert in den Registry-Einstellungen des Programms."
+      }
+    },
+    "DeleteSetting": {
+      "signatures": [
+        "(String AppName, String Section = Nothing, String Key = Nothing)"
+      ],
+      "summary": {
+        "en": "Deletes a section or key from the registry settings.",
+        "de": "Löscht einen Abschnitt oder Schlüssel aus den Registry-Einstellungen."
+      }
+    },
+    "Dir": {
+      "signatures": [
+        "()",
+        "(String PathName, FileAttribute Attributes = Normal)"
+      ],
+      "summary": {
+        "en": "Returns the first (then the next) matching file name.",
+        "de": "Gibt den ersten (dann den nächsten) passenden Dateinamen zurück."
+      }
+    },
+    "FileLen": {
+      "signatures": [
+        "(String PathName)"
+      ],
+      "summary": {
+        "en": "Returns the size of a file in bytes.",
+        "de": "Gibt die Größe einer Datei in Bytes zurück."
+      }
+    },
+    "FileDateTime": {
+      "signatures": [
+        "(String PathName)"
+      ],
+      "summary": {
+        "en": "Returns when a file was last changed.",
+        "de": "Gibt zurück, wann eine Datei zuletzt geändert wurde."
+      }
+    },
+    "GetAttr": {
+      "signatures": [
+        "(String PathName)"
+      ],
+      "summary": {
+        "en": "Returns the attributes of a file.",
+        "de": "Gibt die Attribute einer Datei zurück."
+      }
+    },
+    "SetAttr": {
+      "signatures": [
+        "(String PathName, FileAttribute Attributes)"
+      ],
+      "summary": {
+        "en": "Sets the attributes of a file.",
+        "de": "Setzt die Attribute einer Datei."
+      }
+    },
+    "Kill": {
+      "signatures": [
+        "(String PathName)"
+      ],
+      "summary": {
+        "en": "Deletes files.",
+        "de": "Löscht Dateien."
+      }
+    },
+    "MkDir": {
+      "signatures": [
+        "(String Path)"
+      ],
+      "summary": {
+        "en": "Creates a folder.",
+        "de": "Erstellt einen Ordner."
+      }
+    },
+    "RmDir": {
+      "signatures": [
+        "(String Path)"
+      ],
+      "summary": {
+        "en": "Removes an empty folder.",
+        "de": "Entfernt einen leeren Ordner."
+      }
+    },
+    "ChDir": {
+      "signatures": [
+        "(String Path)"
+      ],
+      "summary": {
+        "en": "Changes the current folder.",
+        "de": "Wechselt den aktuellen Ordner."
+      }
+    },
+    "ChDrive": {
+      "signatures": [
+        "(String Drive)"
+      ],
+      "summary": {
+        "en": "Changes the current drive.",
+        "de": "Wechselt das aktuelle Laufwerk."
+      }
+    },
+    "CurDir": {
+      "signatures": [
+        "()",
+        "(Char Drive)"
+      ],
+      "summary": {
+        "en": "Returns the current folder.",
+        "de": "Gibt den aktuellen Ordner zurück."
+      }
+    },
+    "FileCopy": {
+      "signatures": [
+        "(String Source, String Destination)"
+      ],
+      "summary": {
+        "en": "Copies a file.",
+        "de": "Kopiert eine Datei."
+      }
+    },
+    "Rename": {
+      "signatures": [
+        "(String OldPath, String NewPath)"
+      ],
+      "summary": {
+        "en": "Renames a file or folder.",
+        "de": "Benennt eine Datei oder einen Ordner um."
+      }
+    },
+    "FreeFile": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the next free file number.",
+        "de": "Gibt die nächste freie Dateinummer zurück."
+      }
+    },
+    "FileOpen": {
+      "signatures": [
+        "(Integer FileNumber, String FileName, OpenMode Mode, OpenAccess Access = Default, OpenShare Share = Default, Integer RecordLength = -1)"
+      ],
+      "summary": {
+        "en": "Opens a file under a file number.",
+        "de": "Öffnet eine Datei unter einer Dateinummer."
+      }
+    },
+    "FileClose": {
+      "signatures": [
+        "(params Integer[] FileNumbers)"
+      ],
+      "summary": {
+        "en": "Closes files opened with FileOpen.",
+        "de": "Schließt mit FileOpen geöffnete Dateien."
+      }
+    },
+    "LineInput": {
+      "signatures": [
+        "(Integer FileNumber)"
+      ],
+      "summary": {
+        "en": "Reads a line from an open file.",
+        "de": "Liest eine Zeile aus einer geöffneten Datei."
+      }
+    },
+    "PrintLine": {
+      "signatures": [
+        "(Integer FileNumber, params Object[] Output)"
+      ],
+      "summary": {
+        "en": "Writes values and a line break to an open file.",
+        "de": "Schreibt Werte und einen Zeilenumbruch in eine geöffnete Datei."
+      }
+    },
+    "Print": {
+      "signatures": [
+        "(Integer FileNumber, params Object[] Output)"
+      ],
+      "summary": {
+        "en": "Writes values to an open file.",
+        "de": "Schreibt Werte in eine geöffnete Datei."
+      }
+    },
+    "WriteLine": {
+      "signatures": [
+        "(Integer FileNumber, params Object[] Output)"
+      ],
+      "summary": {
+        "en": "Writes quoted values and a line break to an open file.",
+        "de": "Schreibt Werte in Anführungszeichen und einen Zeilenumbruch in eine geöffnete Datei."
+      }
+    },
+    "Input": {
+      "signatures": [
+        "(Integer FileNumber, ByRef Object Value)"
+      ],
+      "summary": {
+        "en": "Reads a value from an open file.",
+        "de": "Liest einen Wert aus einer geöffneten Datei."
+      }
+    },
+    "InputString": {
+      "signatures": [
+        "(Integer FileNumber, Integer CharCount)"
+      ],
+      "summary": {
+        "en": "Reads a number of characters from an open file.",
+        "de": "Liest eine Anzahl Zeichen aus einer geöffneten Datei."
+      }
+    },
+    "EOF": {
+      "signatures": [
+        "(Integer FileNumber)"
+      ],
+      "summary": {
+        "en": "Tells whether the end of an open file is reached.",
+        "de": "Prüft, ob das Ende einer geöffneten Datei erreicht ist."
+      }
+    },
+    "LOF": {
+      "signatures": [
+        "(Integer FileNumber)"
+      ],
+      "summary": {
+        "en": "Returns the size of an open file in bytes.",
+        "de": "Gibt die Größe einer geöffneten Datei in Bytes zurück."
+      }
+    },
+    "Seek": {
+      "signatures": [
+        "(Integer FileNumber)",
+        "(Integer FileNumber, Long Position)"
+      ],
+      "summary": {
+        "en": "Returns or sets the position in an open file.",
+        "de": "Gibt die Position in einer geöffneten Datei zurück oder setzt sie."
+      }
+    }
+  }
+}

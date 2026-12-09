@@ -1,0 +1,171 @@
+{
+  "id": "python",
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "name": "Python",
+  "extensions": [
+    "py",
+    "pyw",
+    "pyi"
+  ],
+  "shebang": [
+    "python",
+    "python3",
+    "python2"
+  ],
+  "lineComments": [
+    "#"
+  ],
+  "strings": [
+    {
+      "open": "\"\"\"",
+      "close": "\"\"\"",
+      "escape": "\\",
+      "multiLine": true
+    },
+    {
+      "open": "'''",
+      "close": "'''",
+      "escape": "\\",
+      "multiLine": true
+    },
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "rules": [
+    {
+      "match": "@[A-Za-z_][\\w.]*",
+      "kind": "directive"
+    },
+    {
+      "match": "\\{[^{}\\\"']*\\}",
+      "kind": "variable",
+      "inStrings": true
+    }
+  ],
+  "words": {
+    "keyword": [
+      "and",
+      "as",
+      "assert",
+      "async",
+      "await",
+      "break",
+      "class",
+      "continue",
+      "def",
+      "del",
+      "elif",
+      "else",
+      "except",
+      "finally",
+      "for",
+      "from",
+      "global",
+      "if",
+      "import",
+      "in",
+      "is",
+      "lambda",
+      "nonlocal",
+      "not",
+      "or",
+      "pass",
+      "raise",
+      "return",
+      "try",
+      "while",
+      "with",
+      "yield",
+      "match",
+      "case"
+    ],
+    "constant": [
+      "True",
+      "False",
+      "None",
+      "self",
+      "cls"
+    ],
+    "builtin": [
+      "print",
+      "len",
+      "range",
+      "enumerate",
+      "zip",
+      "map",
+      "filter",
+      "sorted",
+      "reversed",
+      "sum",
+      "min",
+      "max",
+      "abs",
+      "open",
+      "input",
+      "int",
+      "float",
+      "str",
+      "bool",
+      "list",
+      "dict",
+      "set",
+      "tuple",
+      "type",
+      "isinstance",
+      "issubclass",
+      "super",
+      "getattr",
+      "setattr",
+      "hasattr",
+      "repr",
+      "format",
+      "iter",
+      "next",
+      "any",
+      "all"
+    ]
+  },
+  "brackets": "()[]{}",
+  "folding": {
+    "brackets": "",
+    "indent": true
+  },
+  "indentAfterColon": true,
+  "symbols": {
+    "classes": "^\\s*class\\s+(?<name>[A-Za-z_]\\w*)",
+    "functions": [
+      "^\\s*(?:async\\s+)?def\\s+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)"
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?<name>[A-Za-z_]\\w*)\\s*(?::[^=]+)?=(?!=)",
+        "where": "class"
+      }
+    ],
+    "members": [
+      "\\bself\\.(?<name>[A-Za-z_]\\w*)\\s*(?::[^=]+)?=(?!=)"
+    ],
+    "memberAccess": [
+      "self.",
+      "cls."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:async\\s+)?def\\s+(?<name>[A-Za-z_]\\w*)$",
+      "text": "(${caret}):\n\tpass",
+      "textInClass": "(self${caret}):\n\tpass"
+    },
+    {
+      "match": "^\\s*class\\s+(?<name>[A-Za-z_]\\w*)$",
+      "text": ":\n\t${caret}pass"
+    }
+  ],
+  "spellIgnore": ["python", "python3", "pip", "venv", "pytest", "django", "flask", "fastapi", "numpy", "pandas", "pydantic", "kwargs", "init", "self", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "midi",
+  "name": "MIDI",
+  "extensions": ["mid", "midi", "smf", "kar"],
+  "magic": [{"offset": 0, "hex": "4D546864"}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "repeat": "toEnd",
+      "section": "{chunkType} chunk",
+      "categoryBy": {"id": "chunkType", "default": "other", "map": {"MThd": "header", "MTrk": "data"}},
+      "items": [
+        {"field": "Type", "type": "char[4]", "id": "chunkType", "enum": {"MThd": "header", "MTrk": "track"}},
+        {"field": "Length", "type": "u32", "id": "chunkLength"},
+        {
+          "section": "Data",
+          "size": "chunkLength",
+          "rest": "Events",
+          "items": [
+            {
+              "switch": "chunkType",
+              "cases": {
+                "MThd": [
+                  {"field": "Format", "type": "u16", "enum": {"0": "single track", "1": "several tracks", "2": "several songs"}},
+                  {"field": "Tracks", "type": "u16"},
+                  {"field": "Division", "type": "u16", "show": "hex"}
+                ],
+                "MTrk": [{"field": "FirstDeltaTime", "type": "vlq"}]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

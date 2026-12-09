@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patient xmlns="http://hl7.org/fhir">
+  <id value="beispiel-2"/>
+  <active value="ja"/>
+  <gender value="weiblich"/>
+  <name>
+    <family value="Musterfrau"/>
+    <given value="Erika"/>
+  </name>
+  <birthDate value="17.05.1982"/>
+  <geburtsort value="Bonn"/>
+</Patient>

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kunde",
+  "description": "Ein Kunde der Beispiel GmbH.",
+  "type": "object",
+  "required": ["kundennummer", "name", "email", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kundennummer": {
+      "type": "string",
+      "pattern": "^K-\\d{5}$",
+      "description": "Die Kundennummer, z. B. K-04711. Wird vom System vergeben."
+    },
+    "name": { "type": "string", "minLength": 2, "description": "Firmen- oder Personenname." },
+    "email": { "type": "string", "format": "email", "description": "Adresse für Rechnungen." },
+    "status": {
+      "enum": ["aktiv", "gesperrt", "archiviert"],
+      "default": "aktiv",
+      "description": "Gesperrte Kunden erhalten keine Lieferungen."
+    },
+    "rabatt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30,
+      "description": "Rabatt in Prozent, höchstens 30."
+    },
+    "adresse": {
+      "type": "object",
+      "required": ["strasse", "plz", "ort"],
+      "additionalProperties": false,
+      "properties": {
+        "strasse": { "type": "string" },
+        "plz": { "type": "string", "pattern": "^\\d{5}$", "description": "Fünfstellige Postleitzahl." },
+        "ort": { "type": "string" },
+        "land": { "type": "string", "enum": ["DE", "AT", "CH"], "default": "DE" }
+      }
+    },
+    "ansprechpartner": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "telefon": { "type": "string" },
+          "rolle": { "enum": ["Einkauf", "Buchhaltung", "IT", "Geschäftsführung"] }
+        }
+      }
+    },
+    "schlagworte": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "maxItems": 5 },
+    "fax": { "type": "string", "deprecated": true, "description": "Veraltet: bitte E-Mail verwenden." }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "vpk",
+  "name": "Valve package (VPK)",
+  "extensions": ["vpk"],
+  "magic": [{"offset": 0, "hex": "3412AA55"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "u32", "show": "hex"},
+        {"field": "Version", "type": "u32", "id": "vpkVersion"},
+        {"field": "TreeSize", "type": "u32", "id": "treeSize"},
+        {
+          "if": "vpkVersion == 2",
+          "items": [
+            {"field": "FileDataSize", "type": "u32"},
+            {"field": "ArchiveMD5Size", "type": "u32"},
+            {"field": "OtherMD5Size", "type": "u32"},
+            {"field": "SignatureSize", "type": "u32"}
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Directory tree",
+      "size": "treeSize",
+      "category": "index",
+      "items": [
+        {
+          "repeat": "while",
+          "while": "peek(here, 1) != 0",
+          "section": "*.{extension}",
+          "items": [
+            {"field": "Extension", "type": "cstring", "id": "extension"},
+            {
+              "repeat": "while",
+              "while": "peek(here, 1) != 0",
+              "section": "{folder}",
+              "items": [
+                {"field": "Path", "type": "cstring", "id": "folder"},
+                {
+                  "repeat": "while",
+                  "while": "peek(here, 1) != 0",
+                  "section": "{fileName}.{extension}",
+                  "items": [
+                    {"field": "Name", "type": "cstring", "id": "fileName"},
+                    {"field": "CRC32", "type": "u32", "show": "hex"},
+                    {"field": "PreloadBytes", "type": "u16", "id": "preload"},
+                    {"field": "ArchiveIndex", "type": "u16"},
+                    {"field": "EntryOffset", "type": "u32"},
+                    {"field": "EntryLength", "type": "u32"},
+                    {"field": "Terminator", "type": "u16", "show": "hex"},
+                    {"field": "Preload", "type": "bytes[preload]"}
+                  ]
+                },
+                {"field": "End", "type": "u8"}
+              ]
+            },
+            {"field": "End", "type": "u8"}
+          ]
+        },
+        {"field": "End", "type": "u8"}
+      ]
+    },
+    {"section": "File data", "size": "rest", "category": "data", "items": []}
+  ]
+}

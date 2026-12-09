@@ -1,0 +1,383 @@
+{
+  "comment": "Expected properties of every sample file. tst_assets checks all of them and fails for files that are missing here. encoding: as detected (encodingKey); lineEnding: lf, crlf, cr or none (no line break); mixedLineEndings: true when CR LF and LF are both in it; format: id of the detected format plugin, empty for plain text; errors: syntax errors as 'line:message' (1-based). folds: foldable regions as 'startLine-endLine' (1-based).",
+  "files": {
+    "binary/gradient.png": {
+      "encoding": "utf-8",
+      "lineEnding": "none",
+      "format": "",
+      "binary": true
+    },
+    "binary/nul-heavy.dat": {
+      "encoding": "utf-8",
+      "lineEnding": "none",
+      "format": "",
+      "binary": true
+    },
+    "binary/random.bin": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "",
+      "binary": true
+    },
+    "code/sample.js": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "code/sample.php": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "conf/ini-like.conf": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "ini",
+      "errors": [],
+      "folds": [
+        "1-3",
+        "5-7"
+      ]
+    },
+    "conf/json-like.conf": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": [
+        "1-5"
+      ]
+    },
+    "conf/nginx-like.conf": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "conf/xml-like.conf": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "xml",
+      "errors": [],
+      "folds": [
+        "2-5"
+      ]
+    },
+    "css/styles.css": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "css/styles.min.css": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "csv/customers.csv": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "csv/export-de.csv": {
+      "encoding": "utf-8",
+      "lineEnding": "crlf",
+      "format": ""
+    },
+    "csv/measurements.tsv": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "ini/broken.ini": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "ini",
+      "errors": [
+        "2:Missing ]",
+        "3:Expected key = value",
+        "6:Duplicate key \"port\" in this section",
+        "7:The key is missing"
+      ],
+      "folds": [
+        "4-6"
+      ]
+    },
+    "ini/settings.ini": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "ini",
+      "errors": [],
+      "folds": [
+        "4-10",
+        "12-15",
+        "17-19",
+        "21-22"
+      ]
+    },
+    "json/array-of-objects.json": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": []
+    },
+    "json/crlf-pretty.json": {
+      "encoding": "utf-8",
+      "lineEnding": "crlf",
+      "format": "json",
+      "errors": [],
+      "folds": [
+        "1-7",
+        "2-5"
+      ]
+    },
+    "json/emoji.json": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": [
+        "1-15",
+        "3-7",
+        "9-14"
+      ]
+    },
+    "json/invalid.json": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [
+        "2:Missing comma",
+        "4:Missing colon",
+        "5:Keys must be in double quotes",
+        "6:Keys must be in double quotes",
+        "6:Strings must be in double quotes",
+        "7:Trailing comma: no value follows",
+        "8:Invalid number",
+        "9:Unterminated string: the closing quote is missing"
+      ],
+      "folds": [
+        "1-10"
+      ]
+    },
+    "json/minified-1mb.json": {
+      "encoding": "utf-8",
+      "lineEnding": "none",
+      "format": "json",
+      "errors": [],
+      "folds": []
+    },
+    "json/mixed-whitespace.json": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": [
+        "1-8",
+        "3-6",
+        "4-6"
+      ]
+    },
+    "json/unclosed.json": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [
+        "4:Missing ]",
+        "4:Missing }",
+        "4:Missing }"
+      ],
+      "folds": [
+        "1-4",
+        "2-4"
+      ]
+    },
+    "json/utf16le-brace-bytes.json": {
+      "encoding": "utf-16le-bom",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": [
+        "1-6",
+        "2-5"
+      ]
+    },
+    "json/utf8-bom.json": {
+      "encoding": "utf-8-bom",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": []
+    },
+    "json/valid.json": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": [
+        "1-19",
+        "10-14"
+      ]
+    },
+    "json/whitespace-heavy.json": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "json",
+      "errors": [],
+      "folds": [
+        "2-11",
+        "5-9"
+      ]
+    },
+    "log/app.log": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "log"
+    },
+    "log/nginx-access.log": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "log"
+    },
+    "log/php_error.log": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "log"
+    },
+    "log/python-app.log": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "log"
+    },
+    "log/services.log": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "log"
+    },
+    "markdown/readme.md": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "markdown",
+      "errors": [],
+      "folds": [
+        "1-39",
+        "6-39",
+        "14-39",
+        "41-42"
+      ]
+    },
+    "text/control-chars.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/classic-mac.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "cr",
+      "format": ""
+    },
+    "text/crlf.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "crlf",
+      "format": ""
+    },
+    "text/empty.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "none",
+      "format": ""
+    },
+    "text/invalid-utf8.txt": {
+      "encoding": "windows-1252",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/long-line.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/mixed-line-endings.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "mixedLineEndings": true,
+      "format": ""
+    },
+    "text/no-final-newline.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/utf16be-bom.txt": {
+      "encoding": "utf-16be-bom",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/utf16le-bom.txt": {
+      "encoding": "utf-16le-bom",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/utf16le-nobom.txt": {
+      "encoding": "utf-16le",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/utf8-bom.txt": {
+      "encoding": "utf-8-bom",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/utf8-umlauts.txt": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "text/windows1252.txt": {
+      "encoding": "windows-1252",
+      "lineEnding": "lf",
+      "format": ""
+    },
+    "xml/page.html": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "html",
+      "errors": [],
+      "folds": [
+        "2-24",
+        "3-10",
+        "6-9",
+        "11-23",
+        "15-18",
+        "20-22"
+      ]
+    },
+    "xml/sample.xml": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "xml",
+      "errors": [],
+      "folds": [
+        "3-18",
+        "4-9",
+        "10-15"
+      ]
+    },
+    "yaml/config.yaml": {
+      "encoding": "utf-8",
+      "lineEnding": "lf",
+      "format": "yaml",
+      "errors": [],
+      "folds": [
+        "2-6",
+        "7-9",
+        "10-16",
+        "11-13",
+        "14-16",
+        "17-19",
+        "20-22",
+        "25-30",
+        "26-27",
+        "28-30"
+      ]
+    }
+  }
+}

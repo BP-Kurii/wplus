@@ -1,0 +1,53 @@
+{
+  "id": "avro",
+  "name": "Apache Avro container",
+  "extensions": ["avro"],
+  "magic": [{"offset": 0, "hex": "4F626A01"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "bytes[4]"},
+        {
+          "section": "Metadata",
+          "category": "metadata",
+          "items": [
+            {
+              "repeat": "while",
+              "while": "peek(here, 1) != 0",
+              "section": "Block",
+              "items": [
+                {"field": "Count", "type": "zigzag", "id": "mapCount"},
+                {
+                  "repeat": "mapCount < 0 ? -mapCount : mapCount",
+                  "section": "{metaKey}",
+                  "items": [
+                    {"field": "KeyLength", "type": "zigzag", "id": "keyLength"},
+                    {"field": "Key", "type": "utf8[keyLength]", "id": "metaKey"},
+                    {"field": "ValueLength", "type": "zigzag", "id": "valueLength"},
+                    {"field": "Value", "type": "utf8[valueLength]"}
+                  ]
+                }
+              ]
+            },
+            {"field": "End", "type": "u8"}
+          ]
+        },
+        {"field": "SyncMarker", "type": "bytes[16]"}
+      ]
+    },
+    {
+      "repeat": "toEnd",
+      "section": "Data block ({objectCount} objects)",
+      "category": "data",
+      "items": [
+        {"field": "Objects", "type": "zigzag", "id": "objectCount"},
+        {"field": "Size", "type": "zigzag", "id": "blockSize"},
+        {"section": "Serialized objects", "size": "blockSize", "items": []},
+        {"field": "SyncMarker", "type": "bytes[16]"}
+      ]
+    }
+  ]
+}

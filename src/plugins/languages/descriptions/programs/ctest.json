@@ -1,0 +1,245 @@
+{
+  "commands": {
+    "ctest": {
+      "syntax": "ctest [options]",
+      "summary": {
+        "en": "Runs the tests of a CMake build folder.",
+        "de": "Führt die Tests eines CMake-Build-Ordners aus."
+      },
+      "parameters": {
+        "--preset": {
+          "en": "Use this test preset",
+          "de": "Dieses Test-Preset verwenden",
+          "value": {
+            "en": "preset",
+            "de": "Preset"
+          }
+        },
+        "--test-dir": {
+          "en": "The build folder",
+          "de": "Der Build-Ordner",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-C": {
+          "en": "Configuration (Debug, Release)",
+          "de": "Konfiguration (Debug, Release)",
+          "value": {
+            "en": "configuration",
+            "de": "Konfiguration"
+          }
+        },
+        "--build-config": {
+          "en": "Configuration (Debug, Release)",
+          "de": "Konfiguration (Debug, Release)",
+          "value": {
+            "en": "configuration",
+            "de": "Konfiguration"
+          }
+        },
+        "-R": {
+          "en": "Only tests matching this regex",
+          "de": "Nur zu diesem Regex passende Tests",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "--tests-regex": {
+          "en": "Only tests matching this regex",
+          "de": "Nur zu diesem Regex passende Tests",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "-E": {
+          "en": "Not tests matching this regex",
+          "de": "Keine zu diesem Regex passenden Tests",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "--exclude-regex": {
+          "en": "Not tests matching this regex",
+          "de": "Keine zu diesem Regex passenden Tests",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "-L": {
+          "en": "Only tests with a matching label",
+          "de": "Nur Tests mit passendem Label",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "--label-regex": {
+          "en": "Only tests with a matching label",
+          "de": "Nur Tests mit passendem Label",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "-LE": {
+          "en": "Not tests with a matching label",
+          "de": "Keine Tests mit passendem Label",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "--label-exclude": {
+          "en": "Not tests with a matching label",
+          "de": "Keine Tests mit passendem Label",
+          "value": {
+            "en": "regex",
+            "de": "Regex"
+          }
+        },
+        "-j": {
+          "en": "Run this many tests at once",
+          "de": "So viele Tests gleichzeitig ausführen",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "--parallel": {
+          "en": "Run this many tests at once",
+          "de": "So viele Tests gleichzeitig ausführen",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-V": {
+          "en": "Show the output of the tests",
+          "de": "Die Ausgabe der Tests zeigen"
+        },
+        "--verbose": {
+          "en": "Show the output of the tests",
+          "de": "Die Ausgabe der Tests zeigen"
+        },
+        "-VV": {
+          "en": "Show even more",
+          "de": "Noch mehr zeigen"
+        },
+        "--extra-verbose": {
+          "en": "Show even more",
+          "de": "Noch mehr zeigen"
+        },
+        "--output-on-failure": {
+          "en": "Show the output of failed tests",
+          "de": "Die Ausgabe fehlgeschlagener Tests zeigen"
+        },
+        "-N": {
+          "en": "Only list the tests",
+          "de": "Nur die Tests auflisten"
+        },
+        "--show-only": {
+          "en": "Only list the tests",
+          "de": "Nur die Tests auflisten"
+        },
+        "--rerun-failed": {
+          "en": "Only the tests that failed last time",
+          "de": "Nur die zuletzt fehlgeschlagenen Tests"
+        },
+        "--repeat": {
+          "en": "Repeat: until-fail:n, until-pass:n, after-timeout:n",
+          "de": "Wiederholen: until-fail:n, until-pass:n, after-timeout:n",
+          "value": {
+            "en": "mode",
+            "de": "Modus"
+          }
+        },
+        "--timeout": {
+          "en": "Time limit per test in seconds",
+          "de": "Zeitlimit pro Test in Sekunden",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "--stop-on-failure": {
+          "en": "Stop at the first failure",
+          "de": "Beim ersten Fehler anhalten"
+        },
+        "-I": {
+          "en": "Only these test numbers (start,end,stride)",
+          "de": "Nur diese Testnummern (start,ende,schritt)",
+          "value": {
+            "en": "range",
+            "de": "Bereich"
+          }
+        },
+        "--tests-information": {
+          "en": "Only these test numbers (start,end,stride)",
+          "de": "Nur diese Testnummern (start,ende,schritt)",
+          "value": {
+            "en": "range",
+            "de": "Bereich"
+          }
+        },
+        "--output-junit": {
+          "en": "Write a JUnit XML file",
+          "de": "Eine JUnit-XML-Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-O": {
+          "en": "Write the output to this file",
+          "de": "Die Ausgabe in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--output-log": {
+          "en": "Write the output to this file",
+          "de": "Die Ausgabe in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-Q": {
+          "en": "No output",
+          "de": "Keine Ausgabe"
+        },
+        "--quiet": {
+          "en": "No output",
+          "de": "Keine Ausgabe"
+        },
+        "--schedule-random": {
+          "en": "Random order",
+          "de": "Zufällige Reihenfolge"
+        },
+        "--no-tests": {
+          "en": "When no test is found: error or ignore",
+          "de": "Wenn kein Test gefunden wird: error oder ignore",
+          "value": {
+            "en": "mode",
+            "de": "Modus"
+          }
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      }
+    }
+  }
+}

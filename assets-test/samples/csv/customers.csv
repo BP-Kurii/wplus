@@ -1,0 +1,12 @@
+id,name,city,joined,orders,revenue,note
+1,Anna Müller,Köln,2024-03-14,12,1234.50,
+2,"Becker, Bernd",Bonn,2023-11-02,3,89.90,"Pays by invoice"
+3,Clara Schmidt,Aachen,2025-01-20,27,4870.00,"VIP, ""gold"" customer"
+4,Dieter Weiß,Düsseldorf,2022-07-08,1,15.00,"Two lines:
+second line of the note"
+5,Emma Fischer,Köln,2024-12-24,8,612.30,
+6,Frank Wagner,Essen,2021-05-30,40,10250.75,Wholesale
+7,Greta Hoffmann,Bonn,2025-06-11,2,49.99,
+8,Hans Becker,Aachen,2023-02-17,15,2210.00,"Moved from Bonn"
+9,Ida Schulz,Köln,2024-08-05,6,388.40,
+10,Jonas Koch,Siegburg,2025-09-30,0,0.00,New

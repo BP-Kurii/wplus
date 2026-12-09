@@ -1,0 +1,21 @@
+{
+  "resourceType": "Patient",
+  "id": "beispiel-2",
+  "active": "ja",
+  "name": [
+    {
+      "use": "official",
+      "family": "Musterfrau",
+      "given": ["Erika"]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "handy",
+      "value": "+49 170 1234567"
+    }
+  ],
+  "gender": "weiblich",
+  "birthDate": "17.05.1982",
+  "geburtsort": "Bonn"
+}

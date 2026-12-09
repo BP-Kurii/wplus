@@ -1,0 +1,71 @@
+{
+  "id": "rar5",
+  "name": "RAR 5 archive",
+  "extensions": ["rar"],
+  "magic": [{"offset": 0, "hex": "526172211A070100"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Signature",
+      "category": "signature",
+      "items": [{"field": "Signature", "type": "bytes[8]"}]
+    },
+    {
+      "repeat": "toEnd",
+      "section": "{headerType} block",
+      "categoryBy": {"id": "headerType", "default": "header", "map": {"2": "index", "3": "metadata"}},
+      "items": [
+        {"field": "CRC32", "type": "u32", "show": "hex"},
+        {"field": "HeaderSize", "type": "uleb128", "id": "headerSize"},
+        {"let": "dataSize", "value": "0"},
+        {
+          "section": "Header",
+          "size": "headerSize",
+          "rest": "Extra area",
+          "items": [
+            {
+              "field": "Type",
+              "type": "uleb128",
+              "id": "headerType",
+              "enum": {"1": "main archive", "2": "file", "3": "service", "4": "encryption", "5": "end of archive"}
+            },
+            {"field": "Flags", "type": "uleb128", "id": "headerFlags", "show": "hex"},
+            {
+              "if": "headerFlags & 1",
+              "items": [{"field": "ExtraAreaSize", "type": "uleb128"}]
+            },
+            {
+              "if": "headerFlags & 2",
+              "items": [{"field": "DataSize", "type": "uleb128", "id": "dataSize"}]
+            },
+            {
+              "if": "headerType == 2 || headerType == 3",
+              "items": [
+                {"field": "FileFlags", "type": "uleb128", "id": "fileFlags", "show": "hex"},
+                {"field": "UnpackedSize", "type": "uleb128"},
+                {"field": "Attributes", "type": "uleb128", "show": "hex"},
+                {
+                  "if": "fileFlags & 2",
+                  "items": [{"field": "Modified", "type": "u32", "show": "unix"}]
+                },
+                {
+                  "if": "fileFlags & 4",
+                  "items": [{"field": "DataCRC32", "type": "u32", "show": "hex"}]
+                },
+                {"field": "CompressionInfo", "type": "uleb128", "show": "hex"},
+                {"field": "HostOS", "type": "uleb128", "enum": {"0": "Windows", "1": "Unix"}},
+                {"field": "NameLength", "type": "uleb128", "id": "nameLength"},
+                {"field": "Name", "type": "utf8[nameLength]", "id": "fileName"},
+                {"rename": "{fileName}"}
+              ]
+            }
+          ]
+        },
+        {
+          "if": "dataSize > 0",
+          "items": [{"section": "Data", "size": "dataSize", "category": "data", "items": []}]
+        }
+      ]
+    }
+  ]
+}

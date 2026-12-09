@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.markdown",
+    "name": "Markdown",
+    "description": "Formatting, headings, lists and links for Markdown files.",
+    "context": "wplus::MarkdownPlugin",
+    "order": 60
+}

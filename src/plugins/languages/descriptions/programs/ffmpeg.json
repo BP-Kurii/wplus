@@ -1,0 +1,400 @@
+{
+  "commands": {
+    "ffmpeg": {
+      "syntax": "ffmpeg [global options] [input options] -i <input> ... [output options] <output>",
+      "summary": {
+        "en": "Converts, cuts and records audio and video. Options apply to the next -i or output file.",
+        "de": "Wandelt, schneidet und nimmt Audio und Video auf. Optionen gelten für die nächste -i- oder Ausgabedatei."
+      },
+      "parameters": {
+        "-i": {
+          "en": "An input file or URL",
+          "de": "Eine Eingabedatei oder URL",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-y": {
+          "en": "Overwrite output files without asking",
+          "de": "Ausgabedateien ohne Nachfrage überschreiben"
+        },
+        "-n": {
+          "en": "Never overwrite output files",
+          "de": "Ausgabedateien nie überschreiben"
+        },
+        "-c": {
+          "en": "Codec for all streams (copy = unchanged)",
+          "de": "Codec für alle Streams (copy = unverändert)",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-codec": {
+          "en": "Codec for all streams (copy = unchanged)",
+          "de": "Codec für alle Streams (copy = unverändert)",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-c:v": {
+          "en": "Video codec, e.g. libx264, libx265, copy",
+          "de": "Video-Codec, z.B. libx264, libx265, copy",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-vcodec": {
+          "en": "Video codec, e.g. libx264, libx265, copy",
+          "de": "Video-Codec, z.B. libx264, libx265, copy",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-c:a": {
+          "en": "Audio codec, e.g. aac, libmp3lame, copy",
+          "de": "Audio-Codec, z.B. aac, libmp3lame, copy",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-acodec": {
+          "en": "Audio codec, e.g. aac, libmp3lame, copy",
+          "de": "Audio-Codec, z.B. aac, libmp3lame, copy",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-c:s": {
+          "en": "Subtitle codec",
+          "de": "Untertitel-Codec",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-scodec": {
+          "en": "Subtitle codec",
+          "de": "Untertitel-Codec",
+          "value": {
+            "en": "codec",
+            "de": "Codec"
+          }
+        },
+        "-b:v": {
+          "en": "Video bit rate, e.g. 2M",
+          "de": "Video-Bitrate, z.B. 2M",
+          "value": {
+            "en": "rate",
+            "de": "Rate"
+          }
+        },
+        "-b:a": {
+          "en": "Audio bit rate, e.g. 192k",
+          "de": "Audio-Bitrate, z.B. 192k",
+          "value": {
+            "en": "rate",
+            "de": "Rate"
+          }
+        },
+        "-crf": {
+          "en": "Constant quality (x264: 0-51, lower is better)",
+          "de": "Konstante Qualität (x264: 0-51, kleiner ist besser)",
+          "value": {
+            "en": "quality",
+            "de": "Qualität"
+          }
+        },
+        "-preset": {
+          "en": "Speed preset, e.g. veryfast, medium, slow",
+          "de": "Geschwindigkeitsstufe, z.B. veryfast, medium, slow",
+          "value": {
+            "en": "preset",
+            "de": "Preset"
+          }
+        },
+        "-vf": {
+          "en": "Video filter chain, e.g. scale=1280:-2",
+          "de": "Video-Filterkette, z.B. scale=1280:-2",
+          "value": {
+            "en": "filter",
+            "de": "Filter"
+          }
+        },
+        "-af": {
+          "en": "Audio filter chain, e.g. volume=2",
+          "de": "Audio-Filterkette, z.B. volume=2",
+          "value": {
+            "en": "filter",
+            "de": "Filter"
+          }
+        },
+        "-filter_complex": {
+          "en": "Filter graph with several inputs/outputs",
+          "de": "Filtergraph mit mehreren Ein-/Ausgängen",
+          "value": {
+            "en": "filter",
+            "de": "Filter"
+          }
+        },
+        "-ss": {
+          "en": "Start position (seconds or hh:mm:ss)",
+          "de": "Startposition (Sekunden oder hh:mm:ss)",
+          "value": {
+            "en": "time",
+            "de": "Zeit"
+          }
+        },
+        "-t": {
+          "en": "Duration",
+          "de": "Dauer",
+          "value": {
+            "en": "time",
+            "de": "Zeit"
+          }
+        },
+        "-to": {
+          "en": "End position",
+          "de": "Endposition",
+          "value": {
+            "en": "time",
+            "de": "Zeit"
+          }
+        },
+        "-f": {
+          "en": "Force the format, e.g. mp4, mp3, null",
+          "de": "Das Format erzwingen, z.B. mp4, mp3, null",
+          "value": {
+            "en": "format",
+            "de": "Format"
+          }
+        },
+        "-r": {
+          "en": "Frame rate",
+          "de": "Bildrate",
+          "value": {
+            "en": "rate",
+            "de": "Rate"
+          }
+        },
+        "-s": {
+          "en": "Frame size, e.g. 1920x1080",
+          "de": "Bildgröße, z.B. 1920x1080",
+          "value": {
+            "en": "size",
+            "de": "Größe"
+          }
+        },
+        "-aspect": {
+          "en": "Aspect ratio, e.g. 16:9",
+          "de": "Seitenverhältnis, z.B. 16:9",
+          "value": {
+            "en": "ratio",
+            "de": "Verhältnis"
+          }
+        },
+        "-an": {
+          "en": "No audio",
+          "de": "Kein Audio"
+        },
+        "-vn": {
+          "en": "No video",
+          "de": "Kein Video"
+        },
+        "-sn": {
+          "en": "No subtitles",
+          "de": "Keine Untertitel"
+        },
+        "-map": {
+          "en": "Choose streams, e.g. 0:v:0",
+          "de": "Streams wählen, z.B. 0:v:0",
+          "value": {
+            "en": "stream",
+            "de": "Stream"
+          }
+        },
+        "-map_metadata": {
+          "en": "Copy metadata from this input",
+          "de": "Metadaten von dieser Eingabe kopieren",
+          "value": {
+            "en": "stream",
+            "de": "Stream"
+          }
+        },
+        "-metadata": {
+          "en": "Set metadata (key=value)",
+          "de": "Metadaten setzen (schlüssel=wert)",
+          "value": {
+            "en": "key=value",
+            "de": "Schlüssel=Wert"
+          }
+        },
+        "-ar": {
+          "en": "Audio sample rate",
+          "de": "Audio-Abtastrate",
+          "value": {
+            "en": "rate",
+            "de": "Rate"
+          }
+        },
+        "-ac": {
+          "en": "Number of audio channels",
+          "de": "Anzahl Audiokanäle",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-q:v": {
+          "en": "Video quality scale",
+          "de": "Video-Qualitätsstufe",
+          "value": {
+            "en": "quality",
+            "de": "Qualität"
+          }
+        },
+        "-qscale:v": {
+          "en": "Video quality scale",
+          "de": "Video-Qualitätsstufe",
+          "value": {
+            "en": "quality",
+            "de": "Qualität"
+          }
+        },
+        "-q:a": {
+          "en": "Audio quality scale",
+          "de": "Audio-Qualitätsstufe",
+          "value": {
+            "en": "quality",
+            "de": "Qualität"
+          }
+        },
+        "-qscale:a": {
+          "en": "Audio quality scale",
+          "de": "Audio-Qualitätsstufe",
+          "value": {
+            "en": "quality",
+            "de": "Qualität"
+          }
+        },
+        "-pix_fmt": {
+          "en": "Pixel format, e.g. yuv420p",
+          "de": "Pixelformat, z.B. yuv420p",
+          "value": {
+            "en": "format",
+            "de": "Format"
+          }
+        },
+        "-frames:v": {
+          "en": "Number of video frames to write",
+          "de": "Anzahl zu schreibender Videobilder",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-vframes": {
+          "en": "Number of video frames to write",
+          "de": "Anzahl zu schreibender Videobilder",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-movflags": {
+          "en": "MP4 flags, e.g. +faststart",
+          "de": "MP4-Flags, z.B. +faststart",
+          "value": {
+            "en": "flags",
+            "de": "Flags"
+          }
+        },
+        "-threads": {
+          "en": "Number of threads",
+          "de": "Anzahl Threads",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-hwaccel": {
+          "en": "Hardware decoding, e.g. auto, cuda",
+          "de": "Hardware-Dekodierung, z.B. auto, cuda",
+          "value": {
+            "en": "method",
+            "de": "Methode"
+          }
+        },
+        "-loop": {
+          "en": "Loop the input (images: 1)",
+          "de": "Die Eingabe wiederholen (Bilder: 1)",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-shortest": {
+          "en": "Stop with the shortest input",
+          "de": "Mit der kürzesten Eingabe aufhören"
+        },
+        "-hide_banner": {
+          "en": "Do not show the banner",
+          "de": "Das Banner nicht zeigen"
+        },
+        "-loglevel": {
+          "en": "quiet, error, warning, info, verbose, debug",
+          "de": "quiet, error, warning, info, verbose, debug",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        },
+        "-v": {
+          "en": "quiet, error, warning, info, verbose, debug",
+          "de": "quiet, error, warning, info, verbose, debug",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        },
+        "-stats": {
+          "en": "Show progress",
+          "de": "Fortschritt zeigen"
+        },
+        "-nostdin": {
+          "en": "Do not read from standard input",
+          "de": "Nicht von der Standardeingabe lesen"
+        },
+        "-version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "-help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the output file",
+          "de": "die Ausgabedatei",
+          "label": {
+            "en": "output",
+            "de": "Ausgabe"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

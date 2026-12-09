@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=./app-config.schema.json
+server:
+  port: 8080

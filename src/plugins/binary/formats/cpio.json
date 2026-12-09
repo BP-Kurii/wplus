@@ -1,0 +1,34 @@
+{
+  "id": "cpio",
+  "name": "cpio archive (newc)",
+  "extensions": ["cpio"],
+  "magic": [{"offset": 0, "anyOf": ["303730373031", "303730373032"]}],
+  "trailing": "Padding",
+  "items": [
+    {"repeat": "toEnd", "align": 4, "while": "peek(here, 6) == 0x303730373031 || peek(here, 6) == 0x303730373032",
+     "section": "Entry {name}", "local": ["name", "nameSize", "fileSize"], "category": "data",
+     "items": [
+      {"section": "Header", "category": "header", "items": [
+        {"field": "Magic", "type": "char[6]"},
+        {"field": "Inode", "type": "char[8]"},
+        {"field": "Mode", "type": "char[8]"},
+        {"field": "UserId", "type": "char[8]"},
+        {"field": "GroupId", "type": "char[8]"},
+        {"field": "Links", "type": "char[8]"},
+        {"field": "Modified", "type": "char[8]"},
+        {"field": "FileSize", "type": "char[8]"},
+        {"field": "DevMajor", "type": "char[8]"},
+        {"field": "DevMinor", "type": "char[8]"},
+        {"field": "RDevMajor", "type": "char[8]"},
+        {"field": "RDevMinor", "type": "char[8]"},
+        {"field": "NameSize", "type": "char[8]"},
+        {"field": "Check", "type": "char[8]"}
+      ]},
+      {"let": "fileSize", "value": "hexnum(here - 56, 8)"},
+      {"let": "nameSize", "value": "hexnum(here - 16, 8)"},
+      {"field": "Name", "type": "char[nameSize]", "id": "name"},
+      {"field": "Padding", "type": "bytes[(4 - here % 4) % 4]"},
+      {"section": "Content", "size": "fileSize", "rest": "Data", "category": "data", "items": []}
+    ]}
+  ]
+}

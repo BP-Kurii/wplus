@@ -1,0 +1,23 @@
+{
+  "id": "orc",
+  "name": "Apache ORC",
+  "extensions": ["orc"],
+  "magic": [{"offset": 0, "text": "ORC"}],
+  "byteOrder": "little",
+  "items": [
+    {"let": "postscriptLength", "value": "peek(size - 1, 1)"},
+    {
+      "section": "Magic",
+      "category": "signature",
+      "items": [{"field": "Magic", "type": "char[3]"}]
+    },
+    {
+      "section": "Stripes, metadata and footer",
+      "end": "size - 1 - postscriptLength",
+      "category": "data",
+      "items": []
+    },
+    {"section": "Postscript (protobuf)", "size": "postscriptLength", "category": "index", "items": []},
+    {"field": "PostscriptLength", "type": "u8"}
+  ]
+}

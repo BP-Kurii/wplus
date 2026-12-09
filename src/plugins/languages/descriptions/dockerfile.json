@@ -1,0 +1,79 @@
+{
+  "id": "dockerfile",
+  "name": "Dockerfile",
+  "extensions": [
+    "dockerfile"
+  ],
+  "fileNames": [
+    "dockerfile",
+    "containerfile"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    {
+      "start": "#",
+      "atLineStart": true
+    }
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'"
+    }
+  ],
+  "rules": [
+    {
+      "match": "\\$\\{[^}]*\\}|\\$[A-Za-z_]\\w*",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "(?<![\\w-])--[A-Za-z][\\w-]*",
+      "kind": "attribute"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "FROM",
+      "RUN",
+      "CMD",
+      "LABEL",
+      "EXPOSE",
+      "ENV",
+      "ADD",
+      "COPY",
+      "ENTRYPOINT",
+      "VOLUME",
+      "USER",
+      "WORKDIR",
+      "ARG",
+      "ONBUILD",
+      "STOPSIGNAL",
+      "HEALTHCHECK",
+      "SHELL",
+      "MAINTAINER",
+      "AS"
+    ]
+  },
+  "folding": {
+    "brackets": "["
+  },
+  "variables": {
+    "definitions": [
+      "^\\s*(?:ARG|ENV)\\s+(?<name>[A-Za-z_]\\w*)"
+    ],
+    "completion": [
+      {
+        "prefix": "${",
+        "suffix": "}"
+      },
+      {
+        "prefix": "$"
+      }
+    ]
+  },
+  "spellIgnore": ["docker", "dockerfile", "apt", "apk", "alpine", "debian", "ubuntu", "entrypoint", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

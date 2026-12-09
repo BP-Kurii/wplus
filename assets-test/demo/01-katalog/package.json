@@ -1,0 +1,21 @@
+{
+  "name": "wplus-demo",
+  "version": "1.2.0",
+  "description": "Eine kleine Web-App für die Demo",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

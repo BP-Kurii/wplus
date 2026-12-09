@@ -1,0 +1,56 @@
+{
+  "id": "hdf5",
+  "name": "HDF5",
+  "extensions": ["h5", "hdf5", "he5", "nc", "mat"],
+  "magic": [{"offset": 0, "within": 65536, "hex": "894844460D0A1A0A"}],
+  "byteOrder": "little",
+  "items": [
+    {"let": "superblock", "value": "find(x'894844460D0A1A0A', 0)"},
+    {
+      "if": "superblock > 0",
+      "items": [{"section": "User block", "size": "superblock", "category": "other", "items": []}]
+    },
+    {
+      "section": "Superblock",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "bytes[8]"},
+        {"field": "Version", "type": "u8", "id": "sbVersion"},
+        {
+          "if": "sbVersion <= 1",
+          "items": [
+            {"field": "FreeSpaceVersion", "type": "u8"},
+            {"field": "RootGroupVersion", "type": "u8"},
+            {"field": "Reserved", "type": "u8"},
+            {"field": "SharedHeaderVersion", "type": "u8"},
+            {"field": "SizeOfOffsets", "type": "u8", "id": "offsetSize"},
+            {"field": "SizeOfLengths", "type": "u8"},
+            {"field": "Reserved2", "type": "u8"},
+            {"field": "GroupLeafK", "type": "u16"},
+            {"field": "GroupInternalK", "type": "u16"},
+            {"field": "Flags", "type": "u32"},
+            {
+              "if": "sbVersion == 1",
+              "items": [{"field": "IndexedStorageK", "type": "u16"}, {"field": "Reserved3", "type": "u16"}]
+            },
+            {"field": "BaseAddress", "type": "uvar[offsetSize]"},
+            {"field": "FreeSpaceAddress", "type": "uvar[offsetSize]", "show": "hex"},
+            {"field": "EndOfFileAddress", "type": "uvar[offsetSize]"},
+            {"field": "DriverInfoAddress", "type": "uvar[offsetSize]", "show": "hex"}
+          ],
+          "else": [
+            {"field": "SizeOfOffsets", "type": "u8", "id": "offsetSize"},
+            {"field": "SizeOfLengths", "type": "u8"},
+            {"field": "Flags", "type": "u8"},
+            {"field": "BaseAddress", "type": "uvar[offsetSize]"},
+            {"field": "ExtensionAddress", "type": "uvar[offsetSize]", "show": "hex"},
+            {"field": "EndOfFileAddress", "type": "uvar[offsetSize]"},
+            {"field": "RootObjectHeaderAddress", "type": "uvar[offsetSize]", "show": "hex"},
+            {"field": "Checksum", "type": "u32", "show": "hex"}
+          ]
+        }
+      ]
+    },
+    {"section": "Objects and data", "size": "rest", "category": "data", "items": []}
+  ]
+}

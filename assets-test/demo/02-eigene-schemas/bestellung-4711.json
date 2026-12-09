@@ -1,0 +1,9 @@
+{
+  "bestellnummer": 4711,
+  "kunde": "K-04711",
+  "positionen": [
+    { "artikel": "Einmalhandschuhe M", "menge": 10, "einheit": "Karton" },
+    { "artikel": "Desinfektionsmittel 1 l", "menge": 0 }
+  ],
+  "lieferung": "Morgen"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.json",
+    "name": "JSON",
+    "description": "Highlighting, error markers and structure for JSON files.",
+    "context": "wplus::JsonPlugin",
+    "order": 40
+}

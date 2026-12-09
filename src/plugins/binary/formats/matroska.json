@@ -1,0 +1,302 @@
+{
+  "id": "matroska",
+  "name": "Matroska / WebM",
+  "extensions": ["mkv", "mka", "mks", "mk3d", "webm"],
+  "magic": [{"offset": 0, "hex": "1A45DFA3"}],
+  "byteOrder": "big",
+  "types": {
+    "element": {
+      "section": "{elementId}",
+      "categoryBy": {
+        "id": "elementId",
+        "default": "header",
+        "map": {
+          "524531317": "data",
+          "163": "data",
+          "160": "data",
+          "161": "data",
+          "475249515": "index",
+          "290298740": "index",
+          "357149030": "metadata",
+          "307544935": "metadata",
+          "236": "padding",
+          "423732329": "data"
+        }
+      },
+      "items": [
+        {
+          "field": "ID",
+          "type": "ebmlid",
+          "id": "elementId",
+          "enum": {
+            "440786851": "EBML",
+            "17030": "EBMLVersion",
+            "17143": "EBMLReadVersion",
+            "17138": "EBMLMaxIDLength",
+            "17139": "EBMLMaxSizeLength",
+            "17026": "DocType",
+            "17031": "DocTypeVersion",
+            "17029": "DocTypeReadVersion",
+            "408125543": "Segment",
+            "290298740": "SeekHead",
+            "19899": "Seek",
+            "21419": "SeekID",
+            "21420": "SeekPosition",
+            "357149030": "Info",
+            "2807729": "TimestampScale",
+            "17545": "Duration",
+            "19840": "MuxingApp",
+            "22337": "WritingApp",
+            "31657": "Title",
+            "17505": "DateUTC",
+            "29604": "SegmentUID",
+            "374648427": "Tracks",
+            "174": "TrackEntry",
+            "215": "TrackNumber",
+            "29637": "TrackUID",
+            "131": "TrackType",
+            "134": "CodecID",
+            "25506": "CodecPrivate",
+            "2459272": "CodecName",
+            "2274716": "Language",
+            "21358": "Name",
+            "185": "FlagEnabled",
+            "136": "FlagDefault",
+            "156": "FlagLacing",
+            "2352003": "DefaultDuration",
+            "224": "Video",
+            "176": "PixelWidth",
+            "186": "PixelHeight",
+            "225": "Audio",
+            "181": "SamplingFrequency",
+            "159": "Channels",
+            "25188": "BitDepth",
+            "524531317": "Cluster",
+            "231": "Timestamp",
+            "163": "SimpleBlock",
+            "160": "BlockGroup",
+            "161": "Block",
+            "155": "BlockDuration",
+            "251": "ReferenceBlock",
+            "475249515": "Cues",
+            "187": "CuePoint",
+            "179": "CueTime",
+            "183": "CueTrackPositions",
+            "247": "CueTrack",
+            "241": "CueClusterPosition",
+            "423732329": "Attachments",
+            "24999": "AttachedFile",
+            "272869232": "Chapters",
+            "307544935": "Tags",
+            "29555": "Tag",
+            "26568": "SimpleTag",
+            "17827": "TagName",
+            "17543": "TagString",
+            "25536": "Targets",
+            "236": "Void",
+            "191": "CRC-32",
+            "17849": "EditionEntry",
+            "182": "ChapterAtom"
+          }
+        },
+        {"field": "Size", "type": "vint", "id": "elementSize"},
+        {
+          "section": "Content",
+          "size": "elementSize < 0 ? end - here : elementSize",
+          "rest": "Data",
+          "items": [
+            {
+              "switch": "elementId",
+              "cases": {
+                "440786851": [{"repeat": "toEnd", "use": "element"}],
+                "408125543": [{"repeat": "toEnd", "use": "element"}],
+                "290298740": [{"repeat": "toEnd", "use": "element"}],
+                "19899": [{"repeat": "toEnd", "use": "element"}],
+                "357149030": [{"repeat": "toEnd", "use": "element"}],
+                "374648427": [{"repeat": "toEnd", "use": "element"}],
+                "174": [{"repeat": "toEnd", "use": "element"}],
+                "224": [{"repeat": "toEnd", "use": "element"}],
+                "225": [{"repeat": "toEnd", "use": "element"}],
+                "524531317": [{"repeat": "toEnd", "use": "element"}],
+                "160": [{"repeat": "toEnd", "use": "element"}],
+                "475249515": [{"repeat": "toEnd", "use": "element"}],
+                "187": [{"repeat": "toEnd", "use": "element"}],
+                "183": [{"repeat": "toEnd", "use": "element"}],
+                "423732329": [{"repeat": "toEnd", "use": "element"}],
+                "24999": [{"repeat": "toEnd", "use": "element"}],
+                "272869232": [{"repeat": "toEnd", "use": "element"}],
+                "307544935": [{"repeat": "toEnd", "use": "element"}],
+                "29555": [{"repeat": "toEnd", "use": "element"}],
+                "26568": [{"repeat": "toEnd", "use": "element"}],
+                "25536": [{"repeat": "toEnd", "use": "element"}],
+                "17849": [{"repeat": "toEnd", "use": "element"}],
+                "182": [{"repeat": "toEnd", "use": "element"}],
+                "17026": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "134": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "19840": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "22337": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "31657": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "21358": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "2274716": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "2459272": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "17827": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "17543": [
+                  {"field": "Value", "type": "utf8[elementSize]", "id": "elementText"},
+                  {"rename": "{elementId} = {elementText}"}
+                ],
+                "17030": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "17143": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "17138": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "17139": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "17031": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "17029": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "2807729": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "215": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "29637": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "131": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "185": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "136": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "156": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "2352003": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "176": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "186": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "159": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "25188": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "231": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "155": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "179": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "247": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "241": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "21420": [
+                  {"field": "Value", "type": "uvar[elementSize]", "id": "elementValue"},
+                  {"rename": "{elementId} = {elementValue}"}
+                ],
+                "17545": [
+                  {
+                    "if": "elementSize == 4",
+                    "items": [{"field": "Value", "type": "f32"}],
+                    "else": [{"field": "Value", "type": "f64"}]
+                  }
+                ],
+                "181": [
+                  {
+                    "if": "elementSize == 4",
+                    "items": [{"field": "Value", "type": "f32"}],
+                    "else": [{"field": "Value", "type": "f64"}]
+                  }
+                ],
+                "163": [
+                  {"field": "TrackNumber", "type": "vint"},
+                  {"field": "Timecode", "type": "i16"},
+                  {"field": "Flags", "type": "u8", "show": "hex"}
+                ],
+                "161": [
+                  {"field": "TrackNumber", "type": "vint"},
+                  {"field": "Timecode", "type": "i16"},
+                  {"field": "Flags", "type": "u8", "show": "hex"}
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": [{"repeat": "toEnd", "use": "element"}]
+}

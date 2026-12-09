@@ -1,0 +1,133 @@
+{
+  "id": "regf",
+  "name": "Windows registry hive",
+  "extensions": ["dat", "hiv", "hve", "sav"],
+  "magic": [{"offset": 0, "text": "regf"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Base block",
+      "size": 4096,
+      "rest": "Reserved",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "PrimarySequence", "type": "u32"},
+        {"field": "SecondarySequence", "type": "u32"},
+        {"field": "LastWritten", "type": "u64", "show": "filetime"},
+        {"field": "MajorVersion", "type": "u32"},
+        {"field": "MinorVersion", "type": "u32"},
+        {"field": "FileType", "type": "u32", "enum": {"0": "primary", "1": "log", "2": "log (new)", "6": "volatile"}},
+        {"field": "FileFormat", "type": "u32"},
+        {"field": "RootCellOffset", "type": "u32", "show": "hex"},
+        {"field": "HiveBinsDataSize", "type": "u32", "id": "binsSize"},
+        {"field": "ClusteringFactor", "type": "u32"},
+        {"field": "FileName", "type": "utf16[32]"},
+        {"field": "Reserved", "type": "bytes[396]"},
+        {"field": "Checksum", "type": "u32", "show": "hex"}
+      ]
+    },
+    {
+      "repeat": "while",
+      "while": "peek(here, 4) == 0x6862696E",
+      "section": "Hive bin at {binOffset}",
+      "category": "data",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Offset", "type": "u32", "id": "binOffset", "show": "hex"},
+        {"field": "Size", "type": "u32", "id": "binSize"},
+        {"field": "Reserved", "type": "bytes[8]"},
+        {"field": "Timestamp", "type": "u64", "show": "filetime"},
+        {"field": "Spare", "type": "u32"},
+        {
+          "section": "Cells",
+          "size": "binSize - 32",
+          "items": [
+            {
+              "repeat": "toEnd",
+              "section": "{cellKind} cell",
+              "items": [
+                {"field": "Size", "type": "i32", "id": "cellSize"},
+                {
+                  "let": "cellKind",
+                  "value": "cellSize < 0 ? peek(here, 2) : 1",
+                  "default": "data",
+                  "map": {
+                    "1": "free",
+                    "28267": "key (nk)",
+                    "30315": "value (vk)",
+                    "29547": "security (sk)",
+                    "27750": "subkey list (lf)",
+                    "27752": "subkey list (lh)",
+                    "29289": "index root (ri)",
+                    "27753": "subkey list (li)",
+                    "25698": "big data (db)"
+                  }
+                },
+                {"let": "cellKindCode", "value": "cellSize < 0 ? peek(here, 2) : 0"},
+                {
+                  "if": "cellKindCode == 0x6E6B",
+                  "items": [
+                    {"field": "Signature", "type": "char[2]"},
+                    {"field": "Flags", "type": "u16", "show": "hex"},
+                    {"field": "LastWritten", "type": "u64", "show": "filetime"},
+                    {"field": "Access", "type": "u32"},
+                    {"field": "Parent", "type": "u32", "show": "hex"},
+                    {"field": "SubkeyCount", "type": "u32"},
+                    {"field": "VolatileSubkeyCount", "type": "u32"},
+                    {"field": "SubkeyList", "type": "u32", "show": "hex"},
+                    {"field": "VolatileSubkeyList", "type": "u32", "show": "hex"},
+                    {"field": "ValueCount", "type": "u32"},
+                    {"field": "ValueList", "type": "u32", "show": "hex"},
+                    {"field": "Security", "type": "u32", "show": "hex"},
+                    {"field": "Class", "type": "u32", "show": "hex"},
+                    {"field": "MaxSubkeyName", "type": "u32"},
+                    {"field": "MaxSubkeyClass", "type": "u32"},
+                    {"field": "MaxValueName", "type": "u32"},
+                    {"field": "MaxValueData", "type": "u32"},
+                    {"field": "WorkVar", "type": "u32"},
+                    {"field": "NameLength", "type": "u16", "id": "keyNameLength"},
+                    {"field": "ClassLength", "type": "u16"},
+                    {"field": "Name", "type": "char[keyNameLength]", "id": "keyName"},
+                    {"rename": "Key {keyName}"}
+                  ]
+                },
+                {
+                  "if": "cellKindCode == 0x766B",
+                  "items": [
+                    {"field": "Signature", "type": "char[2]"},
+                    {"field": "NameLength", "type": "u16", "id": "valueNameLength"},
+                    {"field": "DataSize", "type": "u32", "show": "hex"},
+                    {"field": "DataOffset", "type": "u32", "show": "hex"},
+                    {
+                      "field": "Type",
+                      "type": "u32",
+                      "enum": {
+                        "0": "REG_NONE",
+                        "1": "REG_SZ",
+                        "2": "REG_EXPAND_SZ",
+                        "3": "REG_BINARY",
+                        "4": "REG_DWORD",
+                        "5": "REG_DWORD_BIG_ENDIAN",
+                        "6": "REG_LINK",
+                        "7": "REG_MULTI_SZ",
+                        "11": "REG_QWORD"
+                      }
+                    },
+                    {"field": "Flags", "type": "u16"},
+                    {"field": "Spare", "type": "u16"},
+                    {"field": "Name", "type": "char[valueNameLength]", "id": "valueName"},
+                    {"rename": "Value {valueName}"}
+                  ]
+                }
+              ],
+              "size": "cellSize < 0 ? -cellSize : cellSize",
+              "rest": "Data"
+            }
+          ]
+        }
+      ],
+      "size": "binSize"
+    }
+  ]
+}

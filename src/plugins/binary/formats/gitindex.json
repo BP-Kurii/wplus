@@ -1,0 +1,87 @@
+{
+  "id": "gitindex",
+  "name": "Git index",
+  "extensions": ["index"],
+  "magic": [{"offset": 0, "text": "DIRC"}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Version", "type": "u32", "id": "indexVersion"},
+        {"field": "Entries", "type": "u32", "id": "entryCount"}
+      ]
+    },
+    {
+      "section": "Entries",
+      "category": "index",
+      "items": [
+        {
+          "repeat": "entryCount",
+          "section": "{entryPath}",
+          "items": [
+            {"let": "entryStart", "value": "here"},
+            {"field": "CTime", "type": "u32", "show": "unix"},
+            {"field": "CTimeNanoseconds", "type": "u32"},
+            {"field": "MTime", "type": "u32", "show": "unix"},
+            {"field": "MTimeNanoseconds", "type": "u32"},
+            {"field": "Device", "type": "u32"},
+            {"field": "Inode", "type": "u32"},
+            {"field": "Mode", "type": "u32", "show": "hex"},
+            {"field": "UID", "type": "u32"},
+            {"field": "GID", "type": "u32"},
+            {"field": "Size", "type": "u32"},
+            {"field": "ObjectId", "type": "bytes[20]"},
+            {"field": "Flags", "type": "u16", "id": "entryFlags", "show": "hex"},
+            {
+              "if": "indexVersion >= 3 && (entryFlags & 0x4000)",
+              "items": [{"field": "ExtendedFlags", "type": "u16", "show": "hex"}]
+            },
+            {"field": "Path", "type": "cstring", "id": "entryPath"},
+            {
+              "if": "indexVersion < 4",
+              "items": [
+                {"let": "pad", "value": "(8 - (here - entryStart) % 8) % 8"},
+                {
+                  "if": "pad > 0",
+                  "items": [{"field": "Padding", "type": "bytes[pad]"}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": "while",
+      "while": "here < size - 20",
+      "section": "Extension {extSignature}",
+      "category": "metadata",
+      "items": [
+        {
+          "field": "Signature",
+          "type": "char[4]",
+          "id": "extSignature",
+          "enum": {
+            "TREE": "cache tree",
+            "REUC": "resolve undo",
+            "UNTR": "untracked cache",
+            "FSMN": "file system monitor",
+            "EOIE": "end of index entry",
+            "IEOT": "index entry offsets",
+            "link": "split index"
+          }
+        },
+        {"field": "Size", "type": "u32", "id": "extSize"},
+        {"field": "Data", "type": "bytes[extSize]"}
+      ]
+    },
+    {
+      "section": "Checksum",
+      "category": "index",
+      "items": [{"field": "SHA1", "type": "bytes[20]"}]
+    }
+  ]
+}

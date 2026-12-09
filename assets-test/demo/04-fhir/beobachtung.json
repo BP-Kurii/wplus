@@ -1,0 +1,36 @@
+{
+  "resourceType": "Observation",
+  "id": "herzfrequenz-1",
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs",
+          "display": "Vital Signs"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "8867-4",
+        "display": "Heart rate"
+      }
+    ],
+    "text": "Herzfrequenz"
+  },
+  "subject": {
+    "reference": "Patient/beispiel-1"
+  },
+  "effectiveDateTime": "2026-11-18T09:30:00+01:00",
+  "valueQuantity": {
+    "value": 72,
+    "unit": "beats/minute",
+    "system": "http://unitsofmeasure.org",
+    "code": "/min"
+  }
+}

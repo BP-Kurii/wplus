@@ -1,0 +1,25 @@
+{
+  "id": "npy",
+  "name": "NumPy array",
+  "extensions": ["npy"],
+  "magic": [{"offset": 0, "hex": "934E554D5059"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "bytes[6]"},
+        {"field": "Major", "type": "u8", "id": "npyMajor"},
+        {"field": "Minor", "type": "u8"},
+        {
+          "if": "npyMajor == 1",
+          "items": [{"field": "HeaderLength", "type": "u16", "id": "headerLength"}],
+          "else": [{"field": "HeaderLength", "type": "u32", "id": "headerLength"}]
+        },
+        {"field": "Description", "type": "char[headerLength]"}
+      ]
+    },
+    {"section": "Array data", "size": "rest", "category": "data", "items": []}
+  ]
+}

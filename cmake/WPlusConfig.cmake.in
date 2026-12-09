@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+# WPlus: the w+ text engine (WPlus::core), the editor widget (WPlus::editor)
+# and the plugin API (WPlus::pluginapi).
+include(CMakeFindDependencyMacro)
+find_dependency(Qt6 COMPONENTS Core Gui Widgets)
+
+include("${CMAKE_CURRENT_LIST_DIR}/WPlusTargets.cmake")
+check_required_components(WPlus)

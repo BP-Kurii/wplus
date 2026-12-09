@@ -1,0 +1,9 @@
+{
+  "id": "toyplus",
+  "name": "Toy Plus",
+  "extensions": ["toyp"],
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "lineComments": ["#"],
+  "strings": [{"open": "\"", "close": "\""}],
+  "words": {"keyword": ["say", "let"]}
+}

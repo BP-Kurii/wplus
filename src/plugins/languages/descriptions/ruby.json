@@ -1,0 +1,222 @@
+{
+  "id": "ruby",
+  "syntaxChecks": {"brackets": true, "strings": true, "blocks": true},
+  "name": "Ruby",
+  "extensions": [
+    "rb",
+    "rake",
+    "gemspec",
+    "ru"
+  ],
+  "fileNames": [
+    "rakefile",
+    "gemfile",
+    "vagrantfile",
+    "guardfile"
+  ],
+  "shebang": [
+    "ruby"
+  ],
+  "lineComments": [
+    "#"
+  ],
+  "blockComments": [
+    [
+      "=begin",
+      "=end"
+    ]
+  ],
+  "strings": [
+    {"open": "%q(", "close": ")", "multiLine": true, "nests": true},
+    {"open": "%q[", "close": "]", "multiLine": true, "nests": true},
+    {"open": "%q{", "close": "}", "multiLine": true, "nests": true},
+    {"open": "%q<", "close": ">", "multiLine": true, "nests": true},
+    {"open": "%Q(", "close": ")", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%Q[", "close": "]", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%Q{", "close": "}", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%Q<", "close": ">", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%w(", "close": ")", "multiLine": true, "nests": true},
+    {"open": "%w[", "close": "]", "multiLine": true, "nests": true},
+    {"open": "%w{", "close": "}", "multiLine": true, "nests": true},
+    {"open": "%w<", "close": ">", "multiLine": true, "nests": true},
+    {"open": "%W(", "close": ")", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%W[", "close": "]", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%W{", "close": "}", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%W<", "close": ">", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%i(", "close": ")", "multiLine": true, "nests": true},
+    {"open": "%i[", "close": "]", "multiLine": true, "nests": true},
+    {"open": "%i{", "close": "}", "multiLine": true, "nests": true},
+    {"open": "%i<", "close": ">", "multiLine": true, "nests": true},
+    {"open": "%I(", "close": ")", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%I[", "close": "]", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%I{", "close": "}", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%I<", "close": ">", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%r(", "close": ")", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%r[", "close": "]", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%r{", "close": "}", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%r<", "close": ">", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%x(", "close": ")", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%x[", "close": "]", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%x{", "close": "}", "multiLine": true, "nests": true, "interpolate": true},
+    {"open": "%x<", "close": ">", "multiLine": true, "nests": true, "interpolate": true},
+    {
+      "open": "\"",
+      "escape": "\\",
+      "multiLine": true,
+      "interpolate": true,
+      "hole": "#{"
+    },
+    {
+      "open": "'",
+      "escape": "\\",
+      "multiLine": true
+    }
+  ],
+  "heredoc": "<<[~-]?\\s*['\\\"]?([A-Z_][A-Z0-9_]*)['\\\"]?",
+  "identifier": "[A-Za-z_][\\w]*[?!]?",
+  "rules": [
+    {
+      "match": "#\\{[^}]*\\}",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "@@?[A-Za-z_]\\w*|\\$[A-Za-z_]\\w*",
+      "kind": "variable"
+    },
+    {
+      "match": "(?<![:\\w]):[A-Za-z_]\\w*[?!]?",
+      "kind": "constant"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "alias",
+      "and",
+      "begin",
+      "break",
+      "case",
+      "class",
+      "def",
+      "defined?",
+      "do",
+      "else",
+      "elsif",
+      "end",
+      "ensure",
+      "for",
+      "if",
+      "in",
+      "module",
+      "next",
+      "not",
+      "or",
+      "redo",
+      "rescue",
+      "retry",
+      "return",
+      "self",
+      "super",
+      "then",
+      "undef",
+      "unless",
+      "until",
+      "when",
+      "while",
+      "yield"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "nil",
+      "__FILE__",
+      "__LINE__"
+    ],
+    "builtin": [
+      "puts",
+      "print",
+      "p",
+      "require",
+      "require_relative",
+      "include",
+      "extend",
+      "attr_reader",
+      "attr_writer",
+      "attr_accessor",
+      "raise",
+      "lambda",
+      "proc",
+      "loop"
+    ]
+  },
+  "folding": {
+    "brackets": "{",
+    "blocks": [
+      {
+        "open": "def",
+        "close": "end"
+      },
+      {
+        "open": "class",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "module",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "if",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "unless",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "while",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "until",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "case",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "begin",
+        "close": "end",
+        "atLineStart": true
+      },
+      {
+        "open": "do",
+        "close": "end",
+        "unless": "^\\s*(?:while|until|for)\\b"
+      }
+    ]
+  },
+  "symbols": {
+    "classes": "^\\s*(?:class|module)\\s+(?<name>[A-Z][\\w:]*)",
+    "functions": [
+      "^\\s*def\\s+(?:self\\.)?(?<name>[A-Za-z_]\\w*[?!=]?)\\s*(?<params>\\([^)]*\\)?)?"
+    ],
+    "memberAccess": [
+      "self."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*def\\s+(?:self\\.)?(?<name>[A-Za-z_]\\w*[?!]?)$",
+      "text": "(${caret})\nend"
+    }
+  ],
+  "spellIgnore": ["ruby", "gem", "gems", "bundler", "rails", "rake", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

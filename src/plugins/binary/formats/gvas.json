@@ -1,0 +1,1439 @@
+{
+  "id": "gvas",
+  "name": "Unreal Engine save game (GVAS)",
+  "extensions": ["sav"],
+  "magic": [{"offset": 0, "text": "GVAS"}],
+  "byteOrder": "little",
+  "profileMatch": ["saveGameClass"],
+  "types": {
+    "property": {
+      "local": [
+        "propertyName", "propertyType", "propertySize", "structName", "structSize", "innerType", "keyType", "valueType",
+        "arrayCount", "mapCount", "setCount", "hasGuid", "enumName", "boolValue", "numberValue", "textValue",
+        "historyType", "hasInvariant", "tagCount"
+      ],
+      "section": "{propertyName}: {propertyType}", "labelBy": "propertyName",
+      "category": "other",
+      "items": [
+        {"field": "Name", "type": "ufstring", "id": "propertyName"},
+        {
+          "switch": "propertyName",
+          "cases": {
+            "None": [{"rename": "None (end of properties)"}, {"let": "isNone", "value": "1"}],
+            "default": [
+              {"field": "Type", "type": "ufstring", "id": "propertyType"},
+              {"inspect": [["Type", "{propertyType}"], ["PropertyName", "{propertyName}"]]},
+              {"field": "Size", "type": "i32", "id": "propertySize"},
+              {"field": "ArrayIndex", "type": "i32"},
+              {
+                "switch": "propertyType",
+                "cases": {
+                  "StructProperty": [
+                    {"field": "StructName", "type": "ufstring", "id": "structName"},
+                    {"inspect": [["StructType", "{structName}"]]},
+                    {"field": "StructGuid", "type": "guid"},
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"let": "structSize", "value": "propertySize"},
+                    {
+                      "section": "Value: {structName}",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {
+                          "switch": "structName", "profile": "structs",
+                          "cases": {
+                            "Vector": [
+                              {
+                                "if": "structSize == 24",
+                                "items": [
+                                  {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"},
+                                  {"field": "Z", "type": "f64"}
+                                ],
+                                "else": [
+                                  {"field": "X", "type": "f32"}, {"field": "Y", "type": "f32"},
+                                  {"field": "Z", "type": "f32"}
+                                ]
+                              }
+                            ],
+                            "Rotator": [
+                              {
+                                "if": "structSize == 24",
+                                "items": [
+                                  {"field": "Pitch", "type": "f64"}, {"field": "Yaw", "type": "f64"},
+                                  {"field": "Roll", "type": "f64"}
+                                ],
+                                "else": [
+                                  {"field": "Pitch", "type": "f32"}, {"field": "Yaw", "type": "f32"},
+                                  {"field": "Roll", "type": "f32"}
+                                ]
+                              }
+                            ],
+                            "Vector2D": [
+                              {
+                                "if": "structSize == 16",
+                                "items": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}],
+                                "else": [{"field": "X", "type": "f32"}, {"field": "Y", "type": "f32"}]
+                              }
+                            ],
+                            "Quat": [
+                              {
+                                "if": "structSize == 32",
+                                "items": [
+                                  {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"},
+                                  {"field": "Z", "type": "f64"}, {"field": "W", "type": "f64"}
+                                ],
+                                "else": [
+                                  {"field": "X", "type": "f32"}, {"field": "Y", "type": "f32"},
+                                  {"field": "Z", "type": "f32"}, {"field": "W", "type": "f32"}
+                                ]
+                              }
+                            ],
+                            "Transform": [{"repeat": "toEnd", "use": "property", "until": "isNone"}],
+                            "LinearColor": [
+                              {"field": "R", "type": "f32"}, {"field": "G", "type": "f32"},
+                              {"field": "B", "type": "f32"}, {"field": "A", "type": "f32"}
+                            ],
+                            "Color": [
+                              {"field": "B", "type": "u8"}, {"field": "G", "type": "u8"}, {"field": "R", "type": "u8"},
+                              {"field": "A", "type": "u8"}
+                            ],
+                            "Guid": [{"field": "Value", "type": "guid"}],
+                            "DateTime": [{"field": "Ticks", "type": "i64"}],
+                            "Timespan": [{"field": "Ticks", "type": "i64"}],
+                            "IntPoint": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}],
+                            "IntVector": [
+                              {"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"},
+                              {"field": "Z", "type": "i32"}
+                            ],
+                            "SoftObjectPath": [
+                              {"field": "AssetPath", "type": "ufstring"},
+                              {"if": "ue5Version >= 1007", "items": [{"field": "AssetName", "type": "ufstring"}]},
+                              {"field": "SubPath", "type": "ufstring"}
+                            ],
+                            "GameplayTagContainer": [
+                              {"field": "Count", "type": "i32", "id": "tagCount"},
+                              {"repeat": "tagCount", "items": [{"field": "Tag", "type": "ufstring"}]}
+                            ],
+                            "default": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "BoolProperty": [
+                    {"field": "Value", "type": "u8", "id": "boolValue", "enum": {"0": "false", "1": "true"}},
+                    {"rename": "{propertyName}: BoolProperty = {boolValue}"},
+                    {"inspect": [["PropertyValue", "{boolValue}"]]}, {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]}
+                  ],
+                  "ByteProperty": [
+                    {"field": "EnumName", "type": "ufstring", "id": "enumName"},
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "category": "data",
+                      "items": [
+                        {
+                          "if": "propertySize == 1",
+                          "items": [{"field": "Value", "type": "u8"}],
+                          "else": [{"field": "Value", "type": "ufstring"}]
+                        }
+                      ]
+                    }
+                  ],
+                  "EnumProperty": [
+                    {"field": "EnumName", "type": "ufstring"}, {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: EnumProperty = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "TextProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Flags", "type": "u32", "show": "hex"},
+                        {
+                          "field": "HistoryType",
+                          "type": "i8",
+                          "id": "historyType",
+                          "enum": {
+                            "-1": "none",
+                            "0": "base",
+                            "1": "named format",
+                            "2": "ordered format",
+                            "3": "argument format",
+                            "4": "as number",
+                            "11": "string table entry"
+                          }
+                        },
+                        {
+                          "switch": "historyType",
+                          "cases": {
+                            "-1": [
+                              {"field": "HasCultureInvariant", "type": "u32", "id": "hasInvariant"},
+                              {
+                                "if": "hasInvariant",
+                                "items": [{"field": "Text", "type": "ufstring", "id": "textValue"}]
+                              }
+                            ],
+                            "0": [
+                              {"field": "Namespace", "type": "ufstring"}, {"field": "Key", "type": "ufstring"},
+                              {"field": "SourceString", "type": "ufstring", "id": "textValue"}
+                            ],
+                            "11": [
+                              {"field": "TableId", "type": "ufstring"},
+                              {"field": "Key", "type": "ufstring", "id": "textValue"}
+                            ],
+                            "default": [{"field": "Data", "type": "bytes[rest]"}]
+                          }
+                        }
+                      ]
+                    },
+                    {"rename": "{propertyName}: TextProperty = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "SoftObjectProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "AssetPath", "type": "ufstring", "id": "textValue"},
+                        {"if": "rest >= 4", "items": [{"field": "SubPath", "type": "ufstring"}]}
+                      ]
+                    },
+                    {"rename": "{propertyName}: SoftObjectProperty = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "ArrayProperty": [
+                    {"field": "InnerType", "type": "ufstring", "id": "innerType"},
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Count", "type": "i32", "id": "arrayCount"},
+                        {"inspect": [["InnerType", "{innerType}"], ["Count", "{arrayCount}"]]},
+                        {
+                          "switch": "innerType",
+                          "cases": {
+                            "StructProperty": [
+                              {
+                                "if": "ue4Version >= 500",
+                                "items": [
+                                  {"field": "Name", "type": "ufstring"},
+                                  {"field": "Type", "type": "ufstring"},
+                                  {"field": "Size", "type": "i32", "id": "innerSize"},
+                                  {"field": "ArrayIndex", "type": "i32"},
+                                  {"field": "StructName", "type": "ufstring", "id": "structName"},
+                                  {"inspect": [["StructType", "{structName}"]]},
+                                  {"field": "StructGuid", "type": "guid"},
+                                  {"field": "HasGuid", "type": "u8"},
+                                  {"section": "Elements", "size": "innerSize", "opaque": true, "rest": "Data", "category": "data", "items": [
+{
+                                    "repeat": "arrayCount",
+                                    "section": "Element {index}",
+                                    "items": [
+                                      {
+                                        "switch": "structName", "profile": "structs",
+                                        "cases": {
+                                          "Vector": [
+                                            {
+                                              "if": "structSize == 24",
+                                              "items": [
+                                                {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"},
+                                                {"field": "Z", "type": "f64"}
+                                              ],
+                                              "else": [
+                                                {"field": "X", "type": "f32"}, {"field": "Y", "type": "f32"},
+                                                {"field": "Z", "type": "f32"}
+                                              ]
+                                            }
+                                          ],
+                                          "Rotator": [
+                                            {
+                                              "if": "structSize == 24",
+                                              "items": [
+                                                {"field": "Pitch", "type": "f64"}, {"field": "Yaw", "type": "f64"},
+                                                {"field": "Roll", "type": "f64"}
+                                              ],
+                                              "else": [
+                                                {"field": "Pitch", "type": "f32"}, {"field": "Yaw", "type": "f32"},
+                                                {"field": "Roll", "type": "f32"}
+                                              ]
+                                            }
+                                          ],
+                                          "Vector2D": [
+                                            {
+                                              "if": "structSize == 16",
+                                              "items": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}],
+                                              "else": [{"field": "X", "type": "f32"}, {"field": "Y", "type": "f32"}]
+                                            }
+                                          ],
+                                          "Quat": [
+                                            {
+                                              "if": "structSize == 32",
+                                              "items": [
+                                                {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"},
+                                                {"field": "Z", "type": "f64"}, {"field": "W", "type": "f64"}
+                                              ],
+                                              "else": [
+                                                {"field": "X", "type": "f32"}, {"field": "Y", "type": "f32"},
+                                                {"field": "Z", "type": "f32"}, {"field": "W", "type": "f32"}
+                                              ]
+                                            }
+                                          ],
+                                          "LinearColor": [
+                                            {"field": "R", "type": "f32"}, {"field": "G", "type": "f32"},
+                                            {"field": "B", "type": "f32"}, {"field": "A", "type": "f32"}
+                                          ],
+                                          "Color": [
+                                            {"field": "B", "type": "u8"}, {"field": "G", "type": "u8"},
+                                            {"field": "R", "type": "u8"}, {"field": "A", "type": "u8"}
+                                          ],
+                                          "Guid": [{"field": "Value", "type": "guid"}],
+                                          "DateTime": [{"field": "Ticks", "type": "i64"}],
+                                          "Timespan": [{"field": "Ticks", "type": "i64"}],
+                                          "IntPoint": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}],
+                                          "IntVector": [
+                                            {"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"},
+                                            {"field": "Z", "type": "i32"}
+                                          ],
+                                          "SoftObjectPath": [
+                                            {"field": "AssetPath", "type": "ufstring"},
+                                            {
+                                              "if": "ue5Version >= 1007",
+                                              "items": [{"field": "AssetName", "type": "ufstring"}]
+                                            },
+                                            {"field": "SubPath", "type": "ufstring"}
+                                          ],
+                                          "GameplayTagContainer": [
+                                            {"field": "Count", "type": "i32", "id": "tagCount"},
+                                            {"repeat": "tagCount", "items": [{"field": "Tag", "type": "ufstring"}]}
+                                          ],
+                                          "default": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+                                        }
+                                      }
+                                    ]
+                                  }
+]}
+                                ],
+                                "else": [
+                                  {
+                                    "repeat": "arrayCount",
+                                    "section": "Element {index}",
+                                    "items": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+                                  }
+                                ]
+                              }
+                            ],
+                            "ByteProperty": [{"field": "Bytes", "type": "bytes[arrayCount]"}],
+                            "default": [
+                              {
+                                "repeat": "arrayCount",
+                                "items": [
+                                  {
+                                    "switch": "innerType",
+                                    "cases": {
+                                      "IntProperty": [{"field": "Element", "type": "i32"}],
+                                      "Int64Property": [{"field": "Element", "type": "i64"}],
+                                      "UInt32Property": [{"field": "Element", "type": "u32"}],
+                                      "UInt64Property": [{"field": "Element", "type": "u64"}],
+                                      "Int16Property": [{"field": "Element", "type": "i16"}],
+                                      "UInt16Property": [{"field": "Element", "type": "u16"}],
+                                      "Int8Property": [{"field": "Element", "type": "i8"}],
+                                      "FloatProperty": [{"field": "Element", "type": "f32"}],
+                                      "DoubleProperty": [{"field": "Element", "type": "f64"}],
+                                      "StrProperty": [{"field": "Element", "type": "ufstring"}],
+                                      "NameProperty": [{"field": "Element", "type": "ufstring"}],
+                                      "ObjectProperty": [{"field": "Element", "type": "ufstring"}],
+                                      "ClassProperty": [{"field": "Element", "type": "ufstring"}],
+                                      "EnumProperty": [{"field": "Element", "type": "ufstring"}],
+                                      "InterfaceProperty": [{"field": "Element", "type": "ufstring"}],
+                                      "SoftObjectProperty": [
+                                        {"field": "Element", "type": "ufstring"},
+                                        {
+                                          "if": "ue5Version >= 1007",
+                                          "items": [{"field": "Element AssetName", "type": "ufstring"}]
+                                        },
+                                        {"field": "Element SubPath", "type": "ufstring"}
+                                      ],
+                                      "BoolProperty": [{"field": "Element", "type": "u8", "enum": {"0": "false", "1": "true"}}],
+                                      "ByteProperty": [
+                                        {
+                                          "if": "peekle(here, 4) > 1 && peekle(here, 4) < 1024 && peekle(here + 3 + peekle(here, 4), 1) == 0",
+                                          "items": [{"field": "Element", "type": "ufstring"}],
+                                          "else": [{"field": "Element", "type": "u8"}]
+                                        }
+                                      ],
+                                      "StructProperty": [
+                                        {
+                                          "section": "Element",
+                                          "items": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+                                        }
+                                      ],
+                                      "default": [{"field": "Element", "type": "bytes[rest]"}]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "SetProperty": [
+                    {"field": "InnerType", "type": "ufstring", "id": "innerType"},
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Removed", "type": "i32"},
+                        {"field": "Count", "type": "i32", "id": "setCount"},
+                        {
+                          "repeat": "setCount",
+                          "section": "Element {index}",
+                          "items": [
+                            {
+                              "switch": "innerType",
+                              "cases": {
+                                "IntProperty": [{"field": "Element", "type": "i32"}],
+                                "Int64Property": [{"field": "Element", "type": "i64"}],
+                                "UInt32Property": [{"field": "Element", "type": "u32"}],
+                                "UInt64Property": [{"field": "Element", "type": "u64"}],
+                                "Int16Property": [{"field": "Element", "type": "i16"}],
+                                "UInt16Property": [{"field": "Element", "type": "u16"}],
+                                "Int8Property": [{"field": "Element", "type": "i8"}],
+                                "FloatProperty": [{"field": "Element", "type": "f32"}],
+                                "DoubleProperty": [{"field": "Element", "type": "f64"}],
+                                "StrProperty": [{"field": "Element", "type": "ufstring"}],
+                                "NameProperty": [{"field": "Element", "type": "ufstring"}],
+                                "ObjectProperty": [{"field": "Element", "type": "ufstring"}],
+                                "ClassProperty": [{"field": "Element", "type": "ufstring"}],
+                                "EnumProperty": [{"field": "Element", "type": "ufstring"}],
+                                "InterfaceProperty": [{"field": "Element", "type": "ufstring"}],
+                                "SoftObjectProperty": [
+                                  {"field": "Element", "type": "ufstring"},
+                                  {
+                                    "if": "ue5Version >= 1007",
+                                    "items": [{"field": "Element AssetName", "type": "ufstring"}]
+                                  },
+                                  {"field": "Element SubPath", "type": "ufstring"}
+                                ],
+                                "BoolProperty": [{"field": "Element", "type": "u8", "enum": {"0": "false", "1": "true"}}],
+                                "ByteProperty": [
+                                  {
+                                    "if": "peekle(here, 4) > 1 && peekle(here, 4) < 1024 && peekle(here + 3 + peekle(here, 4), 1) == 0",
+                                    "items": [{"field": "Element", "type": "ufstring"}],
+                                    "else": [{"field": "Element", "type": "u8"}]
+                                  }
+                                ],
+                                "StructProperty": [
+                                  {
+                                    "section": "Element",
+                                    "items": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+                                  }
+                                ],
+                                "default": [{"field": "Element", "type": "bytes[rest]"}]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "MapProperty": [
+                    {"field": "KeyType", "type": "ufstring", "id": "keyType"},
+                    {"field": "ValueType", "type": "ufstring", "id": "valueType"},
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Removed", "type": "i32"},
+                        {"field": "Count", "type": "i32", "id": "mapCount"},
+                        {
+                          "repeat": "mapCount",
+                          "section": "Entry {index}",
+                          "items": [
+                            {
+                              "switch": "keyType",
+                              "cases": {
+                                "IntProperty": [{"field": "Key", "type": "i32"}],
+                                "Int64Property": [{"field": "Key", "type": "i64"}],
+                                "UInt32Property": [{"field": "Key", "type": "u32"}],
+                                "UInt64Property": [{"field": "Key", "type": "u64"}],
+                                "Int16Property": [{"field": "Key", "type": "i16"}],
+                                "UInt16Property": [{"field": "Key", "type": "u16"}],
+                                "Int8Property": [{"field": "Key", "type": "i8"}],
+                                "FloatProperty": [{"field": "Key", "type": "f32"}],
+                                "DoubleProperty": [{"field": "Key", "type": "f64"}],
+                                "StrProperty": [{"field": "Key", "type": "ufstring"}],
+                                "NameProperty": [{"field": "Key", "type": "ufstring"}],
+                                "ObjectProperty": [{"field": "Key", "type": "ufstring"}],
+                                "ClassProperty": [{"field": "Key", "type": "ufstring"}],
+                                "EnumProperty": [{"field": "Key", "type": "ufstring"}],
+                                "InterfaceProperty": [{"field": "Key", "type": "ufstring"}],
+                                "SoftObjectProperty": [
+                                  {"field": "Key", "type": "ufstring"},
+                                  {
+                                    "if": "ue5Version >= 1007",
+                                    "items": [{"field": "Key AssetName", "type": "ufstring"}]
+                                  },
+                                  {"field": "Key SubPath", "type": "ufstring"}
+                                ],
+                                "BoolProperty": [{"field": "Key", "type": "u8", "enum": {"0": "false", "1": "true"}}],
+                                "ByteProperty": [
+                                  {
+                                    "if": "peekle(here, 4) > 1 && peekle(here, 4) < 1024 && peekle(here + 3 + peekle(here, 4), 1) == 0",
+                                    "items": [{"field": "Key", "type": "ufstring"}],
+                                    "else": [{"field": "Key", "type": "u8"}]
+                                  }
+                                ],
+                                "StructProperty": [
+                                  {
+                                    "section": "Key",
+                                    "items": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+                                  }
+                                ],
+                                "default": [{"field": "Key", "type": "bytes[rest]"}]
+                              }
+                            },
+                            {
+                              "switch": "valueType",
+                              "cases": {
+                                "IntProperty": [{"field": "Value", "type": "i32"}],
+                                "Int64Property": [{"field": "Value", "type": "i64"}],
+                                "UInt32Property": [{"field": "Value", "type": "u32"}],
+                                "UInt64Property": [{"field": "Value", "type": "u64"}],
+                                "Int16Property": [{"field": "Value", "type": "i16"}],
+                                "UInt16Property": [{"field": "Value", "type": "u16"}],
+                                "Int8Property": [{"field": "Value", "type": "i8"}],
+                                "FloatProperty": [{"field": "Value", "type": "f32"}],
+                                "DoubleProperty": [{"field": "Value", "type": "f64"}],
+                                "StrProperty": [{"field": "Value", "type": "ufstring"}],
+                                "NameProperty": [{"field": "Value", "type": "ufstring"}],
+                                "ObjectProperty": [{"field": "Value", "type": "ufstring"}],
+                                "ClassProperty": [{"field": "Value", "type": "ufstring"}],
+                                "EnumProperty": [{"field": "Value", "type": "ufstring"}],
+                                "InterfaceProperty": [{"field": "Value", "type": "ufstring"}],
+                                "SoftObjectProperty": [
+                                  {"field": "Value", "type": "ufstring"},
+                                  {
+                                    "if": "ue5Version >= 1007",
+                                    "items": [{"field": "Value AssetName", "type": "ufstring"}]
+                                  },
+                                  {"field": "Value SubPath", "type": "ufstring"}
+                                ],
+                                "BoolProperty": [{"field": "Value", "type": "u8", "enum": {"0": "false", "1": "true"}}],
+                                "ByteProperty": [
+                                  {
+                                    "if": "peekle(here, 4) > 1 && peekle(here, 4) < 1024 && peekle(here + 3 + peekle(here, 4), 1) == 0",
+                                    "items": [{"field": "Value", "type": "ufstring"}],
+                                    "else": [{"field": "Value", "type": "u8"}]
+                                  }
+                                ],
+                                "StructProperty": [
+                                  {
+                                    "section": "Value",
+                                    "items": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+                                  }
+                                ],
+                                "default": [{"field": "Value", "type": "bytes[rest]"}]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "IntProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "i32", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "Int64Property": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "i64", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "UInt32Property": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "u32", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "UInt64Property": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "u64", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "Int16Property": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "i16", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "UInt16Property": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "u16", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "Int8Property": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "i8", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "FloatProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "f32", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "DoubleProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "f64", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "StrProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "NameProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "ObjectProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "ClassProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "InterfaceProperty": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "default": [
+                    {"let": "hasGuid", "value": "0"},
+                    {"if": "ue4Version >= 503", "items": [{"field": "HasGuid", "type": "u8", "id": "hasGuid"}]},
+                    {"if": "hasGuid", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+                    {"section": "Value", "size": "propertySize", "opaque": true, "category": "data", "items": []}
+                  ]
+                }
+              },
+              {"let": "isNone", "value": "0"}
+            ]
+          }
+        }
+      ]
+    },
+    "typeNode": {
+      "local": ["nodeInner"],
+      "items": [
+        {"field": "TypeParameter", "type": "ufstring", "hidden": true},
+        {"field": "Inner", "type": "i32", "id": "nodeInner", "hidden": true}, {"repeat": "nodeInner", "use": "typeNode"}
+      ]
+    },
+    "structValue5": {
+      "items": [
+        {
+          "switch": "structName", "profile": "structs",
+          "cases": {
+            "Vector": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"}],
+            "Rotator": [{"field": "Pitch", "type": "f64"}, {"field": "Yaw", "type": "f64"}, {"field": "Roll", "type": "f64"}],
+            "Vector2D": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}],
+            "Quat": [
+              {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"},
+              {"field": "W", "type": "f64"}
+            ],
+            "LinearColor": [
+              {"field": "R", "type": "f32"}, {"field": "G", "type": "f32"}, {"field": "B", "type": "f32"},
+              {"field": "A", "type": "f32"}
+            ],
+            "Color": [
+              {"field": "B", "type": "u8"}, {"field": "G", "type": "u8"}, {"field": "R", "type": "u8"},
+              {"field": "A", "type": "u8"}
+            ],
+            "Guid": [{"field": "Value", "type": "guid"}],
+            "DateTime": [{"field": "Ticks", "type": "i64"}],
+            "Timespan": [{"field": "Ticks", "type": "i64"}],
+            "IntPoint": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}],
+            "IntVector": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}, {"field": "Z", "type": "i32"}],
+            "SoftObjectPath": [
+              {"field": "AssetPath", "type": "ufstring"},
+              {"if": "ue5Version >= 1007", "items": [{"field": "AssetName", "type": "ufstring"}]},
+              {"field": "SubPath", "type": "ufstring"}
+            ],
+            "GameplayTagContainer": [
+              {"field": "Count", "type": "i32", "id": "tagCount"},
+              {"repeat": "tagCount", "items": [{"field": "Tag", "type": "ufstring"}]}
+            ],
+            "default": [{"repeat": "toEnd", "use": "property5", "until": "isNone"}]
+          }
+        }
+      ]
+    },
+    "element5": {
+      "items": [
+        {
+          "switch": "innerType",
+          "cases": {
+            "IntProperty": [{"field": "Element", "type": "i32"}],
+            "Int64Property": [{"field": "Element", "type": "i64"}],
+            "UInt32Property": [{"field": "Element", "type": "u32"}],
+            "UInt64Property": [{"field": "Element", "type": "u64"}],
+            "Int16Property": [{"field": "Element", "type": "i16"}],
+            "UInt16Property": [{"field": "Element", "type": "u16"}],
+            "Int8Property": [{"field": "Element", "type": "i8"}],
+            "FloatProperty": [{"field": "Element", "type": "f32"}],
+            "DoubleProperty": [{"field": "Element", "type": "f64"}],
+            "StrProperty": [{"field": "Element", "type": "ufstring"}],
+            "NameProperty": [{"field": "Element", "type": "ufstring"}],
+            "ObjectProperty": [{"field": "Element", "type": "ufstring"}],
+            "ClassProperty": [{"field": "Element", "type": "ufstring"}],
+            "EnumProperty": [{"field": "Element", "type": "ufstring"}],
+            "InterfaceProperty": [{"field": "Element", "type": "ufstring"}],
+            "SoftObjectProperty": [
+              {"field": "Element", "type": "ufstring"},
+              {"if": "ue5Version >= 1007", "items": [{"field": "Element AssetName", "type": "ufstring"}]},
+              {"field": "Element SubPath", "type": "ufstring"}
+            ],
+            "BoolProperty": [{"field": "Element", "type": "u8", "enum": {"0": "false", "1": "true"}}],
+            "ByteProperty": [
+              {
+                "if": "innerEnum",
+                "items": [{"field": "Element", "type": "ufstring"}],
+                "else": [{"field": "Element", "type": "u8"}]
+              }
+            ],
+            "StructProperty": [
+              {
+                "switch": "innerStruct",
+                "cases": {
+                  "Vector": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"}],
+                  "Rotator": [{"field": "Pitch", "type": "f64"}, {"field": "Yaw", "type": "f64"}, {"field": "Roll", "type": "f64"}],
+                  "Vector2D": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}],
+                  "Quat": [
+                    {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"},
+                    {"field": "W", "type": "f64"}
+                  ],
+                  "LinearColor": [
+                    {"field": "R", "type": "f32"}, {"field": "G", "type": "f32"}, {"field": "B", "type": "f32"},
+                    {"field": "A", "type": "f32"}
+                  ],
+                  "Color": [
+                    {"field": "B", "type": "u8"}, {"field": "G", "type": "u8"}, {"field": "R", "type": "u8"},
+                    {"field": "A", "type": "u8"}
+                  ],
+                  "Guid": [{"field": "Value", "type": "guid"}],
+                  "DateTime": [{"field": "Ticks", "type": "i64"}],
+                  "Timespan": [{"field": "Ticks", "type": "i64"}],
+                  "IntPoint": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}],
+                  "IntVector": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}, {"field": "Z", "type": "i32"}],
+                  "SoftObjectPath": [
+                    {"field": "AssetPath", "type": "ufstring"},
+                    {"if": "ue5Version >= 1007", "items": [{"field": "AssetName", "type": "ufstring"}]},
+                    {"field": "SubPath", "type": "ufstring"}
+                  ],
+                  "GameplayTagContainer": [
+                    {"field": "Count", "type": "i32", "id": "tagCount"},
+                    {"repeat": "tagCount", "items": [{"field": "Tag", "type": "ufstring"}]}
+                  ],
+                  "default": [{"repeat": "toEnd", "use": "property5", "until": "isNone"}]
+                }
+              }
+            ],
+            "default": [{"field": "Element", "type": "bytes[rest]"}]
+          }
+        }
+      ]
+    },
+    "property5": {
+      "local": [
+        "propertyName", "propertyType", "propertySize", "structName", "innerType", "innerStruct", "innerEnum", "keyType",
+        "keyStruct", "keyEnum", "valueType", "valueStruct", "valueEnum", "typeInner", "typeInner2", "tagFlags",
+        "extensions", "arrayCount", "mapCount", "setCount", "boolValue", "numberValue", "textValue", "historyType",
+        "hasInvariant", "tagCount"
+      ],
+      "section": "{propertyName}: {propertyType}", "labelBy": "propertyName",
+      "category": "other",
+      "items": [
+        {"field": "Name", "type": "ufstring", "id": "propertyName"},
+        {
+          "switch": "propertyName",
+          "cases": {
+            "None": [{"rename": "None (end of properties)"}, {"let": "isNone", "value": "1"}],
+            "default": [
+              {
+                "items": [
+                  {"field": "Type", "type": "ufstring", "id": "propertyType"},
+                  {"inspect": [["Type", "{propertyType}"], ["PropertyName", "{propertyName}"]]},
+                  {"field": "Inner", "type": "i32", "id": "typeInner", "hidden": true},
+                  {
+                    "switch": "propertyType",
+                    "cases": {
+                      "StructProperty": [
+                        {"field": "StructName", "type": "ufstring", "id": "structName"},
+                        {"inspect": [["StructType", "{structName}"]]},
+                        {"field": "StructInner", "type": "i32", "id": "typeInner2", "hidden": true},
+                        {"repeat": "typeInner2", "use": "typeNode"}, {"repeat": "typeInner - 1", "use": "typeNode"}
+                      ],
+                      "ArrayProperty": [
+                        {"field": "InnerType", "type": "ufstring", "id": "innerType"},
+                        {"field": "InnerTypeInner", "type": "i32", "id": "innerEnum", "hidden": true},
+                        {
+                          "switch": "innerType",
+                          "cases": {
+                            "StructProperty": [
+                              {"field": "InnerTypeStruct", "type": "ufstring", "id": "innerStruct"},
+                              {"field": "InnerTypeStructInner", "type": "i32", "id": "typeInner2", "hidden": true},
+                              {"repeat": "typeInner2", "use": "typeNode"},
+                              {"repeat": "innerEnum - 1", "use": "typeNode"}
+                            ],
+                            "default": [{"repeat": "innerEnum", "use": "typeNode"}]
+                          }
+                        }
+                      ],
+                      "SetProperty": [
+                        {"field": "InnerType", "type": "ufstring", "id": "innerType"},
+                        {"field": "InnerTypeInner", "type": "i32", "id": "innerEnum", "hidden": true},
+                        {
+                          "switch": "innerType",
+                          "cases": {
+                            "StructProperty": [
+                              {"field": "InnerTypeStruct", "type": "ufstring", "id": "innerStruct"},
+                              {"field": "InnerTypeStructInner", "type": "i32", "id": "typeInner2", "hidden": true},
+                              {"repeat": "typeInner2", "use": "typeNode"},
+                              {"repeat": "innerEnum - 1", "use": "typeNode"}
+                            ],
+                            "default": [{"repeat": "innerEnum", "use": "typeNode"}]
+                          }
+                        }
+                      ],
+                      "MapProperty": [
+                        {"field": "KeyType", "type": "ufstring", "id": "keyType"},
+                        {"field": "KeyTypeInner", "type": "i32", "id": "keyEnum", "hidden": true},
+                        {
+                          "switch": "keyType",
+                          "cases": {
+                            "StructProperty": [
+                              {"field": "KeyTypeStruct", "type": "ufstring", "id": "keyStruct"},
+                              {"field": "KeyTypeStructInner", "type": "i32", "id": "typeInner2", "hidden": true},
+                              {"repeat": "typeInner2", "use": "typeNode"}, {"repeat": "keyEnum - 1", "use": "typeNode"}
+                            ],
+                            "default": [{"repeat": "keyEnum", "use": "typeNode"}]
+                          }
+                        },
+                        {"field": "ValueType", "type": "ufstring", "id": "valueType"},
+                        {"field": "ValueTypeInner", "type": "i32", "id": "valueEnum", "hidden": true},
+                        {
+                          "switch": "valueType",
+                          "cases": {
+                            "StructProperty": [
+                              {"field": "ValueTypeStruct", "type": "ufstring", "id": "valueStruct"},
+                              {"field": "ValueTypeStructInner", "type": "i32", "id": "typeInner2", "hidden": true},
+                              {"repeat": "typeInner2", "use": "typeNode"},
+                              {"repeat": "valueEnum - 1", "use": "typeNode"}
+                            ],
+                            "default": [{"repeat": "valueEnum", "use": "typeNode"}]
+                          }
+                        }
+                      ],
+                      "default": [{"repeat": "typeInner", "use": "typeNode"}]
+                    }
+                  }
+                ]
+              },
+              {"field": "Size", "type": "i32", "id": "propertySize"},
+              {"field": "Flags", "type": "u8", "id": "tagFlags", "show": "hex"},
+              {"if": "tagFlags & 1", "items": [{"field": "ArrayIndex", "type": "i32"}]},
+              {"if": "tagFlags & 2", "items": [{"field": "PropertyGuid", "type": "guid"}]},
+              {
+                "if": "tagFlags & 4",
+                "items": [
+                  {"field": "Extensions", "type": "u8", "id": "extensions", "show": "hex"},
+                  {
+                    "if": "extensions & 2",
+                    "items": [
+                      {"field": "OverridableOperation", "type": "u8"},
+                      {"field": "ExperimentalOverridableLogic", "type": "u8"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "switch": "propertyType",
+                "cases": {
+                  "BoolProperty": [
+                    {"let": "boolValue", "value": "(tagFlags & 16) != 0", "map": {"0": "false", "1": "true"}},
+                    {"rename": "{propertyName}: BoolProperty = {boolValue}"},
+                    {"inspect": [["PropertyValue", "{boolValue}"]]}
+                  ],
+                  "StructProperty": [
+                    {
+                      "section": "Value: {structName}",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {
+                          "if": "tagFlags & 8",
+                          "items": [
+                            {
+                              "switch": "structName", "profile": "structs",
+                              "cases": {
+                                "Vector": [
+                                  {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"},
+                                  {"field": "Z", "type": "f64"}
+                                ],
+                                "Rotator": [
+                                  {"field": "Pitch", "type": "f64"}, {"field": "Yaw", "type": "f64"},
+                                  {"field": "Roll", "type": "f64"}
+                                ],
+                                "Vector2D": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}],
+                                "Quat": [
+                                  {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"},
+                                  {"field": "Z", "type": "f64"}, {"field": "W", "type": "f64"}
+                                ],
+                                "LinearColor": [
+                                  {"field": "R", "type": "f32"}, {"field": "G", "type": "f32"},
+                                  {"field": "B", "type": "f32"}, {"field": "A", "type": "f32"}
+                                ],
+                                "Color": [
+                                  {"field": "B", "type": "u8"}, {"field": "G", "type": "u8"},
+                                  {"field": "R", "type": "u8"}, {"field": "A", "type": "u8"}
+                                ],
+                                "Guid": [{"field": "Value", "type": "guid"}],
+                                "DateTime": [{"field": "Ticks", "type": "i64"}],
+                                "Timespan": [{"field": "Ticks", "type": "i64"}],
+                                "IntPoint": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}],
+                                "IntVector": [
+                                  {"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"},
+                                  {"field": "Z", "type": "i32"}
+                                ],
+                                "SoftObjectPath": [
+                                  {"field": "AssetPath", "type": "ufstring"},
+                                  {"if": "ue5Version >= 1007", "items": [{"field": "AssetName", "type": "ufstring"}]},
+                                  {"field": "SubPath", "type": "ufstring"}
+                                ],
+                                "GameplayTagContainer": [
+                                  {"field": "Count", "type": "i32", "id": "tagCount"},
+                                  {"repeat": "tagCount", "items": [{"field": "Tag", "type": "ufstring"}]}
+                                ],
+                                "default": []
+                              }
+                            }
+                          ],
+                          "else": [{"use": "structValue5"}]
+                        }
+                      ]
+                    }
+                  ],
+                  "ArrayProperty": [
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Count", "type": "i32", "id": "arrayCount"},
+                        {"inspect": [["InnerType", "{innerType}"], ["Count", "{arrayCount}"]]},
+                        {
+                          "switch": "innerType",
+                          "cases": {
+                            "ByteProperty": [
+                              {
+                                "if": "innerEnum",
+                                "items": [{"repeat": "arrayCount", "items": [{"field": "Element", "type": "ufstring"}]}],
+                                "else": [{"field": "Bytes", "type": "bytes[arrayCount]"}]
+                              }
+                            ],
+                            "default": [{"repeat": "arrayCount", "section": "Element {index}", "use": "element5"}]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "SetProperty": [
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Removed", "type": "i32"}, {"field": "Count", "type": "i32", "id": "setCount"},
+                        {"repeat": "setCount", "section": "Element {index}", "use": "element5"}
+                      ]
+                    }
+                  ],
+                  "MapProperty": [
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Removed", "type": "i32"},
+                        {"field": "Count", "type": "i32", "id": "mapCount"},
+                        {
+                          "repeat": "mapCount",
+                          "section": "Entry {index}",
+                          "items": [{"use": "mapKey5"}, {"use": "mapValue5"}]
+                        }
+                      ]
+                    }
+                  ],
+                  "ByteProperty": [
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "category": "data",
+                      "items": [
+                        {
+                          "if": "propertySize == 1",
+                          "items": [{"field": "Value", "type": "u8"}],
+                          "else": [{"field": "Value", "type": "ufstring"}]
+                        }
+                      ]
+                    }
+                  ],
+                  "EnumProperty": [
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: EnumProperty = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "SoftObjectProperty": [
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Path", "type": "ufstring", "id": "textValue"},
+                        {"if": "rest >= 8", "items": [{"field": "AssetName", "type": "ufstring"}]},
+                        {"if": "rest >= 4", "items": [{"field": "SubPath", "type": "ufstring"}]}
+                      ]
+                    },
+                    {"rename": "{propertyName}: SoftObjectProperty = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "IntProperty": [
+                    {"field": "Value", "type": "i32", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "Int64Property": [
+                    {"field": "Value", "type": "i64", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "UInt32Property": [
+                    {"field": "Value", "type": "u32", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "UInt64Property": [
+                    {"field": "Value", "type": "u64", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "Int16Property": [
+                    {"field": "Value", "type": "i16", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "UInt16Property": [
+                    {"field": "Value", "type": "u16", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "Int8Property": [
+                    {"field": "Value", "type": "i8", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "FloatProperty": [
+                    {"field": "Value", "type": "f32", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "DoubleProperty": [
+                    {"field": "Value", "type": "f64", "id": "numberValue"},
+                    {"rename": "{propertyName}: {propertyType} = {numberValue}"},
+                    {"inspect": [["PropertyValue", "{numberValue}"]]}
+                  ],
+                  "StrProperty": [
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "NameProperty": [
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "ObjectProperty": [
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "ClassProperty": [
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "InterfaceProperty": [
+                    {"field": "Value", "type": "ufstring", "id": "textValue"},
+                    {"rename": "{propertyName}: {propertyType} = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ],
+                  "default": [{"section": "Value", "size": "propertySize", "opaque": true, "category": "data", "items": []}],
+                  "TextProperty": [
+                    {
+                      "section": "Value",
+                      "size": "propertySize", "opaque": true,
+                      "rest": "Data",
+                      "category": "data",
+                      "items": [
+                        {"field": "Flags", "type": "u32", "show": "hex"},
+                        {
+                          "field": "HistoryType",
+                          "type": "i8",
+                          "id": "historyType",
+                          "enum": {
+                            "-1": "none",
+                            "0": "base",
+                            "1": "named format",
+                            "2": "ordered format",
+                            "3": "argument format",
+                            "4": "as number",
+                            "11": "string table entry"
+                          }
+                        },
+                        {
+                          "switch": "historyType",
+                          "cases": {
+                            "-1": [
+                              {"field": "HasCultureInvariant", "type": "u32", "id": "hasInvariant"},
+                              {
+                                "if": "hasInvariant",
+                                "items": [{"field": "Text", "type": "ufstring", "id": "textValue"}]
+                              }
+                            ],
+                            "0": [
+                              {"field": "Namespace", "type": "ufstring"}, {"field": "Key", "type": "ufstring"},
+                              {"field": "SourceString", "type": "ufstring", "id": "textValue"}
+                            ],
+                            "11": [
+                              {"field": "TableId", "type": "ufstring"},
+                              {"field": "Key", "type": "ufstring", "id": "textValue"}
+                            ],
+                            "default": [{"field": "Data", "type": "bytes[rest]"}]
+                          }
+                        }
+                      ]
+                    },
+                    {"rename": "{propertyName}: TextProperty = {textValue}"},
+                    {"inspect": [["PropertyValue", "{textValue}"]]}
+                  ]
+                }
+              },
+              {"let": "isNone", "value": "0"}
+            ]
+          }
+        }
+      ]
+    },
+    "mapKey5": {
+      "items": [
+        {
+          "switch": "keyType",
+          "cases": {
+            "IntProperty": [{"field": "Key", "type": "i32"}],
+            "Int64Property": [{"field": "Key", "type": "i64"}],
+            "UInt32Property": [{"field": "Key", "type": "u32"}],
+            "UInt64Property": [{"field": "Key", "type": "u64"}],
+            "Int16Property": [{"field": "Key", "type": "i16"}],
+            "UInt16Property": [{"field": "Key", "type": "u16"}],
+            "Int8Property": [{"field": "Key", "type": "i8"}],
+            "FloatProperty": [{"field": "Key", "type": "f32"}],
+            "DoubleProperty": [{"field": "Key", "type": "f64"}],
+            "StrProperty": [{"field": "Key", "type": "ufstring"}],
+            "NameProperty": [{"field": "Key", "type": "ufstring"}],
+            "ObjectProperty": [{"field": "Key", "type": "ufstring"}],
+            "ClassProperty": [{"field": "Key", "type": "ufstring"}],
+            "EnumProperty": [{"field": "Key", "type": "ufstring"}],
+            "InterfaceProperty": [{"field": "Key", "type": "ufstring"}],
+            "SoftObjectProperty": [
+              {"field": "Key", "type": "ufstring"},
+              {"if": "ue5Version >= 1007", "items": [{"field": "Key AssetName", "type": "ufstring"}]},
+              {"field": "Key SubPath", "type": "ufstring"}
+            ],
+            "BoolProperty": [{"field": "Key", "type": "u8", "enum": {"0": "false", "1": "true"}}],
+            "ByteProperty": [
+              {
+                "if": "keyEnum",
+                "items": [{"field": "Key", "type": "ufstring"}],
+                "else": [{"field": "Key", "type": "u8"}]
+              }
+            ],
+            "StructProperty": [
+              {
+                "section": "Key: {keyStruct}",
+                "items": [
+                  {
+                    "switch": "keyStruct",
+                    "cases": {
+                      "Vector": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"}],
+                      "Rotator": [
+                        {"field": "Pitch", "type": "f64"}, {"field": "Yaw", "type": "f64"},
+                        {"field": "Roll", "type": "f64"}
+                      ],
+                      "Vector2D": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}],
+                      "Quat": [
+                        {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"},
+                        {"field": "W", "type": "f64"}
+                      ],
+                      "LinearColor": [
+                        {"field": "R", "type": "f32"}, {"field": "G", "type": "f32"}, {"field": "B", "type": "f32"},
+                        {"field": "A", "type": "f32"}
+                      ],
+                      "Color": [
+                        {"field": "B", "type": "u8"}, {"field": "G", "type": "u8"}, {"field": "R", "type": "u8"},
+                        {"field": "A", "type": "u8"}
+                      ],
+                      "Guid": [{"field": "Value", "type": "guid"}],
+                      "DateTime": [{"field": "Ticks", "type": "i64"}],
+                      "Timespan": [{"field": "Ticks", "type": "i64"}],
+                      "IntPoint": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}],
+                      "IntVector": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}, {"field": "Z", "type": "i32"}],
+                      "SoftObjectPath": [
+                        {"field": "AssetPath", "type": "ufstring"},
+                        {"if": "ue5Version >= 1007", "items": [{"field": "AssetName", "type": "ufstring"}]},
+                        {"field": "SubPath", "type": "ufstring"}
+                      ],
+                      "GameplayTagContainer": [
+                        {"field": "Count", "type": "i32", "id": "tagCount"},
+                        {"repeat": "tagCount", "items": [{"field": "Tag", "type": "ufstring"}]}
+                      ],
+                      "default": [{"repeat": "toEnd", "use": "property5", "until": "isNone"}]
+                    }
+                  }
+                ]
+              }
+            ],
+            "default": [{"field": "Key", "type": "bytes[rest]"}]
+          }
+        }
+      ]
+    },
+    "mapValue5": {
+      "items": [
+        {
+          "switch": "valueType",
+          "cases": {
+            "IntProperty": [{"field": "Value", "type": "i32"}],
+            "Int64Property": [{"field": "Value", "type": "i64"}],
+            "UInt32Property": [{"field": "Value", "type": "u32"}],
+            "UInt64Property": [{"field": "Value", "type": "u64"}],
+            "Int16Property": [{"field": "Value", "type": "i16"}],
+            "UInt16Property": [{"field": "Value", "type": "u16"}],
+            "Int8Property": [{"field": "Value", "type": "i8"}],
+            "FloatProperty": [{"field": "Value", "type": "f32"}],
+            "DoubleProperty": [{"field": "Value", "type": "f64"}],
+            "StrProperty": [{"field": "Value", "type": "ufstring"}],
+            "NameProperty": [{"field": "Value", "type": "ufstring"}],
+            "ObjectProperty": [{"field": "Value", "type": "ufstring"}],
+            "ClassProperty": [{"field": "Value", "type": "ufstring"}],
+            "EnumProperty": [{"field": "Value", "type": "ufstring"}],
+            "InterfaceProperty": [{"field": "Value", "type": "ufstring"}],
+            "SoftObjectProperty": [
+              {"field": "Value", "type": "ufstring"},
+              {"if": "ue5Version >= 1007", "items": [{"field": "Value AssetName", "type": "ufstring"}]},
+              {"field": "Value SubPath", "type": "ufstring"}
+            ],
+            "BoolProperty": [{"field": "Value", "type": "u8", "enum": {"0": "false", "1": "true"}}],
+            "ByteProperty": [
+              {
+                "if": "valueEnum",
+                "items": [{"field": "Value", "type": "ufstring"}],
+                "else": [{"field": "Value", "type": "u8"}]
+              }
+            ],
+            "StructProperty": [
+              {
+                "section": "Value: {valueStruct}",
+                "items": [
+                  {
+                    "switch": "valueStruct",
+                    "cases": {
+                      "Vector": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"}],
+                      "Rotator": [
+                        {"field": "Pitch", "type": "f64"}, {"field": "Yaw", "type": "f64"},
+                        {"field": "Roll", "type": "f64"}
+                      ],
+                      "Vector2D": [{"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}],
+                      "Quat": [
+                        {"field": "X", "type": "f64"}, {"field": "Y", "type": "f64"}, {"field": "Z", "type": "f64"},
+                        {"field": "W", "type": "f64"}
+                      ],
+                      "LinearColor": [
+                        {"field": "R", "type": "f32"}, {"field": "G", "type": "f32"}, {"field": "B", "type": "f32"},
+                        {"field": "A", "type": "f32"}
+                      ],
+                      "Color": [
+                        {"field": "B", "type": "u8"}, {"field": "G", "type": "u8"}, {"field": "R", "type": "u8"},
+                        {"field": "A", "type": "u8"}
+                      ],
+                      "Guid": [{"field": "Value", "type": "guid"}],
+                      "DateTime": [{"field": "Ticks", "type": "i64"}],
+                      "Timespan": [{"field": "Ticks", "type": "i64"}],
+                      "IntPoint": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}],
+                      "IntVector": [{"field": "X", "type": "i32"}, {"field": "Y", "type": "i32"}, {"field": "Z", "type": "i32"}],
+                      "SoftObjectPath": [
+                        {"field": "AssetPath", "type": "ufstring"},
+                        {"if": "ue5Version >= 1007", "items": [{"field": "AssetName", "type": "ufstring"}]},
+                        {"field": "SubPath", "type": "ufstring"}
+                      ],
+                      "GameplayTagContainer": [
+                        {"field": "Count", "type": "i32", "id": "tagCount"},
+                        {"repeat": "tagCount", "items": [{"field": "Tag", "type": "ufstring"}]}
+                      ],
+                      "default": [{"repeat": "toEnd", "use": "property5", "until": "isNone"}]
+                    }
+                  }
+                ]
+              }
+            ],
+            "default": [{"field": "Value", "type": "bytes[rest]"}]
+          }
+        }
+      ]
+    }
+  },
+  "items": [
+    {"let": "ue4Version", "value": "0"},
+    {"let": "ue5Version", "value": "0"},
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "char[4]"},
+        {"field": "SaveGameVersion", "type": "i32", "id": "saveVersion"},
+        {"field": "PackageVersion", "type": "i32", "id": "ue4Version"},
+        {"if": "saveVersion >= 3", "items": [{"field": "PackageVersionUE5", "type": "i32", "id": "ue5Version"}]},
+        {"field": "EngineMajor", "type": "u16"},
+        {"field": "EngineMinor", "type": "u16"},
+        {"field": "EnginePatch", "type": "u16"},
+        {"field": "EngineChangelist", "type": "u32"},
+        {"field": "EngineBranch", "type": "ufstring"},
+        {
+          "if": "saveVersion >= 2",
+          "items": [
+            {"field": "CustomVersionFormat", "type": "i32"},
+            {"field": "CustomVersions", "type": "i32", "id": "customCount"},
+            {
+              "repeat": "customCount",
+              "section": "Custom version",
+              "items": [{"field": "Key", "type": "guid"}, {"field": "Version", "type": "i32"}]
+            }
+          ]
+        },
+        {"field": "SaveGameClass", "type": "ufstring", "id": "saveGameClass"},
+        {"if": "ue5Version >= 1012 && peekle(here, 1) == 0", "items": [{"field": "Unknown (UE 5.5, 0)", "type": "u8"}]}
+      ]
+    },
+    {"let": "isNone", "value": "0"},
+    {
+      "section": "Properties",
+      "category": "data",
+      "items": [
+        {
+          "if": "ue5Version >= 1012",
+          "items": [{"repeat": "toEnd", "use": "property5", "until": "isNone"}],
+          "else": [{"repeat": "toEnd", "use": "property", "until": "isNone"}]
+        }
+      ]
+    },
+    {"section": "Padding", "size": "rest", "category": "padding", "items": []}
+  ]
+}

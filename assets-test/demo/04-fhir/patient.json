@@ -1,0 +1,40 @@
+{
+  "resourceType": "Patient",
+  "id": "beispiel-1",
+  "meta": {
+    "profile": ["https://gematik.de/fhir/isik/StructureDefinition/ISiKPatient"]
+  },
+  "identifier": [
+    {
+      "system": "http://fhir.de/sid/gkv/kvid-10",
+      "value": "A123456789"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Mustermann",
+      "given": ["Max"]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "+49 221 1234567",
+      "use": "home"
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1980-05-17",
+  "address": [
+    {
+      "use": "home",
+      "type": "both",
+      "line": ["Musterstraße 1"],
+      "city": "Köln",
+      "postalCode": "50667",
+      "country": "DE"
+    }
+  ]
+}

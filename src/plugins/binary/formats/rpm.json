@@ -1,0 +1,71 @@
+{
+  "id": "rpm",
+  "name": "RPM package",
+  "extensions": ["rpm", "srpm"],
+  "magic": [{"offset": 0, "hex": "EDABEEDB"}],
+  "byteOrder": "big",
+  "types": {
+    "headerStructure": {
+      "local": ["entries", "storeSize", "store"],
+      "items": [
+        {"field": "Magic", "type": "bytes[3]"},
+        {"field": "Version", "type": "u8"},
+        {"field": "Reserved", "type": "bytes[4]"},
+        {"field": "IndexEntries", "type": "u32", "id": "entries"},
+        {"field": "StoreSize", "type": "u32", "id": "storeSize"},
+        {"let": "store", "value": "here + entries * 16"},
+        {"section": "Index", "category": "index", "size": "entries * 16", "items": [
+          {"repeat": "entries", "section": "{tag}", "local": ["tag", "kind", "at", "count", "value"], "items": [
+            {"switch": "which", "cases": {
+              "signature": [{"field": "Tag", "type": "u32", "id": "tag", "enum": {
+                "62": "HeaderSignatures", "63": "HeaderImmutable", "100": "HeaderI18nTable", "267": "DSA header signature",
+                "268": "RSA header signature", "269": "SHA1 header digest", "273": "SHA256 header digest",
+                "1000": "Size", "1002": "PGP", "1004": "MD5", "1005": "GPG", "1007": "PayloadSize", "1008": "ReservedSpace"}}],
+              "default": [{"field": "Tag", "type": "u32", "id": "tag", "enum": {
+                "62": "HeaderSignatures", "63": "HeaderImmutable", "100": "HeaderI18nTable",
+                "1000": "Name", "1001": "Version", "1002": "Release", "1003": "Epoch", "1004": "Summary", "1005": "Description",
+                "1006": "BuildTime", "1007": "BuildHost", "1009": "Size", "1010": "Distribution", "1011": "Vendor",
+                "1014": "License", "1015": "Packager", "1016": "Group", "1020": "URL", "1021": "OS", "1022": "Arch",
+                "1028": "FileSizes", "1030": "FileModes", "1047": "ProvideName", "1049": "RequireName", "1044": "SourceRPM",
+                "1116": "DirIndexes", "1117": "BaseNames", "1118": "DirNames", "1124": "PayloadFormat",
+                "1125": "PayloadCompressor", "1126": "PayloadFlags"}}]
+            }},
+            {"field": "Type", "type": "u32", "id": "kind", "enum": {
+              "0": "null", "1": "char", "2": "int8", "3": "int16", "4": "int32", "5": "int64", "6": "string",
+              "7": "binary", "8": "string array", "9": "i18n string"}},
+            {"field": "Offset", "type": "u32", "id": "at"},
+            {"field": "Count", "type": "u32", "id": "count"},
+            {"if": "kind == 6 || kind == 8 || kind == 9", "items": [
+              {"read": "value", "type": "cstring", "at": "store + at"},
+              {"rename": "{tag} = {value}"}
+            ]},
+            {"if": "kind == 4 && count == 1", "items": [
+              {"read": "value", "type": "u32", "at": "store + at"},
+              {"rename": "{tag} = {value}"}
+            ]}
+          ]}
+        ]},
+        {"section": "Store", "category": "data", "size": "storeSize", "items": []}
+      ]
+    }
+  },
+  "items": [
+    {"section": "Lead", "category": "header", "items": [
+      {"field": "Magic", "type": "bytes[4]"},
+      {"field": "Major", "type": "u8"},
+      {"field": "Minor", "type": "u8"},
+      {"field": "Type", "type": "u16", "enum": {"0": "binary", "1": "source"}},
+      {"field": "Architecture", "type": "u16"},
+      {"field": "Name", "type": "char[66]"},
+      {"field": "OS", "type": "u16"},
+      {"field": "SignatureType", "type": "u16"},
+      {"field": "Reserved", "type": "bytes[16]"}
+    ]},
+    {"let": "which", "value": "1", "map": {"1": "signature"}},
+    {"section": "Signature", "category": "metadata", "items": [{"use": "headerStructure"}]},
+    {"field": "Padding", "type": "bytes[(8 - here % 8) % 8]"},
+    {"let": "which", "value": "1", "map": {"1": "header"}},
+    {"section": "Header", "category": "metadata", "items": [{"use": "headerStructure"}]},
+    {"section": "Payload (compressed cpio archive)", "category": "data", "size": "rest", "items": []}
+  ]
+}

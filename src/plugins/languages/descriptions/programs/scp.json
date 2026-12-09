@@ -1,0 +1,116 @@
+{
+  "commands": {
+    "scp": {
+      "syntax": "scp [options] <source>... <target>",
+      "summary": {
+        "en": "Copies files over SSH ([user@]host:path for remote files).",
+        "de": "Kopiert Dateien über SSH ([benutzer@]host:pfad für entfernte Dateien)."
+      },
+      "parameters": {
+        "-r": {
+          "en": "Copy folders recursively",
+          "de": "Ordner rekursiv kopieren"
+        },
+        "-P": {
+          "en": "The port (default: 22)",
+          "de": "Der Port (Standard: 22)",
+          "value": {
+            "en": "port",
+            "de": "Port"
+          }
+        },
+        "-i": {
+          "en": "Use this private key",
+          "de": "Diesen privaten Schlüssel verwenden",
+          "value": {
+            "en": "key file",
+            "de": "Schlüsseldatei"
+          }
+        },
+        "-F": {
+          "en": "Use this configuration file",
+          "de": "Diese Konfigurationsdatei verwenden",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-o": {
+          "en": "A configuration option (Name=Value)",
+          "de": "Eine Konfigurationsoption (Name=Wert)",
+          "value": {
+            "en": "option",
+            "de": "Option"
+          }
+        },
+        "-J": {
+          "en": "Jump over these hosts",
+          "de": "Über diese Hosts springen",
+          "value": {
+            "en": "host",
+            "de": "Host"
+          }
+        },
+        "-p": {
+          "en": "Keep times and permissions",
+          "de": "Zeiten und Rechte behalten"
+        },
+        "-C": {
+          "en": "Compress",
+          "de": "Komprimieren"
+        },
+        "-l": {
+          "en": "Limit the speed (Kbit/s)",
+          "de": "Die Geschwindigkeit begrenzen (Kbit/s)",
+          "value": {
+            "en": "rate",
+            "de": "Rate"
+          }
+        },
+        "-q": {
+          "en": "No progress",
+          "de": "Kein Fortschritt"
+        },
+        "-v": {
+          "en": "Show details",
+          "de": "Details zeigen"
+        },
+        "-3": {
+          "en": "Copy between two remote hosts through this computer",
+          "de": "Zwischen zwei entfernten Hosts über diesen Rechner kopieren"
+        },
+        "-O": {
+          "en": "Use the old SCP protocol instead of SFTP",
+          "de": "Das alte SCP-Protokoll statt SFTP verwenden"
+        },
+        "-4": {
+          "en": "Only IPv4",
+          "de": "Nur IPv4"
+        },
+        "-6": {
+          "en": "Only IPv6",
+          "de": "Nur IPv6"
+        }
+      },
+      "arguments": [
+        {
+          "en": "what to copy",
+          "de": "was kopiert wird",
+          "label": {
+            "en": "source",
+            "de": "Quelle"
+          }
+        },
+        {
+          "en": "where to copy to (the last argument)",
+          "de": "wohin kopiert wird (das letzte Argument)",
+          "label": {
+            "en": "target",
+            "de": "Ziel"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

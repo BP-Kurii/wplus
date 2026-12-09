@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.csv",
+    "name": "CSV",
+    "description": "Columns in colors, aligned with View > Format Automatically, and conversion to JSON, YAML and XML for CSV and TSV files.",
+    "context": "wplus::CsvPlugin",
+    "order": 92
+}

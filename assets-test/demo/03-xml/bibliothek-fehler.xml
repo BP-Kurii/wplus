@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bibliothek xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="bibliothek.xsd">
+  <name>Stadtbibliothek Köln</name>
+  <buch id="b1" art="cd" sprache="en">
+    <titel>Der Process</titel>
+    <autor>Franz Kafka</autor>
+    <isbn>3-16-148410-0</isbn>
+    <preis>teuer</preis>
+  </buch>
+  <buch art="ebook">
+    <autor>Theodor Fontane</autor>
+    <isbn>978-3-15-006961-7</isbn>
+  </buch>
+</bibliothek>

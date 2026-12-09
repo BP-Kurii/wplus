@@ -1,0 +1,27 @@
+{
+  "id": "rgssad",
+  "name": "RPG Maker archive",
+  "extensions": ["rgssad", "rgss2a", "rgss3a"],
+  "magic": [{"offset": 0, "text": "RGSSAD"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[7]"},
+        {
+          "field": "Version",
+          "type": "u8",
+          "id": "rgssVersion",
+          "enum": {"1": "RPG Maker XP/VX", "3": "RPG Maker VX Ace"}
+        },
+        {
+          "if": "rgssVersion == 3",
+          "items": [{"field": "Key", "type": "u32", "show": "hex"}]
+        }
+      ]
+    },
+    {"section": "Encrypted entries", "size": "rest", "category": "data", "items": []}
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "cab",
+  "name": "Microsoft Cabinet",
+  "extensions": ["cab"],
+  "magic": [{"offset": 0, "hex": "4D534346"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Reserved1", "type": "u32"},
+        {"field": "CabinetSize", "type": "u32"},
+        {"field": "Reserved2", "type": "u32"},
+        {"field": "FilesOffset", "type": "u32", "id": "filesOffset"},
+        {"field": "Reserved3", "type": "u32"},
+        {"field": "VersionMinor", "type": "u8"},
+        {"field": "VersionMajor", "type": "u8"},
+        {"field": "Folders", "type": "u16", "id": "folderCount"},
+        {"field": "Files", "type": "u16", "id": "fileCount"},
+        {"field": "Flags", "type": "u16", "id": "cabFlags", "show": "hex"},
+        {"field": "SetID", "type": "u16"},
+        {"field": "CabinetIndex", "type": "u16"},
+        {"let": "folderReserve", "value": "0"},
+        {"let": "dataReserve", "value": "0"},
+        {
+          "if": "cabFlags & 4",
+          "items": [
+            {"field": "HeaderReserve", "type": "u16", "id": "headerReserve"},
+            {"field": "FolderReserve", "type": "u8", "id": "folderReserve"},
+            {"field": "DataReserve", "type": "u8", "id": "dataReserve"},
+            {"field": "Reserved", "type": "bytes[headerReserve]"}
+          ]
+        },
+        {
+          "if": "cabFlags & 1",
+          "items": [{"field": "PreviousCabinet", "type": "cstring"}, {"field": "PreviousDisk", "type": "cstring"}]
+        },
+        {
+          "if": "cabFlags & 2",
+          "items": [{"field": "NextCabinet", "type": "cstring"}, {"field": "NextDisk", "type": "cstring"}]
+        }
+      ]
+    },
+    {
+      "repeat": "folderCount",
+      "section": "Folder {index}",
+      "category": "index",
+      "items": [
+        {"field": "DataOffset", "type": "u32", "id": "dataOffset"},
+        {"field": "DataBlocks", "type": "u16", "id": "blockCount"},
+        {
+          "field": "Compression",
+          "type": "u16",
+          "enum": {"0": "none", "1": "MSZIP", "2": "Quantum", "5379": "LZX (21)", "4099": "LZX (16)", "4611": "LZX (18)"}
+        },
+        {
+          "if": "folderReserve > 0",
+          "items": [{"field": "Reserved", "type": "bytes[folderReserve]"}]
+        },
+        {
+          "section": "Data blocks of folder {index}",
+          "offset": "dataOffset",
+          "root": true,
+          "category": "data",
+          "return": true,
+          "items": [
+            {
+              "repeat": "blockCount",
+              "section": "Data block",
+              "items": [
+                {"field": "Checksum", "type": "u32", "show": "hex"},
+                {"field": "CompressedBytes", "type": "u16", "id": "compressed"},
+                {"field": "UncompressedBytes", "type": "u16"},
+                {
+                  "if": "dataReserve > 0",
+                  "items": [{"field": "Reserved", "type": "bytes[dataReserve]"}]
+                },
+                {"field": "Data", "type": "bytes[compressed]"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Files",
+      "offset": "filesOffset",
+      "category": "index",
+      "return": true,
+      "items": [
+        {
+          "repeat": "fileCount",
+          "section": "{fileName}",
+          "items": [
+            {"field": "Size", "type": "u32"},
+            {"field": "FolderOffset", "type": "u32"},
+            {"field": "Folder", "type": "u16"},
+            {"field": "Date", "type": "u16"},
+            {"field": "Time", "type": "u16"},
+            {"field": "Attributes", "type": "u16", "show": "hex"},
+            {"field": "Name", "type": "cstring", "id": "fileName"}
+          ]
+        }
+      ]
+    }
+  ]
+}

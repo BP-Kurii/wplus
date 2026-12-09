@@ -1,0 +1,252 @@
+{
+  "commands": {
+    "tar": {
+      "syntax": "tar -c|-x|-t|-r|-u [options] [-f <archive>] [<files>...]",
+      "summary": {
+        "en": "Creates, lists and unpacks tar archives (also .tar.gz, and ZIP with bsdtar on Windows).",
+        "de": "Erstellt, listet und entpackt tar-Archive (auch .tar.gz, und ZIP mit bsdtar unter Windows)."
+      },
+      "parameters": {
+        "-c": {
+          "en": "Create an archive",
+          "de": "Ein Archiv erstellen"
+        },
+        "--create": {
+          "en": "Create an archive",
+          "de": "Ein Archiv erstellen"
+        },
+        "-x": {
+          "en": "Unpack an archive",
+          "de": "Ein Archiv entpacken"
+        },
+        "--extract": {
+          "en": "Unpack an archive",
+          "de": "Ein Archiv entpacken"
+        },
+        "--get": {
+          "en": "Unpack an archive",
+          "de": "Ein Archiv entpacken"
+        },
+        "-t": {
+          "en": "List the content",
+          "de": "Den Inhalt auflisten"
+        },
+        "--list": {
+          "en": "List the content",
+          "de": "Den Inhalt auflisten"
+        },
+        "-r": {
+          "en": "Append files",
+          "de": "Dateien anhängen"
+        },
+        "--append": {
+          "en": "Append files",
+          "de": "Dateien anhängen"
+        },
+        "-u": {
+          "en": "Append files that are newer",
+          "de": "Neuere Dateien anhängen"
+        },
+        "--update": {
+          "en": "Append files that are newer",
+          "de": "Neuere Dateien anhängen"
+        },
+        "-f": {
+          "en": "The archive (- = standard input/output)",
+          "de": "Das Archiv (- = Standardein-/ausgabe)",
+          "value": {
+            "en": "archive",
+            "de": "Archiv"
+          }
+        },
+        "--file": {
+          "en": "The archive (- = standard input/output)",
+          "de": "Das Archiv (- = Standardein-/ausgabe)",
+          "value": {
+            "en": "archive",
+            "de": "Archiv"
+          }
+        },
+        "-C": {
+          "en": "Change to this folder first",
+          "de": "Vorher in diesen Ordner wechseln",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--directory": {
+          "en": "Change to this folder first",
+          "de": "Vorher in diesen Ordner wechseln",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-v": {
+          "en": "List the files processed",
+          "de": "Die verarbeiteten Dateien auflisten"
+        },
+        "--verbose": {
+          "en": "List the files processed",
+          "de": "Die verarbeiteten Dateien auflisten"
+        },
+        "-z": {
+          "en": "Compress with gzip (.tar.gz)",
+          "de": "Mit gzip komprimieren (.tar.gz)"
+        },
+        "--gzip": {
+          "en": "Compress with gzip (.tar.gz)",
+          "de": "Mit gzip komprimieren (.tar.gz)"
+        },
+        "-j": {
+          "en": "Compress with bzip2 (.tar.bz2)",
+          "de": "Mit bzip2 komprimieren (.tar.bz2)"
+        },
+        "--bzip2": {
+          "en": "Compress with bzip2 (.tar.bz2)",
+          "de": "Mit bzip2 komprimieren (.tar.bz2)"
+        },
+        "-J": {
+          "en": "Compress with xz (.tar.xz)",
+          "de": "Mit xz komprimieren (.tar.xz)"
+        },
+        "--xz": {
+          "en": "Compress with xz (.tar.xz)",
+          "de": "Mit xz komprimieren (.tar.xz)"
+        },
+        "--zstd": {
+          "en": "Compress with zstd",
+          "de": "Mit zstd komprimieren"
+        },
+        "-a": {
+          "en": "Choose the compression by the file extension",
+          "de": "Die Komprimierung nach der Dateiendung wählen"
+        },
+        "--auto-compress": {
+          "en": "Choose the compression by the file extension",
+          "de": "Die Komprimierung nach der Dateiendung wählen"
+        },
+        "-k": {
+          "en": "Do not overwrite existing files",
+          "de": "Vorhandene Dateien nicht überschreiben"
+        },
+        "--keep-old-files": {
+          "en": "Do not overwrite existing files",
+          "de": "Vorhandene Dateien nicht überschreiben"
+        },
+        "-p": {
+          "en": "Keep the permissions",
+          "de": "Die Rechte behalten"
+        },
+        "--preserve-permissions": {
+          "en": "Keep the permissions",
+          "de": "Die Rechte behalten"
+        },
+        "-O": {
+          "en": "Unpack to standard output",
+          "de": "Auf die Standardausgabe entpacken"
+        },
+        "--to-stdout": {
+          "en": "Unpack to standard output",
+          "de": "Auf die Standardausgabe entpacken"
+        },
+        "-T": {
+          "en": "Read the file names from this file",
+          "de": "Die Dateinamen aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--files-from": {
+          "en": "Read the file names from this file",
+          "de": "Die Dateinamen aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-X": {
+          "en": "Read exclude patterns from this file",
+          "de": "Ausschlussmuster aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--exclude-from": {
+          "en": "Read exclude patterns from this file",
+          "de": "Ausschlussmuster aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--exclude": {
+          "en": "Leave out files matching this pattern",
+          "de": "Zu diesem Muster passende Dateien weglassen",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "--strip-components": {
+          "en": "Remove this many leading folders when unpacking",
+          "de": "Beim Entpacken so viele führende Ordner entfernen",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "--format": {
+          "en": "Archive format: ustar, pax, gnu, zip (bsdtar) ...",
+          "de": "Archivformat: ustar, pax, gnu, zip (bsdtar) ...",
+          "value": {
+            "en": "format",
+            "de": "Format"
+          }
+        },
+        "-h": {
+          "en": "Follow symbolic links",
+          "de": "Symbolischen Links folgen"
+        },
+        "--dereference": {
+          "en": "Follow symbolic links",
+          "de": "Symbolischen Links folgen"
+        },
+        "-W": {
+          "en": "Check the archive after writing",
+          "de": "Das Archiv nach dem Schreiben prüfen"
+        },
+        "--verify": {
+          "en": "Check the archive after writing",
+          "de": "Das Archiv nach dem Schreiben prüfen"
+        },
+        "--wildcards": {
+          "en": "Patterns in file names (GNU)",
+          "de": "Muster in Dateinamen (GNU)"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "files or folders to pack or unpack",
+          "de": "zu packende oder entpackende Dateien oder Ordner",
+          "label": {
+            "en": "path",
+            "de": "Pfad"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

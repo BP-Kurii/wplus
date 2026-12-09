@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.yaml",
+    "name": "YAML",
+    "description": "Highlighting, error markers, structure and completion for YAML files.",
+    "context": "wplus::YamlPlugin",
+    "order": 70
+}

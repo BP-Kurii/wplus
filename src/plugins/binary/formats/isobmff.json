@@ -1,0 +1,284 @@
+{
+  "id": "isobmff",
+  "name": "MP4 / QuickTime / HEIF",
+  "extensions": ["mp4", "m4a", "m4v", "m4b", "mov", "qt", "3gp", "3g2", "heic", "heif", "avif", "mj2", "f4v", "cr3"],
+  "magic": [{"offset": 4, "anyOf": ["66747970", "6D6F6F76", "6D646174", "77696465"]}],
+  "byteOrder": "big",
+  "types": {
+    "box": {
+      "section": "{boxType} box",
+      "categoryBy": {
+        "id": "boxType",
+        "default": "header",
+        "map": {
+          "mdat": "data",
+          "idat": "data",
+          "free": "padding",
+          "skip": "padding",
+          "wide": "padding",
+          "udta": "metadata",
+          "meta": "metadata",
+          "ilst": "metadata",
+          "stbl": "index",
+          "stsz": "index",
+          "stco": "index",
+          "co64": "index",
+          "stts": "index",
+          "stsc": "index",
+          "stss": "index",
+          "sidx": "index",
+          "iloc": "index",
+          "moov": "index",
+          "trak": "index"
+        }
+      },
+      "items": [
+        {"let": "boxStart", "value": "here"},
+        {"field": "Size", "type": "u32", "id": "boxSize"},
+        {
+          "field": "Type",
+          "type": "char[4]",
+          "id": "boxType",
+          "enum": {
+            "ftyp": "file type",
+            "moov": "movie",
+            "mvhd": "movie header",
+            "trak": "track",
+            "tkhd": "track header",
+            "mdia": "media",
+            "mdhd": "media header",
+            "hdlr": "handler",
+            "minf": "media information",
+            "stbl": "sample table",
+            "stsd": "sample descriptions",
+            "stts": "time to sample",
+            "stsc": "sample to chunk",
+            "stsz": "sample sizes",
+            "stco": "chunk offsets",
+            "co64": "chunk offsets (64)",
+            "stss": "sync samples",
+            "ctts": "composition offsets",
+            "mdat": "media data",
+            "free": "free space",
+            "skip": "free space",
+            "udta": "user data",
+            "meta": "metadata",
+            "ilst": "iTunes metadata",
+            "edts": "edits",
+            "elst": "edit list",
+            "dinf": "data information",
+            "dref": "data references",
+            "vmhd": "video media header",
+            "smhd": "sound media header",
+            "uuid": "extension",
+            "moof": "movie fragment",
+            "mfhd": "fragment header",
+            "traf": "track fragment",
+            "tfhd": "track fragment header",
+            "trun": "track run",
+            "mvex": "movie extends",
+            "sidx": "segment index",
+            "iinf": "item information",
+            "iloc": "item locations",
+            "iprp": "item properties",
+            "ipco": "property container",
+            "ipma": "property associations",
+            "pitm": "primary item",
+            "idat": "item data",
+            "iref": "item references",
+            "ispe": "image size",
+            "colr": "color",
+            "pixi": "pixel information",
+            "av1C": "AV1 configuration",
+            "hvcC": "HEVC configuration",
+            "avcC": "AVC configuration",
+            "esds": "elementary stream",
+            "mp4a": "AAC audio",
+            "avc1": "H.264 video",
+            "hvc1": "HEVC video",
+            "hev1": "HEVC video",
+            "av01": "AV1 video",
+            "wide": "reserved",
+            "tref": "track references",
+            "mehd": "movie extends header",
+            "trex": "track extends",
+            "sgpd": "sample group description",
+            "sbgp": "sample to group",
+            "btrt": "bit rate",
+            "pasp": "pixel aspect",
+            "data": "value"
+          }
+        },
+        {
+          "if": "boxSize == 1",
+          "items": [{"field": "LargeSize", "type": "u64", "id": "boxSize"}]
+        },
+        {"let": "boxEnd", "value": "boxSize == 0 ? end : boxStart + boxSize"},
+        {
+          "section": "Content",
+          "size": "boxEnd - here",
+          "rest": "Data",
+          "items": [
+            {
+              "switch": "boxType",
+              "cases": {
+                "moov": [{"repeat": "toEnd", "use": "box"}],
+                "trak": [{"repeat": "toEnd", "use": "box"}],
+                "mdia": [{"repeat": "toEnd", "use": "box"}],
+                "minf": [{"repeat": "toEnd", "use": "box"}],
+                "stbl": [{"repeat": "toEnd", "use": "box"}],
+                "edts": [{"repeat": "toEnd", "use": "box"}],
+                "dinf": [{"repeat": "toEnd", "use": "box"}],
+                "udta": [{"repeat": "toEnd", "use": "box"}],
+                "moof": [{"repeat": "toEnd", "use": "box"}],
+                "traf": [{"repeat": "toEnd", "use": "box"}],
+                "mvex": [{"repeat": "toEnd", "use": "box"}],
+                "iprp": [{"repeat": "toEnd", "use": "box"}],
+                "ipco": [{"repeat": "toEnd", "use": "box"}],
+                "ilst": [{"repeat": "toEnd", "use": "box"}],
+                "tref": [{"repeat": "toEnd", "use": "box"}],
+                "meta": [{"field": "Version", "type": "u8"}, {"field": "Flags", "type": "u24"}, {"repeat": "toEnd", "use": "box"}],
+                "stsd": [
+                  {"field": "Version", "type": "u8"},
+                  {"field": "Flags", "type": "u24"},
+                  {"field": "Entries", "type": "u32"},
+                  {"repeat": "toEnd", "use": "box"}
+                ],
+                "ftyp": [
+                  {
+                    "field": "MajorBrand",
+                    "type": "char[4]",
+                    "enum": {
+                      "isom": "ISO media",
+                      "mp41": "MP4 v1",
+                      "mp42": "MP4 v2",
+                      "qt  ": "QuickTime",
+                      "M4A ": "iTunes audio",
+                      "heic": "HEIC image",
+                      "mif1": "HEIF image",
+                      "avif": "AVIF image",
+                      "3gp4": "3GPP",
+                      "dash": "MPEG-DASH"
+                    }
+                  },
+                  {"field": "MinorVersion", "type": "u32"},
+                  {
+                    "repeat": "toEnd",
+                    "items": [{"field": "CompatibleBrand", "type": "char[4]"}]
+                  }
+                ],
+                "mvhd": [
+                  {"field": "Version", "type": "u8", "id": "boxVersion"},
+                  {"field": "Flags", "type": "u24"},
+                  {
+                    "if": "boxVersion == 1",
+                    "items": [
+                      {"field": "Created", "type": "u64", "show": "mac"},
+                      {"field": "Modified", "type": "u64", "show": "mac"},
+                      {"field": "Timescale", "type": "u32"},
+                      {"field": "Duration", "type": "u64"}
+                    ],
+                    "else": [
+                      {"field": "Created", "type": "u32", "show": "mac"},
+                      {"field": "Modified", "type": "u32", "show": "mac"},
+                      {"field": "Timescale", "type": "u32"},
+                      {"field": "Duration", "type": "u32"}
+                    ]
+                  },
+                  {"field": "Rate", "type": "u32", "show": "hex"},
+                  {"field": "Volume", "type": "u16", "show": "hex"}
+                ],
+                "tkhd": [
+                  {"field": "Version", "type": "u8", "id": "boxVersion"},
+                  {"field": "Flags", "type": "u24", "show": "hex"},
+                  {
+                    "if": "boxVersion == 1",
+                    "items": [
+                      {"field": "Created", "type": "u64", "show": "mac"},
+                      {"field": "Modified", "type": "u64", "show": "mac"},
+                      {"field": "TrackId", "type": "u32"},
+                      {"field": "Reserved", "type": "u32"},
+                      {"field": "Duration", "type": "u64"}
+                    ],
+                    "else": [
+                      {"field": "Created", "type": "u32", "show": "mac"},
+                      {"field": "Modified", "type": "u32", "show": "mac"},
+                      {"field": "TrackId", "type": "u32"},
+                      {"field": "Reserved", "type": "u32"},
+                      {"field": "Duration", "type": "u32"}
+                    ]
+                  }
+                ],
+                "mdhd": [
+                  {"field": "Version", "type": "u8", "id": "boxVersion"},
+                  {"field": "Flags", "type": "u24"},
+                  {
+                    "if": "boxVersion == 1",
+                    "items": [
+                      {"field": "Created", "type": "u64", "show": "mac"},
+                      {"field": "Modified", "type": "u64", "show": "mac"},
+                      {"field": "Timescale", "type": "u32"},
+                      {"field": "Duration", "type": "u64"}
+                    ],
+                    "else": [
+                      {"field": "Created", "type": "u32", "show": "mac"},
+                      {"field": "Modified", "type": "u32", "show": "mac"},
+                      {"field": "Timescale", "type": "u32"},
+                      {"field": "Duration", "type": "u32"}
+                    ]
+                  },
+                  {"field": "Language", "type": "u16", "show": "hex"}
+                ],
+                "hdlr": [
+                  {"field": "Version", "type": "u8"},
+                  {"field": "Flags", "type": "u24"},
+                  {"field": "PreDefined", "type": "u32"},
+                  {
+                    "field": "HandlerType",
+                    "type": "char[4]",
+                    "enum": {
+                      "vide": "video",
+                      "soun": "audio",
+                      "hint": "hint",
+                      "meta": "metadata",
+                      "text": "text",
+                      "sbtl": "subtitles",
+                      "pict": "picture",
+                      "mdir": "iTunes metadata"
+                    }
+                  },
+                  {"field": "Reserved", "type": "bytes[12]"},
+                  {"field": "Name", "type": "utf8[rest]"}
+                ],
+                "stsz": [
+                  {"field": "Version", "type": "u8"},
+                  {"field": "Flags", "type": "u24"},
+                  {"field": "SampleSize", "type": "u32"},
+                  {"field": "SampleCount", "type": "u32"}
+                ],
+                "stco": [{"field": "Version", "type": "u8"}, {"field": "Flags", "type": "u24"}, {"field": "Entries", "type": "u32"}],
+                "data": [
+                  {
+                    "field": "Type",
+                    "type": "u32",
+                    "enum": {"1": "UTF-8", "13": "JPEG", "14": "PNG", "21": "integer", "0": "binary"}
+                  },
+                  {"field": "Locale", "type": "u32"},
+                  {"field": "Value", "type": "utf8[rest]"}
+                ],
+                "ispe": [
+                  {"field": "Version", "type": "u8"},
+                  {"field": "Flags", "type": "u24"},
+                  {"field": "Width", "type": "u32"},
+                  {"field": "Height", "type": "u32"}
+                ],
+                "pitm": [{"field": "Version", "type": "u8"}, {"field": "Flags", "type": "u24"}, {"field": "ItemId", "type": "u16"}]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": [{"repeat": "toEnd", "use": "box"}]
+}

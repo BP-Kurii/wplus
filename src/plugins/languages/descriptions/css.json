@@ -1,0 +1,251 @@
+{
+  "id": "css",
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "name": "CSS",
+  "extensions": [
+    "css",
+    "scss",
+    "less"
+  ],
+  "caseSensitive": false,
+  "lineComments": [],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "identifier": "[A-Za-z_-][\\w-]*",
+  "rules": [
+    {
+      "match": "//.*",
+      "kind": "comment"
+    },
+    {
+      "match": "#[0-9A-Fa-f]{3,8}\\b",
+      "kind": "number"
+    },
+    {
+      "match": "@[\\w-]+",
+      "kind": "directive"
+    },
+    {
+      "match": "\\$[\\w-]+",
+      "kind": "variable"
+    },
+    {
+      "match": "--[\\w-]+",
+      "kind": "variable"
+    },
+    {
+      "match": "[a-z-]+(?=\\s*:[^;{}]*(;|$))",
+      "kind": "key"
+    },
+    {
+      "match": "[.#][A-Za-z_][\\w-]*",
+      "kind": "attribute"
+    },
+    {
+      "match": "::?[a-z-]+",
+      "kind": "keyword"
+    },
+    {
+      "match": "!important",
+      "kind": "keyword"
+    },
+    {
+      "match": "[0-9]*\\.?[0-9]+(?:px|em|rem|%|vh|vw|vmin|vmax|pt|pc|cm|mm|in|ex|ch|s|ms|deg|rad|turn|fr|dpi)?",
+      "kind": "number"
+    }
+  ],
+  "words": {
+    "builtin": [
+      "rgb",
+      "rgba",
+      "hsl",
+      "hsla",
+      "url",
+      "calc",
+      "var",
+      "min",
+      "max",
+      "clamp",
+      "linear-gradient",
+      "radial-gradient",
+      "translate",
+      "rotate",
+      "scale"
+    ],
+    "constant": [
+      "inherit",
+      "initial",
+      "unset",
+      "auto",
+      "none",
+      "block",
+      "inline",
+      "flex",
+      "grid",
+      "absolute",
+      "relative",
+      "fixed",
+      "sticky",
+      "hidden",
+      "visible",
+      "bold",
+      "normal",
+      "center",
+      "left",
+      "right",
+      "top",
+      "bottom",
+      "solid",
+      "dashed",
+      "transparent"
+    ],
+    "tag": [
+      "html",
+      "body",
+      "div",
+      "span",
+      "a",
+      "p",
+      "ul",
+      "ol",
+      "li",
+      "table",
+      "tr",
+      "td",
+      "th",
+      "img",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "header",
+      "footer",
+      "nav",
+      "section",
+      "article",
+      "main",
+      "aside",
+      "form",
+      "input",
+      "button",
+      "label",
+      "select",
+      "textarea",
+      "pre",
+      "code"
+    ]
+  },
+  "operators": ">+~*=,",
+  "folding": {
+    "brackets": "{}"
+  },
+  "spellIgnore": [
+    "px",
+    "em",
+    "rem",
+    "rgb",
+    "rgba",
+    "hsl",
+    "flex",
+    "grid",
+    "webkit",
+    "moz",
+    "json",
+    "xml",
+    "yaml",
+    "html",
+    "css",
+    "http",
+    "https",
+    "url",
+    "uri",
+    "api",
+    "sql",
+    "utf",
+    "ascii",
+    "localhost",
+    "config",
+    "admin",
+    "login",
+    "logout",
+    "username",
+    "email",
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "svg",
+    "pdf",
+    "csv",
+    "txt",
+    "exe",
+    "dll",
+    "id",
+    "ok",
+    "todo",
+    "fixme",
+    "regex",
+    "stdout",
+    "stderr",
+    "stdin",
+    "async",
+    "await",
+    "boolean",
+    "bool",
+    "int",
+    "enum",
+    "struct",
+    "namespace",
+    "param",
+    "params",
+    "args",
+    "argv",
+    "null",
+    "nullptr",
+    "getter",
+    "setter",
+    "callback",
+    "timestamp",
+    "datetime",
+    "uuid",
+    "guid",
+    "tcp",
+    "udp",
+    "ip",
+    "dns",
+    "ssl",
+    "tls",
+    "ssh",
+    "ftp",
+    "smtp",
+    "oauth",
+    "jwt",
+    "cors",
+    "crud",
+    "repo",
+    "dev",
+    "prod",
+    "env"
+  ],
+  "displayFormat": {
+    "open": "{",
+    "close": "}",
+    "separator": ";"
+  }
+}

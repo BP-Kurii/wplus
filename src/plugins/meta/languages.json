@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.languages",
+    "name": "Programming Languages",
+    "description": "Colors, folding and suggestions for Batch, PowerShell, Shell, NSIS, PHP, JavaScript, CSS, C#, C/C++, Go and more; further languages can be described in JSON files.",
+    "context": "wplus::languages::LanguagesPlugin",
+    "order": 110
+}

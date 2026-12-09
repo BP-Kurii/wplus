@@ -1,0 +1,57 @@
+{
+  "id": "uasset",
+  "name": "Unreal Engine asset (.uasset/.umap)",
+  "extensions": ["uasset", "umap"],
+  "magic": [{"offset": 0, "hex": "C1832A9E"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Package summary",
+      "category": "header",
+      "items": [
+        {"field": "Tag", "type": "u32", "show": "hex"},
+        {"field": "LegacyFileVersion", "type": "i32", "id": "legacyVersion"},
+        {
+          "if": "legacyVersion != -4",
+          "items": [{"field": "LegacyUE3Version", "type": "i32"}]
+        },
+        {"field": "FileVersionUE4", "type": "i32"},
+        {
+          "if": "legacyVersion <= -8",
+          "items": [{"field": "FileVersionUE5", "type": "i32"}]
+        },
+        {"field": "FileVersionLicensee", "type": "i32"},
+        {"field": "CustomVersions", "type": "i32", "id": "customCount"},
+        {
+          "repeat": "customCount",
+          "section": "Custom version",
+          "items": [{"field": "Key", "type": "guid"}, {"field": "Version", "type": "i32"}]
+        },
+        {"field": "TotalHeaderSize", "type": "i32"},
+        {"field": "PackageName", "type": "ufstring", "id": "packageName"},
+        {"field": "PackageFlags", "type": "u32", "show": "hex"},
+        {"field": "NameCount", "type": "i32", "id": "nameCount"},
+        {"field": "NameOffset", "type": "i32", "id": "nameOffset"}
+      ]
+    },
+    {
+      "if": "nameCount > 0 && nameOffset > 0",
+      "items": [
+        {
+          "section": "Name table",
+          "offset": "nameOffset",
+          "category": "index",
+          "return": true,
+          "items": [
+            {
+              "repeat": "nameCount",
+              "section": "{nameText}",
+              "items": [{"field": "Name", "type": "ufstring", "id": "nameText"}, {"field": "Hashes", "type": "u32"}]
+            }
+          ]
+        }
+      ]
+    },
+    {"section": "Imports, exports and data", "size": "rest", "category": "data", "items": []}
+  ]
+}

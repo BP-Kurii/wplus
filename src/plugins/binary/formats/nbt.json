@@ -1,0 +1,154 @@
+{
+  "id": "nbt",
+  "name": "Minecraft NBT (uncompressed)",
+  "extensions": ["nbt", "dat_old"],
+  "when": "peek(0, 1) == 10 && peek(1, 2) < 256 && (peek(1, 2) == 0 || (peek(3, 1) >= 0x20 && peek(3, 1) < 0x7F))",
+  "byteOrder": "big",
+  "types": {
+    "tag": {
+      "section": "{tagType} {tagName}",
+      "category": "data",
+      "items": [
+        {
+          "field": "Type",
+          "type": "u8",
+          "id": "tagType",
+          "enum": {
+            "0": "End",
+            "1": "Byte",
+            "2": "Short",
+            "3": "Int",
+            "4": "Long",
+            "5": "Float",
+            "6": "Double",
+            "7": "Byte array",
+            "8": "String",
+            "9": "List",
+            "10": "Compound",
+            "11": "Int array",
+            "12": "Long array"
+          }
+        },
+        {
+          "if": "tagType == 0",
+          "items": [{"rename": "End"}, {"let": "lastTag", "value": "0"}],
+          "else": [
+            {"field": "NameLength", "type": "u16", "id": "tagNameLength"},
+            {"field": "Name", "type": "utf8[tagNameLength]", "id": "tagName"},
+            {
+              "switch": "tagType",
+              "cases": {
+                "1": [{"field": "Value", "type": "i8", "id": "nbtValue"}],
+                "2": [{"field": "Value", "type": "i16", "id": "nbtValue"}],
+                "3": [{"field": "Value", "type": "i32", "id": "nbtValue"}],
+                "4": [{"field": "Value", "type": "i64", "id": "nbtValue"}],
+                "5": [{"field": "Value", "type": "f32"}],
+                "6": [{"field": "Value", "type": "f64"}],
+                "7": [{"field": "Length", "type": "i32", "id": "arrayLength"}, {"field": "Bytes", "type": "bytes[arrayLength]"}],
+                "8": [
+                  {"field": "Length", "type": "u16", "id": "textLength"},
+                  {"field": "Text", "type": "utf8[textLength]", "id": "nbtText"}
+                ],
+                "9": [
+                  {
+                    "field": "ElementType",
+                    "type": "u8",
+                    "id": "elementType",
+                    "enum": {
+                      "0": "End",
+                      "1": "Byte",
+                      "2": "Short",
+                      "3": "Int",
+                      "4": "Long",
+                      "5": "Float",
+                      "6": "Double",
+                      "7": "Byte array",
+                      "8": "String",
+                      "9": "List",
+                      "10": "Compound",
+                      "11": "Int array",
+                      "12": "Long array"
+                    }
+                  },
+                  {"field": "Count", "type": "i32", "id": "elementCount"},
+                  {"use": "list"}
+                ],
+                "10": [{"repeat": "toEnd", "use": "tag", "until": "lastTag == 0"}],
+                "11": [
+                  {"field": "Count", "type": "i32", "id": "arrayLength"},
+                  {"field": "Values", "type": "i32", "count": "arrayLength"}
+                ],
+                "12": [
+                  {"field": "Count", "type": "i32", "id": "arrayLength"},
+                  {"field": "Values", "type": "i64", "count": "arrayLength"}
+                ]
+              }
+            },
+            {"let": "lastTag", "value": "1"}
+          ]
+        }
+      ]
+    },
+    "list": {
+      "section": "Elements",
+      "items": [
+        {
+          "repeat": "elementCount",
+          "section": "[{index}]",
+          "items": [
+            {
+              "switch": "elementType",
+              "cases": {
+                "1": [{"field": "Value", "type": "i8", "id": "nbtValue"}],
+                "2": [{"field": "Value", "type": "i16", "id": "nbtValue"}],
+                "3": [{"field": "Value", "type": "i32", "id": "nbtValue"}],
+                "4": [{"field": "Value", "type": "i64", "id": "nbtValue"}],
+                "5": [{"field": "Value", "type": "f32"}],
+                "6": [{"field": "Value", "type": "f64"}],
+                "7": [{"field": "Length", "type": "i32", "id": "arrayLength"}, {"field": "Bytes", "type": "bytes[arrayLength]"}],
+                "8": [
+                  {"field": "Length", "type": "u16", "id": "textLength"},
+                  {"field": "Text", "type": "utf8[textLength]", "id": "nbtText"}
+                ],
+                "9": [
+                  {
+                    "field": "ElementType",
+                    "type": "u8",
+                    "id": "elementType",
+                    "enum": {
+                      "0": "End",
+                      "1": "Byte",
+                      "2": "Short",
+                      "3": "Int",
+                      "4": "Long",
+                      "5": "Float",
+                      "6": "Double",
+                      "7": "Byte array",
+                      "8": "String",
+                      "9": "List",
+                      "10": "Compound",
+                      "11": "Int array",
+                      "12": "Long array"
+                    }
+                  },
+                  {"field": "Count", "type": "i32", "id": "elementCount"},
+                  {"use": "list"}
+                ],
+                "10": [{"repeat": "toEnd", "use": "tag", "until": "lastTag == 0"}],
+                "11": [
+                  {"field": "Count", "type": "i32", "id": "arrayLength"},
+                  {"field": "Values", "type": "i32", "count": "arrayLength"}
+                ],
+                "12": [
+                  {"field": "Count", "type": "i32", "id": "arrayLength"},
+                  {"field": "Values", "type": "i64", "count": "arrayLength"}
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": [{"use": "tag"}]
+}

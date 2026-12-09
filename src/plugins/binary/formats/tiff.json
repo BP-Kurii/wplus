@@ -1,0 +1,155 @@
+{
+  "id": "tiff",
+  "name": "TIFF image",
+  "extensions": ["tif", "tiff", "dng", "nef", "cr2", "arw", "orf", "rw2", "pef"],
+  "magic": [{"offset": 0, "anyOf": ["49492A00", "4D4D002A"]}],
+  "byteOrder": "little",
+  "types": {
+    "ifd": {
+      "section": "IFD at {thisIfd}",
+      "offset": "ifdOffset",
+      "category": "index",
+      "return": true,
+      "items": [
+        {"let": "thisIfd", "value": "ifdOffset"},
+        {"field": "Entries", "type": "u16", "id": "entryCount"},
+        {
+          "repeat": "entryCount",
+          "section": "{tag}",
+          "local": ["tagValue"],
+          "size": 12,
+          "items": [
+            {
+              "field": "Tag",
+              "type": "u16",
+              "id": "tag",
+              "enum": {
+                "254": "NewSubfileType",
+                "256": "ImageWidth",
+                "257": "ImageLength",
+                "258": "BitsPerSample",
+                "259": "Compression",
+                "262": "PhotometricInterpretation",
+                "266": "FillOrder",
+                "270": "ImageDescription",
+                "271": "Make",
+                "272": "Model",
+                "273": "StripOffsets",
+                "274": "Orientation",
+                "277": "SamplesPerPixel",
+                "278": "RowsPerStrip",
+                "279": "StripByteCounts",
+                "282": "XResolution",
+                "283": "YResolution",
+                "284": "PlanarConfiguration",
+                "296": "ResolutionUnit",
+                "305": "Software",
+                "306": "DateTime",
+                "315": "Artist",
+                "317": "Predictor",
+                "320": "ColorMap",
+                "322": "TileWidth",
+                "323": "TileLength",
+                "324": "TileOffsets",
+                "325": "TileByteCounts",
+                "330": "SubIFDs",
+                "338": "ExtraSamples",
+                "339": "SampleFormat",
+                "347": "JPEGTables",
+                "513": "JPEGInterchangeFormat",
+                "514": "JPEGInterchangeFormatLength",
+                "530": "YCbCrSubSampling",
+                "531": "YCbCrPositioning",
+                "700": "XMP",
+                "33432": "Copyright",
+                "33723": "IPTC",
+                "34377": "Photoshop",
+                "34665": "ExifIFD",
+                "34675": "ICCProfile",
+                "34853": "GPSIFD",
+                "42016": "ImageUniqueID"
+              }
+            },
+            {
+              "field": "Type",
+              "type": "u16",
+              "id": "valueType",
+              "enum": {
+                "1": "BYTE",
+                "2": "ASCII",
+                "3": "SHORT",
+                "4": "LONG",
+                "5": "RATIONAL",
+                "6": "SBYTE",
+                "7": "UNDEFINED",
+                "8": "SSHORT",
+                "9": "SLONG",
+                "10": "SRATIONAL",
+                "11": "FLOAT",
+                "12": "DOUBLE",
+                "13": "IFD",
+                "16": "LONG8",
+                "17": "SLONG8",
+                "18": "IFD8"
+              }
+            },
+            {"field": "Count", "type": "u32", "id": "valueCount"},
+            {"inspect": [["Tag", "{tag}"], ["Type", "{valueType}"], ["Count", "{valueCount}"]]},
+            {
+              "let": "valueBytes",
+              "value": "valueType",
+              "map": {"1": 1, "2": 1, "3": 2, "4": 4, "5": 8, "6": 1, "7": 1, "8": 2, "9": 4, "10": 8, "11": 4, "12": 8, "13": 4},
+              "default": 1
+            },
+            {
+              "if": "valueBytes * valueCount <= 4",
+              "items": [
+                {
+                  "if": "valueType == 2",
+                  "items": [{"field": "Value", "type": "char[4]", "id": "tagValue"}, {"inspect": [["Value", "{tagValue}"]]}],
+                  "else": [
+                    {
+                      "if": "valueType == 3 && valueCount == 1",
+                      "items": [{"field": "Value", "type": "u16", "id": "tagValue"}, {"field": "Unused", "type": "bytes[2]"}, {"inspect": [["Value", "{tagValue}"]]}],
+                      "else": [{"field": "Value", "type": "u32", "id": "tagValue"}, {"inspect": [["Value", "{tagValue}"]]}]
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {"field": "ValueOffset", "type": "u32", "id": "valueOffset"},
+                {
+                  "section": "{tag} value",
+                  "offset": "valueOffset",
+                  "size": "valueBytes * valueCount",
+                  "root": true,
+                  "category": "data",
+                  "return": true,
+                  "items": [{"if": "valueType == 2", "items": [{"field": "Text", "type": "char[valueCount]"}]}]
+                }
+              ]
+            }
+          ]
+        },
+        {"field": "NextIFD", "type": "u32", "id": "nextIfd"},
+        {
+          "if": "nextIfd != 0",
+          "items": [{"let": "ifdOffset", "value": "nextIfd"}, {"use": "ifd", "root": true}]
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "bigEndian": "peek(0, 2) == 0x4D4D",
+      "items": [
+        {"field": "ByteOrder", "type": "char[2]"},
+        {"field": "Magic", "type": "u16"},
+        {"field": "FirstIFD", "type": "u32", "id": "ifdOffset"}
+      ]
+    },
+    {"use": "ifd", "bigEndian": "peek(0, 2) == 0x4D4D"}
+  ]
+}

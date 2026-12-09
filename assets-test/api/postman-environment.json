@@ -1,0 +1,11 @@
+{
+  "id": "5f0c9f1e-0000-4000-8000-000000000002",
+  "name": "Shop staging",
+  "values": [
+    { "key": "baseUrl", "value": "https://staging.shop.example.org/api", "type": "default", "enabled": true },
+    { "key": "password", "value": "env-pa55word", "type": "secret", "enabled": true },
+    { "key": "old", "value": "x", "type": "default", "enabled": false }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_using": "Postman/11.0.0"
+}

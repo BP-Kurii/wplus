@@ -1,0 +1,75 @@
+{
+  "id": "pyc",
+  "name": "Python bytecode",
+  "extensions": ["pyc", "pyo"],
+  "magic": [{"offset": 2, "hex": "0D0A"}],
+  "when": "peekle(0, 2) >= 3000",
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {
+          "field": "Magic",
+          "type": "u16",
+          "enum": {
+            "3413": "Python 3.8",
+            "3425": "Python 3.9",
+            "3439": "Python 3.10",
+            "3495": "Python 3.11",
+            "3531": "Python 3.12",
+            "3571": "Python 3.13",
+            "3600": "Python 3.14",
+            "3601": "Python 3.14",
+            "3602": "Python 3.14",
+            "3603": "Python 3.14",
+            "3604": "Python 3.14",
+            "3605": "Python 3.14",
+            "3606": "Python 3.14",
+            "3607": "Python 3.14",
+            "3608": "Python 3.14",
+            "3609": "Python 3.14",
+            "3610": "Python 3.14",
+            "3611": "Python 3.14",
+            "3612": "Python 3.14",
+            "3613": "Python 3.14",
+            "3614": "Python 3.14",
+            "3615": "Python 3.14",
+            "3616": "Python 3.14",
+            "3617": "Python 3.14",
+            "3618": "Python 3.14",
+            "3619": "Python 3.14",
+            "3620": "Python 3.14",
+            "3621": "Python 3.14",
+            "3622": "Python 3.14",
+            "3623": "Python 3.14",
+            "3624": "Python 3.14",
+            "3625": "Python 3.14",
+            "3626": "Python 3.14",
+            "3627": "Python 3.14"
+          }
+        },
+        {"field": "CRLF", "type": "bytes[2]"},
+        {
+          "field": "Flags",
+          "type": "u32",
+          "id": "pycFlags",
+          "enum": {"0": "timestamp", "1": "hash (unchecked)", "3": "hash (checked)"}
+        },
+        {
+          "if": "pycFlags & 1",
+          "items": [{"field": "SourceHash", "type": "bytes[8]"}],
+          "else": [{"field": "SourceModified", "type": "u32", "show": "unix"}, {"field": "SourceSize", "type": "u32"}]
+        }
+      ]
+    },
+    {
+      "section": "Code object (marshal)",
+      "size": "rest",
+      "category": "data",
+      "rest": "Data",
+      "items": [{"field": "Type", "type": "u8", "enum": {"227": "code (with reference flag)", "99": "code"}}]
+    }
+  ]
+}

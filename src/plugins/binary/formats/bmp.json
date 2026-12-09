@@ -1,0 +1,33 @@
+{
+  "id": "bmp",
+  "name": "BMP",
+  "extensions": ["bmp", "dib"],
+  "magic": [{"offset": 0, "hex": "424D"}],
+  "byteOrder": "little",
+  "items": [
+    {"section": "File header", "category": "header", "items": [
+      {"field": "Signature", "type": "char[2]"},
+      {"field": "FileSize", "type": "u32"},
+      {"field": "Reserved1", "type": "u16"},
+      {"field": "Reserved2", "type": "u16"},
+      {"field": "PixelDataOffset", "type": "u32", "id": "pixelOffset"}
+    ]},
+    {"section": "DIB header", "category": "header", "size": "dibSize", "rest": "Further header fields", "items": [
+      {"field": "HeaderSize", "type": "u32", "id": "dibSize"},
+      {"field": "Width", "type": "i32"},
+      {"field": "Height", "type": "i32"},
+      {"field": "Planes", "type": "u16"},
+      {"field": "BitsPerPixel", "type": "u16", "id": "bpp"},
+      {"field": "Compression", "type": "u32", "enum": {"0": "none (BI_RGB)", "1": "RLE8", "2": "RLE4", "3": "bit fields", "4": "JPEG", "5": "PNG", "6": "alpha bit fields"}},
+      {"field": "ImageSize", "type": "u32"},
+      {"field": "XPixelsPerMeter", "type": "i32"},
+      {"field": "YPixelsPerMeter", "type": "i32"},
+      {"field": "ColorsUsed", "type": "u32"},
+      {"field": "ColorsImportant", "type": "u32"}
+    ]},
+    {"if": "pixelOffset - here", "items": [
+      {"section": "Color table", "category": "index", "size": "pixelOffset - here", "rest": "Colors", "items": []}
+    ]},
+    {"section": "Pixel data", "category": "data", "offset": "pixelOffset", "size": "rest", "items": []}
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "commands": {
+    "cmake": {
+      "syntax": "cmake [options] -S <source> -B <build> | cmake --build <dir> [options] | cmake --install <dir> [options]",
+      "summary": {
+        "en": "Generates build files from CMakeLists.txt and builds or installs projects.",
+        "de": "Erzeugt Build-Dateien aus CMakeLists.txt und baut oder installiert Projekte."
+      },
+      "parameters": {
+        "-S": {
+          "en": "The source folder",
+          "de": "Der Quellordner",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-B": {
+          "en": "The build folder",
+          "de": "Der Build-Ordner",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-G": {
+          "en": "The generator, e.g. Ninja or \"Visual Studio 18 2026\"",
+          "de": "Der Generator, z.B. Ninja oder \"Visual Studio 18 2026\"",
+          "value": {
+            "en": "generator",
+            "de": "Generator"
+          }
+        },
+        "-A": {
+          "en": "Platform for Visual Studio, e.g. x64",
+          "de": "Plattform für Visual Studio, z.B. x64",
+          "value": {
+            "en": "platform",
+            "de": "Plattform"
+          }
+        },
+        "-T": {
+          "en": "Toolset for the generator",
+          "de": "Toolset für den Generator",
+          "value": {
+            "en": "toolset",
+            "de": "Toolset"
+          }
+        },
+        "-D": {
+          "en": "Set a cache variable (NAME=VALUE or NAME:TYPE=VALUE)",
+          "de": "Eine Cache-Variable setzen (NAME=WERT oder NAME:TYP=WERT)",
+          "value": {
+            "en": "variable",
+            "de": "Variable"
+          }
+        },
+        "-U": {
+          "en": "Remove cache variables matching this pattern",
+          "de": "Zu diesem Muster passende Cache-Variablen entfernen",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "-C": {
+          "en": "Load an initial cache script",
+          "de": "Ein Start-Cache-Skript laden",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--preset": {
+          "en": "Use this configure preset",
+          "de": "Dieses Configure-Preset verwenden",
+          "value": {
+            "en": "preset",
+            "de": "Preset"
+          }
+        },
+        "--list-presets": {
+          "en": "List the presets",
+          "de": "Die Presets auflisten"
+        },
+        "--fresh": {
+          "en": "Configure from scratch, ignore the cache",
+          "de": "Neu konfigurieren, den Cache ignorieren"
+        },
+        "--build": {
+          "en": "Build the project in this folder",
+          "de": "Das Projekt in diesem Ordner bauen",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--install": {
+          "en": "Install the project in this folder",
+          "de": "Das Projekt in diesem Ordner installieren",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--target": {
+          "en": "With --build: build these targets",
+          "de": "Mit --build: diese Ziele bauen",
+          "value": {
+            "en": "target",
+            "de": "Ziel"
+          }
+        },
+        "-t": {
+          "en": "With --build: build these targets",
+          "de": "Mit --build: diese Ziele bauen",
+          "value": {
+            "en": "target",
+            "de": "Ziel"
+          }
+        },
+        "--config": {
+          "en": "Configuration for multi-config generators (Debug, Release)",
+          "de": "Konfiguration bei Multi-Config-Generatoren (Debug, Release)",
+          "value": {
+            "en": "configuration",
+            "de": "Konfiguration"
+          }
+        },
+        "-j": {
+          "en": "With --build: number of parallel jobs",
+          "de": "Mit --build: Anzahl paralleler Jobs",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "--parallel": {
+          "en": "With --build: number of parallel jobs",
+          "de": "Mit --build: Anzahl paralleler Jobs",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "--clean-first": {
+          "en": "With --build: clean before building",
+          "de": "Mit --build: vor dem Bauen aufräumen"
+        },
+        "--prefix": {
+          "en": "With --install: the install folder",
+          "de": "Mit --install: der Installationsordner",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--component": {
+          "en": "With --install: only this component",
+          "de": "Mit --install: nur diese Komponente",
+          "value": {
+            "en": "name",
+            "de": "Name"
+          }
+        },
+        "--strip": {
+          "en": "With --install: strip the binaries",
+          "de": "Mit --install: die Programme strippen"
+        },
+        "--verbose": {
+          "en": "Show the commands run",
+          "de": "Die ausgeführten Befehle zeigen"
+        },
+        "-v": {
+          "en": "Show the commands run",
+          "de": "Die ausgeführten Befehle zeigen"
+        },
+        "-E": {
+          "en": "Run a portable command (copy, remove, make_directory ...)",
+          "de": "Einen portablen Befehl ausführen (copy, remove, make_directory ...)",
+          "value": {
+            "en": "command",
+            "de": "Befehl"
+          }
+        },
+        "-P": {
+          "en": "Run a CMake script",
+          "de": "Ein CMake-Skript ausführen",
+          "value": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        "--toolchain": {
+          "en": "Toolchain file",
+          "de": "Toolchain-Datei",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--log-level": {
+          "en": "Message level: ERROR, WARNING, NOTICE, STATUS, VERBOSE, DEBUG, TRACE",
+          "de": "Meldungsstufe: ERROR, WARNING, NOTICE, STATUS, VERBOSE, DEBUG, TRACE",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        },
+        "--trace": {
+          "en": "Trace every command",
+          "de": "Jeden Befehl verfolgen"
+        },
+        "-Wdev": {
+          "en": "Show developer warnings",
+          "de": "Entwicklerwarnungen zeigen"
+        },
+        "-Wno-dev": {
+          "en": "Hide developer warnings",
+          "de": "Entwicklerwarnungen ausblenden"
+        },
+        "--graphviz": {
+          "en": "Write the dependency graph",
+          "de": "Den Abhängigkeitsgraphen schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--system-information": {
+          "en": "Show system information",
+          "de": "Systeminformationen zeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the source or existing build folder",
+          "de": "der Quell- oder vorhandene Build-Ordner",
+          "label": {
+            "en": "path",
+            "de": "Pfad"
+          }
+        }
+      ]
+    }
+  }
+}

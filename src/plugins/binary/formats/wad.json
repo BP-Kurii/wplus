@@ -1,0 +1,34 @@
+{
+  "id": "wad",
+  "name": "Doom WAD",
+  "extensions": ["wad"],
+  "magic": [{"offset": 0, "anyOf": ["49574144", "50574144"]}],
+  "byteOrder": "little",
+  "items": [
+    {"section": "Header", "category": "header", "items": [
+      {"field": "Kind", "type": "char[4]", "enum": {"IWAD": "IWAD (game data)", "PWAD": "PWAD (patch)"}},
+      {"field": "Lumps", "type": "i32", "id": "lumps"},
+      {"field": "DirectoryOffset", "type": "i32", "id": "directory"}
+    ]},
+    {"section": "Directory", "category": "index", "offset": "directory", "size": "lumps * 16", "return": true,
+     "items": [
+      {"repeat": "lumps", "section": "Entry {name}", "local": ["at", "length", "name"], "items": [
+        {"field": "Offset", "type": "i32", "id": "at"},
+        {"field": "Size", "type": "i32", "id": "length"},
+        {"field": "Name", "type": "char[8]", "id": "name"},
+        {"if": "length > 0", "items": [
+          {"section": "Lump {name}", "category": "data", "offset": "at", "size": "length", "return": true, "root": true,
+           "rest": "Data", "items": [
+            {"switch": "name", "cases": {
+              "THINGS": [{"repeat": "toEnd", "section": "Thing {index}", "items": [
+                {"field": "X", "type": "i16"}, {"field": "Y", "type": "i16"}, {"field": "Angle", "type": "i16"},
+                {"field": "Type", "type": "i16"}, {"field": "Flags", "type": "i16"}]}],
+              "VERTEXES": [{"repeat": "toEnd", "section": "Vertex {index}", "items": [
+                {"field": "X", "type": "i16"}, {"field": "Y", "type": "i16"}]}]
+            }}
+          ]}
+        ]}
+      ]}
+    ]}
+  ]
+}

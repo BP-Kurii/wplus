@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The w+ editor widget as a WinForms UserControl.
+    At run time the native files must be next to the application or on PATH:
+    wplus_embed.dll, wplus_editor.dll, wplus_core.dll, the Qt DLLs and Qt's
+    "platforms" plugin folder (all in the bin/ folder of a w+ installation).
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>WPlus.Editor</RootNamespace>
+    <Description>The w+ text editor widget (Qt) as a Windows Forms UserControl.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,106 @@
+{
+  "id": "minidump",
+  "name": "Windows minidump",
+  "extensions": ["dmp", "mdmp"],
+  "magic": [{"offset": 0, "text": "MDMP"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Version", "type": "u16"},
+        {"field": "ImplementationVersion", "type": "u16"},
+        {"field": "Streams", "type": "u32", "id": "streamCount"},
+        {"field": "StreamDirectory", "type": "u32", "id": "directoryRva"},
+        {"field": "Checksum", "type": "u32", "show": "hex"},
+        {"field": "Created", "type": "u32", "show": "unix"},
+        {"field": "Flags", "type": "u64", "show": "hex"}
+      ]
+    },
+    {
+      "section": "Stream directory",
+      "offset": "directoryRva",
+      "size": "streamCount * 12",
+      "category": "index",
+      "return": true,
+      "items": [
+        {
+          "repeat": "streamCount",
+          "section": "Stream {streamType}",
+          "size": 12,
+          "items": [
+            {
+              "field": "Type",
+              "type": "u32",
+              "id": "streamType",
+              "enum": {
+                "3": "thread list",
+                "4": "module list",
+                "5": "memory list",
+                "6": "exception",
+                "7": "system info",
+                "8": "thread ex list",
+                "9": "memory 64 list",
+                "10": "comment (ANSI)",
+                "11": "comment (Unicode)",
+                "12": "handle data",
+                "13": "function table",
+                "14": "unloaded modules",
+                "15": "misc info",
+                "16": "memory info",
+                "17": "thread info",
+                "18": "handle operations",
+                "19": "token",
+                "21": "system memory info",
+                "22": "process VM counters"
+              }
+            },
+            {"field": "Size", "type": "u32", "id": "streamSize"},
+            {"field": "Offset", "type": "u32", "id": "streamRva"},
+            {
+              "if": "streamSize > 0 && streamRva > 0",
+              "items": [
+                {
+                  "section": "{streamType} stream",
+                  "offset": "streamRva",
+                  "size": "streamSize",
+                  "root": true,
+                  "rest": "Data",
+                  "categoryBy": {
+                    "id": "streamType",
+                    "default": "data",
+                    "map": {"7": "header", "15": "header", "4": "index", "3": "index", "14": "index"}
+                  },
+                  "return": true,
+                  "items": [
+                    {
+                      "switch": "streamType",
+                      "cases": {
+                        "7": [
+                          {"field": "ProcessorArchitecture", "type": "u16", "enum": {"0": "x86", "5": "ARM", "9": "x64", "12": "ARM64"}},
+                          {"field": "ProcessorLevel", "type": "u16"},
+                          {"field": "ProcessorRevision", "type": "u16", "show": "hex"},
+                          {"field": "Processors", "type": "u8"},
+                          {"field": "ProductType", "type": "u8"},
+                          {"field": "MajorVersion", "type": "u32"},
+                          {"field": "MinorVersion", "type": "u32"},
+                          {"field": "BuildNumber", "type": "u32"}
+                        ],
+                        "4": [{"field": "Modules", "type": "u32"}],
+                        "3": [{"field": "Threads", "type": "u32"}],
+                        "5": [{"field": "Ranges", "type": "u32"}],
+                        "9": [{"field": "Ranges", "type": "u64"}, {"field": "BaseRva", "type": "u64"}]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

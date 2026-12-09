@@ -1,0 +1,56 @@
+{
+  "id": "prefetch",
+  "name": "Windows prefetch",
+  "extensions": ["pf"],
+  "magic": [
+    {
+      "offset": 0,
+      "anyOf": [
+        "4D414D04",
+        "1100000053434341",
+        "1700000053434341",
+        "1A00000053434341",
+        "1E00000053434341",
+        "1F00000053434341"
+      ]
+    }
+  ],
+  "byteOrder": "little",
+  "items": [
+    {
+      "if": "peek(0, 3) == 0x4D414D",
+      "items": [
+        {
+          "section": "Compressed header (Windows 10+)",
+          "category": "header",
+          "items": [
+            {"field": "Signature", "type": "char[3]"},
+            {"field": "Algorithm", "type": "u8", "enum": {"4": "Xpress Huffman"}},
+            {"field": "UncompressedSize", "type": "u32"}
+          ]
+        },
+        {"section": "Compressed data", "size": "rest", "category": "data", "items": []}
+      ],
+      "else": [
+        {
+          "section": "Header",
+          "category": "header",
+          "items": [
+            {
+              "field": "Version",
+              "type": "u32",
+              "enum": {"17": "Windows XP", "23": "Windows Vista/7", "26": "Windows 8", "30": "Windows 10", "31": "Windows 11"}
+            },
+            {"field": "Signature", "type": "char[4]"},
+            {"field": "Unknown", "type": "u32"},
+            {"field": "FileSize", "type": "u32"},
+            {"field": "ExecutableName", "type": "utf16[30]"},
+            {"field": "Hash", "type": "u32", "show": "hex"},
+            {"field": "Unknown2", "type": "u32"}
+          ]
+        },
+        {"section": "File information and metrics", "size": "rest", "category": "data", "items": []}
+      ]
+    }
+  ]
+}

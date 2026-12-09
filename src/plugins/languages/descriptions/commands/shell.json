@@ -1,0 +1,866 @@
+{
+  "commands": {
+    "grep": {
+      "syntax": "grep [options] pattern [files]",
+      "summary": {
+        "en": "Prints lines that match a pattern.",
+        "de": "Gibt Zeilen aus, die zu einem Muster passen."
+      },
+      "parameters": {
+        "-i": {
+          "en": "Ignore case",
+          "de": "Groß-/Kleinschreibung ignorieren"
+        },
+        "-v": {
+          "en": "Lines that do not match",
+          "de": "Zeilen, die nicht passen"
+        },
+        "-r": {
+          "en": "Search folders",
+          "de": "Ordner durchsuchen"
+        },
+        "-n": {
+          "en": "With line numbers",
+          "de": "Mit Zeilennummern"
+        },
+        "-l": {
+          "en": "Only file names",
+          "de": "Nur Dateinamen"
+        },
+        "-c": {
+          "en": "Only count",
+          "de": "Nur zählen"
+        },
+        "-E": {
+          "en": "Extended regular expressions",
+          "de": "Erweiterte reguläre Ausdrücke"
+        },
+        "-F": {
+          "en": "Literal text",
+          "de": "Text wörtlich"
+        },
+        "-q": {
+          "en": "Quiet: only the exit code",
+          "de": "Still: nur der Exit-Code"
+        },
+        "-o": {
+          "en": "Only the matching part",
+          "de": "Nur der passende Teil"
+        },
+        "-w": {
+          "en": "Whole words",
+          "de": "Ganze Wörter"
+        },
+        "-A": {
+          "en": "Lines after",
+          "de": "Zeilen danach"
+        },
+        "-B": {
+          "en": "Lines before",
+          "de": "Zeilen davor"
+        }
+      }
+    },
+    "sed": {
+      "syntax": "sed [-i] [-E] 's/old/new/g' [files]",
+      "summary": {
+        "en": "Edits text line by line.",
+        "de": "Bearbeitet Text Zeile für Zeile."
+      },
+      "parameters": {
+        "-i": {
+          "en": "Change the file itself",
+          "de": "Die Datei selbst ändern"
+        },
+        "-E": {
+          "en": "Extended regular expressions",
+          "de": "Erweiterte reguläre Ausdrücke"
+        },
+        "-n": {
+          "en": "Print only with p",
+          "de": "Nur mit p ausgeben"
+        },
+        "-e": {
+          "en": "A further script",
+          "de": "Ein weiteres Skript"
+        }
+      }
+    },
+    "awk": {
+      "syntax": "awk [-F sep] 'pattern { action }' [files]",
+      "summary": {
+        "en": "Processes text by fields ($1, $2 ... $NF).",
+        "de": "Verarbeitet Text nach Feldern ($1, $2 ... $NF)."
+      },
+      "parameters": {
+        "-F": {
+          "en": "The field separator",
+          "de": "Das Feldtrennzeichen"
+        },
+        "-v": {
+          "en": "Set a variable (name=value)",
+          "de": "Eine Variable setzen (name=wert)"
+        }
+      }
+    },
+    "find": {
+      "syntax": "find [folder] [-name pattern] [-type f|d] [-mtime n] [-exec cmd {} \\;]",
+      "summary": {
+        "en": "Finds files.",
+        "de": "Findet Dateien."
+      },
+      "parameters": {
+        "-name": {
+          "en": "Name pattern",
+          "de": "Namensmuster"
+        },
+        "-iname": {
+          "en": "Name pattern, ignoring case",
+          "de": "Namensmuster ohne Groß-/Kleinschreibung"
+        },
+        "-type": {
+          "en": "f: file, d: folder, l: link",
+          "de": "f: Datei, d: Ordner, l: Link"
+        },
+        "-mtime": {
+          "en": "Changed n days ago (+n older, -n newer)",
+          "de": "Vor n Tagen geändert (+n älter, -n neuer)"
+        },
+        "-size": {
+          "en": "Size, e.g. +10M",
+          "de": "Größe, z.B. +10M"
+        },
+        "-maxdepth": {
+          "en": "How deep",
+          "de": "Wie tief"
+        },
+        "-exec": {
+          "en": "Run a command for each file",
+          "de": "Für jede Datei einen Befehl ausführen"
+        },
+        "-delete": {
+          "en": "Delete what is found",
+          "de": "Gefundenes löschen"
+        }
+      }
+    },
+    "curl": {
+      "syntax": "curl [options] URL",
+      "summary": {
+        "en": "Transfers data from or to a server (HTTP, HTTPS, FTP ...).",
+        "de": "Überträgt Daten von oder zu einem Server (HTTP, HTTPS, FTP ...)."
+      },
+      "parameters": {
+        "-o": {
+          "en": "Write the answer to this file",
+          "de": "Die Antwort in diese Datei schreiben"
+        },
+        "-O": {
+          "en": "Write the answer to a file named like the URL",
+          "de": "Die Antwort in eine Datei mit dem Namen aus der URL schreiben"
+        },
+        "-L": {
+          "en": "Follow redirects",
+          "de": "Weiterleitungen folgen"
+        },
+        "-s": {
+          "en": "Silent: no progress, no errors",
+          "de": "Still: kein Fortschritt, keine Fehler"
+        },
+        "-S": {
+          "en": "With -s: show errors anyway",
+          "de": "Mit -s: Fehler trotzdem zeigen"
+        },
+        "-f": {
+          "en": "Fail on HTTP errors (exit code 22)",
+          "de": "Bei HTTP-Fehlern fehlschlagen (Exit-Code 22)"
+        },
+        "-X": {
+          "en": "The request method (GET, POST, PUT ...)",
+          "de": "Die Methode (GET, POST, PUT ...)"
+        },
+        "-H": {
+          "en": "An extra header (\"Name: value\")",
+          "de": "Ein zusätzlicher Header (\"Name: Wert\")"
+        },
+        "-d": {
+          "en": "Data to send (POST); @file reads a file",
+          "de": "Zu sendende Daten (POST); @datei liest eine Datei"
+        },
+        "-u": {
+          "en": "User and password (user:password)",
+          "de": "Benutzer und Passwort (benutzer:passwort)"
+        },
+        "-k": {
+          "en": "Do not check the certificate",
+          "de": "Das Zertifikat nicht prüfen"
+        },
+        "-v": {
+          "en": "Show details of the connection",
+          "de": "Details der Verbindung anzeigen"
+        },
+        "--retry": {
+          "en": "Try again this many times",
+          "de": "So oft erneut versuchen"
+        },
+        "-w": {
+          "en": "Write out information afterwards, e.g. %{http_code}",
+          "de": "Danach Informationen ausgeben, z.B. %{http_code}"
+        }
+      }
+    },
+    "wget": {
+      "syntax": "wget [options] URL",
+      "summary": {
+        "en": "Downloads files.",
+        "de": "Lädt Dateien herunter."
+      },
+      "parameters": {
+        "-O": {
+          "en": "Save as this file (- for output)",
+          "de": "Als diese Datei speichern (- für die Ausgabe)"
+        },
+        "-q": {
+          "en": "Quiet",
+          "de": "Still"
+        },
+        "-c": {
+          "en": "Continue a download",
+          "de": "Download fortsetzen"
+        },
+        "-r": {
+          "en": "Recursive",
+          "de": "Rekursiv"
+        },
+        "--no-check-certificate": {
+          "en": "Do not check the certificate",
+          "de": "Das Zertifikat nicht prüfen"
+        }
+      }
+    },
+    "tar": {
+      "syntax": "tar -c|-x|-t [-z|-j|-J] [-v] -f archive [files] [-C folder]",
+      "summary": {
+        "en": "Creates or unpacks archives.",
+        "de": "Erstellt oder entpackt Archive."
+      },
+      "parameters": {
+        "-c": {
+          "en": "Create",
+          "de": "Erstellen"
+        },
+        "-x": {
+          "en": "Unpack",
+          "de": "Entpacken"
+        },
+        "-t": {
+          "en": "List",
+          "de": "Auflisten"
+        },
+        "-f": {
+          "en": "The archive file",
+          "de": "Die Archivdatei"
+        },
+        "-z": {
+          "en": "gzip (.tar.gz)",
+          "de": "gzip (.tar.gz)"
+        },
+        "-j": {
+          "en": "bzip2",
+          "de": "bzip2"
+        },
+        "-J": {
+          "en": "xz",
+          "de": "xz"
+        },
+        "-v": {
+          "en": "List the files",
+          "de": "Die Dateien auflisten"
+        },
+        "-C": {
+          "en": "Change to this folder first",
+          "de": "Vorher in diesen Ordner wechseln"
+        }
+      }
+    },
+    "chmod": {
+      "syntax": "chmod [-R] mode files",
+      "summary": {
+        "en": "Changes access rights, e.g. 755 or u+x.",
+        "de": "Ändert Zugriffsrechte, z.B. 755 oder u+x."
+      },
+      "parameters": {
+        "-R": {
+          "en": "Also in subfolders",
+          "de": "Auch in Unterordnern"
+        }
+      }
+    },
+    "chown": {
+      "syntax": "chown [-R] user[:group] files",
+      "summary": {
+        "en": "Changes the owner.",
+        "de": "Ändert den Besitzer."
+      },
+      "parameters": {
+        "-R": {
+          "en": "Also in subfolders",
+          "de": "Auch in Unterordnern"
+        }
+      }
+    },
+    "cp": {
+      "syntax": "cp [-r] [-a] [-f] source destination",
+      "summary": {
+        "en": "Copies files.",
+        "de": "Kopiert Dateien."
+      },
+      "parameters": {
+        "-r": {
+          "en": "With folders",
+          "de": "Mit Ordnern"
+        },
+        "-a": {
+          "en": "Keep everything (rights, times, links)",
+          "de": "Alles erhalten (Rechte, Zeiten, Links)"
+        },
+        "-f": {
+          "en": "Overwrite",
+          "de": "Überschreiben"
+        },
+        "-n": {
+          "en": "Do not overwrite",
+          "de": "Nicht überschreiben"
+        },
+        "-v": {
+          "en": "Show what is copied",
+          "de": "Anzeigen, was kopiert wird"
+        }
+      }
+    },
+    "mv": {
+      "syntax": "mv [-f] [-n] source destination",
+      "summary": {
+        "en": "Moves or renames.",
+        "de": "Verschiebt oder benennt um."
+      },
+      "parameters": {
+        "-f": {
+          "en": "Overwrite without asking",
+          "de": "Ohne Rückfrage überschreiben"
+        },
+        "-n": {
+          "en": "Do not overwrite",
+          "de": "Nicht überschreiben"
+        }
+      }
+    },
+    "rm": {
+      "syntax": "rm [-r] [-f] files",
+      "summary": {
+        "en": "Deletes files (no recycle bin).",
+        "de": "Löscht Dateien (ohne Papierkorb)."
+      },
+      "parameters": {
+        "-r": {
+          "en": "With folders",
+          "de": "Mit Ordnern"
+        },
+        "-f": {
+          "en": "Without asking, no error if missing",
+          "de": "Ohne Rückfrage, kein Fehler wenn nicht vorhanden"
+        },
+        "-i": {
+          "en": "Ask for each",
+          "de": "Bei jeder fragen"
+        }
+      }
+    },
+    "mkdir": {
+      "syntax": "mkdir [-p] folders",
+      "summary": {
+        "en": "Creates folders.",
+        "de": "Legt Ordner an."
+      },
+      "parameters": {
+        "-p": {
+          "en": "Also the folders above; no error if it exists",
+          "de": "Auch die Ordner darüber; kein Fehler, wenn vorhanden"
+        }
+      }
+    },
+    "ls": {
+      "syntax": "ls [-l] [-a] [-h] [-t] [folder]",
+      "summary": {
+        "en": "Lists files.",
+        "de": "Listet Dateien."
+      },
+      "parameters": {
+        "-l": {
+          "en": "Long: rights, owner, size, time",
+          "de": "Lang: Rechte, Besitzer, Größe, Zeit"
+        },
+        "-a": {
+          "en": "Also hidden files",
+          "de": "Auch versteckte Dateien"
+        },
+        "-h": {
+          "en": "Sizes readable (K, M, G)",
+          "de": "Größen lesbar (K, M, G)"
+        },
+        "-t": {
+          "en": "Newest first",
+          "de": "Neueste zuerst"
+        },
+        "-R": {
+          "en": "Also subfolders",
+          "de": "Auch Unterordner"
+        }
+      }
+    },
+    "test": {
+      "syntax": "test expression  |  [ expression ]",
+      "summary": {
+        "en": "Checks a condition: -f file, -d folder, -z empty, -n not empty, = text, -eq number.",
+        "de": "Prüft eine Bedingung: -f Datei, -d Ordner, -z leer, -n nicht leer, = Text, -eq Zahl."
+      },
+      "parameters": {
+        "-f": {
+          "en": "A file exists",
+          "de": "Eine Datei existiert"
+        },
+        "-d": {
+          "en": "A folder exists",
+          "de": "Ein Ordner existiert"
+        },
+        "-e": {
+          "en": "Exists",
+          "de": "Existiert"
+        },
+        "-z": {
+          "en": "The text is empty",
+          "de": "Der Text ist leer"
+        },
+        "-n": {
+          "en": "The text is not empty",
+          "de": "Der Text ist nicht leer"
+        },
+        "-x": {
+          "en": "Executable",
+          "de": "Ausführbar"
+        },
+        "-eq": {
+          "en": "Numbers equal",
+          "de": "Zahlen gleich"
+        },
+        "-ne": {
+          "en": "Numbers not equal",
+          "de": "Zahlen ungleich"
+        },
+        "-lt": {
+          "en": "Less than",
+          "de": "Kleiner als"
+        },
+        "-gt": {
+          "en": "Greater than",
+          "de": "Größer als"
+        }
+      }
+    },
+    "read": {
+      "syntax": "read [-r] [-p prompt] [-s] [-t seconds] names",
+      "summary": {
+        "en": "Reads a line into variables.",
+        "de": "Liest eine Zeile in Variablen."
+      },
+      "parameters": {
+        "-r": {
+          "en": "Backslashes stay",
+          "de": "Backslashes bleiben erhalten"
+        },
+        "-p": {
+          "en": "The prompt",
+          "de": "Die Eingabeaufforderung"
+        },
+        "-s": {
+          "en": "Hidden input",
+          "de": "Verdeckte Eingabe"
+        },
+        "-t": {
+          "en": "Timeout in seconds",
+          "de": "Zeitlimit in Sekunden"
+        },
+        "-a": {
+          "en": "Into an array",
+          "de": "In ein Array"
+        }
+      }
+    },
+    "cut": {
+      "syntax": "cut -d sep -f fields [files]",
+      "summary": {
+        "en": "Cuts fields or characters out of lines.",
+        "de": "Schneidet Felder oder Zeichen aus Zeilen."
+      },
+      "parameters": {
+        "-d": {
+          "en": "The separator",
+          "de": "Das Trennzeichen"
+        },
+        "-f": {
+          "en": "The fields, e.g. 1,3 or 2-",
+          "de": "Die Felder, z.B. 1,3 oder 2-"
+        },
+        "-c": {
+          "en": "Characters",
+          "de": "Zeichen"
+        }
+      }
+    },
+    "sort": {
+      "syntax": "sort [-n] [-r] [-u] [-k field] [-t sep]",
+      "summary": {
+        "en": "Sorts lines.",
+        "de": "Sortiert Zeilen."
+      },
+      "parameters": {
+        "-n": {
+          "en": "As numbers",
+          "de": "Als Zahlen"
+        },
+        "-r": {
+          "en": "Reverse",
+          "de": "Umgekehrt"
+        },
+        "-u": {
+          "en": "Without duplicates",
+          "de": "Ohne Duplikate"
+        },
+        "-k": {
+          "en": "By this field",
+          "de": "Nach diesem Feld"
+        },
+        "-t": {
+          "en": "The field separator",
+          "de": "Das Feldtrennzeichen"
+        }
+      }
+    },
+    "uniq": {
+      "syntax": "uniq [-c] [-d]",
+      "summary": {
+        "en": "Removes repeated lines (sort first).",
+        "de": "Entfernt wiederholte Zeilen (vorher sortieren)."
+      },
+      "parameters": {
+        "-c": {
+          "en": "Count them",
+          "de": "Zählen"
+        },
+        "-d": {
+          "en": "Only repeated lines",
+          "de": "Nur wiederholte Zeilen"
+        }
+      }
+    },
+    "head": {
+      "syntax": "head [-n lines] [files]",
+      "summary": {
+        "en": "The first lines.",
+        "de": "Die ersten Zeilen."
+      },
+      "parameters": {
+        "-n": {
+          "en": "How many (default 10)",
+          "de": "Wie viele (Standard 10)"
+        }
+      }
+    },
+    "tail": {
+      "syntax": "tail [-n lines] [-f] [files]",
+      "summary": {
+        "en": "The last lines.",
+        "de": "Die letzten Zeilen."
+      },
+      "parameters": {
+        "-n": {
+          "en": "How many (default 10)",
+          "de": "Wie viele (Standard 10)"
+        },
+        "-f": {
+          "en": "Keep following",
+          "de": "Weiter verfolgen"
+        }
+      }
+    },
+    "xargs": {
+      "syntax": "... | xargs [-I {}] [-n n] command",
+      "summary": {
+        "en": "Runs a command with the input as arguments.",
+        "de": "Führt einen Befehl mit der Eingabe als Argumente aus."
+      },
+      "parameters": {
+        "-I": {
+          "en": "Placeholder for each input",
+          "de": "Platzhalter für jede Eingabe"
+        },
+        "-n": {
+          "en": "Arguments per call",
+          "de": "Argumente pro Aufruf"
+        },
+        "-0": {
+          "en": "Input separated by NUL",
+          "de": "Eingabe durch NUL getrennt"
+        }
+      }
+    },
+    "ssh": {
+      "syntax": "ssh [-p port] [-i key] user@host [command]",
+      "summary": {
+        "en": "Logs in to another computer.",
+        "de": "Meldet sich an einem anderen Rechner an."
+      },
+      "parameters": {
+        "-p": {
+          "en": "The port",
+          "de": "Der Port"
+        },
+        "-i": {
+          "en": "The key file",
+          "de": "Die Schlüsseldatei"
+        },
+        "-o": {
+          "en": "An option, e.g. StrictHostKeyChecking=no",
+          "de": "Eine Option, z.B. StrictHostKeyChecking=no"
+        }
+      }
+    },
+    "scp": {
+      "syntax": "scp [-r] [-P port] source destination",
+      "summary": {
+        "en": "Copies files over SSH.",
+        "de": "Kopiert Dateien über SSH."
+      },
+      "parameters": {
+        "-r": {
+          "en": "With folders",
+          "de": "Mit Ordnern"
+        },
+        "-P": {
+          "en": "The port",
+          "de": "Der Port"
+        }
+      }
+    },
+    "rsync": {
+      "syntax": "rsync [-a] [-v] [-z] [--delete] source destination",
+      "summary": {
+        "en": "Synchronizes files.",
+        "de": "Synchronisiert Dateien."
+      },
+      "parameters": {
+        "-a": {
+          "en": "Archive: everything, recursive",
+          "de": "Archiv: alles, rekursiv"
+        },
+        "-v": {
+          "en": "Show the files",
+          "de": "Die Dateien anzeigen"
+        },
+        "-z": {
+          "en": "Compress",
+          "de": "Komprimieren"
+        },
+        "--delete": {
+          "en": "Delete what is missing in the source",
+          "de": "Löschen, was in der Quelle fehlt"
+        },
+        "-n": {
+          "en": "Only show what would happen",
+          "de": "Nur zeigen, was passieren würde"
+        }
+      }
+    },
+    "systemctl": {
+      "syntax": "systemctl start | stop | restart | status | enable | disable unit",
+      "summary": {
+        "en": "Controls systemd services.",
+        "de": "Steuert systemd-Dienste."
+      }
+    },
+    "sudo": {
+      "syntax": "sudo [-u user] command",
+      "summary": {
+        "en": "Runs a command as another user (root).",
+        "de": "Führt einen Befehl als anderer Benutzer aus (root)."
+      }
+    },
+    "kill": {
+      "syntax": "kill [-9 | -TERM] pid",
+      "summary": {
+        "en": "Sends a signal to a process.",
+        "de": "Sendet ein Signal an einen Prozess."
+      }
+    },
+    "ps": {
+      "syntax": "ps aux | ps -ef",
+      "summary": {
+        "en": "Lists processes.",
+        "de": "Listet Prozesse."
+      }
+    },
+    "df": {
+      "syntax": "df [-h]",
+      "summary": {
+        "en": "Free disk space.",
+        "de": "Freier Plattenplatz."
+      },
+      "parameters": {
+        "-h": {
+          "en": "Readable sizes",
+          "de": "Lesbare Größen"
+        }
+      }
+    },
+    "du": {
+      "syntax": "du [-s] [-h] [folders]",
+      "summary": {
+        "en": "Space used by folders.",
+        "de": "Belegter Platz von Ordnern."
+      },
+      "parameters": {
+        "-s": {
+          "en": "Only the total",
+          "de": "Nur die Summe"
+        },
+        "-h": {
+          "en": "Readable sizes",
+          "de": "Lesbare Größen"
+        }
+      }
+    },
+    "ln": {
+      "syntax": "ln [-s] [-f] target link",
+      "summary": {
+        "en": "Creates a link.",
+        "de": "Legt einen Link an."
+      },
+      "parameters": {
+        "-s": {
+          "en": "Symbolic link",
+          "de": "Symbolischer Link"
+        },
+        "-f": {
+          "en": "Replace",
+          "de": "Ersetzen"
+        }
+      }
+    },
+    "wc": {
+      "syntax": "wc [-l] [-w] [-c] [files]",
+      "summary": {
+        "en": "Counts lines, words, bytes.",
+        "de": "Zählt Zeilen, Wörter, Bytes."
+      },
+      "parameters": {
+        "-l": {
+          "en": "Lines",
+          "de": "Zeilen"
+        },
+        "-w": {
+          "en": "Words",
+          "de": "Wörter"
+        },
+        "-c": {
+          "en": "Bytes",
+          "de": "Bytes"
+        }
+      }
+    },
+    "tr": {
+      "syntax": "tr [-d] [-s] set1 [set2]",
+      "summary": {
+        "en": "Replaces or deletes characters.",
+        "de": "Ersetzt oder löscht Zeichen."
+      },
+      "parameters": {
+        "-d": {
+          "en": "Delete",
+          "de": "Löschen"
+        },
+        "-s": {
+          "en": "Squeeze repeats",
+          "de": "Wiederholungen zusammenfassen"
+        }
+      }
+    },
+    "date": {
+      "syntax": "date [+format]",
+      "summary": {
+        "en": "The date, e.g. +%Y-%m-%d.",
+        "de": "Das Datum, z.B. +%Y-%m-%d."
+      }
+    },
+    "sleep": {
+      "syntax": "sleep seconds",
+      "summary": {
+        "en": "Waits.",
+        "de": "Wartet."
+      }
+    },
+    "export": {
+      "syntax": "export name=value",
+      "summary": {
+        "en": "Sets a variable for programs started from here.",
+        "de": "Setzt eine Variable für Programme, die von hier gestartet werden."
+      }
+    },
+    "jq": {
+      "syntax": "jq [-r] 'filter' [files]",
+      "summary": {
+        "en": "Reads and changes JSON.",
+        "de": "Liest und ändert JSON."
+      },
+      "parameters": {
+        "-r": {
+          "en": "Raw text instead of JSON strings",
+          "de": "Roher Text statt JSON-Strings"
+        },
+        "-c": {
+          "en": "Compact",
+          "de": "Kompakt"
+        }
+      }
+    },
+    "printf": {
+      "syntax": "printf 'format' [arguments]",
+      "summary": {
+        "en": "Prints formatted text (%s, %d, \\n).",
+        "de": "Gibt formatierten Text aus (%s, %d, \\n)."
+      },
+      "parameters": {
+        "-v": {
+          "en": "Into a variable",
+          "de": "In eine Variable"
+        }
+      }
+    },
+    "echo": {
+      "syntax": "echo [-n] [-e] text",
+      "summary": {
+        "en": "Prints text.",
+        "de": "Gibt Text aus."
+      },
+      "parameters": {
+        "-n": {
+          "en": "No line break",
+          "de": "Kein Zeilenumbruch"
+        },
+        "-e": {
+          "en": "Interpret \\n, \\t",
+          "de": "\\n, \\t auswerten"
+        }
+      }
+    }
+  }
+}

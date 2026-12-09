@@ -1,0 +1,25 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "windows",
+            "displayName": "Windows (Visual Studio, like w+)",
+            "generator": "Visual Studio 18 2026",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/../../build/speech-windows",
+            "cacheVariables": {"CMAKE_PREFIX_PATH": "C:/Qt/6.8.3/msvc2022_64"}
+        },
+        {
+            "name": "linux",
+            "displayName": "Linux (Ninja; CUDA when the toolkit is found)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/../../build/speech-linux",
+            "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+        }
+    ],
+    "buildPresets": [
+        {"name": "windows", "configurePreset": "windows", "configuration": "Debug"},
+        {"name": "windows-release", "configurePreset": "windows", "configuration": "Release"},
+        {"name": "linux", "configurePreset": "linux"}
+    ]
+}

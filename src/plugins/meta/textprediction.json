@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.textprediction",
+    "name": "Text Prediction",
+    "description": "Grey suggestions from the document itself: completes words and offers the words that usually follow, learned from the text you write. Works locally, without any network.",
+    "context": "wplus::TextPredictionPlugin",
+    "order": 25
+}

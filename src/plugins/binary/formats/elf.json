@@ -1,0 +1,247 @@
+{
+  "id": "elf",
+  "name": "ELF (Linux/Unix program)",
+  "extensions": ["elf", "so", "o", "ko", "axf", "prx", "mod"],
+  "magic": [{"offset": 0, "hex": "7F454C46"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Identification",
+      "category": "signature",
+      "items": [
+        {"field": "Magic", "type": "bytes[4]"},
+        {"field": "Class", "type": "u8", "id": "elfClass", "enum": {"1": "32-bit", "2": "64-bit"}},
+        {"field": "Data", "type": "u8", "id": "elfData", "enum": {"1": "little endian", "2": "big endian"}},
+        {"field": "Version", "type": "u8"},
+        {
+          "field": "OSABI",
+          "type": "u8",
+          "enum": {
+            "0": "System V",
+            "3": "Linux",
+            "6": "Solaris",
+            "9": "FreeBSD",
+            "12": "OpenBSD",
+            "97": "ARM",
+            "255": "standalone"
+          }
+        },
+        {"field": "ABIVersion", "type": "u8"},
+        {"field": "Padding", "type": "bytes[7]"}
+      ]
+    },
+    {
+      "section": "ELF header",
+      "category": "header",
+      "bigEndian": "elfData == 2",
+      "items": [
+        {
+          "field": "Type",
+          "type": "u16",
+          "enum": {"0": "none", "1": "relocatable (.o)", "2": "executable", "3": "shared object / PIE", "4": "core dump"}
+        },
+        {
+          "field": "Machine",
+          "type": "u16",
+          "enum": {
+            "0": "none",
+            "3": "x86",
+            "8": "MIPS",
+            "20": "PowerPC",
+            "21": "PowerPC 64",
+            "22": "S390",
+            "40": "ARM",
+            "42": "SuperH",
+            "50": "IA-64",
+            "62": "x86-64",
+            "183": "AArch64",
+            "243": "RISC-V",
+            "247": "BPF",
+            "258": "LoongArch"
+          }
+        },
+        {"field": "Version", "type": "u32"},
+        {
+          "if": "elfClass == 2",
+          "items": [{"field": "Entry", "type": "u64", "show": "hex"}],
+          "else": [{"field": "Entry", "type": "u32", "show": "hex"}]
+        },
+        {
+          "if": "elfClass == 2",
+          "items": [{"field": "ProgramHeaderOffset", "type": "u64", "id": "phoff"}],
+          "else": [{"field": "ProgramHeaderOffset", "type": "u32", "id": "phoff"}]
+        },
+        {
+          "if": "elfClass == 2",
+          "items": [{"field": "SectionHeaderOffset", "type": "u64", "id": "shoff"}],
+          "else": [{"field": "SectionHeaderOffset", "type": "u32", "id": "shoff"}]
+        },
+        {"field": "Flags", "type": "u32", "show": "hex"},
+        {"field": "HeaderSize", "type": "u16"},
+        {"field": "ProgramHeaderSize", "type": "u16", "id": "phentsize"},
+        {"field": "ProgramHeaders", "type": "u16", "id": "phnum"},
+        {"field": "SectionHeaderSize", "type": "u16", "id": "shentsize"},
+        {"field": "SectionHeaders", "type": "u16", "id": "shnum"},
+        {"field": "SectionNameTable", "type": "u16", "id": "shstrndx"}
+      ]
+    },
+    {"let": "shstrBase", "value": "shoff + shstrndx * shentsize + (elfClass == 2 ? 24 : 16)"},
+    {
+      "if": "phnum > 0 && phoff > 0",
+      "items": [
+        {
+          "section": "Program headers",
+          "offset": "phoff",
+          "size": "phnum * phentsize",
+          "category": "index",
+          "bigEndian": "elfData == 2",
+          "return": true,
+          "items": [
+            {
+              "repeat": "phnum",
+              "section": "Program header: {ptype}",
+              "size": "phentsize",
+              "items": [
+                {
+                  "field": "Type",
+                  "type": "u32",
+                  "id": "ptype",
+                  "enum": {
+                    "0": "NULL",
+                    "1": "LOAD",
+                    "2": "DYNAMIC",
+                    "3": "INTERP",
+                    "4": "NOTE",
+                    "5": "SHLIB",
+                    "6": "PHDR",
+                    "7": "TLS",
+                    "1685382480": "GNU_EH_FRAME",
+                    "1685382481": "GNU_STACK",
+                    "1685382482": "GNU_RELRO",
+                    "1685382483": "GNU_PROPERTY"
+                  }
+                },
+                {
+                  "if": "elfClass == 2",
+                  "items": [
+                    {"field": "Flags", "type": "u32", "show": "hex"},
+                    {"field": "Offset", "type": "u64"},
+                    {"field": "VirtualAddress", "type": "u64", "show": "hex"},
+                    {"field": "PhysicalAddress", "type": "u64", "show": "hex"},
+                    {"field": "FileSize", "type": "u64"},
+                    {"field": "MemorySize", "type": "u64"},
+                    {"field": "Align", "type": "u64"}
+                  ],
+                  "else": [
+                    {"field": "Offset", "type": "u32"},
+                    {"field": "VirtualAddress", "type": "u32", "show": "hex"},
+                    {"field": "PhysicalAddress", "type": "u32", "show": "hex"},
+                    {"field": "FileSize", "type": "u32"},
+                    {"field": "MemorySize", "type": "u32"},
+                    {"field": "Flags", "type": "u32", "show": "hex"},
+                    {"field": "Align", "type": "u32"}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "shnum > 0 && shoff > 0",
+      "items": [
+        {
+          "section": "Section headers",
+          "offset": "shoff",
+          "size": "shnum * shentsize",
+          "category": "index",
+          "bigEndian": "elfData == 2",
+          "return": true,
+          "items": [
+            {
+              "repeat": "shnum",
+              "section": "Section header: {secName}",
+              "size": "shentsize",
+              "items": [
+                {"field": "Name", "type": "u32", "id": "nameIndex"},
+                {
+                  "read": "secName",
+                  "type": "cstring",
+                  "at": "(elfClass == 2 ? peekn(shstrBase, 8) : peekn(shstrBase, 4)) + nameIndex"
+                },
+                {
+                  "field": "Type",
+                  "type": "u32",
+                  "id": "shtype",
+                  "enum": {
+                    "0": "NULL",
+                    "1": "PROGBITS",
+                    "2": "SYMTAB",
+                    "3": "STRTAB",
+                    "4": "RELA",
+                    "5": "HASH",
+                    "6": "DYNAMIC",
+                    "7": "NOTE",
+                    "8": "NOBITS",
+                    "9": "REL",
+                    "11": "DYNSYM",
+                    "14": "INIT_ARRAY",
+                    "15": "FINI_ARRAY",
+                    "17": "GROUP",
+                    "1879048182": "GNU_HASH",
+                    "1879048190": "VERNEED",
+                    "1879048191": "VERSYM",
+                    "1879048189": "VERDEF"
+                  }
+                },
+                {
+                  "if": "elfClass == 2",
+                  "items": [
+                    {"field": "Flags", "type": "u64", "show": "hex"},
+                    {"field": "Address", "type": "u64", "show": "hex"},
+                    {"field": "Offset", "type": "u64", "id": "secOffset"},
+                    {"field": "Size", "type": "u64", "id": "secSize"},
+                    {"field": "Link", "type": "u32"},
+                    {"field": "Info", "type": "u32"},
+                    {"field": "AddressAlign", "type": "u64"},
+                    {"field": "EntrySize", "type": "u64"}
+                  ],
+                  "else": [
+                    {"field": "Flags", "type": "u32", "show": "hex"},
+                    {"field": "Address", "type": "u32", "show": "hex"},
+                    {"field": "Offset", "type": "u32", "id": "secOffset"},
+                    {"field": "Size", "type": "u32", "id": "secSize"},
+                    {"field": "Link", "type": "u32"},
+                    {"field": "Info", "type": "u32"},
+                    {"field": "AddressAlign", "type": "u32"},
+                    {"field": "EntrySize", "type": "u32"}
+                  ]
+                },
+                {
+                  "if": "shtype != 8 && shtype != 0 && secSize > 0",
+                  "items": [
+                    {
+                      "section": "Section {secName}",
+                      "offset": "secOffset",
+                      "size": "secSize",
+                      "root": true,
+                      "category": "data",
+                      "categoryBy": {
+                        "id": "shtype",
+                        "default": "data",
+                        "map": {"2": "index", "11": "index", "3": "text", "7": "metadata", "4": "index", "9": "index", "6": "index"}
+                      },
+                      "return": true,
+                      "items": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "cmake",
+  "name": "CMake",
+  "extensions": [
+    "cmake"
+  ],
+  "fileNames": [
+    "cmakelists.txt"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    "#"
+  ],
+  "blockComments": [
+    [
+      "#[[",
+      "]]"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\",
+      "multiLine": true,
+      "interpolate": true
+    }
+  ],
+  "identifier": "[A-Za-z_][\\w]*",
+  "rules": [
+    {
+      "match": "\\$\\{[^}]*\\}|\\$ENV\\{[^}]*\\}|\\$CACHE\\{[^}]*\\}",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "\\$<[^>]*>",
+      "kind": "directive",
+      "inStrings": true
+    }
+  ],
+  "words": {
+    "keyword": [
+      "if",
+      "elseif",
+      "else",
+      "endif",
+      "foreach",
+      "endforeach",
+      "while",
+      "endwhile",
+      "function",
+      "endfunction",
+      "macro",
+      "endmacro",
+      "block",
+      "endblock",
+      "return",
+      "break",
+      "continue"
+    ],
+    "builtin": [
+      "add_executable",
+      "add_library",
+      "add_subdirectory",
+      "add_custom_command",
+      "add_custom_target",
+      "add_compile_options",
+      "add_compile_definitions",
+      "add_definitions",
+      "add_dependencies",
+      "add_test",
+      "cmake_minimum_required",
+      "cmake_policy",
+      "configure_file",
+      "enable_testing",
+      "find_package",
+      "find_library",
+      "find_path",
+      "find_program",
+      "get_filename_component",
+      "get_property",
+      "get_target_property",
+      "include",
+      "include_directories",
+      "install",
+      "link_directories",
+      "link_libraries",
+      "list",
+      "message",
+      "option",
+      "project",
+      "set",
+      "set_property",
+      "set_target_properties",
+      "string",
+      "target_compile_definitions",
+      "target_compile_features",
+      "target_compile_options",
+      "target_include_directories",
+      "target_link_libraries",
+      "target_sources",
+      "unset",
+      "file",
+      "execute_process",
+      "math",
+      "qt_add_resources",
+      "qt_add_executable"
+    ],
+    "constant": [
+      "ON",
+      "OFF",
+      "TRUE",
+      "FALSE",
+      "YES",
+      "NO",
+      "PUBLIC",
+      "PRIVATE",
+      "INTERFACE",
+      "REQUIRED",
+      "COMPONENTS",
+      "STATIC",
+      "SHARED",
+      "MODULE",
+      "AND",
+      "OR",
+      "NOT",
+      "DEFINED",
+      "STREQUAL",
+      "EQUAL",
+      "MATCHES",
+      "VERSION_LESS",
+      "VERSION_GREATER"
+    ]
+  },
+  "brackets": "()",
+  "operators": "",
+  "folding": {
+    "brackets": "(",
+    "blocks": [
+      {
+        "open": "if",
+        "close": "endif"
+      },
+      {
+        "open": "foreach",
+        "close": "endforeach"
+      },
+      {
+        "open": "while",
+        "close": "endwhile"
+      },
+      {
+        "open": "function",
+        "close": "endfunction"
+      },
+      {
+        "open": "macro",
+        "close": "endmacro"
+      },
+      {
+        "open": "block",
+        "close": "endblock"
+      }
+    ]
+  },
+  "variables": {
+    "definitions": [
+      "\\b(?:set|option|list\\s*\\(\\s*\\w+)\\s*\\(\\s*(?<name>[A-Za-z_][\\w.\\-]*)",
+      "\\bset\\s*\\(\\s*(?<name>[A-Za-z_][\\w.\\-]*)"
+    ],
+    "completion": [
+      {
+        "prefix": "${",
+        "suffix": "}"
+      }
+    ]
+  },
+  "symbols": {
+    "functions": [
+      "\\b(?:function|macro)\\s*\\(\\s*(?<name>[A-Za-z_]\\w*)"
+    ]
+  },
+  "spellIgnore": ["cmake", "ctest", "cpack", "ninja", "msvc", "gcc", "clang", "qt", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

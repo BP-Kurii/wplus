@@ -1,0 +1,32 @@
+{
+  "id": "icns",
+  "name": "Apple icon (ICNS)",
+  "extensions": ["icns"],
+  "magic": [{"offset": 0, "text": "icns"}],
+  "byteOrder": "big",
+  "items": [
+    {"section": "Header", "category": "header", "items": [
+      {"field": "Magic", "type": "char[4]"},
+      {"field": "Length", "type": "u32", "id": "length"}
+    ]},
+    {"section": "Icons", "category": "data", "size": "length - 8", "items": [
+      {"repeat": "toEnd", "section": "{iconType}", "local": ["iconType", "iconLength"],
+       "categoryBy": {"id": "iconType", "map": {"TOC ": "index", "icnV": "metadata", "name": "metadata", "info": "metadata"}, "default": "data"},
+       "items": [
+        {"field": "Type", "type": "char[4]", "id": "iconType", "enum": {
+          "TOC ": "TOC (table of contents)", "icnV": "icon composer version", "name": "name", "info": "info (property list)",
+          "ICON": "32x32 1-bit", "ICN#": "32x32 1-bit with mask", "icm#": "16x12 1-bit with mask", "ics#": "16x16 1-bit with mask",
+          "is32": "16x16 RGB", "s8mk": "16x16 mask", "il32": "32x32 RGB", "l8mk": "32x32 mask", "ih32": "48x48 RGB",
+          "h8mk": "48x48 mask", "it32": "128x128 RGB", "t8mk": "128x128 mask", "icp4": "16x16", "icp5": "32x32",
+          "icp6": "64x64", "ic07": "128x128", "ic08": "256x256", "ic09": "512x512", "ic10": "1024x1024 (512x512@2x)",
+          "ic11": "32x32 (16x16@2x)", "ic12": "64x64 (32x32@2x)", "ic13": "256x256 (128x128@2x)", "ic14": "512x512 (256x256@2x)",
+          "ic04": "16x16 ARGB", "ic05": "32x32 ARGB", "icsb": "18x18", "icsB": "36x36 (18x18@2x)", "sb24": "24x24", "SB24": "48x48 (24x24@2x)"}},
+        {"field": "Length", "type": "u32", "id": "iconLength"},
+        {"section": "Image", "size": "iconLength - 8", "rest": "Data", "items": [
+          {"if": "peek(here, 4) == 0x89504E47", "items": [{"rename": "Image (PNG)"}]},
+          {"if": "peek(here, 4) == 0x0000000C", "items": [{"rename": "Image (JPEG 2000)"}]}
+        ]}
+      ]}
+    ]}
+  ]
+}

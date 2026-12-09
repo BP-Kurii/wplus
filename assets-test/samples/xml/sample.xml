@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample XML for w+ -->
+<catalog xmlns="urn:example:catalog" xmlns:x="urn:example:extra" version="2">
+  <book id="b1" available="true">
+    <title lang="de">Die Verwandlung</title>
+    <author>Franz Kafka</author>
+    <price currency="EUR">9.90</price>
+    <x:note><![CDATA[Text mit <spitzen> Klammern & Ampersand]]></x:note>
+  </book>
+  <book id="b2" available="false">
+    <title lang="en">Moby-Dick</title>
+    <author>Herman Melville</author>
+    <price currency="USD">12.50</price>
+    <empty/>
+  </book>
+  <?processing instruction?>
+  <entity>&lt;&amp;&gt; &#228; &#x00FC;</entity>
+</catalog>

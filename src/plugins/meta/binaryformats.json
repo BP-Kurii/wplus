@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.binaryformats",
+    "name": "Binary Formats",
+    "description": "Colors the sections of binary files: programs (EXE/DLL with resources and .NET, ELF, Mach-O, Java, WebAssembly), archives (ZIP, GZIP, TAR, 7z, RAR, CAB, XZ), images, audio and video (JPEG, PNG, TIFF, WebP, MP4, MKV, FLAC, MP3 ...), documents and data (PDF, SQLite, Office, fonts, Parquet, MessagePack ...), Windows files (registry, event logs, dumps, ISO, VHD) and games (Unreal, Unity, Godot, Valve, Minecraft); more formats can be described in JSON files.",
+    "context": "wplus::binary::BinaryFormatsPlugin",
+    "order": 100
+}

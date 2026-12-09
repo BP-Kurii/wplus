@@ -1,0 +1,128 @@
+{
+  "id": "makefile",
+  "name": "Makefile",
+  "extensions": [
+    "mk",
+    "mak"
+  ],
+  "fileNames": [
+    "makefile",
+    "gnumakefile",
+    "makefile.am",
+    "makefile.in"
+  ],
+  "lineComments": [
+    "#"
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'"
+    }
+  ],
+  "identifier": "[A-Za-z_][\\w.-]*",
+  "rules": [
+    {
+      "match": "\\$\\([^)]*\\)|\\$\\{[^}]*\\}|\\$[@<^+?*%|]",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "^(?:ifeq|ifneq|ifdef|ifndef|else|endif|include|-include|sinclude|define|endef|export|unexport|override|vpath)\\b",
+      "kind": "directive"
+    },
+    {
+      "match": "^[^\\s:#=][^:#=]*:(?!=)",
+      "kind": "label"
+    }
+  ],
+  "words": {
+    "builtin": [
+      "subst",
+      "patsubst",
+      "strip",
+      "findstring",
+      "filter",
+      "filter-out",
+      "sort",
+      "word",
+      "words",
+      "wordlist",
+      "firstword",
+      "lastword",
+      "dir",
+      "notdir",
+      "suffix",
+      "basename",
+      "addsuffix",
+      "addprefix",
+      "join",
+      "wildcard",
+      "realpath",
+      "abspath",
+      "if",
+      "or",
+      "and",
+      "foreach",
+      "call",
+      "value",
+      "eval",
+      "origin",
+      "flavor",
+      "shell",
+      "error",
+      "warning",
+      "info"
+    ]
+  },
+  "operators": "=:+?!",
+  "folding": {
+    "brackets": "",
+    "blocks": [
+      {
+        "open": "ifeq",
+        "close": "endif"
+      },
+      {
+        "open": "ifneq",
+        "close": "endif"
+      },
+      {
+        "open": "ifdef",
+        "close": "endif"
+      },
+      {
+        "open": "ifndef",
+        "close": "endif"
+      },
+      {
+        "open": "define",
+        "close": "endef"
+      }
+    ]
+  },
+  "variables": {
+    "definitions": [
+      "^(?:export\\s+|override\\s+)?(?<name>[A-Za-z_][\\w.]*)\\s*(?:[:?+!]|::)?="
+    ],
+    "completion": [
+      {
+        "prefix": "$(",
+        "suffix": ")"
+      },
+      {
+        "prefix": "${",
+        "suffix": "}"
+      }
+    ]
+  },
+  "symbols": {
+    "functions": [
+      "^(?<name>[A-Za-z0-9_.\\-/]+)\\s*:(?![=:])"
+    ]
+  },
+  "spellIgnore": ["make", "gcc", "clang", "cc", "ld", "ar", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

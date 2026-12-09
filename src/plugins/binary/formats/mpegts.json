@@ -1,0 +1,38 @@
+{
+  "id": "mpegts",
+  "name": "MPEG transport stream",
+  "extensions": ["ts", "mts", "m2ts", "tsv"],
+  "magic": [{"offset": 0, "hex": "47"}, {"offset": 188, "hex": "47"}, {"offset": 376, "hex": "47"}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "repeat": "toEnd",
+      "section": "Packet PID {pid}",
+      "size": 188,
+      "category": "data",
+      "items": [
+        {"field": "Header", "type": "u32", "id": "tsHeader", "show": "hex"},
+        {
+          "let": "pid",
+          "value": "(tsHeader >> 8) & 0x1FFF",
+          "map": {"0": "0 (PAT)", "1": "1 (CAT)", "17": "17 (SDT)", "8191": "8191 (null)"},
+          "default": ""
+        },
+        {"if": "pid == 0 && ((tsHeader >> 8) & 0x1FFF) != 0", "items": []},
+        {"let": "pidNumber", "value": "(tsHeader >> 8) & 0x1FFF"},
+        {
+          "if": "((tsHeader >> 8) & 0x1FFF) > 17 && ((tsHeader >> 8) & 0x1FFF) != 8191",
+          "items": [{"rename": "Packet PID {pidNumber}"}]
+        },
+        {
+          "if": "(tsHeader >> 5) & 1",
+          "items": [
+            {"field": "AdaptationLength", "type": "u8", "id": "adaptationLength"},
+            {"field": "Adaptation", "type": "bytes[adaptationLength]"}
+          ]
+        }
+      ],
+      "rest": "Payload"
+    }
+  ]
+}

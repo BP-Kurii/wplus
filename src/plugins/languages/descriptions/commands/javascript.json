@@ -1,0 +1,4576 @@
+{
+  "preferredTypes": [
+    "Map",
+    "Set",
+    "Element",
+    "EventTarget",
+    "Promise"
+  ],
+  "functions": {
+    "parseInt": {
+      "signatures": [
+        "(string, radix?)"
+      ],
+      "summary": {
+        "en": "Parses a string and returns an integer of the given radix.",
+        "de": "Wandelt eine Zeichenkette in eine Ganzzahl der angegebenen Basis um."
+      }
+    },
+    "parseFloat": {
+      "signatures": [
+        "(string)"
+      ],
+      "summary": {
+        "en": "Parses a string and returns a floating-point number.",
+        "de": "Wandelt eine Zeichenkette in eine Gleitkommazahl um."
+      }
+    },
+    "isNaN": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is NaN after conversion to a number.",
+        "de": "Gibt true zurück, wenn der Wert nach der Umwandlung in eine Zahl NaN ist."
+      }
+    },
+    "isFinite": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is a finite number.",
+        "de": "Gibt true zurück, wenn der Wert eine endliche Zahl ist."
+      }
+    },
+    "setTimeout": {
+      "signatures": [
+        "(callback, delay?, ...args)"
+      ],
+      "summary": {
+        "en": "Calls a function once after a delay in milliseconds.",
+        "de": "Ruft eine Funktion einmalig nach einer Verzögerung in Millisekunden auf."
+      }
+    },
+    "setInterval": {
+      "signatures": [
+        "(callback, delay?, ...args)"
+      ],
+      "summary": {
+        "en": "Calls a function repeatedly at a fixed interval in milliseconds.",
+        "de": "Ruft eine Funktion wiederholt in einem festen Intervall in Millisekunden auf."
+      }
+    },
+    "setImmediate": {
+      "signatures": [
+        "(callback, ...args)"
+      ],
+      "summary": {
+        "en": "Runs a function after the current I/O events (Node.js).",
+        "de": "Führt eine Funktion nach den aktuellen E/A-Ereignissen aus (Node.js)."
+      }
+    },
+    "clearTimeout": {
+      "signatures": [
+        "(timeoutId)"
+      ],
+      "summary": {
+        "en": "Cancels a timer created with setTimeout.",
+        "de": "Bricht einen mit setTimeout erstellten Timer ab."
+      }
+    },
+    "clearInterval": {
+      "signatures": [
+        "(intervalId)"
+      ],
+      "summary": {
+        "en": "Cancels a timer created with setInterval.",
+        "de": "Bricht einen mit setInterval erstellten Timer ab."
+      }
+    },
+    "clearImmediate": {
+      "signatures": [
+        "(immediate)"
+      ],
+      "summary": {
+        "en": "Cancels an immediate created with setImmediate.",
+        "de": "Bricht einen mit setImmediate erstellten Aufruf ab."
+      }
+    },
+    "requestAnimationFrame": {
+      "signatures": [
+        "(callback)"
+      ],
+      "summary": {
+        "en": "Calls a function before the next repaint.",
+        "de": "Ruft eine Funktion vor dem nächsten Neuzeichnen auf."
+      }
+    },
+    "cancelAnimationFrame": {
+      "signatures": [
+        "(handle)"
+      ],
+      "summary": {
+        "en": "Cancels a requested animation frame.",
+        "de": "Bricht einen angeforderten Animationsframe ab."
+      }
+    },
+    "requestIdleCallback": {
+      "signatures": [
+        "(callback, options?)"
+      ],
+      "summary": {
+        "en": "Calls a function when the browser is idle.",
+        "de": "Ruft eine Funktion auf, wenn der Browser untätig ist."
+      }
+    },
+    "fetch": {
+      "signatures": [
+        "(resource, options?)"
+      ],
+      "summary": {
+        "en": "Sends an HTTP request and returns a promise of the response.",
+        "de": "Sendet eine HTTP-Anfrage und gibt ein Promise der Antwort zurück."
+      }
+    },
+    "structuredClone": {
+      "signatures": [
+        "(value, options?)"
+      ],
+      "summary": {
+        "en": "Creates a deep copy of a value.",
+        "de": "Erstellt eine tiefe Kopie eines Wertes."
+      }
+    },
+    "encodeURIComponent": {
+      "signatures": [
+        "(uriComponent)"
+      ],
+      "summary": {
+        "en": "Encodes a string for use as a URI component.",
+        "de": "Kodiert eine Zeichenkette zur Verwendung als URI-Komponente."
+      }
+    },
+    "decodeURIComponent": {
+      "signatures": [
+        "(encodedURIComponent)"
+      ],
+      "summary": {
+        "en": "Decodes a URI component.",
+        "de": "Dekodiert eine URI-Komponente."
+      }
+    },
+    "encodeURI": {
+      "signatures": [
+        "(uri)"
+      ],
+      "summary": {
+        "en": "Encodes a complete URI.",
+        "de": "Kodiert eine vollständige URI."
+      }
+    },
+    "decodeURI": {
+      "signatures": [
+        "(encodedURI)"
+      ],
+      "summary": {
+        "en": "Decodes a complete URI.",
+        "de": "Dekodiert eine vollständige URI."
+      }
+    },
+    "queueMicrotask": {
+      "signatures": [
+        "(callback)"
+      ],
+      "summary": {
+        "en": "Queues a function to run as a microtask.",
+        "de": "Stellt eine Funktion als Mikrotask in die Warteschlange."
+      }
+    },
+    "alert": {
+      "signatures": [
+        "(message?)"
+      ],
+      "summary": {
+        "en": "Shows a dialog with a message.",
+        "de": "Zeigt einen Dialog mit einer Nachricht an."
+      }
+    },
+    "confirm": {
+      "signatures": [
+        "(message?)"
+      ],
+      "summary": {
+        "en": "Shows a dialog with OK and Cancel and returns the choice.",
+        "de": "Zeigt einen Dialog mit OK und Abbrechen an und gibt die Auswahl zurück."
+      }
+    },
+    "prompt": {
+      "signatures": [
+        "(message?, defaultValue?)"
+      ],
+      "summary": {
+        "en": "Shows a dialog asking the user for text input.",
+        "de": "Zeigt einen Dialog zur Texteingabe an."
+      }
+    },
+    "require": {
+      "signatures": [
+        "(id)"
+      ],
+      "summary": {
+        "en": "Loads a CommonJS module (Node.js).",
+        "de": "Lädt ein CommonJS-Modul (Node.js)."
+      }
+    },
+    "atob": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Decodes a Base64 string.",
+        "de": "Dekodiert eine Base64-Zeichenkette."
+      }
+    },
+    "btoa": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Encodes a string as Base64.",
+        "de": "Kodiert eine Zeichenkette als Base64."
+      }
+    },
+    "BigInt": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Converts a value to a BigInt.",
+        "de": "Wandelt einen Wert in einen BigInt um."
+      }
+    },
+    "Symbol": {
+      "signatures": [
+        "(description?)"
+      ],
+      "summary": {
+        "en": "Creates a new unique symbol.",
+        "de": "Erstellt ein neues, eindeutiges Symbol."
+      }
+    },
+    "Symbol.for": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Returns the symbol registered under the key, creating it if needed.",
+        "de": "Gibt das unter dem Schlüssel registrierte Symbol zurück und legt es bei Bedarf an."
+      }
+    },
+    "Symbol.keyFor": {
+      "signatures": [
+        "(sym)"
+      ],
+      "summary": {
+        "en": "Returns the registry key of a global symbol.",
+        "de": "Gibt den Registrierungsschlüssel eines globalen Symbols zurück."
+      }
+    },
+    "Boolean": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Converts a value to a boolean.",
+        "de": "Wandelt einen Wert in einen booleschen Wert um."
+      }
+    },
+    "Number": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Converts a value to a number.",
+        "de": "Wandelt einen Wert in eine Zahl um."
+      }
+    },
+    "String": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Converts a value to a string.",
+        "de": "Wandelt einen Wert in eine Zeichenkette um."
+      }
+    },
+    "Math.abs": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value.",
+        "de": "Gibt den Absolutwert zurück."
+      }
+    },
+    "Math.ceil": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Rounds up to the next integer.",
+        "de": "Rundet auf die nächste ganze Zahl auf."
+      }
+    },
+    "Math.floor": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Rounds down to the previous integer.",
+        "de": "Rundet auf die vorherige ganze Zahl ab."
+      }
+    },
+    "Math.round": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Rounds to the nearest integer.",
+        "de": "Rundet auf die nächste ganze Zahl."
+      }
+    },
+    "Math.trunc": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Removes the fractional digits.",
+        "de": "Entfernt die Nachkommastellen."
+      }
+    },
+    "Math.sign": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the sign of a number (-1, 0 or 1).",
+        "de": "Gibt das Vorzeichen einer Zahl zurück (-1, 0 oder 1)."
+      }
+    },
+    "Math.max": {
+      "signatures": [
+        "(...values)"
+      ],
+      "summary": {
+        "en": "Returns the largest of the numbers.",
+        "de": "Gibt die größte der Zahlen zurück."
+      }
+    },
+    "Math.min": {
+      "signatures": [
+        "(...values)"
+      ],
+      "summary": {
+        "en": "Returns the smallest of the numbers.",
+        "de": "Gibt die kleinste der Zahlen zurück."
+      }
+    },
+    "Math.pow": {
+      "signatures": [
+        "(base, exponent)"
+      ],
+      "summary": {
+        "en": "Returns the base raised to the exponent.",
+        "de": "Gibt die Basis potenziert mit dem Exponenten zurück."
+      }
+    },
+    "Math.sqrt": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the square root.",
+        "de": "Gibt die Quadratwurzel zurück."
+      }
+    },
+    "Math.cbrt": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the cube root.",
+        "de": "Gibt die Kubikwurzel zurück."
+      }
+    },
+    "Math.hypot": {
+      "signatures": [
+        "(...values)"
+      ],
+      "summary": {
+        "en": "Returns the square root of the sum of squares.",
+        "de": "Gibt die Wurzel aus der Summe der Quadrate zurück."
+      }
+    },
+    "Math.random": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a pseudo-random number from 0 up to but not including 1.",
+        "de": "Gibt eine Pseudozufallszahl von 0 (einschließlich) bis 1 (ausschließlich) zurück."
+      }
+    },
+    "Math.log": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the natural logarithm.",
+        "de": "Gibt den natürlichen Logarithmus zurück."
+      }
+    },
+    "Math.log2": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the base-2 logarithm.",
+        "de": "Gibt den Logarithmus zur Basis 2 zurück."
+      }
+    },
+    "Math.log10": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the base-10 logarithm.",
+        "de": "Gibt den Logarithmus zur Basis 10 zurück."
+      }
+    },
+    "Math.exp": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns e raised to the power of x.",
+        "de": "Gibt e hoch x zurück."
+      }
+    },
+    "Math.sin": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the sine of an angle in radians.",
+        "de": "Gibt den Sinus eines Winkels im Bogenmaß zurück."
+      }
+    },
+    "Math.cos": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the cosine of an angle in radians.",
+        "de": "Gibt den Kosinus eines Winkels im Bogenmaß zurück."
+      }
+    },
+    "Math.tan": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the tangent of an angle in radians.",
+        "de": "Gibt den Tangens eines Winkels im Bogenmaß zurück."
+      }
+    },
+    "Math.asin": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the arcsine in radians.",
+        "de": "Gibt den Arkussinus im Bogenmaß zurück."
+      }
+    },
+    "Math.acos": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the arccosine in radians.",
+        "de": "Gibt den Arkuskosinus im Bogenmaß zurück."
+      }
+    },
+    "Math.atan": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the arctangent in radians.",
+        "de": "Gibt den Arkustangens im Bogenmaß zurück."
+      }
+    },
+    "Math.atan2": {
+      "signatures": [
+        "(y, x)"
+      ],
+      "summary": {
+        "en": "Returns the angle of the point (x, y) in radians.",
+        "de": "Gibt den Winkel des Punktes (x, y) im Bogenmaß zurück."
+      }
+    },
+    "Math.fround": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the nearest 32-bit floating-point number.",
+        "de": "Gibt die nächste 32-Bit-Gleitkommazahl zurück."
+      }
+    },
+    "Math.clz32": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the number of leading zero bits of a 32-bit integer.",
+        "de": "Gibt die Anzahl führender Nullbits einer 32-Bit-Ganzzahl zurück."
+      }
+    },
+    "JSON.parse": {
+      "signatures": [
+        "(text, reviver?)"
+      ],
+      "summary": {
+        "en": "Parses a JSON string into a value.",
+        "de": "Wandelt eine JSON-Zeichenkette in einen Wert um."
+      }
+    },
+    "JSON.stringify": {
+      "signatures": [
+        "(value, replacer?, space?)"
+      ],
+      "summary": {
+        "en": "Converts a value into a JSON string.",
+        "de": "Wandelt einen Wert in eine JSON-Zeichenkette um."
+      }
+    },
+    "Object.keys": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns the own enumerable property names.",
+        "de": "Gibt die eigenen aufzählbaren Eigenschaftsnamen zurück."
+      }
+    },
+    "Object.values": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns the own enumerable property values.",
+        "de": "Gibt die eigenen aufzählbaren Eigenschaftswerte zurück."
+      }
+    },
+    "Object.entries": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns the own enumerable [key, value] pairs.",
+        "de": "Gibt die eigenen aufzählbaren [Schlüssel, Wert]-Paare zurück."
+      }
+    },
+    "Object.fromEntries": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Creates an object from [key, value] pairs.",
+        "de": "Erstellt ein Objekt aus [Schlüssel, Wert]-Paaren."
+      }
+    },
+    "Object.assign": {
+      "signatures": [
+        "(target, ...sources)"
+      ],
+      "summary": {
+        "en": "Copies properties from sources to the target.",
+        "de": "Kopiert Eigenschaften aus Quellen in das Zielobjekt."
+      }
+    },
+    "Object.create": {
+      "signatures": [
+        "(proto, propertiesObject?)"
+      ],
+      "summary": {
+        "en": "Creates an object with the given prototype.",
+        "de": "Erstellt ein Objekt mit dem angegebenen Prototyp."
+      }
+    },
+    "Object.freeze": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Makes an object immutable.",
+        "de": "Macht ein Objekt unveränderlich."
+      }
+    },
+    "Object.isFrozen": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns true if the object is frozen.",
+        "de": "Gibt true zurück, wenn das Objekt eingefroren ist."
+      }
+    },
+    "Object.seal": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Prevents adding or removing properties.",
+        "de": "Verhindert das Hinzufügen und Entfernen von Eigenschaften."
+      }
+    },
+    "Object.isSealed": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns true if the object is sealed.",
+        "de": "Gibt true zurück, wenn das Objekt versiegelt ist."
+      }
+    },
+    "Object.defineProperty": {
+      "signatures": [
+        "(obj, prop, descriptor)"
+      ],
+      "summary": {
+        "en": "Defines or changes a property of an object.",
+        "de": "Definiert oder ändert eine Eigenschaft eines Objekts."
+      }
+    },
+    "Object.defineProperties": {
+      "signatures": [
+        "(obj, props)"
+      ],
+      "summary": {
+        "en": "Defines several properties of an object.",
+        "de": "Definiert mehrere Eigenschaften eines Objekts."
+      }
+    },
+    "Object.getOwnPropertyNames": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns the names of all own properties.",
+        "de": "Gibt die Namen aller eigenen Eigenschaften zurück."
+      }
+    },
+    "Object.getOwnPropertyDescriptor": {
+      "signatures": [
+        "(obj, prop)"
+      ],
+      "summary": {
+        "en": "Returns the descriptor of an own property.",
+        "de": "Gibt den Deskriptor einer eigenen Eigenschaft zurück."
+      }
+    },
+    "Object.getPrototypeOf": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns the prototype of an object.",
+        "de": "Gibt den Prototyp eines Objekts zurück."
+      }
+    },
+    "Object.setPrototypeOf": {
+      "signatures": [
+        "(obj, prototype)"
+      ],
+      "summary": {
+        "en": "Sets the prototype of an object.",
+        "de": "Setzt den Prototyp eines Objekts."
+      }
+    },
+    "Object.is": {
+      "signatures": [
+        "(value1, value2)"
+      ],
+      "summary": {
+        "en": "Compares two values with same-value equality.",
+        "de": "Vergleicht zwei Werte mit Same-Value-Gleichheit."
+      }
+    },
+    "Object.hasOwn": {
+      "signatures": [
+        "(obj, prop)"
+      ],
+      "summary": {
+        "en": "Returns true if the object has the own property.",
+        "de": "Gibt true zurück, wenn das Objekt die eigene Eigenschaft besitzt."
+      }
+    },
+    "Object.groupBy": {
+      "signatures": [
+        "(items, callback)"
+      ],
+      "summary": {
+        "en": "Groups the items by the key the callback returns.",
+        "de": "Gruppiert die Elemente nach dem vom Callback gelieferten Schlüssel."
+      }
+    },
+    "Array.from": {
+      "signatures": [
+        "(arrayLike, mapFn?, thisArg?)"
+      ],
+      "summary": {
+        "en": "Creates an array from an iterable or array-like object.",
+        "de": "Erstellt ein Array aus einem iterierbaren oder arrayähnlichen Objekt."
+      }
+    },
+    "Array.of": {
+      "signatures": [
+        "(...elements)"
+      ],
+      "summary": {
+        "en": "Creates an array from the arguments.",
+        "de": "Erstellt ein Array aus den Argumenten."
+      }
+    },
+    "Array.isArray": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is an array.",
+        "de": "Gibt true zurück, wenn der Wert ein Array ist."
+      }
+    },
+    "Number.isInteger": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is an integer.",
+        "de": "Gibt true zurück, wenn der Wert eine Ganzzahl ist."
+      }
+    },
+    "Number.isSafeInteger": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is a safe integer.",
+        "de": "Gibt true zurück, wenn der Wert eine sichere Ganzzahl ist."
+      }
+    },
+    "Number.isFinite": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is a finite number.",
+        "de": "Gibt true zurück, wenn der Wert eine endliche Zahl ist."
+      }
+    },
+    "Number.isNaN": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is NaN.",
+        "de": "Gibt true zurück, wenn der Wert NaN ist."
+      }
+    },
+    "Number.parseInt": {
+      "signatures": [
+        "(string, radix?)"
+      ],
+      "summary": {
+        "en": "Parses a string and returns an integer.",
+        "de": "Wandelt eine Zeichenkette in eine Ganzzahl um."
+      }
+    },
+    "Number.parseFloat": {
+      "signatures": [
+        "(string)"
+      ],
+      "summary": {
+        "en": "Parses a string and returns a floating-point number.",
+        "de": "Wandelt eine Zeichenkette in eine Gleitkommazahl um."
+      }
+    },
+    "String.fromCharCode": {
+      "signatures": [
+        "(...codeUnits)"
+      ],
+      "summary": {
+        "en": "Creates a string from UTF-16 code units.",
+        "de": "Erstellt eine Zeichenkette aus UTF-16-Codeeinheiten."
+      }
+    },
+    "String.fromCodePoint": {
+      "signatures": [
+        "(...codePoints)"
+      ],
+      "summary": {
+        "en": "Creates a string from Unicode code points.",
+        "de": "Erstellt eine Zeichenkette aus Unicode-Codepunkten."
+      }
+    },
+    "String.raw": {
+      "signatures": [
+        "(strings, ...substitutions)"
+      ],
+      "summary": {
+        "en": "Returns the raw string of a template literal.",
+        "de": "Gibt die Rohzeichenkette eines Template-Literals zurück."
+      }
+    },
+    "Promise.all": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Waits for all promises and fails if one fails.",
+        "de": "Wartet auf alle Promises und schlägt fehl, sobald eines fehlschlägt."
+      }
+    },
+    "Promise.allSettled": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Waits until all promises are settled.",
+        "de": "Wartet, bis alle Promises abgeschlossen sind."
+      }
+    },
+    "Promise.race": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Settles as soon as the first promise settles.",
+        "de": "Wird abgeschlossen, sobald das erste Promise abgeschlossen ist."
+      }
+    },
+    "Promise.any": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Fulfills as soon as the first promise fulfills.",
+        "de": "Wird erfüllt, sobald das erste Promise erfüllt ist."
+      }
+    },
+    "Promise.resolve": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns a promise fulfilled with the value.",
+        "de": "Gibt ein mit dem Wert erfülltes Promise zurück."
+      }
+    },
+    "Promise.reject": {
+      "signatures": [
+        "(reason)"
+      ],
+      "summary": {
+        "en": "Returns a promise rejected with the reason.",
+        "de": "Gibt ein mit dem Grund abgelehntes Promise zurück."
+      }
+    },
+    "Promise.withResolvers": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a promise together with its resolve and reject functions.",
+        "de": "Gibt ein Promise samt seinen Funktionen resolve und reject zurück."
+      }
+    },
+    "Reflect.get": {
+      "signatures": [
+        "(target, propertyKey, receiver?)"
+      ],
+      "summary": {
+        "en": "Gets a property of the target.",
+        "de": "Liest eine Eigenschaft des Zielobjekts."
+      }
+    },
+    "Reflect.set": {
+      "signatures": [
+        "(target, propertyKey, value, receiver?)"
+      ],
+      "summary": {
+        "en": "Sets a property of the target.",
+        "de": "Setzt eine Eigenschaft des Zielobjekts."
+      }
+    },
+    "Reflect.has": {
+      "signatures": [
+        "(target, propertyKey)"
+      ],
+      "summary": {
+        "en": "Checks whether the target has the property.",
+        "de": "Prüft, ob das Zielobjekt die Eigenschaft besitzt."
+      }
+    },
+    "Reflect.ownKeys": {
+      "signatures": [
+        "(target)"
+      ],
+      "summary": {
+        "en": "Returns all own property keys.",
+        "de": "Gibt alle eigenen Eigenschaftsschlüssel zurück."
+      }
+    },
+    "Reflect.apply": {
+      "signatures": [
+        "(target, thisArgument, argumentsList)"
+      ],
+      "summary": {
+        "en": "Calls a function with the given arguments.",
+        "de": "Ruft eine Funktion mit den angegebenen Argumenten auf."
+      }
+    },
+    "Reflect.construct": {
+      "signatures": [
+        "(target, argumentsList, newTarget?)"
+      ],
+      "summary": {
+        "en": "Creates an object like the new operator.",
+        "de": "Erstellt ein Objekt wie der new-Operator."
+      }
+    },
+    "Reflect.defineProperty": {
+      "signatures": [
+        "(target, propertyKey, attributes)"
+      ],
+      "summary": {
+        "en": "Defines a property on the target.",
+        "de": "Definiert eine Eigenschaft am Zielobjekt."
+      }
+    },
+    "Reflect.deleteProperty": {
+      "signatures": [
+        "(target, propertyKey)"
+      ],
+      "summary": {
+        "en": "Deletes a property of the target.",
+        "de": "Löscht eine Eigenschaft des Zielobjekts."
+      }
+    },
+    "Reflect.getPrototypeOf": {
+      "signatures": [
+        "(target)"
+      ],
+      "summary": {
+        "en": "Returns the prototype of the target.",
+        "de": "Gibt den Prototyp des Zielobjekts zurück."
+      }
+    },
+    "Reflect.setPrototypeOf": {
+      "signatures": [
+        "(target, prototype)"
+      ],
+      "summary": {
+        "en": "Sets the prototype of the target.",
+        "de": "Setzt den Prototyp des Zielobjekts."
+      }
+    },
+    "Date.now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current time in milliseconds since 1970.",
+        "de": "Gibt die aktuelle Zeit in Millisekunden seit 1970 zurück."
+      }
+    },
+    "Date.parse": {
+      "signatures": [
+        "(dateString)"
+      ],
+      "summary": {
+        "en": "Parses a date string into milliseconds since 1970.",
+        "de": "Wandelt eine Datumszeichenkette in Millisekunden seit 1970 um."
+      }
+    },
+    "Date.UTC": {
+      "signatures": [
+        "(year, monthIndex?, day?, hours?, minutes?, seconds?, milliseconds?)"
+      ],
+      "summary": {
+        "en": "Returns the UTC time in milliseconds for the given date parts.",
+        "de": "Gibt die UTC-Zeit in Millisekunden für die angegebenen Datumsteile zurück."
+      }
+    },
+    "BigInt.asIntN": {
+      "signatures": [
+        "(bits, bigint)"
+      ],
+      "summary": {
+        "en": "Wraps a BigInt to a signed integer of the given width.",
+        "de": "Beschränkt einen BigInt auf eine vorzeichenbehaftete Ganzzahl der angegebenen Breite."
+      }
+    },
+    "BigInt.asUintN": {
+      "signatures": [
+        "(bits, bigint)"
+      ],
+      "summary": {
+        "en": "Wraps a BigInt to an unsigned integer of the given width.",
+        "de": "Beschränkt einen BigInt auf eine vorzeichenlose Ganzzahl der angegebenen Breite."
+      }
+    },
+    "console.log": {
+      "signatures": [
+        "(...data)"
+      ],
+      "summary": {
+        "en": "Writes a message to the console.",
+        "de": "Schreibt eine Nachricht in die Konsole."
+      }
+    },
+    "console.info": {
+      "signatures": [
+        "(...data)"
+      ],
+      "summary": {
+        "en": "Writes an informational message to the console.",
+        "de": "Schreibt eine Informationsmeldung in die Konsole."
+      }
+    },
+    "console.warn": {
+      "signatures": [
+        "(...data)"
+      ],
+      "summary": {
+        "en": "Writes a warning to the console.",
+        "de": "Schreibt eine Warnung in die Konsole."
+      }
+    },
+    "console.error": {
+      "signatures": [
+        "(...data)"
+      ],
+      "summary": {
+        "en": "Writes an error message to the console.",
+        "de": "Schreibt eine Fehlermeldung in die Konsole."
+      }
+    },
+    "console.debug": {
+      "signatures": [
+        "(...data)"
+      ],
+      "summary": {
+        "en": "Writes a debug message to the console.",
+        "de": "Schreibt eine Debug-Meldung in die Konsole."
+      }
+    },
+    "console.table": {
+      "signatures": [
+        "(data, columns?)"
+      ],
+      "summary": {
+        "en": "Shows data as a table in the console.",
+        "de": "Zeigt Daten als Tabelle in der Konsole an."
+      }
+    },
+    "console.dir": {
+      "signatures": [
+        "(obj, options?)"
+      ],
+      "summary": {
+        "en": "Shows an object with its properties in the console.",
+        "de": "Zeigt ein Objekt mit seinen Eigenschaften in der Konsole an."
+      }
+    },
+    "console.assert": {
+      "signatures": [
+        "(condition, ...data)"
+      ],
+      "summary": {
+        "en": "Writes an error if the condition is false.",
+        "de": "Schreibt einen Fehler, wenn die Bedingung falsch ist."
+      }
+    },
+    "console.count": {
+      "signatures": [
+        "(label?)"
+      ],
+      "summary": {
+        "en": "Counts how often it was called with the label.",
+        "de": "Zählt, wie oft es mit dem Label aufgerufen wurde."
+      }
+    },
+    "console.countReset": {
+      "signatures": [
+        "(label?)"
+      ],
+      "summary": {
+        "en": "Resets the counter of the label.",
+        "de": "Setzt den Zähler des Labels zurück."
+      }
+    },
+    "console.time": {
+      "signatures": [
+        "(label?)"
+      ],
+      "summary": {
+        "en": "Starts a timer with the label.",
+        "de": "Startet einen Timer mit dem Label."
+      }
+    },
+    "console.timeEnd": {
+      "signatures": [
+        "(label?)"
+      ],
+      "summary": {
+        "en": "Stops the timer and prints the elapsed time.",
+        "de": "Stoppt den Timer und gibt die verstrichene Zeit aus."
+      }
+    },
+    "console.timeLog": {
+      "signatures": [
+        "(label?, ...data)"
+      ],
+      "summary": {
+        "en": "Prints the elapsed time of a running timer.",
+        "de": "Gibt die verstrichene Zeit eines laufenden Timers aus."
+      }
+    },
+    "console.trace": {
+      "signatures": [
+        "(...data)"
+      ],
+      "summary": {
+        "en": "Writes a stack trace to the console.",
+        "de": "Schreibt einen Stack-Trace in die Konsole."
+      }
+    },
+    "console.group": {
+      "signatures": [
+        "(...label)"
+      ],
+      "summary": {
+        "en": "Starts an indented group in the console.",
+        "de": "Beginnt eine eingerückte Gruppe in der Konsole."
+      }
+    },
+    "console.groupEnd": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Ends the current console group.",
+        "de": "Beendet die aktuelle Konsolengruppe."
+      }
+    },
+    "console.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Clears the console.",
+        "de": "Leert die Konsole."
+      }
+    },
+    "document.getElementById": {
+      "signatures": [
+        "(elementId)"
+      ],
+      "summary": {
+        "en": "Returns the element with the given id.",
+        "de": "Gibt das Element mit der angegebenen ID zurück."
+      }
+    },
+    "document.getElementsByClassName": {
+      "signatures": [
+        "(names)"
+      ],
+      "summary": {
+        "en": "Returns the elements with the given class names.",
+        "de": "Gibt die Elemente mit den angegebenen Klassennamen zurück."
+      }
+    },
+    "document.getElementsByTagName": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns the elements with the given tag name.",
+        "de": "Gibt die Elemente mit dem angegebenen Tag-Namen zurück."
+      }
+    },
+    "document.getElementsByName": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns the elements with the given name attribute.",
+        "de": "Gibt die Elemente mit dem angegebenen name-Attribut zurück."
+      }
+    },
+    "document.querySelector": {
+      "signatures": [
+        "(selectors)"
+      ],
+      "summary": {
+        "en": "Returns the first element matching the CSS selector.",
+        "de": "Gibt das erste Element zurück, das zum CSS-Selektor passt."
+      }
+    },
+    "document.querySelectorAll": {
+      "signatures": [
+        "(selectors)"
+      ],
+      "summary": {
+        "en": "Returns all elements matching the CSS selector.",
+        "de": "Gibt alle Elemente zurück, die zum CSS-Selektor passen."
+      }
+    },
+    "document.createElement": {
+      "signatures": [
+        "(tagName, options?)"
+      ],
+      "summary": {
+        "en": "Creates an HTML element.",
+        "de": "Erstellt ein HTML-Element."
+      }
+    },
+    "document.createElementNS": {
+      "signatures": [
+        "(namespace, qualifiedName)"
+      ],
+      "summary": {
+        "en": "Creates an element in a namespace.",
+        "de": "Erstellt ein Element in einem Namensraum."
+      }
+    },
+    "document.createTextNode": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Creates a text node.",
+        "de": "Erstellt einen Textknoten."
+      }
+    },
+    "document.createDocumentFragment": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates an empty document fragment.",
+        "de": "Erstellt ein leeres Dokumentfragment."
+      }
+    },
+    "document.addEventListener": {
+      "signatures": [
+        "(type, listener, options?)"
+      ],
+      "summary": {
+        "en": "Registers an event handler on the document.",
+        "de": "Registriert einen Ereignishandler am Dokument."
+      }
+    },
+    "document.removeEventListener": {
+      "signatures": [
+        "(type, listener, options?)"
+      ],
+      "summary": {
+        "en": "Removes an event handler from the document.",
+        "de": "Entfernt einen Ereignishandler vom Dokument."
+      }
+    },
+    "document.elementFromPoint": {
+      "signatures": [
+        "(x, y)"
+      ],
+      "summary": {
+        "en": "Returns the topmost element at the given point.",
+        "de": "Gibt das oberste Element am angegebenen Punkt zurück."
+      }
+    },
+    "document.hasFocus": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns true if the document has the focus.",
+        "de": "Gibt true zurück, wenn das Dokument den Fokus hat."
+      }
+    },
+    "document.exitFullscreen": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Leaves full-screen mode.",
+        "de": "Beendet den Vollbildmodus."
+      }
+    },
+    "window.open": {
+      "signatures": [
+        "(url?, target?, windowFeatures?)"
+      ],
+      "summary": {
+        "en": "Opens a new browser window or tab.",
+        "de": "Öffnet ein neues Browserfenster oder einen neuen Tab."
+      }
+    },
+    "window.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the window.",
+        "de": "Schließt das Fenster."
+      }
+    },
+    "window.addEventListener": {
+      "signatures": [
+        "(type, listener, options?)"
+      ],
+      "summary": {
+        "en": "Registers an event handler on the window.",
+        "de": "Registriert einen Ereignishandler am Fenster."
+      }
+    },
+    "window.removeEventListener": {
+      "signatures": [
+        "(type, listener, options?)"
+      ],
+      "summary": {
+        "en": "Removes an event handler from the window.",
+        "de": "Entfernt einen Ereignishandler vom Fenster."
+      }
+    },
+    "window.scrollTo": {
+      "signatures": [
+        "(x, y)"
+      ],
+      "summary": {
+        "en": "Scrolls the window to the given position.",
+        "de": "Scrollt das Fenster zur angegebenen Position."
+      }
+    },
+    "window.scrollBy": {
+      "signatures": [
+        "(x, y)"
+      ],
+      "summary": {
+        "en": "Scrolls the window by the given amount.",
+        "de": "Scrollt das Fenster um den angegebenen Betrag."
+      }
+    },
+    "window.getComputedStyle": {
+      "signatures": [
+        "(element, pseudoElt?)"
+      ],
+      "summary": {
+        "en": "Returns the computed CSS styles of an element.",
+        "de": "Gibt die berechneten CSS-Stile eines Elements zurück."
+      }
+    },
+    "window.matchMedia": {
+      "signatures": [
+        "(mediaQueryString)"
+      ],
+      "summary": {
+        "en": "Returns an object describing a media query.",
+        "de": "Gibt ein Objekt zurück, das eine Media Query beschreibt."
+      }
+    },
+    "window.postMessage": {
+      "signatures": [
+        "(message, targetOrigin, transfer?)"
+      ],
+      "summary": {
+        "en": "Sends a message to another window.",
+        "de": "Sendet eine Nachricht an ein anderes Fenster."
+      }
+    },
+    "window.print": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Opens the print dialog.",
+        "de": "Öffnet den Druckdialog."
+      }
+    },
+    "window.focus": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Brings the window to the front.",
+        "de": "Bringt das Fenster in den Vordergrund."
+      }
+    },
+    "localStorage.getItem": {
+      "signatures": [
+        "(keyName)"
+      ],
+      "summary": {
+        "en": "Returns the value stored under the key.",
+        "de": "Gibt den unter dem Schlüssel gespeicherten Wert zurück."
+      }
+    },
+    "localStorage.setItem": {
+      "signatures": [
+        "(keyName, keyValue)"
+      ],
+      "summary": {
+        "en": "Stores a value under the key.",
+        "de": "Speichert einen Wert unter dem Schlüssel."
+      }
+    },
+    "localStorage.removeItem": {
+      "signatures": [
+        "(keyName)"
+      ],
+      "summary": {
+        "en": "Removes the key and its value.",
+        "de": "Entfernt den Schlüssel und seinen Wert."
+      }
+    },
+    "localStorage.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all keys.",
+        "de": "Entfernt alle Schlüssel."
+      }
+    },
+    "localStorage.key": {
+      "signatures": [
+        "(index)"
+      ],
+      "summary": {
+        "en": "Returns the name of the key at the index.",
+        "de": "Gibt den Namen des Schlüssels am Index zurück."
+      }
+    },
+    "sessionStorage.getItem": {
+      "signatures": [
+        "(keyName)"
+      ],
+      "summary": {
+        "en": "Returns the value stored under the key.",
+        "de": "Gibt den unter dem Schlüssel gespeicherten Wert zurück."
+      }
+    },
+    "sessionStorage.setItem": {
+      "signatures": [
+        "(keyName, keyValue)"
+      ],
+      "summary": {
+        "en": "Stores a value under the key.",
+        "de": "Speichert einen Wert unter dem Schlüssel."
+      }
+    },
+    "sessionStorage.removeItem": {
+      "signatures": [
+        "(keyName)"
+      ],
+      "summary": {
+        "en": "Removes the key and its value.",
+        "de": "Entfernt den Schlüssel und seinen Wert."
+      }
+    },
+    "sessionStorage.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all keys.",
+        "de": "Entfernt alle Schlüssel."
+      }
+    },
+    "history.pushState": {
+      "signatures": [
+        "(state, unused, url?)"
+      ],
+      "summary": {
+        "en": "Adds an entry to the session history.",
+        "de": "Fügt einen Eintrag zum Sitzungsverlauf hinzu."
+      }
+    },
+    "history.replaceState": {
+      "signatures": [
+        "(state, unused, url?)"
+      ],
+      "summary": {
+        "en": "Replaces the current history entry.",
+        "de": "Ersetzt den aktuellen Verlaufseintrag."
+      }
+    },
+    "history.back": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Goes back one page in the history.",
+        "de": "Geht im Verlauf eine Seite zurück."
+      }
+    },
+    "history.forward": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Goes forward one page in the history.",
+        "de": "Geht im Verlauf eine Seite vor."
+      }
+    },
+    "history.go": {
+      "signatures": [
+        "(delta?)"
+      ],
+      "summary": {
+        "en": "Moves through the history by the given number of pages.",
+        "de": "Bewegt sich um die angegebene Seitenzahl im Verlauf."
+      }
+    },
+    "location.assign": {
+      "signatures": [
+        "(url)"
+      ],
+      "summary": {
+        "en": "Loads the given URL.",
+        "de": "Lädt die angegebene URL."
+      }
+    },
+    "location.replace": {
+      "signatures": [
+        "(url)"
+      ],
+      "summary": {
+        "en": "Loads the URL and replaces the current history entry.",
+        "de": "Lädt die URL und ersetzt den aktuellen Verlaufseintrag."
+      }
+    },
+    "location.reload": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reloads the current page.",
+        "de": "Lädt die aktuelle Seite neu."
+      }
+    },
+    "navigator.clipboard.writeText": {
+      "signatures": [
+        "(newClipText)"
+      ],
+      "summary": {
+        "en": "Writes text to the clipboard.",
+        "de": "Schreibt Text in die Zwischenablage."
+      }
+    },
+    "navigator.clipboard.readText": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads text from the clipboard.",
+        "de": "Liest Text aus der Zwischenablage."
+      }
+    },
+    "navigator.sendBeacon": {
+      "signatures": [
+        "(url, data?)"
+      ],
+      "summary": {
+        "en": "Sends data to a server asynchronously.",
+        "de": "Sendet Daten asynchron an einen Server."
+      }
+    },
+    "navigator.share": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Opens the system share dialog.",
+        "de": "Öffnet den Teilen-Dialog des Systems."
+      }
+    },
+    "navigator.geolocation.getCurrentPosition": {
+      "signatures": [
+        "(success, error?, options?)"
+      ],
+      "summary": {
+        "en": "Gets the current position of the device.",
+        "de": "Ermittelt die aktuelle Position des Geräts."
+      }
+    },
+    "crypto.randomUUID": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a random UUID version 4.",
+        "de": "Gibt eine zufällige UUID der Version 4 zurück."
+      }
+    },
+    "crypto.getRandomValues": {
+      "signatures": [
+        "(typedArray)"
+      ],
+      "summary": {
+        "en": "Fills a typed array with random values.",
+        "de": "Füllt ein typisiertes Array mit Zufallswerten."
+      }
+    },
+    "performance.now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a high-resolution timestamp in milliseconds.",
+        "de": "Gibt einen hochauflösenden Zeitstempel in Millisekunden zurück."
+      }
+    },
+    "performance.mark": {
+      "signatures": [
+        "(name, options?)"
+      ],
+      "summary": {
+        "en": "Creates a named timestamp.",
+        "de": "Erstellt einen benannten Zeitstempel."
+      }
+    },
+    "performance.measure": {
+      "signatures": [
+        "(name, startMark?, endMark?)"
+      ],
+      "summary": {
+        "en": "Measures the time between two marks.",
+        "de": "Misst die Zeit zwischen zwei Markierungen."
+      }
+    },
+    "fs.readFileSync": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Reads a file synchronously.",
+        "de": "Liest eine Datei synchron."
+      }
+    },
+    "fs.writeFileSync": {
+      "signatures": [
+        "(file, data, options?)"
+      ],
+      "summary": {
+        "en": "Writes data to a file synchronously.",
+        "de": "Schreibt Daten synchron in eine Datei."
+      }
+    },
+    "fs.appendFileSync": {
+      "signatures": [
+        "(path, data, options?)"
+      ],
+      "summary": {
+        "en": "Appends data to a file synchronously.",
+        "de": "Hängt Daten synchron an eine Datei an."
+      }
+    },
+    "fs.existsSync": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns true if the path exists.",
+        "de": "Gibt true zurück, wenn der Pfad existiert."
+      }
+    },
+    "fs.readdirSync": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Lists the entries of a directory synchronously.",
+        "de": "Listet die Einträge eines Verzeichnisses synchron auf."
+      }
+    },
+    "fs.mkdirSync": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Creates a directory synchronously.",
+        "de": "Erstellt ein Verzeichnis synchron."
+      }
+    },
+    "fs.rmSync": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Removes a file or directory synchronously.",
+        "de": "Entfernt eine Datei oder ein Verzeichnis synchron."
+      }
+    },
+    "fs.unlinkSync": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Deletes a file synchronously.",
+        "de": "Löscht eine Datei synchron."
+      }
+    },
+    "fs.rmdirSync": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Removes a directory synchronously.",
+        "de": "Entfernt ein Verzeichnis synchron."
+      }
+    },
+    "fs.renameSync": {
+      "signatures": [
+        "(oldPath, newPath)"
+      ],
+      "summary": {
+        "en": "Renames or moves a file synchronously.",
+        "de": "Benennt eine Datei synchron um oder verschiebt sie."
+      }
+    },
+    "fs.copyFileSync": {
+      "signatures": [
+        "(src, dest, mode?)"
+      ],
+      "summary": {
+        "en": "Copies a file synchronously.",
+        "de": "Kopiert eine Datei synchron."
+      }
+    },
+    "fs.statSync": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Returns information about a file synchronously.",
+        "de": "Gibt Informationen zu einer Datei synchron zurück."
+      }
+    },
+    "fs.readFile": {
+      "signatures": [
+        "(path, options?, callback)"
+      ],
+      "summary": {
+        "en": "Reads a file asynchronously.",
+        "de": "Liest eine Datei asynchron."
+      }
+    },
+    "fs.writeFile": {
+      "signatures": [
+        "(file, data, options?, callback)"
+      ],
+      "summary": {
+        "en": "Writes data to a file asynchronously.",
+        "de": "Schreibt Daten asynchron in eine Datei."
+      }
+    },
+    "fs.appendFile": {
+      "signatures": [
+        "(path, data, options?, callback)"
+      ],
+      "summary": {
+        "en": "Appends data to a file asynchronously.",
+        "de": "Hängt Daten asynchron an eine Datei an."
+      }
+    },
+    "fs.readdir": {
+      "signatures": [
+        "(path, options?, callback)"
+      ],
+      "summary": {
+        "en": "Lists the entries of a directory asynchronously.",
+        "de": "Listet die Einträge eines Verzeichnisses asynchron auf."
+      }
+    },
+    "fs.mkdir": {
+      "signatures": [
+        "(path, options?, callback)"
+      ],
+      "summary": {
+        "en": "Creates a directory asynchronously.",
+        "de": "Erstellt ein Verzeichnis asynchron."
+      }
+    },
+    "fs.stat": {
+      "signatures": [
+        "(path, options?, callback)"
+      ],
+      "summary": {
+        "en": "Returns information about a file asynchronously.",
+        "de": "Gibt Informationen zu einer Datei asynchron zurück."
+      }
+    },
+    "fs.unlink": {
+      "signatures": [
+        "(path, callback)"
+      ],
+      "summary": {
+        "en": "Deletes a file asynchronously.",
+        "de": "Löscht eine Datei asynchron."
+      }
+    },
+    "fs.rename": {
+      "signatures": [
+        "(oldPath, newPath, callback)"
+      ],
+      "summary": {
+        "en": "Renames or moves a file asynchronously.",
+        "de": "Benennt eine Datei asynchron um oder verschiebt sie."
+      }
+    },
+    "fs.copyFile": {
+      "signatures": [
+        "(src, dest, mode?, callback)"
+      ],
+      "summary": {
+        "en": "Copies a file asynchronously.",
+        "de": "Kopiert eine Datei asynchron."
+      }
+    },
+    "fs.createReadStream": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Creates a stream for reading a file.",
+        "de": "Erstellt einen Stream zum Lesen einer Datei."
+      }
+    },
+    "fs.createWriteStream": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Creates a stream for writing a file.",
+        "de": "Erstellt einen Stream zum Schreiben einer Datei."
+      }
+    },
+    "fs.watch": {
+      "signatures": [
+        "(filename, options?, listener?)"
+      ],
+      "summary": {
+        "en": "Watches a file or directory for changes.",
+        "de": "Überwacht eine Datei oder ein Verzeichnis auf Änderungen."
+      }
+    },
+    "fs.promises.readFile": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Reads a file and returns a promise.",
+        "de": "Liest eine Datei und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.writeFile": {
+      "signatures": [
+        "(file, data, options?)"
+      ],
+      "summary": {
+        "en": "Writes data to a file and returns a promise.",
+        "de": "Schreibt Daten in eine Datei und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.appendFile": {
+      "signatures": [
+        "(path, data, options?)"
+      ],
+      "summary": {
+        "en": "Appends data to a file and returns a promise.",
+        "de": "Hängt Daten an eine Datei an und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.readdir": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Lists the entries of a directory and returns a promise.",
+        "de": "Listet die Einträge eines Verzeichnisses auf und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.mkdir": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Creates a directory and returns a promise.",
+        "de": "Erstellt ein Verzeichnis und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.stat": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Returns information about a file as a promise.",
+        "de": "Gibt Informationen zu einer Datei als Promise zurück."
+      }
+    },
+    "fs.promises.unlink": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Deletes a file and returns a promise.",
+        "de": "Löscht eine Datei und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.rm": {
+      "signatures": [
+        "(path, options?)"
+      ],
+      "summary": {
+        "en": "Removes a file or directory and returns a promise.",
+        "de": "Entfernt eine Datei oder ein Verzeichnis und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.rename": {
+      "signatures": [
+        "(oldPath, newPath)"
+      ],
+      "summary": {
+        "en": "Renames or moves a file and returns a promise.",
+        "de": "Benennt eine Datei um oder verschiebt sie und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.copyFile": {
+      "signatures": [
+        "(src, dest, mode?)"
+      ],
+      "summary": {
+        "en": "Copies a file and returns a promise.",
+        "de": "Kopiert eine Datei und gibt ein Promise zurück."
+      }
+    },
+    "fs.promises.access": {
+      "signatures": [
+        "(path, mode?)"
+      ],
+      "summary": {
+        "en": "Checks access to a path and returns a promise.",
+        "de": "Prüft den Zugriff auf einen Pfad und gibt ein Promise zurück."
+      }
+    },
+    "path.join": {
+      "signatures": [
+        "(...paths)"
+      ],
+      "summary": {
+        "en": "Joins path segments into one path.",
+        "de": "Fügt Pfadsegmente zu einem Pfad zusammen."
+      }
+    },
+    "path.resolve": {
+      "signatures": [
+        "(...paths)"
+      ],
+      "summary": {
+        "en": "Resolves a sequence of paths into an absolute path.",
+        "de": "Löst eine Folge von Pfaden zu einem absoluten Pfad auf."
+      }
+    },
+    "path.basename": {
+      "signatures": [
+        "(path, suffix?)"
+      ],
+      "summary": {
+        "en": "Returns the last part of a path.",
+        "de": "Gibt den letzten Teil eines Pfades zurück."
+      }
+    },
+    "path.dirname": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns the directory part of a path.",
+        "de": "Gibt den Verzeichnisteil eines Pfades zurück."
+      }
+    },
+    "path.extname": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns the file extension of a path.",
+        "de": "Gibt die Dateierweiterung eines Pfades zurück."
+      }
+    },
+    "path.relative": {
+      "signatures": [
+        "(from, to)"
+      ],
+      "summary": {
+        "en": "Returns the relative path from one path to another.",
+        "de": "Gibt den relativen Pfad von einem Pfad zu einem anderen zurück."
+      }
+    },
+    "path.normalize": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Normalizes a path and resolves . and .. segments.",
+        "de": "Normalisiert einen Pfad und löst die Segmente . und .. auf."
+      }
+    },
+    "path.isAbsolute": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns true if the path is absolute.",
+        "de": "Gibt true zurück, wenn der Pfad absolut ist."
+      }
+    },
+    "path.parse": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Splits a path into root, dir, base, ext and name.",
+        "de": "Zerlegt einen Pfad in root, dir, base, ext und name."
+      }
+    },
+    "path.format": {
+      "signatures": [
+        "(pathObject)"
+      ],
+      "summary": {
+        "en": "Builds a path from an object.",
+        "de": "Erstellt einen Pfad aus einem Objekt."
+      }
+    },
+    "process.exit": {
+      "signatures": [
+        "(code?)"
+      ],
+      "summary": {
+        "en": "Ends the process with the exit code.",
+        "de": "Beendet den Prozess mit dem Exit-Code."
+      }
+    },
+    "process.cwd": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current working directory.",
+        "de": "Gibt das aktuelle Arbeitsverzeichnis zurück."
+      }
+    },
+    "process.chdir": {
+      "signatures": [
+        "(directory)"
+      ],
+      "summary": {
+        "en": "Changes the current working directory.",
+        "de": "Wechselt das aktuelle Arbeitsverzeichnis."
+      }
+    },
+    "process.on": {
+      "signatures": [
+        "(event, listener)"
+      ],
+      "summary": {
+        "en": "Registers a listener for a process event.",
+        "de": "Registriert einen Listener für ein Prozessereignis."
+      }
+    },
+    "process.nextTick": {
+      "signatures": [
+        "(callback, ...args)"
+      ],
+      "summary": {
+        "en": "Runs a function before the next event loop iteration.",
+        "de": "Führt eine Funktion vor der nächsten Iteration der Ereignisschleife aus."
+      }
+    },
+    "process.hrtime": {
+      "signatures": [
+        "(time?)"
+      ],
+      "summary": {
+        "en": "Returns a high-resolution time as [seconds, nanoseconds].",
+        "de": "Gibt eine hochauflösende Zeit als [Sekunden, Nanosekunden] zurück."
+      }
+    },
+    "process.uptime": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the seconds the process has been running.",
+        "de": "Gibt die Sekunden zurück, die der Prozess läuft."
+      }
+    },
+    "process.memoryUsage": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the memory usage of the process.",
+        "de": "Gibt die Speichernutzung des Prozesses zurück."
+      }
+    },
+    "process.kill": {
+      "signatures": [
+        "(pid, signal?)"
+      ],
+      "summary": {
+        "en": "Sends a signal to a process.",
+        "de": "Sendet ein Signal an einen Prozess."
+      }
+    },
+    "child_process.exec": {
+      "signatures": [
+        "(command, options?, callback?)"
+      ],
+      "summary": {
+        "en": "Runs a command in a shell and buffers its output.",
+        "de": "Führt einen Befehl in einer Shell aus und puffert die Ausgabe."
+      }
+    },
+    "child_process.execSync": {
+      "signatures": [
+        "(command, options?)"
+      ],
+      "summary": {
+        "en": "Runs a command in a shell and waits for it.",
+        "de": "Führt einen Befehl in einer Shell aus und wartet darauf."
+      }
+    },
+    "child_process.execFile": {
+      "signatures": [
+        "(file, args?, options?, callback?)"
+      ],
+      "summary": {
+        "en": "Runs a program directly without a shell.",
+        "de": "Führt ein Programm direkt ohne Shell aus."
+      }
+    },
+    "child_process.execFileSync": {
+      "signatures": [
+        "(file, args?, options?)"
+      ],
+      "summary": {
+        "en": "Runs a program without a shell and waits for it.",
+        "de": "Führt ein Programm ohne Shell aus und wartet darauf."
+      }
+    },
+    "child_process.spawn": {
+      "signatures": [
+        "(command, args?, options?)"
+      ],
+      "summary": {
+        "en": "Starts a process and gives access to its streams.",
+        "de": "Startet einen Prozess und gibt Zugriff auf seine Streams."
+      }
+    },
+    "child_process.spawnSync": {
+      "signatures": [
+        "(command, args?, options?)"
+      ],
+      "summary": {
+        "en": "Starts a process and waits for it to end.",
+        "de": "Startet einen Prozess und wartet auf dessen Ende."
+      }
+    },
+    "child_process.fork": {
+      "signatures": [
+        "(modulePath, args?, options?)"
+      ],
+      "summary": {
+        "en": "Starts a Node.js module as a child process.",
+        "de": "Startet ein Node.js-Modul als Kindprozess."
+      }
+    },
+    "os.homedir": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the home directory of the current user.",
+        "de": "Gibt das Home-Verzeichnis des aktuellen Benutzers zurück."
+      }
+    },
+    "os.platform": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the operating system platform.",
+        "de": "Gibt die Plattform des Betriebssystems zurück."
+      }
+    },
+    "os.tmpdir": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the directory for temporary files.",
+        "de": "Gibt das Verzeichnis für temporäre Dateien zurück."
+      }
+    },
+    "os.hostname": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the host name.",
+        "de": "Gibt den Rechnernamen zurück."
+      }
+    },
+    "os.cpus": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns information about each CPU core.",
+        "de": "Gibt Informationen zu jedem CPU-Kern zurück."
+      }
+    },
+    "os.totalmem": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the total system memory in bytes.",
+        "de": "Gibt den gesamten Systemspeicher in Bytes zurück."
+      }
+    },
+    "os.freemem": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the free system memory in bytes.",
+        "de": "Gibt den freien Systemspeicher in Bytes zurück."
+      }
+    },
+    "os.type": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the name of the operating system.",
+        "de": "Gibt den Namen des Betriebssystems zurück."
+      }
+    },
+    "os.arch": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the CPU architecture.",
+        "de": "Gibt die CPU-Architektur zurück."
+      }
+    },
+    "util.promisify": {
+      "signatures": [
+        "(original)"
+      ],
+      "summary": {
+        "en": "Turns a callback-style function into one returning a promise.",
+        "de": "Wandelt eine Callback-Funktion in eine um, die ein Promise zurückgibt."
+      }
+    },
+    "util.format": {
+      "signatures": [
+        "(format, ...args)"
+      ],
+      "summary": {
+        "en": "Formats a string like printf.",
+        "de": "Formatiert eine Zeichenkette wie printf."
+      }
+    },
+    "util.inspect": {
+      "signatures": [
+        "(object, options?)"
+      ],
+      "summary": {
+        "en": "Returns a string representation of an object.",
+        "de": "Gibt eine Zeichenkettendarstellung eines Objekts zurück."
+      }
+    },
+    "util.isDeepStrictEqual": {
+      "signatures": [
+        "(val1, val2)"
+      ],
+      "summary": {
+        "en": "Returns true if two values are deeply strictly equal.",
+        "de": "Gibt true zurück, wenn zwei Werte tief und strikt gleich sind."
+      }
+    },
+    "Buffer.from": {
+      "signatures": [
+        "(value, encodingOrOffset?, length?)"
+      ],
+      "summary": {
+        "en": "Creates a buffer from a string, array or buffer.",
+        "de": "Erstellt einen Buffer aus einer Zeichenkette, einem Array oder einem Buffer."
+      }
+    },
+    "Buffer.alloc": {
+      "signatures": [
+        "(size, fill?, encoding?)"
+      ],
+      "summary": {
+        "en": "Creates a zero-filled buffer of the given size.",
+        "de": "Erstellt einen mit Nullen gefüllten Buffer der angegebenen Größe."
+      }
+    },
+    "Buffer.allocUnsafe": {
+      "signatures": [
+        "(size)"
+      ],
+      "summary": {
+        "en": "Creates an uninitialized buffer of the given size.",
+        "de": "Erstellt einen nicht initialisierten Buffer der angegebenen Größe."
+      }
+    },
+    "Buffer.concat": {
+      "signatures": [
+        "(list, totalLength?)"
+      ],
+      "summary": {
+        "en": "Joins several buffers into one.",
+        "de": "Fügt mehrere Buffer zu einem zusammen."
+      }
+    },
+    "Buffer.isBuffer": {
+      "signatures": [
+        "(obj)"
+      ],
+      "summary": {
+        "en": "Returns true if the value is a buffer.",
+        "de": "Gibt true zurück, wenn der Wert ein Buffer ist."
+      }
+    },
+    "Buffer.byteLength": {
+      "signatures": [
+        "(string, encoding?)"
+      ],
+      "summary": {
+        "en": "Returns the byte length of a string.",
+        "de": "Gibt die Byte-Länge einer Zeichenkette zurück."
+      }
+    },
+    "Buffer.compare": {
+      "signatures": [
+        "(buf1, buf2)"
+      ],
+      "summary": {
+        "en": "Compares two buffers for sorting.",
+        "de": "Vergleicht zwei Buffer zum Sortieren."
+      }
+    },
+    "http.get": {
+      "signatures": [
+        "(url, options?, callback?)"
+      ],
+      "summary": {
+        "en": "Sends an HTTP GET request.",
+        "de": "Sendet eine HTTP-GET-Anfrage."
+      }
+    },
+    "http.request": {
+      "signatures": [
+        "(url, options?, callback?)"
+      ],
+      "summary": {
+        "en": "Creates an HTTP request.",
+        "de": "Erstellt eine HTTP-Anfrage."
+      }
+    },
+    "http.createServer": {
+      "signatures": [
+        "(options?, requestListener?)"
+      ],
+      "summary": {
+        "en": "Creates an HTTP server.",
+        "de": "Erstellt einen HTTP-Server."
+      }
+    },
+    "https.get": {
+      "signatures": [
+        "(url, options?, callback?)"
+      ],
+      "summary": {
+        "en": "Sends an HTTPS GET request.",
+        "de": "Sendet eine HTTPS-GET-Anfrage."
+      }
+    },
+    "https.request": {
+      "signatures": [
+        "(url, options?, callback?)"
+      ],
+      "summary": {
+        "en": "Creates an HTTPS request.",
+        "de": "Erstellt eine HTTPS-Anfrage."
+      }
+    },
+    "crypto.createHash": {
+      "signatures": [
+        "(algorithm, options?)"
+      ],
+      "summary": {
+        "en": "Creates a hash object for the algorithm.",
+        "de": "Erstellt ein Hash-Objekt für den Algorithmus."
+      }
+    },
+    "crypto.createHmac": {
+      "signatures": [
+        "(algorithm, key, options?)"
+      ],
+      "summary": {
+        "en": "Creates an HMAC object.",
+        "de": "Erstellt ein HMAC-Objekt."
+      }
+    },
+    "crypto.randomBytes": {
+      "signatures": [
+        "(size, callback?)"
+      ],
+      "summary": {
+        "en": "Returns cryptographically secure random bytes.",
+        "de": "Gibt kryptografisch sichere Zufallsbytes zurück."
+      }
+    },
+    "crypto.randomInt": {
+      "signatures": [
+        "(min?, max, callback?)"
+      ],
+      "summary": {
+        "en": "Returns a random integer in a range.",
+        "de": "Gibt eine zufällige Ganzzahl in einem Bereich zurück."
+      }
+    },
+    "events.once": {
+      "signatures": [
+        "(emitter, name, options?)"
+      ],
+      "summary": {
+        "en": "Returns a promise for the next event of an emitter.",
+        "de": "Gibt ein Promise für das nächste Ereignis eines Emitters zurück."
+      }
+    },
+    "readline.createInterface": {
+      "signatures": [
+        "(options)"
+      ],
+      "summary": {
+        "en": "Creates an interface for reading input line by line.",
+        "de": "Erstellt eine Schnittstelle zum zeilenweisen Lesen von Eingaben."
+      }
+    },
+    "url.parse": {
+      "signatures": [
+        "(urlString, parseQueryString?)"
+      ],
+      "summary": {
+        "en": "Parses a URL string into an object.",
+        "de": "Zerlegt eine URL-Zeichenkette in ein Objekt."
+      }
+    },
+    "url.fileURLToPath": {
+      "signatures": [
+        "(url)"
+      ],
+      "summary": {
+        "en": "Converts a file URL into a path.",
+        "de": "Wandelt eine Datei-URL in einen Pfad um."
+      }
+    },
+    "url.pathToFileURL": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Converts a path into a file URL.",
+        "de": "Wandelt einen Pfad in eine Datei-URL um."
+      }
+    },
+    "URL.canParse": {
+      "signatures": [
+        "(url, base?)"
+      ],
+      "summary": {
+        "en": "Returns true if the string is a valid URL.",
+        "de": "Gibt true zurück, wenn die Zeichenkette eine gültige URL ist."
+      }
+    },
+    "URL.createObjectURL": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Creates a URL for a Blob or File object.",
+        "de": "Erstellt eine URL für ein Blob- oder File-Objekt."
+      }
+    },
+    "URL.revokeObjectURL": {
+      "signatures": [
+        "(objectURL)"
+      ],
+      "summary": {
+        "en": "Releases a URL created by createObjectURL.",
+        "de": "Gibt eine mit createObjectURL erstellte URL frei."
+      }
+    },
+    "Intl.DateTimeFormat": {
+      "signatures": [
+        "(locales?, options?)"
+      ],
+      "summary": {
+        "en": "Creates a date formatter for a locale.",
+        "de": "Erstellt einen Datumsformatierer für eine Sprachregion."
+      }
+    },
+    "Intl.NumberFormat": {
+      "signatures": [
+        "(locales?, options?)"
+      ],
+      "summary": {
+        "en": "Creates a number formatter for a locale.",
+        "de": "Erstellt einen Zahlenformatierer für eine Sprachregion."
+      }
+    }
+  },
+  "methods": {
+    "Array.prototype.push": {
+      "signatures": [
+        "(...elements)"
+      ],
+      "summary": {
+        "en": "Adds elements to the end and returns the new length.",
+        "de": "Fügt Elemente am Ende hinzu und gibt die neue Länge zurück."
+      }
+    },
+    "Array.prototype.pop": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the last element.",
+        "de": "Entfernt das letzte Element und gibt es zurück."
+      }
+    },
+    "Array.prototype.shift": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the first element.",
+        "de": "Entfernt das erste Element und gibt es zurück."
+      }
+    },
+    "Array.prototype.unshift": {
+      "signatures": [
+        "(...elements)"
+      ],
+      "summary": {
+        "en": "Adds elements to the start and returns the new length.",
+        "de": "Fügt Elemente am Anfang hinzu und gibt die neue Länge zurück."
+      }
+    },
+    "Array.prototype.slice": {
+      "signatures": [
+        "(start?, end?)"
+      ],
+      "summary": {
+        "en": "Returns a copy of a part of the array.",
+        "de": "Gibt eine Kopie eines Teils des Arrays zurück."
+      }
+    },
+    "Array.prototype.splice": {
+      "signatures": [
+        "(start, deleteCount?, ...items)"
+      ],
+      "summary": {
+        "en": "Removes and inserts elements in place.",
+        "de": "Entfernt und fügt Elemente direkt im Array ein."
+      }
+    },
+    "Array.prototype.concat": {
+      "signatures": [
+        "(...values)"
+      ],
+      "summary": {
+        "en": "Returns a new array joined from this array and the values.",
+        "de": "Gibt ein neues Array aus diesem Array und den Werten zurück."
+      }
+    },
+    "Array.prototype.join": {
+      "signatures": [
+        "(separator?)"
+      ],
+      "summary": {
+        "en": "Joins all elements into a string.",
+        "de": "Verbindet alle Elemente zu einer Zeichenkette."
+      }
+    },
+    "Array.prototype.reverse": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reverses the array in place.",
+        "de": "Kehrt das Array direkt um."
+      }
+    },
+    "Array.prototype.sort": {
+      "signatures": [
+        "(compareFn?)"
+      ],
+      "summary": {
+        "en": "Sorts the array in place.",
+        "de": "Sortiert das Array direkt."
+      }
+    },
+    "Array.prototype.indexOf": {
+      "signatures": [
+        "(searchElement, fromIndex?)"
+      ],
+      "summary": {
+        "en": "Returns the first index of the element or -1.",
+        "de": "Gibt den ersten Index des Elements oder -1 zurück."
+      }
+    },
+    "Array.prototype.lastIndexOf": {
+      "signatures": [
+        "(searchElement, fromIndex?)"
+      ],
+      "summary": {
+        "en": "Returns the last index of the element or -1.",
+        "de": "Gibt den letzten Index des Elements oder -1 zurück."
+      }
+    },
+    "Array.prototype.includes": {
+      "signatures": [
+        "(searchElement, fromIndex?)"
+      ],
+      "summary": {
+        "en": "Returns true if the array contains the element.",
+        "de": "Gibt true zurück, wenn das Array das Element enthält."
+      }
+    },
+    "Array.prototype.find": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns the first element for which the callback returns true.",
+        "de": "Gibt das erste Element zurück, für das der Callback true liefert."
+      }
+    },
+    "Array.prototype.findIndex": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first matching element.",
+        "de": "Gibt den Index des ersten passenden Elements zurück."
+      }
+    },
+    "Array.prototype.findLast": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns the last element for which the callback returns true.",
+        "de": "Gibt das letzte Element zurück, für das der Callback true liefert."
+      }
+    },
+    "Array.prototype.findLastIndex": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns the index of the last matching element.",
+        "de": "Gibt den Index des letzten passenden Elements zurück."
+      }
+    },
+    "Array.prototype.filter": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns the elements for which the callback returns true.",
+        "de": "Gibt die Elemente zurück, für die der Callback true liefert."
+      }
+    },
+    "Array.prototype.map": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns a new array with the results of the callback.",
+        "de": "Gibt ein neues Array mit den Ergebnissen des Callbacks zurück."
+      }
+    },
+    "Array.prototype.flatMap": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Maps each element and flattens the result by one level.",
+        "de": "Bildet jedes Element ab und glättet das Ergebnis um eine Ebene."
+      }
+    },
+    "Array.prototype.flat": {
+      "signatures": [
+        "(depth?)"
+      ],
+      "summary": {
+        "en": "Flattens nested arrays up to the depth.",
+        "de": "Glättet verschachtelte Arrays bis zur angegebenen Tiefe."
+      }
+    },
+    "Array.prototype.forEach": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Calls the callback for each element.",
+        "de": "Ruft den Callback für jedes Element auf."
+      }
+    },
+    "Array.prototype.reduce": {
+      "signatures": [
+        "(callback, initialValue?)"
+      ],
+      "summary": {
+        "en": "Reduces the array to a single value from left to right.",
+        "de": "Reduziert das Array von links nach rechts auf einen einzelnen Wert."
+      }
+    },
+    "Array.prototype.reduceRight": {
+      "signatures": [
+        "(callback, initialValue?)"
+      ],
+      "summary": {
+        "en": "Reduces the array to a single value from right to left.",
+        "de": "Reduziert das Array von rechts nach links auf einen einzelnen Wert."
+      }
+    },
+    "Array.prototype.some": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns true if the callback is true for at least one element.",
+        "de": "Gibt true zurück, wenn der Callback für mindestens ein Element true liefert."
+      }
+    },
+    "Array.prototype.every": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Returns true if the callback is true for all elements.",
+        "de": "Gibt true zurück, wenn der Callback für alle Elemente true liefert."
+      }
+    },
+    "Array.prototype.fill": {
+      "signatures": [
+        "(value, start?, end?)"
+      ],
+      "summary": {
+        "en": "Fills a range of the array with a value.",
+        "de": "Füllt einen Bereich des Arrays mit einem Wert."
+      }
+    },
+    "Array.prototype.copyWithin": {
+      "signatures": [
+        "(target, start, end?)"
+      ],
+      "summary": {
+        "en": "Copies a part of the array to another position in it.",
+        "de": "Kopiert einen Teil des Arrays an eine andere Stelle darin."
+      }
+    },
+    "Array.prototype.at": {
+      "signatures": [
+        "(index)"
+      ],
+      "summary": {
+        "en": "Returns the element at the index; negative counts from the end.",
+        "de": "Gibt das Element am Index zurück; negative Werte zählen vom Ende."
+      }
+    },
+    "Array.prototype.keys": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator over the indexes.",
+        "de": "Gibt einen Iterator über die Indizes zurück."
+      }
+    },
+    "Array.prototype.values": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator over the values.",
+        "de": "Gibt einen Iterator über die Werte zurück."
+      }
+    },
+    "Array.prototype.entries": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator over [index, value] pairs.",
+        "de": "Gibt einen Iterator über [Index, Wert]-Paare zurück."
+      }
+    },
+    "Array.prototype.toSorted": {
+      "signatures": [
+        "(compareFn?)"
+      ],
+      "summary": {
+        "en": "Returns a sorted copy of the array.",
+        "de": "Gibt eine sortierte Kopie des Arrays zurück."
+      }
+    },
+    "Array.prototype.toReversed": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a reversed copy of the array.",
+        "de": "Gibt eine umgekehrte Kopie des Arrays zurück."
+      }
+    },
+    "Array.prototype.toSpliced": {
+      "signatures": [
+        "(start, deleteCount?, ...items)"
+      ],
+      "summary": {
+        "en": "Returns a copy with elements removed and inserted.",
+        "de": "Gibt eine Kopie mit entfernten und eingefügten Elementen zurück."
+      }
+    },
+    "Array.prototype.with": {
+      "signatures": [
+        "(index, value)"
+      ],
+      "summary": {
+        "en": "Returns a copy with one element replaced.",
+        "de": "Gibt eine Kopie mit einem ersetzten Element zurück."
+      }
+    },
+    "String.prototype.charAt": {
+      "signatures": [
+        "(index)"
+      ],
+      "summary": {
+        "en": "Returns the character at the index.",
+        "de": "Gibt das Zeichen am Index zurück."
+      }
+    },
+    "String.prototype.charCodeAt": {
+      "signatures": [
+        "(index)"
+      ],
+      "summary": {
+        "en": "Returns the UTF-16 code unit at the index.",
+        "de": "Gibt die UTF-16-Codeeinheit am Index zurück."
+      }
+    },
+    "String.prototype.codePointAt": {
+      "signatures": [
+        "(pos)"
+      ],
+      "summary": {
+        "en": "Returns the Unicode code point at the position.",
+        "de": "Gibt den Unicode-Codepunkt an der Position zurück."
+      }
+    },
+    "String.prototype.at": {
+      "signatures": [
+        "(index)"
+      ],
+      "summary": {
+        "en": "Returns the character at the index; negative counts from the end.",
+        "de": "Gibt das Zeichen am Index zurück; negative Werte zählen vom Ende."
+      }
+    },
+    "String.prototype.indexOf": {
+      "signatures": [
+        "(searchString, position?)"
+      ],
+      "summary": {
+        "en": "Returns the first index of the substring or -1.",
+        "de": "Gibt den ersten Index der Teilzeichenkette oder -1 zurück."
+      }
+    },
+    "String.prototype.lastIndexOf": {
+      "signatures": [
+        "(searchString, position?)"
+      ],
+      "summary": {
+        "en": "Returns the last index of the substring or -1.",
+        "de": "Gibt den letzten Index der Teilzeichenkette oder -1 zurück."
+      }
+    },
+    "String.prototype.includes": {
+      "signatures": [
+        "(searchString, position?)"
+      ],
+      "summary": {
+        "en": "Returns true if the string contains the substring.",
+        "de": "Gibt true zurück, wenn die Zeichenkette die Teilzeichenkette enthält."
+      }
+    },
+    "String.prototype.startsWith": {
+      "signatures": [
+        "(searchString, position?)"
+      ],
+      "summary": {
+        "en": "Returns true if the string starts with the substring.",
+        "de": "Gibt true zurück, wenn die Zeichenkette mit der Teilzeichenkette beginnt."
+      }
+    },
+    "String.prototype.endsWith": {
+      "signatures": [
+        "(searchString, endPosition?)"
+      ],
+      "summary": {
+        "en": "Returns true if the string ends with the substring.",
+        "de": "Gibt true zurück, wenn die Zeichenkette mit der Teilzeichenkette endet."
+      }
+    },
+    "String.prototype.slice": {
+      "signatures": [
+        "(start, end?)"
+      ],
+      "summary": {
+        "en": "Returns a part of the string; negative values count from the end.",
+        "de": "Gibt einen Teil der Zeichenkette zurück; negative Werte zählen vom Ende."
+      }
+    },
+    "String.prototype.substring": {
+      "signatures": [
+        "(start, end?)"
+      ],
+      "summary": {
+        "en": "Returns a part of the string between two indexes.",
+        "de": "Gibt einen Teil der Zeichenkette zwischen zwei Indizes zurück."
+      }
+    },
+    "String.prototype.substr": {
+      "signatures": [
+        "(start, length?)"
+      ],
+      "summary": {
+        "en": "Returns a part of the string from a start index and length.",
+        "de": "Gibt einen Teil der Zeichenkette ab einem Startindex mit einer Länge zurück."
+      }
+    },
+    "String.prototype.split": {
+      "signatures": [
+        "(separator, limit?)"
+      ],
+      "summary": {
+        "en": "Splits the string into an array at the separator.",
+        "de": "Teilt die Zeichenkette am Trennzeichen in ein Array."
+      }
+    },
+    "String.prototype.replace": {
+      "signatures": [
+        "(pattern, replacement)"
+      ],
+      "summary": {
+        "en": "Replaces the first match of a pattern.",
+        "de": "Ersetzt den ersten Treffer eines Musters."
+      }
+    },
+    "String.prototype.replaceAll": {
+      "signatures": [
+        "(pattern, replacement)"
+      ],
+      "summary": {
+        "en": "Replaces all matches of a pattern.",
+        "de": "Ersetzt alle Treffer eines Musters."
+      }
+    },
+    "String.prototype.match": {
+      "signatures": [
+        "(regexp)"
+      ],
+      "summary": {
+        "en": "Returns the matches of a regular expression.",
+        "de": "Gibt die Treffer eines regulären Ausdrucks zurück."
+      }
+    },
+    "String.prototype.matchAll": {
+      "signatures": [
+        "(regexp)"
+      ],
+      "summary": {
+        "en": "Returns an iterator over all matches with their groups.",
+        "de": "Gibt einen Iterator über alle Treffer mit ihren Gruppen zurück."
+      }
+    },
+    "String.prototype.search": {
+      "signatures": [
+        "(regexp)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first match or -1.",
+        "de": "Gibt den Index des ersten Treffers oder -1 zurück."
+      }
+    },
+    "String.prototype.toUpperCase": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the string in upper case.",
+        "de": "Gibt die Zeichenkette in Großbuchstaben zurück."
+      }
+    },
+    "String.prototype.toLowerCase": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the string in lower case.",
+        "de": "Gibt die Zeichenkette in Kleinbuchstaben zurück."
+      }
+    },
+    "String.prototype.toLocaleUpperCase": {
+      "signatures": [
+        "(locales?)"
+      ],
+      "summary": {
+        "en": "Returns the string in upper case for a locale.",
+        "de": "Gibt die Zeichenkette in Großbuchstaben für eine Sprachregion zurück."
+      }
+    },
+    "String.prototype.toLocaleLowerCase": {
+      "signatures": [
+        "(locales?)"
+      ],
+      "summary": {
+        "en": "Returns the string in lower case for a locale.",
+        "de": "Gibt die Zeichenkette in Kleinbuchstaben für eine Sprachregion zurück."
+      }
+    },
+    "String.prototype.trim": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes white space from both ends.",
+        "de": "Entfernt Leerraum an beiden Enden."
+      }
+    },
+    "String.prototype.trimStart": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes white space from the start.",
+        "de": "Entfernt Leerraum am Anfang."
+      }
+    },
+    "String.prototype.trimEnd": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes white space from the end.",
+        "de": "Entfernt Leerraum am Ende."
+      }
+    },
+    "String.prototype.padStart": {
+      "signatures": [
+        "(targetLength, padString?)"
+      ],
+      "summary": {
+        "en": "Pads the start to the target length.",
+        "de": "Füllt den Anfang auf die Ziellänge auf."
+      }
+    },
+    "String.prototype.padEnd": {
+      "signatures": [
+        "(targetLength, padString?)"
+      ],
+      "summary": {
+        "en": "Pads the end to the target length.",
+        "de": "Füllt das Ende auf die Ziellänge auf."
+      }
+    },
+    "String.prototype.repeat": {
+      "signatures": [
+        "(count)"
+      ],
+      "summary": {
+        "en": "Returns the string repeated count times.",
+        "de": "Gibt die Zeichenkette count-mal wiederholt zurück."
+      }
+    },
+    "String.prototype.concat": {
+      "signatures": [
+        "(...strings)"
+      ],
+      "summary": {
+        "en": "Joins the strings to this string.",
+        "de": "Hängt die Zeichenketten an diese Zeichenkette an."
+      }
+    },
+    "String.prototype.localeCompare": {
+      "signatures": [
+        "(compareString, locales?, options?)"
+      ],
+      "summary": {
+        "en": "Compares two strings for a locale.",
+        "de": "Vergleicht zwei Zeichenketten für eine Sprachregion."
+      }
+    },
+    "String.prototype.normalize": {
+      "signatures": [
+        "(form?)"
+      ],
+      "summary": {
+        "en": "Returns the Unicode normalization of the string.",
+        "de": "Gibt die Unicode-Normalisierung der Zeichenkette zurück."
+      }
+    },
+    "String.prototype.isWellFormed": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns true if the string has no lone surrogates.",
+        "de": "Gibt true zurück, wenn die Zeichenkette keine einzelnen Surrogate enthält."
+      }
+    },
+    "Number.prototype.toFixed": {
+      "signatures": [
+        "(digits?)"
+      ],
+      "summary": {
+        "en": "Formats the number with a fixed number of decimals.",
+        "de": "Formatiert die Zahl mit einer festen Anzahl von Nachkommastellen."
+      }
+    },
+    "Number.prototype.toString": {
+      "signatures": [
+        "(radix?)"
+      ],
+      "summary": {
+        "en": "Returns the number as a string in the given radix.",
+        "de": "Gibt die Zahl als Zeichenkette zur angegebenen Basis zurück."
+      }
+    },
+    "Number.prototype.toPrecision": {
+      "signatures": [
+        "(precision?)"
+      ],
+      "summary": {
+        "en": "Formats the number with a number of significant digits.",
+        "de": "Formatiert die Zahl mit einer Anzahl signifikanter Stellen."
+      }
+    },
+    "Number.prototype.toExponential": {
+      "signatures": [
+        "(fractionDigits?)"
+      ],
+      "summary": {
+        "en": "Formats the number in exponential notation.",
+        "de": "Formatiert die Zahl in Exponentialschreibweise."
+      }
+    },
+    "Number.prototype.toLocaleString": {
+      "signatures": [
+        "(locales?, options?)"
+      ],
+      "summary": {
+        "en": "Formats the number for a locale.",
+        "de": "Formatiert die Zahl für eine Sprachregion."
+      }
+    },
+    "Promise.prototype.then": {
+      "signatures": [
+        "(onFulfilled, onRejected?)"
+      ],
+      "summary": {
+        "en": "Registers handlers for fulfillment and rejection.",
+        "de": "Registriert Handler für Erfüllung und Ablehnung."
+      }
+    },
+    "Promise.prototype.catch": {
+      "signatures": [
+        "(onRejected)"
+      ],
+      "summary": {
+        "en": "Registers a handler for rejection.",
+        "de": "Registriert einen Handler für die Ablehnung."
+      }
+    },
+    "Promise.prototype.finally": {
+      "signatures": [
+        "(onFinally)"
+      ],
+      "summary": {
+        "en": "Registers a handler that runs in either case.",
+        "de": "Registriert einen Handler, der in jedem Fall ausgeführt wird."
+      }
+    },
+    "Map.prototype.get": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Returns the value for the key.",
+        "de": "Gibt den Wert zum Schlüssel zurück."
+      }
+    },
+    "Map.prototype.set": {
+      "signatures": [
+        "(key, value)"
+      ],
+      "summary": {
+        "en": "Sets the value for the key.",
+        "de": "Setzt den Wert für den Schlüssel."
+      }
+    },
+    "Map.prototype.has": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Returns true if the key exists.",
+        "de": "Gibt true zurück, wenn der Schlüssel existiert."
+      }
+    },
+    "Map.prototype.delete": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Removes the key and its value.",
+        "de": "Entfernt den Schlüssel und seinen Wert."
+      }
+    },
+    "Map.prototype.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all entries.",
+        "de": "Entfernt alle Einträge."
+      }
+    },
+    "Map.prototype.forEach": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Calls the callback for each entry.",
+        "de": "Ruft den Callback für jeden Eintrag auf."
+      }
+    },
+    "Map.prototype.keys": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator over the keys.",
+        "de": "Gibt einen Iterator über die Schlüssel zurück."
+      }
+    },
+    "Map.prototype.values": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator over the values.",
+        "de": "Gibt einen Iterator über die Werte zurück."
+      }
+    },
+    "Map.prototype.entries": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator over [key, value] pairs.",
+        "de": "Gibt einen Iterator über [Schlüssel, Wert]-Paare zurück."
+      }
+    },
+    "Set.prototype.add": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Adds a value.",
+        "de": "Fügt einen Wert hinzu."
+      }
+    },
+    "Set.prototype.has": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the value exists.",
+        "de": "Gibt true zurück, wenn der Wert existiert."
+      }
+    },
+    "Set.prototype.delete": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Removes the value.",
+        "de": "Entfernt den Wert."
+      }
+    },
+    "Set.prototype.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all values.",
+        "de": "Entfernt alle Werte."
+      }
+    },
+    "Set.prototype.forEach": {
+      "signatures": [
+        "(callback, thisArg?)"
+      ],
+      "summary": {
+        "en": "Calls the callback for each value.",
+        "de": "Ruft den Callback für jeden Wert auf."
+      }
+    },
+    "Set.prototype.union": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Returns a set with the values of both sets.",
+        "de": "Gibt eine Menge mit den Werten beider Mengen zurück."
+      }
+    },
+    "Set.prototype.intersection": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Returns a set with the values found in both sets.",
+        "de": "Gibt eine Menge mit den Werten zurück, die in beiden Mengen vorkommen."
+      }
+    },
+    "Set.prototype.difference": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Returns a set with the values not in the other set.",
+        "de": "Gibt eine Menge mit den Werten zurück, die nicht in der anderen Menge sind."
+      }
+    },
+    "Set.prototype.isSubsetOf": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Returns true if all values are in the other set.",
+        "de": "Gibt true zurück, wenn alle Werte in der anderen Menge sind."
+      }
+    },
+    "WeakMap.prototype.get": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Returns the value for the object key.",
+        "de": "Gibt den Wert zum Objektschlüssel zurück."
+      }
+    },
+    "WeakMap.prototype.set": {
+      "signatures": [
+        "(key, value)"
+      ],
+      "summary": {
+        "en": "Sets the value for the object key.",
+        "de": "Setzt den Wert für den Objektschlüssel."
+      }
+    },
+    "WeakMap.prototype.has": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Returns true if the object key exists.",
+        "de": "Gibt true zurück, wenn der Objektschlüssel existiert."
+      }
+    },
+    "WeakMap.prototype.delete": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Removes the object key.",
+        "de": "Entfernt den Objektschlüssel."
+      }
+    },
+    "WeakSet.prototype.add": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Adds an object.",
+        "de": "Fügt ein Objekt hinzu."
+      }
+    },
+    "WeakSet.prototype.has": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Returns true if the object exists.",
+        "de": "Gibt true zurück, wenn das Objekt existiert."
+      }
+    },
+    "WeakSet.prototype.delete": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Removes the object.",
+        "de": "Entfernt das Objekt."
+      }
+    },
+    "Date.prototype.getTime": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the time in milliseconds since 1970.",
+        "de": "Gibt die Zeit in Millisekunden seit 1970 zurück."
+      }
+    },
+    "Date.prototype.getFullYear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the year in local time.",
+        "de": "Gibt das Jahr in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getMonth": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the month (0-11) in local time.",
+        "de": "Gibt den Monat (0-11) in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getDate": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the day of the month in local time.",
+        "de": "Gibt den Tag des Monats in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getDay": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the day of the week (0-6) in local time.",
+        "de": "Gibt den Wochentag (0-6) in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getHours": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the hours in local time.",
+        "de": "Gibt die Stunden in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getMinutes": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the minutes in local time.",
+        "de": "Gibt die Minuten in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getSeconds": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the seconds in local time.",
+        "de": "Gibt die Sekunden in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getMilliseconds": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the milliseconds in local time.",
+        "de": "Gibt die Millisekunden in lokaler Zeit zurück."
+      }
+    },
+    "Date.prototype.getTimezoneOffset": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the difference to UTC in minutes.",
+        "de": "Gibt die Differenz zu UTC in Minuten zurück."
+      }
+    },
+    "Date.prototype.getUTCFullYear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the year in UTC.",
+        "de": "Gibt das Jahr in UTC zurück."
+      }
+    },
+    "Date.prototype.getUTCMonth": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the month (0-11) in UTC.",
+        "de": "Gibt den Monat (0-11) in UTC zurück."
+      }
+    },
+    "Date.prototype.getUTCDate": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the day of the month in UTC.",
+        "de": "Gibt den Tag des Monats in UTC zurück."
+      }
+    },
+    "Date.prototype.getUTCDay": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the day of the week (0-6) in UTC.",
+        "de": "Gibt den Wochentag (0-6) in UTC zurück."
+      }
+    },
+    "Date.prototype.getUTCHours": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the hours in UTC.",
+        "de": "Gibt die Stunden in UTC zurück."
+      }
+    },
+    "Date.prototype.getUTCMinutes": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the minutes in UTC.",
+        "de": "Gibt die Minuten in UTC zurück."
+      }
+    },
+    "Date.prototype.getUTCSeconds": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the seconds in UTC.",
+        "de": "Gibt die Sekunden in UTC zurück."
+      }
+    },
+    "Date.prototype.setTime": {
+      "signatures": [
+        "(timeValue)"
+      ],
+      "summary": {
+        "en": "Sets the time in milliseconds since 1970.",
+        "de": "Setzt die Zeit in Millisekunden seit 1970."
+      }
+    },
+    "Date.prototype.setFullYear": {
+      "signatures": [
+        "(year, month?, date?)"
+      ],
+      "summary": {
+        "en": "Sets the year in local time.",
+        "de": "Setzt das Jahr in lokaler Zeit."
+      }
+    },
+    "Date.prototype.setMonth": {
+      "signatures": [
+        "(month, date?)"
+      ],
+      "summary": {
+        "en": "Sets the month in local time.",
+        "de": "Setzt den Monat in lokaler Zeit."
+      }
+    },
+    "Date.prototype.setDate": {
+      "signatures": [
+        "(date)"
+      ],
+      "summary": {
+        "en": "Sets the day of the month in local time.",
+        "de": "Setzt den Tag des Monats in lokaler Zeit."
+      }
+    },
+    "Date.prototype.setHours": {
+      "signatures": [
+        "(hours, minutes?, seconds?, ms?)"
+      ],
+      "summary": {
+        "en": "Sets the hours in local time.",
+        "de": "Setzt die Stunden in lokaler Zeit."
+      }
+    },
+    "Date.prototype.setMinutes": {
+      "signatures": [
+        "(minutes, seconds?, ms?)"
+      ],
+      "summary": {
+        "en": "Sets the minutes in local time.",
+        "de": "Setzt die Minuten in lokaler Zeit."
+      }
+    },
+    "Date.prototype.setSeconds": {
+      "signatures": [
+        "(seconds, ms?)"
+      ],
+      "summary": {
+        "en": "Sets the seconds in local time.",
+        "de": "Setzt die Sekunden in lokaler Zeit."
+      }
+    },
+    "Date.prototype.setMilliseconds": {
+      "signatures": [
+        "(ms)"
+      ],
+      "summary": {
+        "en": "Sets the milliseconds in local time.",
+        "de": "Setzt die Millisekunden in lokaler Zeit."
+      }
+    },
+    "Date.prototype.setUTCHours": {
+      "signatures": [
+        "(hours, minutes?, seconds?, ms?)"
+      ],
+      "summary": {
+        "en": "Sets the hours in UTC.",
+        "de": "Setzt die Stunden in UTC."
+      }
+    },
+    "Date.prototype.toISOString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the date as an ISO 8601 string in UTC.",
+        "de": "Gibt das Datum als ISO-8601-Zeichenkette in UTC zurück."
+      }
+    },
+    "Date.prototype.toJSON": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the date as a JSON string.",
+        "de": "Gibt das Datum als JSON-Zeichenkette zurück."
+      }
+    },
+    "Date.prototype.toLocaleDateString": {
+      "signatures": [
+        "(locales?, options?)"
+      ],
+      "summary": {
+        "en": "Formats the date part for a locale.",
+        "de": "Formatiert den Datumsteil für eine Sprachregion."
+      }
+    },
+    "Date.prototype.toLocaleTimeString": {
+      "signatures": [
+        "(locales?, options?)"
+      ],
+      "summary": {
+        "en": "Formats the time part for a locale.",
+        "de": "Formatiert den Zeitteil für eine Sprachregion."
+      }
+    },
+    "Date.prototype.toLocaleString": {
+      "signatures": [
+        "(locales?, options?)"
+      ],
+      "summary": {
+        "en": "Formats date and time for a locale.",
+        "de": "Formatiert Datum und Zeit für eine Sprachregion."
+      }
+    },
+    "Date.prototype.toDateString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the date part as a readable string.",
+        "de": "Gibt den Datumsteil als lesbare Zeichenkette zurück."
+      }
+    },
+    "Date.prototype.toTimeString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the time part as a readable string.",
+        "de": "Gibt den Zeitteil als lesbare Zeichenkette zurück."
+      }
+    },
+    "Date.prototype.toUTCString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the date as a UTC string.",
+        "de": "Gibt das Datum als UTC-Zeichenkette zurück."
+      }
+    },
+    "Date.prototype.valueOf": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the time in milliseconds since 1970.",
+        "de": "Gibt die Zeit in Millisekunden seit 1970 zurück."
+      }
+    },
+    "RegExp.prototype.test": {
+      "signatures": [
+        "(str)"
+      ],
+      "summary": {
+        "en": "Returns true if the string matches the pattern.",
+        "de": "Gibt true zurück, wenn die Zeichenkette zum Muster passt."
+      }
+    },
+    "RegExp.prototype.exec": {
+      "signatures": [
+        "(str)"
+      ],
+      "summary": {
+        "en": "Returns the match with its groups or null.",
+        "de": "Gibt den Treffer mit seinen Gruppen oder null zurück."
+      }
+    },
+    "Element.prototype.querySelector": {
+      "signatures": [
+        "(selectors)"
+      ],
+      "summary": {
+        "en": "Returns the first descendant matching the CSS selector.",
+        "de": "Gibt den ersten passenden Nachfahren für den CSS-Selektor zurück."
+      }
+    },
+    "Element.prototype.querySelectorAll": {
+      "signatures": [
+        "(selectors)"
+      ],
+      "summary": {
+        "en": "Returns all descendants matching the CSS selector.",
+        "de": "Gibt alle passenden Nachfahren für den CSS-Selektor zurück."
+      }
+    },
+    "Element.prototype.setAttribute": {
+      "signatures": [
+        "(name, value)"
+      ],
+      "summary": {
+        "en": "Sets an attribute of the element.",
+        "de": "Setzt ein Attribut des Elements."
+      }
+    },
+    "Element.prototype.getAttribute": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns the value of an attribute.",
+        "de": "Gibt den Wert eines Attributs zurück."
+      }
+    },
+    "Element.prototype.hasAttribute": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns true if the element has the attribute.",
+        "de": "Gibt true zurück, wenn das Element das Attribut besitzt."
+      }
+    },
+    "Element.prototype.removeAttribute": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Removes an attribute from the element.",
+        "de": "Entfernt ein Attribut vom Element."
+      }
+    },
+    "Element.prototype.toggleAttribute": {
+      "signatures": [
+        "(name, force?)"
+      ],
+      "summary": {
+        "en": "Adds or removes a boolean attribute.",
+        "de": "Fügt ein boolesches Attribut hinzu oder entfernt es."
+      }
+    },
+    "Element.prototype.appendChild": {
+      "signatures": [
+        "(child)"
+      ],
+      "summary": {
+        "en": "Adds a node as the last child.",
+        "de": "Fügt einen Knoten als letztes Kind hinzu."
+      }
+    },
+    "Element.prototype.removeChild": {
+      "signatures": [
+        "(child)"
+      ],
+      "summary": {
+        "en": "Removes a child node.",
+        "de": "Entfernt einen Kindknoten."
+      }
+    },
+    "Element.prototype.replaceChild": {
+      "signatures": [
+        "(newChild, oldChild)"
+      ],
+      "summary": {
+        "en": "Replaces a child node with another.",
+        "de": "Ersetzt einen Kindknoten durch einen anderen."
+      }
+    },
+    "Element.prototype.insertBefore": {
+      "signatures": [
+        "(newNode, referenceNode)"
+      ],
+      "summary": {
+        "en": "Inserts a node before a reference node.",
+        "de": "Fügt einen Knoten vor einem Referenzknoten ein."
+      }
+    },
+    "Element.prototype.append": {
+      "signatures": [
+        "(...nodes)"
+      ],
+      "summary": {
+        "en": "Adds nodes or strings as the last children.",
+        "de": "Fügt Knoten oder Zeichenketten als letzte Kinder hinzu."
+      }
+    },
+    "Element.prototype.prepend": {
+      "signatures": [
+        "(...nodes)"
+      ],
+      "summary": {
+        "en": "Adds nodes or strings as the first children.",
+        "de": "Fügt Knoten oder Zeichenketten als erste Kinder hinzu."
+      }
+    },
+    "Element.prototype.before": {
+      "signatures": [
+        "(...nodes)"
+      ],
+      "summary": {
+        "en": "Inserts nodes before the element.",
+        "de": "Fügt Knoten vor dem Element ein."
+      }
+    },
+    "Element.prototype.after": {
+      "signatures": [
+        "(...nodes)"
+      ],
+      "summary": {
+        "en": "Inserts nodes after the element.",
+        "de": "Fügt Knoten nach dem Element ein."
+      }
+    },
+    "Element.prototype.remove": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes the element from the document.",
+        "de": "Entfernt das Element aus dem Dokument."
+      }
+    },
+    "Element.prototype.replaceWith": {
+      "signatures": [
+        "(...nodes)"
+      ],
+      "summary": {
+        "en": "Replaces the element with nodes.",
+        "de": "Ersetzt das Element durch Knoten."
+      }
+    },
+    "Element.prototype.replaceChildren": {
+      "signatures": [
+        "(...nodes)"
+      ],
+      "summary": {
+        "en": "Replaces all children with the nodes.",
+        "de": "Ersetzt alle Kinder durch die Knoten."
+      }
+    },
+    "Element.prototype.closest": {
+      "signatures": [
+        "(selectors)"
+      ],
+      "summary": {
+        "en": "Returns the nearest ancestor matching the selector.",
+        "de": "Gibt den nächsten passenden Vorfahren für den Selektor zurück."
+      }
+    },
+    "Element.prototype.matches": {
+      "signatures": [
+        "(selectors)"
+      ],
+      "summary": {
+        "en": "Returns true if the element matches the selector.",
+        "de": "Gibt true zurück, wenn das Element zum Selektor passt."
+      }
+    },
+    "Element.prototype.contains": {
+      "signatures": [
+        "(otherNode)"
+      ],
+      "summary": {
+        "en": "Returns true if the node is a descendant.",
+        "de": "Gibt true zurück, wenn der Knoten ein Nachfahre ist."
+      }
+    },
+    "Element.prototype.cloneNode": {
+      "signatures": [
+        "(deep?)"
+      ],
+      "summary": {
+        "en": "Returns a copy of the node.",
+        "de": "Gibt eine Kopie des Knotens zurück."
+      }
+    },
+    "Element.prototype.insertAdjacentHTML": {
+      "signatures": [
+        "(position, text)"
+      ],
+      "summary": {
+        "en": "Inserts HTML at a position relative to the element.",
+        "de": "Fügt HTML an einer Position relativ zum Element ein."
+      }
+    },
+    "Element.prototype.insertAdjacentElement": {
+      "signatures": [
+        "(position, element)"
+      ],
+      "summary": {
+        "en": "Inserts an element at a position relative to the element.",
+        "de": "Fügt ein Element an einer Position relativ zum Element ein."
+      }
+    },
+    "Element.prototype.scrollIntoView": {
+      "signatures": [
+        "(options?)"
+      ],
+      "summary": {
+        "en": "Scrolls the element into the visible area.",
+        "de": "Scrollt das Element in den sichtbaren Bereich."
+      }
+    },
+    "Element.prototype.getBoundingClientRect": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the size and position relative to the viewport.",
+        "de": "Gibt Größe und Position relativ zum Viewport zurück."
+      }
+    },
+    "Element.prototype.focus": {
+      "signatures": [
+        "(options?)"
+      ],
+      "summary": {
+        "en": "Gives the element the focus.",
+        "de": "Gibt dem Element den Fokus."
+      }
+    },
+    "Element.prototype.blur": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes the focus from the element.",
+        "de": "Entfernt den Fokus vom Element."
+      }
+    },
+    "Element.prototype.click": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Simulates a click on the element.",
+        "de": "Simuliert einen Klick auf das Element."
+      }
+    },
+    "Element.prototype.animate": {
+      "signatures": [
+        "(keyframes, options?)"
+      ],
+      "summary": {
+        "en": "Creates and starts an animation on the element.",
+        "de": "Erstellt und startet eine Animation am Element."
+      }
+    },
+    "Element.prototype.requestFullscreen": {
+      "signatures": [
+        "(options?)"
+      ],
+      "summary": {
+        "en": "Shows the element in full-screen mode.",
+        "de": "Zeigt das Element im Vollbildmodus an."
+      }
+    },
+    "Element.prototype.hasChildNodes": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns true if the node has child nodes.",
+        "de": "Gibt true zurück, wenn der Knoten Kindknoten hat."
+      }
+    },
+    "EventTarget.prototype.addEventListener": {
+      "signatures": [
+        "(type, listener, options?)"
+      ],
+      "summary": {
+        "en": "Registers an event handler.",
+        "de": "Registriert einen Ereignishandler."
+      }
+    },
+    "EventTarget.prototype.removeEventListener": {
+      "signatures": [
+        "(type, listener, options?)"
+      ],
+      "summary": {
+        "en": "Removes an event handler.",
+        "de": "Entfernt einen Ereignishandler."
+      }
+    },
+    "EventTarget.prototype.dispatchEvent": {
+      "signatures": [
+        "(event)"
+      ],
+      "summary": {
+        "en": "Sends an event to the target.",
+        "de": "Sendet ein Ereignis an das Ziel."
+      }
+    },
+    "Event.prototype.preventDefault": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Cancels the default action of the event.",
+        "de": "Bricht die Standardaktion des Ereignisses ab."
+      }
+    },
+    "Event.prototype.stopPropagation": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Stops the event from bubbling further.",
+        "de": "Verhindert, dass das Ereignis weiter aufsteigt."
+      }
+    },
+    "Event.prototype.stopImmediatePropagation": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Stops other handlers of the event from running.",
+        "de": "Verhindert, dass weitere Handler des Ereignisses ausgeführt werden."
+      }
+    },
+    "Event.prototype.composedPath": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the elements the event passes through.",
+        "de": "Gibt die Elemente zurück, durch die das Ereignis läuft."
+      }
+    },
+    "DOMTokenList.prototype.add": {
+      "signatures": [
+        "(...tokens)"
+      ],
+      "summary": {
+        "en": "Adds classes.",
+        "de": "Fügt Klassen hinzu."
+      }
+    },
+    "DOMTokenList.prototype.remove": {
+      "signatures": [
+        "(...tokens)"
+      ],
+      "summary": {
+        "en": "Removes classes.",
+        "de": "Entfernt Klassen."
+      }
+    },
+    "DOMTokenList.prototype.toggle": {
+      "signatures": [
+        "(token, force?)"
+      ],
+      "summary": {
+        "en": "Adds the class if missing, otherwise removes it.",
+        "de": "Fügt die Klasse hinzu, wenn sie fehlt, sonst entfernt sie."
+      }
+    },
+    "DOMTokenList.prototype.contains": {
+      "signatures": [
+        "(token)"
+      ],
+      "summary": {
+        "en": "Returns true if the class exists.",
+        "de": "Gibt true zurück, wenn die Klasse vorhanden ist."
+      }
+    },
+    "DOMTokenList.prototype.replace": {
+      "signatures": [
+        "(oldToken, newToken)"
+      ],
+      "summary": {
+        "en": "Replaces a class with another.",
+        "de": "Ersetzt eine Klasse durch eine andere."
+      }
+    },
+    "Response.prototype.json": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the body as JSON.",
+        "de": "Liest den Inhalt als JSON."
+      }
+    },
+    "Response.prototype.text": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the body as text.",
+        "de": "Liest den Inhalt als Text."
+      }
+    },
+    "Response.prototype.blob": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the body as a Blob.",
+        "de": "Liest den Inhalt als Blob."
+      }
+    },
+    "Response.prototype.arrayBuffer": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the body as an ArrayBuffer.",
+        "de": "Liest den Inhalt als ArrayBuffer."
+      }
+    },
+    "Response.prototype.formData": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the body as FormData.",
+        "de": "Liest den Inhalt als FormData."
+      }
+    },
+    "Response.prototype.clone": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a copy of the response.",
+        "de": "Gibt eine Kopie der Antwort zurück."
+      }
+    },
+    "Function.prototype.call": {
+      "signatures": [
+        "(thisArg, ...args)"
+      ],
+      "summary": {
+        "en": "Calls the function with a given this and arguments.",
+        "de": "Ruft die Funktion mit einem bestimmten this und Argumenten auf."
+      }
+    },
+    "Function.prototype.apply": {
+      "signatures": [
+        "(thisArg, argsArray?)"
+      ],
+      "summary": {
+        "en": "Calls the function with a given this and an argument array.",
+        "de": "Ruft die Funktion mit einem bestimmten this und einem Argument-Array auf."
+      }
+    },
+    "Function.prototype.bind": {
+      "signatures": [
+        "(thisArg, ...args)"
+      ],
+      "summary": {
+        "en": "Returns a function with fixed this and leading arguments.",
+        "de": "Gibt eine Funktion mit festem this und führenden Argumenten zurück."
+      }
+    },
+    "Object.prototype.hasOwnProperty": {
+      "signatures": [
+        "(prop)"
+      ],
+      "summary": {
+        "en": "Returns true if the object has the own property.",
+        "de": "Gibt true zurück, wenn das Objekt die eigene Eigenschaft besitzt."
+      }
+    },
+    "Object.prototype.toString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a string representation of the object.",
+        "de": "Gibt eine Zeichenkettendarstellung des Objekts zurück."
+      }
+    },
+    "Object.prototype.isPrototypeOf": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns true if the object is in the prototype chain of another.",
+        "de": "Gibt true zurück, wenn das Objekt in der Prototypkette eines anderen liegt."
+      }
+    },
+    "Object.prototype.propertyIsEnumerable": {
+      "signatures": [
+        "(prop)"
+      ],
+      "summary": {
+        "en": "Returns true if the own property is enumerable.",
+        "de": "Gibt true zurück, wenn die eigene Eigenschaft aufzählbar ist."
+      }
+    },
+    "Object.prototype.valueOf": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the primitive value of the object.",
+        "de": "Gibt den primitiven Wert des Objekts zurück."
+      }
+    },
+    "URLSearchParams.prototype.get": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns the first value of the parameter.",
+        "de": "Gibt den ersten Wert des Parameters zurück."
+      }
+    },
+    "URLSearchParams.prototype.getAll": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns all values of the parameter.",
+        "de": "Gibt alle Werte des Parameters zurück."
+      }
+    },
+    "URLSearchParams.prototype.set": {
+      "signatures": [
+        "(name, value)"
+      ],
+      "summary": {
+        "en": "Sets the value of the parameter.",
+        "de": "Setzt den Wert des Parameters."
+      }
+    },
+    "URLSearchParams.prototype.append": {
+      "signatures": [
+        "(name, value)"
+      ],
+      "summary": {
+        "en": "Adds a parameter.",
+        "de": "Fügt einen Parameter hinzu."
+      }
+    },
+    "URLSearchParams.prototype.has": {
+      "signatures": [
+        "(name, value?)"
+      ],
+      "summary": {
+        "en": "Returns true if the parameter exists.",
+        "de": "Gibt true zurück, wenn der Parameter existiert."
+      }
+    },
+    "URLSearchParams.prototype.delete": {
+      "signatures": [
+        "(name, value?)"
+      ],
+      "summary": {
+        "en": "Removes the parameter.",
+        "de": "Entfernt den Parameter."
+      }
+    },
+    "FormData.prototype.append": {
+      "signatures": [
+        "(name, value, filename?)"
+      ],
+      "summary": {
+        "en": "Adds a field.",
+        "de": "Fügt ein Feld hinzu."
+      }
+    },
+    "FormData.prototype.get": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns the first value of the field.",
+        "de": "Gibt den ersten Wert des Feldes zurück."
+      }
+    },
+    "Headers.prototype.get": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns the value of the header.",
+        "de": "Gibt den Wert des Headers zurück."
+      }
+    },
+    "Headers.prototype.set": {
+      "signatures": [
+        "(name, value)"
+      ],
+      "summary": {
+        "en": "Sets the value of the header.",
+        "de": "Setzt den Wert des Headers."
+      }
+    },
+    "AbortController.prototype.abort": {
+      "signatures": [
+        "(reason?)"
+      ],
+      "summary": {
+        "en": "Aborts the operations that use its signal.",
+        "de": "Bricht die Operationen ab, die sein Signal verwenden."
+      }
+    },
+    "Storage.prototype.getItem": {
+      "signatures": [
+        "(keyName)"
+      ],
+      "summary": {
+        "en": "Returns the value stored under the key.",
+        "de": "Gibt den unter dem Schlüssel gespeicherten Wert zurück."
+      }
+    },
+    "Storage.prototype.setItem": {
+      "signatures": [
+        "(keyName, keyValue)"
+      ],
+      "summary": {
+        "en": "Stores a value under the key.",
+        "de": "Speichert einen Wert unter dem Schlüssel."
+      }
+    },
+    "Blob.prototype.text": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the content as text.",
+        "de": "Gibt den Inhalt als Text zurück."
+      }
+    },
+    "Blob.prototype.arrayBuffer": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the content as an ArrayBuffer.",
+        "de": "Gibt den Inhalt als ArrayBuffer zurück."
+      }
+    },
+    "Blob.prototype.slice": {
+      "signatures": [
+        "(start?, end?, contentType?)"
+      ],
+      "summary": {
+        "en": "Returns a part of the blob.",
+        "de": "Gibt einen Teil des Blobs zurück."
+      }
+    },
+    "Buffer.prototype.toString": {
+      "signatures": [
+        "(encoding?, start?, end?)"
+      ],
+      "summary": {
+        "en": "Decodes the buffer into a string.",
+        "de": "Dekodiert den Buffer in eine Zeichenkette."
+      }
+    },
+    "Buffer.prototype.write": {
+      "signatures": [
+        "(string, offset?, length?, encoding?)"
+      ],
+      "summary": {
+        "en": "Writes a string into the buffer.",
+        "de": "Schreibt eine Zeichenkette in den Buffer."
+      }
+    },
+    "Buffer.prototype.slice": {
+      "signatures": [
+        "(start?, end?)"
+      ],
+      "summary": {
+        "en": "Returns a view of a part of the buffer.",
+        "de": "Gibt eine Sicht auf einen Teil des Buffers zurück."
+      }
+    },
+    "Buffer.prototype.equals": {
+      "signatures": [
+        "(otherBuffer)"
+      ],
+      "summary": {
+        "en": "Returns true if both buffers have the same bytes.",
+        "de": "Gibt true zurück, wenn beide Buffer dieselben Bytes haben."
+      }
+    },
+    "EventEmitter.prototype.on": {
+      "signatures": [
+        "(eventName, listener)"
+      ],
+      "summary": {
+        "en": "Registers a listener for the event.",
+        "de": "Registriert einen Listener für das Ereignis."
+      }
+    },
+    "EventEmitter.prototype.once": {
+      "signatures": [
+        "(eventName, listener)"
+      ],
+      "summary": {
+        "en": "Registers a listener that runs once.",
+        "de": "Registriert einen Listener, der nur einmal ausgeführt wird."
+      }
+    },
+    "EventEmitter.prototype.off": {
+      "signatures": [
+        "(eventName, listener)"
+      ],
+      "summary": {
+        "en": "Removes a listener.",
+        "de": "Entfernt einen Listener."
+      }
+    },
+    "EventEmitter.prototype.emit": {
+      "signatures": [
+        "(eventName, ...args)"
+      ],
+      "summary": {
+        "en": "Calls the listeners of the event.",
+        "de": "Ruft die Listener des Ereignisses auf."
+      }
+    },
+    "Generator.prototype.next": {
+      "signatures": [
+        "(value?)"
+      ],
+      "summary": {
+        "en": "Resumes the generator and returns the next result.",
+        "de": "Setzt den Generator fort und gibt das nächste Ergebnis zurück."
+      }
+    },
+    "Generator.prototype.return": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Ends the generator and returns the value.",
+        "de": "Beendet den Generator und gibt den Wert zurück."
+      }
+    },
+    "Generator.prototype.throw": {
+      "signatures": [
+        "(exception)"
+      ],
+      "summary": {
+        "en": "Throws an error into the generator.",
+        "de": "Wirft einen Fehler in den Generator."
+      }
+    }
+  }
+}

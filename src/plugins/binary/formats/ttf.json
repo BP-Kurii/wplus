@@ -1,0 +1,235 @@
+{
+  "id": "ttf",
+  "name": "TrueType / OpenType font",
+  "extensions": ["ttf", "otf"],
+  "magic": [{"offset": 0, "anyOf": ["00010000", "4F54544F", "74727565"]}],
+  "when": "peek(4, 2) > 0 && peek(4, 2) < 100",
+  "byteOrder": "big",
+  "types": {
+    "tableRecord": {
+      "section": "Table record {tableTag}",
+      "category": "index",
+      "items": [
+        {
+          "field": "Tag",
+          "type": "char[4]",
+          "id": "tableTag",
+          "enum": {
+            "cmap": "character to glyph map",
+            "head": "font header",
+            "hhea": "horizontal header",
+            "hmtx": "horizontal metrics",
+            "maxp": "maximum profile",
+            "name": "naming",
+            "OS/2": "OS/2 and Windows metrics",
+            "post": "PostScript",
+            "glyf": "glyph data",
+            "loca": "glyph locations",
+            "kern": "kerning",
+            "CFF ": "PostScript outlines",
+            "CFF2": "PostScript outlines 2",
+            "GPOS": "glyph positioning",
+            "GSUB": "glyph substitution",
+            "GDEF": "glyph definitions",
+            "fpgm": "font program",
+            "prep": "control value program",
+            "cvt ": "control values",
+            "gasp": "grid-fitting",
+            "DSIG": "digital signature",
+            "vhea": "vertical header",
+            "vmtx": "vertical metrics",
+            "COLR": "color layers",
+            "CPAL": "color palettes",
+            "SVG ": "SVG glyphs",
+            "fvar": "font variations",
+            "gvar": "glyph variations",
+            "avar": "axis variations",
+            "STAT": "style attributes",
+            "HVAR": "horizontal metrics variations",
+            "MVAR": "metrics variations",
+            "meta": "metadata",
+            "BASE": "baselines",
+            "sbix": "bitmap glyphs",
+            "CBDT": "color bitmap data",
+            "CBLC": "color bitmap locations",
+            "EBDT": "bitmap data",
+            "EBLC": "bitmap locations",
+            "hdmx": "device metrics",
+            "LTSH": "linear threshold",
+            "VDMX": "vertical device metrics"
+          }
+        },
+        {"field": "Checksum", "type": "u32", "show": "hex"},
+        {"field": "Offset", "type": "u32", "id": "tableOffset"},
+        {"field": "Length", "type": "u32", "id": "tableLength"},
+        {
+          "section": "{tableTag} table",
+          "offset": "tableOffset",
+          "size": "tableLength",
+          "root": true,
+          "rest": "Data",
+          "categoryBy": {
+            "id": "tableTag",
+            "default": "other",
+            "map": {
+              "glyf": "data",
+              "CFF ": "data",
+              "CFF2": "data",
+              "CBDT": "data",
+              "EBDT": "data",
+              "sbix": "data",
+              "SVG ": "data",
+              "cmap": "index",
+              "loca": "index",
+              "hmtx": "index",
+              "vmtx": "index",
+              "EBLC": "index",
+              "CBLC": "index",
+              "name": "metadata",
+              "post": "metadata",
+              "meta": "metadata",
+              "DSIG": "metadata",
+              "head": "header",
+              "hhea": "header",
+              "maxp": "header",
+              "OS/2": "header",
+              "vhea": "header"
+            }
+          },
+          "return": true,
+          "items": [
+            {
+              "switch": "tableTag",
+              "cases": {
+                "head": [
+                  {"field": "Version", "type": "u32", "show": "hex"},
+                  {"field": "FontRevision", "type": "u32", "show": "hex"},
+                  {"field": "ChecksumAdjustment", "type": "u32", "show": "hex"},
+                  {"field": "MagicNumber", "type": "u32", "show": "hex"},
+                  {"field": "Flags", "type": "u16", "show": "hex"},
+                  {"field": "UnitsPerEm", "type": "u16"},
+                  {"field": "Created", "type": "i64", "show": "mac"},
+                  {"field": "Modified", "type": "i64", "show": "mac"},
+                  {"field": "XMin", "type": "i16"},
+                  {"field": "YMin", "type": "i16"},
+                  {"field": "XMax", "type": "i16"},
+                  {"field": "YMax", "type": "i16"},
+                  {"field": "MacStyle", "type": "u16", "show": "hex"},
+                  {"field": "LowestRecPPEM", "type": "u16"},
+                  {"field": "FontDirectionHint", "type": "i16"},
+                  {"field": "IndexToLocFormat", "type": "i16", "enum": {"0": "short offsets", "1": "long offsets"}},
+                  {"field": "GlyphDataFormat", "type": "i16"}
+                ],
+                "maxp": [{"field": "Version", "type": "u32", "show": "hex"}, {"field": "NumGlyphs", "type": "u16"}],
+                "hhea": [
+                  {"field": "Version", "type": "u32", "show": "hex"},
+                  {"field": "Ascender", "type": "i16"},
+                  {"field": "Descender", "type": "i16"},
+                  {"field": "LineGap", "type": "i16"},
+                  {"field": "AdvanceWidthMax", "type": "u16"}
+                ],
+                "OS/2": [
+                  {"field": "Version", "type": "u16"},
+                  {"field": "AvgCharWidth", "type": "i16"},
+                  {
+                    "field": "WeightClass",
+                    "type": "u16",
+                    "enum": {
+                      "100": "thin",
+                      "200": "extra light",
+                      "300": "light",
+                      "400": "regular",
+                      "500": "medium",
+                      "600": "semi bold",
+                      "700": "bold",
+                      "800": "extra bold",
+                      "900": "black"
+                    }
+                  },
+                  {"field": "WidthClass", "type": "u16"},
+                  {
+                    "field": "Type",
+                    "type": "u16",
+                    "show": "hex",
+                    "enum": {"0": "installable", "2": "restricted", "4": "preview & print", "8": "editable"}
+                  }
+                ],
+                "name": [
+                  {"let": "nameTable", "value": "here"},
+                  {"field": "Format", "type": "u16"},
+                  {"field": "Count", "type": "u16", "id": "nameCount"},
+                  {"field": "StringOffset", "type": "u16", "id": "stringOffset"},
+                  {
+                    "repeat": "nameCount",
+                    "section": "{nameId}: {nameText}",
+                    "size": 12,
+                    "items": [
+                      {
+                        "field": "PlatformId",
+                        "type": "u16",
+                        "id": "platformId",
+                        "enum": {"0": "Unicode", "1": "Macintosh", "3": "Windows"}
+                      },
+                      {"field": "EncodingId", "type": "u16"},
+                      {"field": "LanguageId", "type": "u16", "show": "hex"},
+                      {
+                        "field": "NameId",
+                        "type": "u16",
+                        "id": "nameId",
+                        "enum": {
+                          "0": "copyright",
+                          "1": "family",
+                          "2": "subfamily",
+                          "3": "unique ID",
+                          "4": "full name",
+                          "5": "version",
+                          "6": "PostScript name",
+                          "7": "trademark",
+                          "8": "manufacturer",
+                          "9": "designer",
+                          "10": "description",
+                          "11": "vendor URL",
+                          "12": "designer URL",
+                          "13": "license",
+                          "14": "license URL",
+                          "16": "typographic family",
+                          "17": "typographic subfamily",
+                          "19": "sample text"
+                        }
+                      },
+                      {"field": "Length", "type": "u16", "id": "nameLength"},
+                      {"field": "Offset", "type": "u16", "id": "nameOffset"},
+                      {
+                        "if": "platformId == 1",
+                        "items": [{"read": "nameText", "type": "char[nameLength]", "at": "nameTable + stringOffset + nameOffset"}],
+                        "else": [{"read": "nameText", "type": "utf16be[nameLength / 2]", "at": "nameTable + stringOffset + nameOffset"}]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "offsetTable": {
+      "section": "Offset table",
+      "category": "index",
+      "items": [
+        {
+          "field": "SfntVersion",
+          "type": "u32",
+          "show": "hex",
+          "enum": {"65536": "TrueType", "1330926671": "OpenType (CFF)", "1953658213": "TrueType (Apple)"}
+        },
+        {"field": "NumTables", "type": "u16", "id": "numTables"},
+        {"field": "SearchRange", "type": "u16"},
+        {"field": "EntrySelector", "type": "u16"},
+        {"field": "RangeShift", "type": "u16"},
+        {"repeat": "numTables", "use": "tableRecord"}
+      ]
+    }
+  },
+  "items": [{"use": "offsetTable"}]
+}

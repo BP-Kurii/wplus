@@ -1,0 +1,161 @@
+{
+  "id": "dex",
+  "name": "Android DEX",
+  "extensions": ["dex", "odex"],
+  "magic": [{"offset": 0, "hex": "6465780A"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "char[8]"},
+        {"field": "Checksum", "type": "u32", "show": "hex"},
+        {"field": "Signature", "type": "bytes[20]"},
+        {"field": "FileSize", "type": "u32"},
+        {"field": "HeaderSize", "type": "u32"},
+        {"field": "EndianTag", "type": "u32", "show": "hex"},
+        {"field": "LinkSize", "type": "u32"},
+        {"field": "LinkOffset", "type": "u32"},
+        {"field": "MapOffset", "type": "u32", "id": "mapOff"},
+        {"field": "StringIds", "type": "u32", "id": "stringCount"},
+        {"field": "StringIdsOffset", "type": "u32", "id": "stringOff"},
+        {"field": "TypeIds", "type": "u32", "id": "typeCount"},
+        {"field": "TypeIdsOffset", "type": "u32", "id": "typeOff"},
+        {"field": "ProtoIds", "type": "u32", "id": "protoCount"},
+        {"field": "ProtoIdsOffset", "type": "u32", "id": "protoOff"},
+        {"field": "FieldIds", "type": "u32", "id": "fieldCount"},
+        {"field": "FieldIdsOffset", "type": "u32", "id": "fieldOff"},
+        {"field": "MethodIds", "type": "u32", "id": "methodCount"},
+        {"field": "MethodIdsOffset", "type": "u32", "id": "methodOff"},
+        {"field": "ClassDefs", "type": "u32", "id": "classCount"},
+        {"field": "ClassDefsOffset", "type": "u32", "id": "classOff"},
+        {"field": "DataSize", "type": "u32", "id": "dataSize"},
+        {"field": "DataOffset", "type": "u32", "id": "dataOff"}
+      ]
+    },
+    {
+      "if": "stringCount > 0 && stringOff > 0",
+      "items": [
+        {
+          "section": "String ids",
+          "offset": "stringOff",
+          "category": "index",
+          "return": true,
+          "items": [{"repeat": "stringCount", "section": "String", "items": [{"field": "DataOffset", "type": "u32"}]}]
+        }
+      ]
+    },
+    {
+      "if": "typeCount > 0 && typeOff > 0",
+      "items": [
+        {
+          "section": "Type ids",
+          "offset": "typeOff",
+          "category": "index",
+          "return": true,
+          "items": [{"repeat": "typeCount", "section": "Type", "items": [{"field": "DescriptorIndex", "type": "u32"}]}]
+        }
+      ]
+    },
+    {
+      "if": "protoCount > 0 && protoOff > 0",
+      "items": [
+        {
+          "section": "Proto ids",
+          "offset": "protoOff",
+          "category": "index",
+          "return": true,
+          "items": [
+            {
+              "repeat": "protoCount",
+              "section": "Proto",
+              "items": [
+                {"field": "ShortyIndex", "type": "u32"},
+                {"field": "ReturnTypeIndex", "type": "u32"},
+                {"field": "ParametersOffset", "type": "u32"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "fieldCount > 0 && fieldOff > 0",
+      "items": [
+        {
+          "section": "Field ids",
+          "offset": "fieldOff",
+          "category": "index",
+          "return": true,
+          "items": [
+            {
+              "repeat": "fieldCount",
+              "section": "Field",
+              "items": [
+                {"field": "ClassIndex", "type": "u16"},
+                {"field": "TypeIndex", "type": "u16"},
+                {"field": "NameIndex", "type": "u32"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "methodCount > 0 && methodOff > 0",
+      "items": [
+        {
+          "section": "Method ids",
+          "offset": "methodOff",
+          "category": "index",
+          "return": true,
+          "items": [
+            {
+              "repeat": "methodCount",
+              "section": "Method",
+              "items": [
+                {"field": "ClassIndex", "type": "u16"},
+                {"field": "ProtoIndex", "type": "u16"},
+                {"field": "NameIndex", "type": "u32"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "classCount > 0 && classOff > 0",
+      "items": [
+        {
+          "section": "Class defs",
+          "offset": "classOff",
+          "category": "index",
+          "return": true,
+          "items": [
+            {
+              "repeat": "classCount",
+              "section": "Class",
+              "items": [
+                {"field": "ClassIndex", "type": "u32"},
+                {"field": "AccessFlags", "type": "u32", "show": "hex"},
+                {"field": "SuperclassIndex", "type": "u32"},
+                {"field": "InterfacesOffset", "type": "u32"},
+                {"field": "SourceFileIndex", "type": "u32"},
+                {"field": "AnnotationsOffset", "type": "u32"},
+                {"field": "ClassDataOffset", "type": "u32"},
+                {"field": "StaticValuesOffset", "type": "u32"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "dataSize > 0",
+      "items": [
+        {"section": "Data", "offset": "dataOff", "size": "dataSize", "category": "data", "return": true, "items": []}
+      ]
+    }
+  ]
+}

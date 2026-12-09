@@ -1,0 +1,114 @@
+{
+  "id": "chm",
+  "name": "Compiled HTML help (CHM)",
+  "extensions": [
+    "chm"
+  ],
+  "magic": [
+    {
+      "offset": 0,
+      "text": "ITSF"
+    }
+  ],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {
+          "field": "Signature",
+          "type": "char[4]"
+        },
+        {
+          "field": "Version",
+          "type": "u32"
+        },
+        {
+          "field": "HeaderLength",
+          "type": "u32"
+        },
+        {
+          "field": "Unknown",
+          "type": "u32"
+        },
+        {
+          "field": "Timestamp",
+          "type": "u32be"
+        },
+        {
+          "field": "Language",
+          "type": "u32",
+          "show": "hex"
+        },
+        {
+          "field": "Guid1",
+          "type": "guid"
+        },
+        {
+          "field": "Guid2",
+          "type": "guid"
+        },
+        {
+          "field": "Section0Offset",
+          "type": "u64",
+          "id": "section0Offset"
+        },
+        {
+          "field": "Section0Length",
+          "type": "u64",
+          "id": "section0Length"
+        },
+        {
+          "field": "DirectoryOffset",
+          "type": "u64",
+          "id": "dirOffset"
+        },
+        {
+          "field": "DirectoryLength",
+          "type": "u64",
+          "id": "dirLength"
+        },
+        {
+          "if": "peekle(4, 4) >= 3",
+          "items": [
+            {
+              "field": "ContentOffset",
+              "type": "u64",
+              "id": "contentOffset"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Header section 0",
+      "offset": "section0Offset",
+      "size": "section0Length",
+      "category": "header",
+      "return": true,
+      "items": []
+    },
+    {
+      "section": "Directory (ITSP)",
+      "offset": "dirOffset",
+      "size": "dirLength",
+      "category": "index",
+      "rest": "Directory chunks",
+      "return": true,
+      "items": [
+        {
+          "field": "Signature",
+          "type": "char[4]"
+        }
+      ]
+    },
+    {
+      "section": "Content",
+      "offset": "peekle(4, 4) >= 3 ? contentOffset : dirOffset + dirLength",
+      "size": "rest",
+      "category": "data",
+      "items": []
+    }
+  ]
+}

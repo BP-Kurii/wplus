@@ -1,0 +1,153 @@
+2026-11-17 09:00:47,943 - app.api - INFO - 127.0.0.1 "GET /items/134 HTTP/1.1" 200
+2026-11-17 09:02:16,497 - app.api - INFO - 127.0.0.1 "PUT /items/262 HTTP/1.1" 200
+2026-11-17 09:03:20,827 - app.api - INFO - 127.0.0.1 "PUT /items/286 HTTP/1.1" 200
+2026-11-17 09:04:45,929 - app.payments - WARNING - Exchange rate for USD is 116 minutes old
+2026-11-17 09:05:23,324 - app.payments - WARNING - Exchange rate for CHF is 113 minutes old
+2026-11-17 09:05:36,448 - app.db - DEBUG - Query took 66 ms
+2026-11-17 09:06:10,463 - app.db - DEBUG - Query took 24 ms
+2026-11-17 09:07:05,862 - app.api - INFO - 127.0.0.1 "PUT /items/482 HTTP/1.1" 200
+2026-11-17 09:07:14,664 - app.payments - WARNING - Exchange rate for CHF is 73 minutes old
+2026-11-17 09:08:02,098 - app.payments - WARNING - Exchange rate for USD is 105 minutes old
+/srv/app/prices.py:12: DeprecationWarning: datetime.datetime.utcnow() is deprecated
+  now = datetime.datetime.utcnow()
+2026-11-17 09:08:55,149 - app.api - INFO - 127.0.0.1 "PUT /items/470 HTTP/1.1" 200
+2026-11-17 09:08:57,094 - app.db - DEBUG - Query took 1 ms
+2026-11-17 09:09:55,594 - app.mail - ERROR - Could not send mail to cleo@example.com: timeout after 58 s
+2026-11-17 09:10:06,624 - app.api - INFO - 127.0.0.1 "GET /items/127 HTTP/1.1" 200
+2026-11-17 09:10:22,635 - app.api - INFO - 127.0.0.1 "GET /items/385 HTTP/1.1" 200
+2026-11-17 09:11:32,979 - app.api - INFO - 127.0.0.1 "PUT /items/343 HTTP/1.1" 200
+2026-11-17 09:12:54,365 - app.api - INFO - 127.0.0.1 "GET /items/3 HTTP/1.1" 200
+2026-11-17 09:13:35,680 - app.payments - WARNING - Exchange rate for GBP is 83 minutes old
+2026-11-17 09:14:38,706 - app.api - INFO - 127.0.0.1 "GET /items/280 HTTP/1.1" 200
+2026-11-17 09:15:07,484 - app.worker - ERROR - Task import_prices failed
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 170, in run
+    result = task()
+  File "/srv/app/prices.py", line 48, in import_prices
+    value = int(row["price"])
+ValueError: invalid literal for int() with base 10: '17,76'
+2026-11-17 09:16:36,516 - app.api - INFO - 127.0.0.1 "PUT /items/44 HTTP/1.1" 200
+2026-11-17 09:17:30,684 - app.api - INFO - 127.0.0.1 "GET /items/479 HTTP/1.1" 200
+2026-11-17 09:17:48,802 - app.api - INFO - 127.0.0.1 "PUT /items/260 HTTP/1.1" 200
+2026-11-17 09:18:41,399 - app.db - DEBUG - Query took 20 ms
+2026-11-17 09:19:48,826 - app.api - INFO - 127.0.0.1 "GET /items/193 HTTP/1.1" 200
+2026-11-17 09:19:50,981 - app.api - INFO - 127.0.0.1 "GET /items/200 HTTP/1.1" 200
+2026-11-17 09:20:00,052 - app.mail - ERROR - Could not send mail to ben@example.com: timeout after 46 s
+2026-11-17 09:20:46,956 - app.mail - ERROR - Could not send mail to anna@example.com: timeout after 6 s
+2026-11-17 09:21:52,487 - app.payments - WARNING - Exchange rate for CHF is 97 minutes old
+2026-11-17 09:22:31,460 - app.mail - ERROR - Could not send mail to ben@example.com: timeout after 12 s
+2026-11-17 09:23:35,971 - app - CRITICAL - Database unreachable, stopping
+2026-11-17 09:24:35,585 - app.db - DEBUG - Query took 22 ms
+2026-11-17 09:24:55,605 - app.mail - ERROR - Could not send mail to cleo@example.com: timeout after 18 s
+2026-11-17 09:25:51,638 - app.api - INFO - 127.0.0.1 "PUT /items/235 HTTP/1.1" 200
+2026-11-17 09:27:08,238 - app.api - INFO - 127.0.0.1 "GET /items/281 HTTP/1.1" 200
+2026-11-17 09:28:00,034 - app.api - INFO - 127.0.0.1 "GET /items/332 HTTP/1.1" 200
+2026-11-17 09:28:23,046 - app.api - INFO - 127.0.0.1 "GET /items/232 HTTP/1.1" 200
+2026-11-17 09:29:46,193 - app.api - INFO - 127.0.0.1 "PUT /items/365 HTTP/1.1" 200
+2026-11-17 09:31:13,898 - app.payments - WARNING - Exchange rate for USD is 26 minutes old
+2026-11-17 09:32:36,542 - app.db - DEBUG - Query took 28 ms
+2026-11-17 09:33:43,916 - app.db - DEBUG - Query took 18 ms
+2026-11-17 09:34:04,677 - app.api - INFO - 127.0.0.1 "GET /items/200 HTTP/1.1" 200
+2026-11-17 09:34:39,435 - app.mail - ERROR - Could not send mail to cleo@example.com: timeout after 31 s
+2026-11-17 09:34:50,392 - app.mail - ERROR - Could not send mail to ben@example.com: timeout after 16 s
+2026-11-17 09:35:35,178 - app.db - DEBUG - Query took 34 ms
+2026-11-17 09:36:35,509 - app.db - DEBUG - Query took 54 ms
+2026-11-17 09:37:12,478 - app.api - INFO - 127.0.0.1 "GET /items/167 HTTP/1.1" 200
+2026-11-17 09:38:19,493 - app.api - INFO - 127.0.0.1 "PUT /items/62 HTTP/1.1" 200
+2026-11-17 09:39:27,815 - app.api - INFO - 127.0.0.1 "PUT /items/418 HTTP/1.1" 200
+2026-11-17 09:39:40,868 - app.api - INFO - 127.0.0.1 "GET /items/119 HTTP/1.1" 200
+2026-11-17 09:39:41,976 - app.api - INFO - 127.0.0.1 "GET /items/450 HTTP/1.1" 200
+2026-11-17 09:40:40,661 - app.worker - ERROR - Task import_prices failed
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 104, in run
+    result = task()
+  File "/srv/app/prices.py", line 48, in import_prices
+    value = int(row["price"])
+ValueError: invalid literal for int() with base 10: '53,69'
+2026-11-17 09:42:06,186 - app.api - INFO - 127.0.0.1 "GET /items/181 HTTP/1.1" 200
+2026-11-17 09:42:27,360 - app.worker - ERROR - Task import_prices failed
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 163, in run
+    result = task()
+  File "/srv/app/prices.py", line 48, in import_prices
+    value = int(row["price"])
+ValueError: invalid literal for int() with base 10: '88,73'
+2026-11-17 09:43:36,221 - app.api - INFO - 127.0.0.1 "GET /items/318 HTTP/1.1" 200
+2026-11-17 09:44:12,569 - app.api - INFO - 127.0.0.1 "GET /items/292 HTTP/1.1" 200
+2026-11-17 09:44:50,576 - app.api - INFO - 127.0.0.1 "PUT /items/344 HTTP/1.1" 200
+2026-11-17 09:46:02,135 - app.api - INFO - 127.0.0.1 "GET /items/401 HTTP/1.1" 200
+2026-11-17 09:46:36,098 - app.api - INFO - 127.0.0.1 "PUT /items/88 HTTP/1.1" 200
+2026-11-17 09:46:50,700 - app.db - DEBUG - Query took 8 ms
+2026-11-17 09:47:36,739 - app.db - DEBUG - Query took 24 ms
+2026-11-17 09:48:59,645 - app.api - INFO - 127.0.0.1 "GET /items/260 HTTP/1.1" 200
+2026-11-17 09:49:40,283 - app.api - INFO - 127.0.0.1 "GET /items/150 HTTP/1.1" 200
+2026-11-17 09:50:21,165 - app.api - INFO - 127.0.0.1 "PUT /items/132 HTTP/1.1" 200
+2026-11-17 09:50:30,014 - app.api - INFO - 127.0.0.1 "PUT /items/444 HTTP/1.1" 200
+2026-11-17 09:51:03,424 - app.api - INFO - 127.0.0.1 "GET /items/30 HTTP/1.1" 200
+2026-11-17 09:51:16,240 - app.api - INFO - 127.0.0.1 "GET /items/159 HTTP/1.1" 200
+2026-11-17 09:51:32,096 - app.api - INFO - 127.0.0.1 "PUT /items/162 HTTP/1.1" 200
+2026-11-17 09:52:31,621 - app.api - INFO - 127.0.0.1 "GET /items/474 HTTP/1.1" 200
+2026-11-17 09:53:23,323 - app.api - INFO - 127.0.0.1 "GET /items/305 HTTP/1.1" 200
+2026-11-17 09:54:23,436 - app.api - INFO - 127.0.0.1 "GET /items/352 HTTP/1.1" 200
+2026-11-17 09:55:11,881 - app.payments - WARNING - Exchange rate for GBP is 97 minutes old
+2026-11-17 09:55:44,398 - app.api - INFO - 127.0.0.1 "PUT /items/485 HTTP/1.1" 200
+2026-11-17 09:56:30,059 - app.api - INFO - 127.0.0.1 "PUT /items/450 HTTP/1.1" 200
+2026-11-17 09:56:34,288 - app.mail - ERROR - Could not send mail to cleo@example.com: timeout after 26 s
+2026-11-17 09:57:12,744 - app.api - INFO - 127.0.0.1 "GET /items/153 HTTP/1.1" 200
+2026-11-17 09:58:06,326 - app.api - INFO - 127.0.0.1 "GET /items/278 HTTP/1.1" 200
+2026-11-17 09:58:50,202 - app.api - INFO - 127.0.0.1 "GET /items/370 HTTP/1.1" 200
+2026-11-17 09:59:05,166 - app.worker - ERROR - Task import_prices failed
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 178, in run
+    result = task()
+  File "/srv/app/prices.py", line 48, in import_prices
+    value = int(row["price"])
+ValueError: invalid literal for int() with base 10: '16,15'
+2026-11-17 09:59:10,128 - app.api - INFO - 127.0.0.1 "PUT /items/306 HTTP/1.1" 200
+2026-11-17 10:00:33,996 - app.api - INFO - 127.0.0.1 "PUT /items/15 HTTP/1.1" 200
+2026-11-17 10:01:28,592 - app.api - INFO - 127.0.0.1 "GET /items/183 HTTP/1.1" 200
+2026-11-17 10:02:22,393 - app.api - INFO - 127.0.0.1 "PUT /items/123 HTTP/1.1" 200
+2026-11-17 10:03:16,678 - app.api - INFO - 127.0.0.1 "GET /items/397 HTTP/1.1" 200
+2026-11-17 10:03:33,187 - app.api - INFO - 127.0.0.1 "GET /items/339 HTTP/1.1" 200
+2026-11-17 10:04:43,700 - app.worker - ERROR - Task import_prices failed
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 162, in run
+    result = task()
+  File "/srv/app/prices.py", line 48, in import_prices
+    value = int(row["price"])
+ValueError: invalid literal for int() with base 10: '51,32'
+2026-11-17 10:05:02,233 - app.payments - WARNING - Exchange rate for USD is 12 minutes old
+2026-11-17 10:05:38,554 - app.db - DEBUG - Query took 62 ms
+2026-11-17 10:06:32,270 - app.api - INFO - 127.0.0.1 "PUT /items/71 HTTP/1.1" 200
+2026-11-17 10:07:53,607 - app.api - INFO - 127.0.0.1 "GET /items/430 HTTP/1.1" 200
+2026-11-17 10:08:16,566 - app.api - INFO - 127.0.0.1 "GET /items/333 HTTP/1.1" 200
+2026-11-17 10:09:22,839 - app.api - INFO - 127.0.0.1 "PUT /items/175 HTTP/1.1" 200
+2026-11-17 10:10:44,532 - app.api - INFO - 127.0.0.1 "PUT /items/29 HTTP/1.1" 200
+2026-11-17 10:12:09,860 - app.api - INFO - 127.0.0.1 "GET /items/322 HTTP/1.1" 200
+2026-11-17 10:12:41,481 - app.db - DEBUG - Query took 8 ms
+2026-11-17 10:13:10,695 - app.api - INFO - 127.0.0.1 "GET /items/475 HTTP/1.1" 200
+2026-11-17 10:14:02,724 - app.api - INFO - 127.0.0.1 "PUT /items/487 HTTP/1.1" 200
+2026-11-17 10:14:32,575 - app.api - INFO - 127.0.0.1 "PUT /items/176 HTTP/1.1" 200
+2026-11-17 10:14:58,383 - app.db - DEBUG - Query took 46 ms
+2026-11-17 10:15:57,652 - app.payments - WARNING - Exchange rate for CHF is 80 minutes old
+2026-11-17 10:16:58,918 - app.payments - WARNING - Exchange rate for GBP is 84 minutes old
+2026-11-17 10:17:38,192 - app.api - INFO - 127.0.0.1 "GET /items/322 HTTP/1.1" 200
+2026-11-17 10:18:31,157 - app.payments - WARNING - Exchange rate for CHF is 10 minutes old
+2026-11-17 10:19:17,833 - app.payments - WARNING - Exchange rate for GBP is 99 minutes old
+2026-11-17 10:20:10,814 - app.payments - WARNING - Exchange rate for USD is 91 minutes old
+2026-11-17 10:20:33,086 - app.db - DEBUG - Query took 39 ms
+2026-11-17 10:21:21,559 - app.db - DEBUG - Query took 34 ms
+2026-11-17 10:21:39,731 - app.payments - WARNING - Exchange rate for GBP is 22 minutes old
+2026-11-17 10:21:42,546 - app.api - INFO - 127.0.0.1 "GET /items/436 HTTP/1.1" 200
+2026-11-17 10:22:57,314 - app.db - DEBUG - Query took 74 ms
+2026-11-17 10:23:03,978 - app.db - DEBUG - Query took 51 ms
+2026-11-17 10:23:52,551 - app.db - DEBUG - Query took 67 ms
+2026-11-17 10:25:15,677 - app.api - INFO - 127.0.0.1 "GET /items/495 HTTP/1.1" 200
+2026-11-17 10:26:21,107 - app.mail - ERROR - Could not send mail to anna@example.com: timeout after 14 s
+2026-11-17 10:27:11,341 - app.api - INFO - 127.0.0.1 "PUT /items/159 HTTP/1.1" 200
+2026-11-17 10:27:17,755 - app.mail - ERROR - Could not send mail to cleo@example.com: timeout after 47 s
+2026-11-17 10:27:42,166 - app.db - DEBUG - Query took 38 ms
+2026-11-17 10:28:20,554 - app.api - INFO - 127.0.0.1 "PUT /items/183 HTTP/1.1" 200
+2026-11-17 10:28:38,996 - app.api - INFO - 127.0.0.1 "PUT /items/97 HTTP/1.1" 200
+2026-11-17 10:29:59,009 - app.api - INFO - 127.0.0.1 "PUT /items/481 HTTP/1.1" 200
+2026-11-17 10:30:54,364 - app.api - INFO - 127.0.0.1 "GET /items/370 HTTP/1.1" 200

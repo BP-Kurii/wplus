@@ -1,0 +1,38 @@
+{
+  "id": "gitpack",
+  "name": "Git pack file",
+  "extensions": ["pack"],
+  "magic": [{"offset": 0, "text": "PACK"}],
+  "when": "peek(4, 4) >= 2 && peek(4, 4) <= 3",
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Version", "type": "u32"},
+        {"field": "Objects", "type": "u32"}
+      ]
+    },
+    {
+      "section": "Objects (zlib-compressed)",
+      "end": "size - 20",
+      "category": "data",
+      "items": [
+        {
+          "let": "objectType",
+          "value": "(peek(here, 1) >> 4) & 7",
+          "map": {"1": "commit", "2": "tree", "3": "blob", "4": "tag", "6": "offset delta", "7": "reference delta"}
+        },
+        {"field": "FirstObjectHeader", "type": "u8", "show": "hex"},
+        {"rename": "Objects (zlib-compressed), first: {objectType}"}
+      ]
+    },
+    {
+      "section": "Checksum",
+      "category": "index",
+      "items": [{"field": "SHA1", "type": "bytes[20]"}]
+    }
+  ]
+}

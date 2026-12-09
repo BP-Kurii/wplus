@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.log",
+    "name": "Log files",
+    "description": "Colored log levels and time stamps for log files (PHP, Apache, nginx, Python and more).",
+    "context": "wplus::LogPlugin",
+    "order": 95
+}

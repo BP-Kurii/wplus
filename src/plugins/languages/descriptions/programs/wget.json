@@ -1,0 +1,468 @@
+{
+  "commands": {
+    "wget": {
+      "syntax": "wget [options] <URL>...",
+      "summary": {
+        "en": "Downloads files from the web (HTTP, HTTPS, FTP).",
+        "de": "Lädt Dateien aus dem Netz (HTTP, HTTPS, FTP)."
+      },
+      "parameters": {
+        "-O": {
+          "en": "Write to this file (- = standard output)",
+          "de": "In diese Datei schreiben (- = Standardausgabe)",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--output-document": {
+          "en": "Write to this file (- = standard output)",
+          "de": "In diese Datei schreiben (- = Standardausgabe)",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-P": {
+          "en": "Save into this folder",
+          "de": "In diesen Ordner speichern",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--directory-prefix": {
+          "en": "Save into this folder",
+          "de": "In diesen Ordner speichern",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-o": {
+          "en": "Write the log to this file",
+          "de": "Das Protokoll in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--output-file": {
+          "en": "Write the log to this file",
+          "de": "Das Protokoll in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-a": {
+          "en": "Append the log to this file",
+          "de": "Das Protokoll an diese Datei anhängen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--append-output": {
+          "en": "Append the log to this file",
+          "de": "Das Protokoll an diese Datei anhängen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-q": {
+          "en": "No output",
+          "de": "Keine Ausgabe"
+        },
+        "--quiet": {
+          "en": "No output",
+          "de": "Keine Ausgabe"
+        },
+        "-v": {
+          "en": "Detailed output (default)",
+          "de": "Ausführliche Ausgabe (Standard)"
+        },
+        "--verbose": {
+          "en": "Detailed output (default)",
+          "de": "Ausführliche Ausgabe (Standard)"
+        },
+        "-nv": {
+          "en": "Less output",
+          "de": "Weniger Ausgabe"
+        },
+        "--no-verbose": {
+          "en": "Less output",
+          "de": "Weniger Ausgabe"
+        },
+        "-c": {
+          "en": "Resume a partial download",
+          "de": "Einen abgebrochenen Download fortsetzen"
+        },
+        "--continue": {
+          "en": "Resume a partial download",
+          "de": "Einen abgebrochenen Download fortsetzen"
+        },
+        "-N": {
+          "en": "Only download newer files",
+          "de": "Nur neuere Dateien laden"
+        },
+        "--timestamping": {
+          "en": "Only download newer files",
+          "de": "Nur neuere Dateien laden"
+        },
+        "-nc": {
+          "en": "Do not overwrite existing files",
+          "de": "Vorhandene Dateien nicht überschreiben"
+        },
+        "--no-clobber": {
+          "en": "Do not overwrite existing files",
+          "de": "Vorhandene Dateien nicht überschreiben"
+        },
+        "-i": {
+          "en": "Read the URLs from this file",
+          "de": "Die URLs aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--input-file": {
+          "en": "Read the URLs from this file",
+          "de": "Die URLs aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-t": {
+          "en": "Number of tries (0 = endless)",
+          "de": "Anzahl Versuche (0 = endlos)",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "--tries": {
+          "en": "Number of tries (0 = endless)",
+          "de": "Anzahl Versuche (0 = endlos)",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-T": {
+          "en": "Timeout in seconds",
+          "de": "Zeitlimit in Sekunden",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "--timeout": {
+          "en": "Timeout in seconds",
+          "de": "Zeitlimit in Sekunden",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "-w": {
+          "en": "Wait between downloads",
+          "de": "Zwischen Downloads warten",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "--wait": {
+          "en": "Wait between downloads",
+          "de": "Zwischen Downloads warten",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "--limit-rate": {
+          "en": "Limit the speed, e.g. 100k",
+          "de": "Die Geschwindigkeit begrenzen, z.B. 100k",
+          "value": {
+            "en": "rate",
+            "de": "Rate"
+          }
+        },
+        "-r": {
+          "en": "Download recursively",
+          "de": "Rekursiv laden"
+        },
+        "--recursive": {
+          "en": "Download recursively",
+          "de": "Rekursiv laden"
+        },
+        "-l": {
+          "en": "Maximum depth of the recursion",
+          "de": "Maximale Tiefe der Rekursion",
+          "value": {
+            "en": "depth",
+            "de": "Tiefe"
+          }
+        },
+        "--level": {
+          "en": "Maximum depth of the recursion",
+          "de": "Maximale Tiefe der Rekursion",
+          "value": {
+            "en": "depth",
+            "de": "Tiefe"
+          }
+        },
+        "-np": {
+          "en": "Do not go to the parent folder",
+          "de": "Nicht in den übergeordneten Ordner gehen"
+        },
+        "--no-parent": {
+          "en": "Do not go to the parent folder",
+          "de": "Nicht in den übergeordneten Ordner gehen"
+        },
+        "-m": {
+          "en": "Mirror a site (-r -N -l inf)",
+          "de": "Eine Seite spiegeln (-r -N -l inf)"
+        },
+        "--mirror": {
+          "en": "Mirror a site (-r -N -l inf)",
+          "de": "Eine Seite spiegeln (-r -N -l inf)"
+        },
+        "-k": {
+          "en": "Make links work locally",
+          "de": "Links lokal nutzbar machen"
+        },
+        "--convert-links": {
+          "en": "Make links work locally",
+          "de": "Links lokal nutzbar machen"
+        },
+        "-p": {
+          "en": "Also load images and styles of a page",
+          "de": "Auch Bilder und Styles einer Seite laden"
+        },
+        "--page-requisites": {
+          "en": "Also load images and styles of a page",
+          "de": "Auch Bilder und Styles einer Seite laden"
+        },
+        "-A": {
+          "en": "Only file names matching these patterns",
+          "de": "Nur zu diesen Mustern passende Dateinamen",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "--accept": {
+          "en": "Only file names matching these patterns",
+          "de": "Nur zu diesen Mustern passende Dateinamen",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "-R": {
+          "en": "Not file names matching these patterns",
+          "de": "Keine zu diesen Mustern passenden Dateinamen",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "--reject": {
+          "en": "Not file names matching these patterns",
+          "de": "Keine zu diesen Mustern passenden Dateinamen",
+          "value": {
+            "en": "pattern",
+            "de": "Muster"
+          }
+        },
+        "-nd": {
+          "en": "Do not create folders",
+          "de": "Keine Ordner anlegen"
+        },
+        "--no-directories": {
+          "en": "Do not create folders",
+          "de": "Keine Ordner anlegen"
+        },
+        "-nH": {
+          "en": "No folder for the host",
+          "de": "Kein Ordner für den Host"
+        },
+        "--no-host-directories": {
+          "en": "No folder for the host",
+          "de": "Kein Ordner für den Host"
+        },
+        "--header": {
+          "en": "An extra header (\"Name: value\")",
+          "de": "Ein zusätzlicher Header (\"Name: Wert\")",
+          "value": {
+            "en": "header",
+            "de": "Header"
+          }
+        },
+        "-U": {
+          "en": "The User-Agent header",
+          "de": "Der User-Agent-Header",
+          "value": {
+            "en": "user agent",
+            "de": "User-Agent"
+          }
+        },
+        "--user-agent": {
+          "en": "The User-Agent header",
+          "de": "Der User-Agent-Header",
+          "value": {
+            "en": "user agent",
+            "de": "User-Agent"
+          }
+        },
+        "--user": {
+          "en": "User name",
+          "de": "Benutzername",
+          "value": {
+            "en": "user",
+            "de": "Benutzer"
+          }
+        },
+        "--password": {
+          "en": "Password",
+          "de": "Passwort",
+          "value": {
+            "en": "password",
+            "de": "Passwort"
+          }
+        },
+        "--ask-password": {
+          "en": "Ask for the password",
+          "de": "Nach dem Passwort fragen"
+        },
+        "--post-data": {
+          "en": "Send this data with POST",
+          "de": "Diese Daten per POST senden",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "--post-file": {
+          "en": "Send this file with POST",
+          "de": "Diese Datei per POST senden",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--method": {
+          "en": "The request method",
+          "de": "Die Methode",
+          "value": {
+            "en": "method",
+            "de": "Methode"
+          }
+        },
+        "--body-data": {
+          "en": "Data for --method",
+          "de": "Daten für --method",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "--no-check-certificate": {
+          "en": "Do not check the certificate",
+          "de": "Das Zertifikat nicht prüfen"
+        },
+        "--ca-certificate": {
+          "en": "Trust the CA certificates in this file",
+          "de": "Den CA-Zertifikaten in dieser Datei vertrauen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--load-cookies": {
+          "en": "Read cookies from this file",
+          "de": "Cookies aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--save-cookies": {
+          "en": "Save cookies to this file",
+          "de": "Cookies in diese Datei speichern",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-S": {
+          "en": "Show the server's headers",
+          "de": "Die Header des Servers zeigen"
+        },
+        "--server-response": {
+          "en": "Show the server's headers",
+          "de": "Die Header des Servers zeigen"
+        },
+        "--spider": {
+          "en": "Only check that the files exist",
+          "de": "Nur prüfen, ob die Dateien existieren"
+        },
+        "-e": {
+          "en": "Run a .wgetrc command",
+          "de": "Einen .wgetrc-Befehl ausführen",
+          "value": {
+            "en": "command",
+            "de": "Befehl"
+          }
+        },
+        "--execute": {
+          "en": "Run a .wgetrc command",
+          "de": "Einen .wgetrc-Befehl ausführen",
+          "value": {
+            "en": "command",
+            "de": "Befehl"
+          }
+        },
+        "-b": {
+          "en": "Run in the background",
+          "de": "Im Hintergrund laufen"
+        },
+        "--background": {
+          "en": "Run in the background",
+          "de": "Im Hintergrund laufen"
+        },
+        "-V": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the addresses",
+          "de": "die Adressen",
+          "label": {
+            "en": "URL",
+            "de": "URL"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

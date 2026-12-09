@@ -1,0 +1,116 @@
+{
+  "id": "mp3",
+  "name": "MP3 audio",
+  "extensions": ["mp3"],
+  "byteOrder": "big",
+  "items": [
+    {"if": "peek(0, 3) == 0x494433", "items": [
+      {"let": "rawSize", "value": "peek(6, 4)"},
+      {"let": "tagSize", "value": "((rawSize >> 24) & 127) * 2097152 + ((rawSize >> 16) & 127) * 16384 + ((rawSize >> 8) & 127) * 128 + (rawSize & 127)"},
+      {"section": "ID3v2 tag", "category": "metadata", "size": "10 + tagSize", "items": [
+        {"section": "ID3v2 header", "items": [
+          {"field": "Identifier", "type": "char[3]"},
+          {"field": "MajorVersion", "type": "u8", "id": "id3Version"},
+          {"field": "Revision", "type": "u8"},
+          {"field": "Flags", "type": "u8"},
+          {"field": "Size (synchsafe)", "type": "u32"}
+        ]},
+        {"repeat": "toEnd", "section": "{frameId}", "local": ["frameText"],
+         "categoryBy": {"id": "frameId", "default": "metadata", "map": {"": "padding"}},
+         "items": [
+          {"field": "FrameID", "type": "char[4]", "id": "frameId", "enum": {
+            "TIT2": "TIT2 (title)", "TPE1": "TPE1 (artist)", "TPE2": "TPE2 (album artist)", "TALB": "TALB (album)",
+            "TYER": "TYER (year)", "TDRC": "TDRC (recording time)", "TRCK": "TRCK (track)", "TPOS": "TPOS (disc)",
+            "TCON": "TCON (genre)", "TCOM": "TCOM (composer)", "TLEN": "TLEN (length in ms)", "TENC": "TENC (encoded by)",
+            "TSSE": "TSSE (encoder settings)", "TBPM": "TBPM (beats per minute)", "TXXX": "TXXX (user text)",
+            "COMM": "COMM (comment)", "APIC": "APIC (picture)", "USLT": "USLT (lyrics)", "PRIV": "PRIV (private)",
+            "WXXX": "WXXX (user link)", "UFID": "UFID (unique file id)", "": "Padding"}},
+          {"switch": "frameId", "cases": {
+            "": [
+              {"field": "Padding", "type": "bytes[rest]"}
+            ],
+            "default": [
+              {"field": "Size", "type": "u32", "id": "rawFrameSize"},
+              {"let": "frameSize", "value": "(id3Version == 4) * (((rawFrameSize >> 24) & 127) * 2097152 + ((rawFrameSize >> 16) & 127) * 16384 + ((rawFrameSize >> 8) & 127) * 128 + (rawFrameSize & 127)) + (id3Version != 4) * rawFrameSize"},
+              {"inspect": [["Frame", "{frameId}"], ["Size", "{frameSize}"]]},
+              {"field": "Flags", "type": "u16"},
+              {"section": "Content", "size": "frameSize", "items": [
+                {"inspect": [["Frame", "{frameId}"], ["Value", "{frameText}"]]},
+                {"switch": "frameId", "cases": {
+                  "TXXX": [
+                    {"field": "Encoding", "type": "u8", "id": "encoding", "enum": {"0": "ISO-8859-1", "1": "UTF-16 with BOM", "2": "UTF-16 BE", "3": "UTF-8"}},
+                    {"field": "Description", "type": "cstring"},
+                    {"field": "Text", "type": "char[rest]", "id": "frameText"}
+                  ],
+                  "T*": [
+                    {"field": "Encoding", "type": "u8", "id": "encoding", "enum": {"0": "ISO-8859-1", "1": "UTF-16 with BOM", "2": "UTF-16 BE", "3": "UTF-8"}},
+                    {"if": "(encoding == 0) + (encoding == 3)", "items": [{"field": "Text", "type": "char[rest]", "id": "frameText"}]},
+                    {"if": "encoding == 1", "items": [
+                      {"field": "ByteOrderMark", "type": "u16"},
+                      {"field": "Text", "type": "utf16le[rest / 2]", "id": "frameText"}
+                    ]},
+                    {"if": "encoding == 2", "items": [{"field": "Text", "type": "utf16be[rest / 2]", "id": "frameText"}]}
+                  ],
+                  "COMM": [
+                    {"field": "Encoding", "type": "u8", "id": "encoding", "enum": {"0": "ISO-8859-1", "1": "UTF-16 with BOM", "2": "UTF-16 BE", "3": "UTF-8"}},
+                    {"field": "Language", "type": "char[3]"},
+                    {"if": "(encoding == 0) + (encoding == 3)",
+                     "items": [{"field": "Description", "type": "cstring"}, {"field": "Text", "type": "char[rest]", "id": "frameText"}],
+                     "else": [{"field": "Text", "type": "bytes[rest]"}]}
+                  ],
+                  "APIC": [
+                    {"field": "Encoding", "type": "u8", "enum": {"0": "ISO-8859-1", "1": "UTF-16 with BOM", "2": "UTF-16 BE", "3": "UTF-8"}},
+                    {"field": "MimeType", "type": "cstring"},
+                    {"field": "PictureType", "type": "u8", "enum": {"0": "other", "1": "file icon", "3": "front cover", "4": "back cover", "6": "media", "8": "artist"}},
+                    {"field": "Description", "type": "cstring"},
+                    {"section": "Picture data", "category": "data", "size": "rest", "items": []}
+                  ],
+                  "default": [
+                    {"field": "Data", "type": "bytes[rest]"}
+                  ]
+                }}
+              ]}
+            ]
+          }}
+        ]}
+      ]}
+    ]},
+    {"let": "audioEnd", "value": "size - 128 * (peek(size - 128, 3) == 0x544147)"},
+    {"section": "Audio frames", "category": "data", "size": "audioEnd - here", "items": [
+      {"repeat": "toEnd", "section": "MPEG frame", "items": [
+        {"field": "Header", "type": "u32", "id": "header"},
+        {"let": "version", "value": "(header >> 19) & 3"},
+        {"let": "bitrate", "value": "version * 16 + ((header >> 12) & 15)", "default": 0, "map": {
+          "49": 32000, "50": 40000, "51": 48000, "52": 56000, "53": 64000, "54": 80000, "55": 96000, "56": 112000,
+          "57": 128000, "58": 160000, "59": 192000, "60": 224000, "61": 256000, "62": 320000,
+          "33": 8000, "34": 16000, "35": 24000, "36": 32000, "37": 40000, "38": 48000, "39": 56000, "40": 64000,
+          "41": 80000, "42": 96000, "43": 112000, "44": 128000, "45": 144000, "46": 160000,
+          "1": 8000, "2": 16000, "3": 24000, "4": 32000, "5": 40000, "6": 48000, "7": 56000, "8": 64000,
+          "9": 80000, "10": 96000, "11": 112000, "12": 128000, "13": 144000, "14": 160000}},
+        {"let": "sampleRate", "value": "version * 4 + ((header >> 10) & 3)", "default": 0, "map": {
+          "12": 44100, "13": 48000, "14": 32000, "8": 22050, "9": 24000, "10": 16000, "0": 11025, "1": 12000, "2": 8000}},
+        {"let": "factor", "value": "version", "default": 72, "map": {"3": 144}},
+        {"let": "kbps", "value": "bitrate / 1000"},
+        {"if": "((header >> 21) & 2047) == 2047 & ((header >> 17) & 3) == 1 & bitrate > 0 & sampleRate > 0", "items": [
+          {"rename": "MPEG frame ({kbps} kbit/s, {sampleRate} Hz)"},
+          {"field": "AudioData", "type": "bytes[factor * bitrate / sampleRate + ((header >> 9) & 1) - 4]"}
+        ]},
+        {"if": "(((header >> 21) & 2047) == 2047 & ((header >> 17) & 3) == 1 & bitrate > 0 & sampleRate > 0) == 0", "items": [
+          {"rename": "Other data"},
+          {"field": "Data", "type": "bytes[rest]"}
+        ]}
+      ]}
+    ]},
+    {"if": "peek(size - 128, 3) == 0x544147", "items": [
+      {"section": "ID3v1 tag", "category": "metadata", "offset": "size - 128", "size": "128", "items": [
+        {"field": "Identifier", "type": "char[3]"},
+        {"field": "Title", "type": "char[30]"},
+        {"field": "Artist", "type": "char[30]"},
+        {"field": "Album", "type": "char[30]"},
+        {"field": "Year", "type": "char[4]"},
+        {"field": "Comment", "type": "char[30]"},
+        {"field": "Genre", "type": "u8"}
+      ]}
+    ]}
+  ]
+}

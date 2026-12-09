@@ -1,0 +1,292 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "extensions": [
+    "php",
+    "phtml",
+    "php3",
+    "php4",
+    "php5",
+    "php7",
+    "php8",
+    "phps"
+  ],
+  "firstLine": "^<\\?php",
+  "embedding": {
+    "outside": "html",
+    "code": [
+      {"open": "<?php", "close": "?>"},
+      {"open": "<?=", "close": "?>"},
+      {"open": "<?", "close": "?>"}
+    ]
+  },
+  "shebang": [
+    "php"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    "//",
+    {"start": "#", "notFollowedBy": "["}
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\",
+      "multiLine": true,
+      "interpolate": true
+    },
+    {
+      "open": "'",
+      "escape": "\\",
+      "multiLine": true
+    }
+  ],
+  "heredoc": "<<<\\s*['\\\"]?([A-Za-z_][A-Za-z0-9_]*)['\\\"]?",
+  "rules": [
+    {
+      "match": "<\\?php|<\\?=|\\?>",
+      "kind": "directive"
+    },
+    {
+      "match": "\\$[A-Za-z_][A-Za-z0-9_]*",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "#\\[(?:[^\\[\\]'\"]|'[^']*'|\"[^\"]*\"|\\[(?:[^\\[\\]'\"]|'[^']*'|\"[^\"]*\")*\\])*\\]",
+      "kind": "directive"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "abstract",
+      "and",
+      "as",
+      "break",
+      "callable",
+      "case",
+      "catch",
+      "class",
+      "clone",
+      "const",
+      "continue",
+      "declare",
+      "default",
+      "do",
+      "echo",
+      "else",
+      "elseif",
+      "empty",
+      "enddeclare",
+      "endfor",
+      "endforeach",
+      "endif",
+      "endswitch",
+      "endwhile",
+      "enum",
+      "extends",
+      "final",
+      "finally",
+      "fn",
+      "for",
+      "foreach",
+      "function",
+      "global",
+      "goto",
+      "if",
+      "implements",
+      "include",
+      "include_once",
+      "instanceof",
+      "insteadof",
+      "interface",
+      "isset",
+      "list",
+      "match",
+      "namespace",
+      "new",
+      "or",
+      "print",
+      "private",
+      "protected",
+      "public",
+      "readonly",
+      "require",
+      "require_once",
+      "return",
+      "static",
+      "switch",
+      "throw",
+      "trait",
+      "try",
+      "unset",
+      "use",
+      "var",
+      "while",
+      "xor",
+      "yield"
+    ],
+    "type": [
+      "int",
+      "float",
+      "bool",
+      "string",
+      "array",
+      "object",
+      "mixed",
+      "void",
+      "null",
+      "never",
+      "iterable",
+      "self",
+      "parent"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "null",
+      "__CLASS__",
+      "__DIR__",
+      "__FILE__",
+      "__FUNCTION__",
+      "__LINE__",
+      "__METHOD__",
+      "__NAMESPACE__",
+      "__TRAIT__",
+      "PHP_EOL",
+      "PHP_VERSION"
+    ],
+    "builtin": [
+      "count",
+      "strlen",
+      "str_replace",
+      "explode",
+      "implode",
+      "array_map",
+      "array_filter",
+      "array_keys",
+      "array_values",
+      "in_array",
+      "json_encode",
+      "json_decode",
+      "sprintf",
+      "printf",
+      "var_dump",
+      "print_r",
+      "file_get_contents",
+      "file_put_contents",
+      "preg_match",
+      "preg_replace",
+      "trim",
+      "substr",
+      "strpos",
+      "date",
+      "time"
+    ]
+  },
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "folding": {
+    "brackets": "{}[]("
+  },
+  "variables": {
+    "use": "(?<!::)\\$(?<name>[A-Za-z_]\\w*)",
+    "definitions": [
+      "\\$(?<name>\\w+)\\s*(?:\\[[^\\]]*\\]\\s*)*(?:\\.|\\+|-|\\*\\*|\\*|/|%|\\||&|\\^|\\?\\?|<<|>>)?=(?![=>])",
+      {
+        "match": "\\bfunction\\b[^(]*\\((?<names>[^)]*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      {
+        "match": "\\bfn\\s*\\((?<names>[^)]*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      {
+        "match": "\\buse\\s*\\((?<names>[^)]*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      {
+        "match": "\\bas\\s+(?<names>[^)]*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      "\\bcatch\\s*\\([^)]*?\\$(?<name>\\w+)",
+      {
+        "match": "\\b(?:global|static)\\s+(?<names>\\$[^;]*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      {
+        "match": "\\blist\\s*\\((?<names>[^)]*)\\)\\s*=",
+        "names": "\\$(?<name>\\w+)"
+      },
+      {
+        "match": "\\[(?<names>[^\\]]*)\\]\\s*=(?![=>])",
+        "names": "\\$(?<name>\\w+)"
+      },
+      {
+        "match": "\\b(?:preg_match(?:_all)?|parse_str|mb_parse_str|exec|similar_text|getimagesize|sscanf|openssl_\\w+|str_replace|str_ireplace|preg_replace|preg_replace_callback)\\s*\\((?<names>.*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      "^\\s*(?:(?:public|private|protected|static|readonly|var)\\s+)+(?:[?\\\\\\w|]+\\s+)?\\$(?<name>\\w+)",
+      "^\\s*(?:(?:public|private|protected|readonly)\\s+)*(?:[?\\\\\\w|]+\\s+)?&?(?:\\.\\.\\.)?\\$(?<name>\\w+)\\s*(?:=[^;]*)?,?\\s*$"
+    ],
+    "builtins": [
+      "this",
+      "_GET",
+      "_POST",
+      "_SERVER",
+      "_SESSION",
+      "_COOKIE",
+      "_FILES",
+      "_REQUEST",
+      "_ENV",
+      "GLOBALS",
+      "argv",
+      "argc",
+      "http_response_header",
+      "php_errormsg"
+    ],
+    "check": true,
+    "completion": [
+      {
+        "prefix": "$"
+      }
+    ]
+  },
+  "symbols": {
+    "classes": "\\b(?:class|interface|trait|enum)\\s+(?<name>[A-Za-z_]\\w*)",
+    "namespaces": "^\\s*namespace\\b",
+    "functions": [
+      "\\bfunction\\s+&?(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)"
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:(?:public|private|protected|static|readonly|var)\\s+)+(?:[?\\\\\\w|]+\\s+)?\\$(?<name>\\w+)",
+        "where": "class"
+      },
+      {
+        "match": "^\\s*(?:(?:public|private|protected|final)\\s+)*const\\s+(?:\\w+\\s+)?(?<name>[A-Za-z_]\\w*)\\s*=",
+        "where": "class"
+      }
+    ],
+    "members": [
+      "\\$this->(?<name>[A-Za-z_]\\w*)\\s*(?:\\[[^\\]]*\\]\\s*)?=(?![=>])"
+    ],
+    "memberAccess": [
+      "$this->"
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:(?:public|private|protected|static|abstract|final)\\s+)*function\\s+&?(?<name>[A-Za-z_]\\w*)$",
+      "ownLine": true,
+      "text": "(${caret}) {\n}",
+      "textOwnLine": "(${caret})\n{\n}"
+    }
+  ],
+  "spellIgnore": ["php", "mysql", "mysqli", "pdo", "json", "utf", "sql", "composer", "symfony", "laravel", "twig", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

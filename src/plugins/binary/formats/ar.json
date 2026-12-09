@@ -1,0 +1,23 @@
+{
+  "id": "ar",
+  "name": "Unix archive (ar: .deb, .a, .lib)",
+  "extensions": ["a", "ar", "deb", "udeb", "ipk", "lib"],
+  "magic": [{"offset": 0, "text": "!<arch>\n"}],
+  "items": [
+    {"section": "Signature", "category": "signature", "items": [{"field": "Magic", "type": "char[8]"}]},
+    {"repeat": "toEnd", "align": 2, "section": "Member {name}", "local": ["name", "memberSize"], "category": "data",
+     "items": [
+      {"section": "Header", "category": "header", "items": [
+        {"field": "Name", "type": "char[16]", "id": "name"},
+        {"field": "Modified", "type": "char[12]"},
+        {"field": "Owner", "type": "char[6]"},
+        {"field": "Group", "type": "char[6]"},
+        {"field": "Mode", "type": "char[8]"},
+        {"field": "Size", "type": "char[10]"},
+        {"field": "End", "type": "bytes[2]"}
+      ]},
+      {"let": "memberSize", "value": "num(here - 12)"},
+      {"section": "Content", "size": "memberSize", "rest": "Data", "category": "data", "items": []}
+    ]}
+  ]
+}

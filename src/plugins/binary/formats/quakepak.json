@@ -1,0 +1,82 @@
+{
+  "id": "quakepak",
+  "name": "Quake package (PAK)",
+  "extensions": [
+    "pak"
+  ],
+  "magic": [
+    {
+      "offset": 0,
+      "text": "PACK"
+    }
+  ],
+  "when": "peekle(4, 4) >= 12 && peekle(4, 4) < 0x1000000 && peekle(8, 4) % 64 == 0",
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {
+          "field": "Signature",
+          "type": "char[4]"
+        },
+        {
+          "field": "DirectoryOffset",
+          "type": "u32",
+          "id": "dirOffset"
+        },
+        {
+          "field": "DirectoryLength",
+          "type": "u32",
+          "id": "dirLength"
+        }
+      ]
+    },
+    {
+      "section": "Directory",
+      "offset": "dirOffset",
+      "size": "dirLength",
+      "category": "index",
+      "return": true,
+      "items": [
+        {
+          "repeat": "dirLength / 64",
+          "section": "{entryName}",
+          "size": 64,
+          "items": [
+            {
+              "field": "Name",
+              "type": "char[56]",
+              "id": "entryName"
+            },
+            {
+              "field": "Offset",
+              "type": "u32",
+              "id": "entryOffset"
+            },
+            {
+              "field": "Size",
+              "type": "u32",
+              "id": "entrySize"
+            },
+            {
+              "if": "entrySize > 0",
+              "items": [
+                {
+                  "section": "Data {entryName}",
+                  "offset": "entryOffset",
+                  "size": "entrySize",
+                  "root": true,
+                  "category": "data",
+                  "return": true,
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

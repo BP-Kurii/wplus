@@ -1,0 +1,48 @@
+{
+  "id": "asp",
+  "name": "ASP",
+  "extensions": [
+    "asp",
+    "asa"
+  ],
+  "caseSensitive": false,
+  "embedding": {
+    "outside": "html",
+    "code": [
+      {
+        "open": "<%",
+        "close": "%>",
+        "language": "vbscript"
+      }
+    ],
+    "languageDirective": {
+      "match": "<%@[^%]*\\bLanguage\\s*=\\s*\"?(?<name>\\w+)",
+      "names": {
+        "vbscript": "vbscript",
+        "jscript": "javascript",
+        "javascript": "javascript"
+      }
+    }
+  },
+  "rules": [
+    {
+      "match": "<%@[^%]*%>",
+      "kind": "directive"
+    },
+    {
+      "match": "<%[=:]?|%>",
+      "kind": "directive"
+    }
+  ],
+  "words": {},
+  "spellIgnore": [
+    "asp",
+    "vbscript",
+    "jscript",
+    "html",
+    "css",
+    "url",
+    "http",
+    "https"
+  ]
+}

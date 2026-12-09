@@ -1,0 +1,19 @@
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://app:geheim@db:5432/app
+    restart: always
+  db:
+    image: postgres:17
+    volumes:
+      - daten:/var/lib/postgresql/data
+volumes:
+  daten:

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>w+ Beispielseite</title>
+  <style>
+    body { font-family: sans-serif; color: #333; }
+    .box > p:first-child { margin: 0 }
+  </style>
+</head>
+<body>
+  <h1 class="title" id="top">Überschrift</h1>
+  <p>Ein Absatz mit <a href="https://example.org" target="_blank">Link</a> und <br> Umbruch.</p>
+  <img src="logo.png" alt="Logo" width="64">
+  <ul>
+    <li>Eins</li>
+    <li>Zwei
+  </ul>
+  <input type="checkbox" checked disabled>
+  <script>
+    document.querySelector('#top').addEventListener('click', () => alert("hi < there"));
+  </script>
+</body>
+</html>

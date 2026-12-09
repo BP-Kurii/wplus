@@ -1,0 +1,11 @@
+{
+  "name": "WPlus Demo",
+  "version": 1.2,
+  "private": "ja",
+  "scripts": {
+    "build": ["vite", "build"]
+  },
+  "dependencies": {
+    "vue": 3
+  }
+}

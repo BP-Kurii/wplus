@@ -1,0 +1,229 @@
+{
+  "id": "actionscript",
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "name": "ActionScript",
+  "extensions": [
+    "as"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "identifier": "[A-Za-z_$][A-Za-z0-9_$]*",
+  "rules": [
+    {"match": "/(?![/*])(?:[^/\\\\\\[\\n]|\\\\.|\\[(?:[^\\]\\\\\\n]|\\\\.)*\\])+/[dgimsuvy]*", "kind": "string", "afterOperator": true},
+    {
+      "match": "(?<![\\w$)\\]])\\[(?:Embed|Bindable|Event|Style|Effect|SWF|Frame|Inspectable|ArrayElementType|DefaultProperty|Exclude|ExcludeClass|IconFile|RemoteClass|Transient|Deprecated|HostComponent|SkinPart|SkinState|Mixin|ResourceBundle|InstanceType|NonCommittingChangeEvent|PercentProxy|ChangeEvent|CollapseWhiteSpace|AccessibilityClass|Alternative|Managed)\\b(?:\\([^)]*\\))?\\]",
+      "kind": "directive"
+    },
+    {
+      "match": "#include\\b",
+      "kind": "directive"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "as",
+      "break",
+      "case",
+      "catch",
+      "class",
+      "const",
+      "continue",
+      "default",
+      "delete",
+      "do",
+      "dynamic",
+      "each",
+      "else",
+      "extends",
+      "final",
+      "finally",
+      "for",
+      "function",
+      "get",
+      "if",
+      "implements",
+      "import",
+      "in",
+      "include",
+      "instanceof",
+      "interface",
+      "internal",
+      "is",
+      "namespace",
+      "native",
+      "new",
+      "override",
+      "package",
+      "private",
+      "protected",
+      "public",
+      "return",
+      "set",
+      "static",
+      "super",
+      "switch",
+      "this",
+      "throw",
+      "try",
+      "typeof",
+      "use",
+      "var",
+      "void",
+      "while",
+      "with"
+    ],
+    "type": [
+      "int",
+      "uint",
+      "Number",
+      "String",
+      "Boolean",
+      "Object",
+      "Array",
+      "Vector",
+      "Function",
+      "Class",
+      "XML",
+      "XMLList",
+      "Date",
+      "RegExp",
+      "Error",
+      "ArgumentError",
+      "TypeError",
+      "RangeError",
+      "ReferenceError",
+      "Namespace",
+      "QName",
+      "Dictionary",
+      "ByteArray",
+      "MovieClip",
+      "Sprite",
+      "Shape",
+      "DisplayObject",
+      "DisplayObjectContainer",
+      "InteractiveObject",
+      "Stage",
+      "Bitmap",
+      "BitmapData",
+      "Graphics",
+      "TextField",
+      "TextFormat",
+      "Event",
+      "MouseEvent",
+      "KeyboardEvent",
+      "TimerEvent",
+      "IOErrorEvent",
+      "EventDispatcher",
+      "Timer",
+      "Point",
+      "Rectangle",
+      "Matrix",
+      "Loader",
+      "URLLoader",
+      "URLRequest",
+      "Sound",
+      "SoundChannel",
+      "SharedObject",
+      "ExternalInterface",
+      "Proxy"
+    ],
+    "builtin": [
+      "trace",
+      "parseInt",
+      "parseFloat",
+      "isNaN",
+      "isFinite",
+      "isXMLName",
+      "getTimer",
+      "setTimeout",
+      "clearTimeout",
+      "setInterval",
+      "clearInterval",
+      "getDefinitionByName",
+      "getQualifiedClassName",
+      "describeType",
+      "navigateToURL",
+      "encodeURI",
+      "encodeURIComponent",
+      "decodeURI",
+      "decodeURIComponent",
+      "escape",
+      "unescape",
+      "Math",
+      "JSON",
+      "arguments"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "null",
+      "undefined",
+      "NaN",
+      "Infinity"
+    ]
+  },
+  "folding": {
+    "brackets": "{}[]("
+  },
+  "variables": {
+    "definitions": [
+      "\\b(?:var|const)\\s+(?<name>[A-Za-z_$][\\w$]*)",
+      {
+        "match": "\\bfunction\\b[^(]*\\((?<names>[^)]*)",
+        "names": "(?:^|,)\\s*(?:\\.\\.\\.)?(?<name>[A-Za-z_$][\\w$]*)"
+      },
+      "\\bcatch\\s*\\(\\s*(?<name>[A-Za-z_$][\\w$]*)",
+      "\\bfor\\s+(?:each\\s*)?\\(\\s*(?:var\\s+)?(?<name>[A-Za-z_$][\\w$]*)"
+    ],
+    "builtins": [
+      "this",
+      "super",
+      "arguments"
+    ]
+  },
+  "symbols": {
+    "classes": "\\b(?:class|interface)\\s+(?<name>[A-Za-z_$][\\w$]*)",
+    "namespaces": "^\\s*package\\b",
+    "functions": [
+      "\\bfunction\\s+(?:(?:get|set)\\s+)?(?<name>[A-Za-z_$][\\w$]*)\\s*(?<params>\\([^)]*\\)?)"
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:\\[[^\\]]*\\]\\s*)*(?:(?:public|private|protected|internal|static|override|final|[A-Za-z_]\\w*_internal)\\s+)*(?:var|const)\\s+(?<name>[A-Za-z_$][\\w$]*)",
+        "where": "class"
+      }
+    ],
+    "members": [
+      "\\bthis\\.(?<name>[A-Za-z_$][\\w$]*)\\s*=(?!=)"
+    ],
+    "memberAccess": [
+      "this."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:(?:public|private|protected|internal|static|override|final|native|dynamic)\\s+)*function\\s+(?:(?:get|set)\\s+)?(?<name>[A-Za-z_$][\\w$]*)$",
+      "ownLine": true,
+      "text": "(${caret}) {\n}",
+      "textOwnLine": "(${caret})\n{\n}"
+    }
+  ],
+  "spellIgnore": ["actionscript", "flash", "flex", "swf", "swc", "fla", "mxml", "air", "adobe", "sprite", "movieclip", "stage", "tween", "uint", "int", "boolean", "bool", "enum", "namespace", "param", "params", "args", "null", "getter", "setter", "callback", "async", "regex", "stdout", "localhost", "admin", "login", "logout", "username", "email", "exe", "dll", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "dev", "prod", "env", "repo", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "utf", "ascii", "config", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "id", "ok", "todo", "fixme"]
+}

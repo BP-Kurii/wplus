@@ -1,0 +1,31 @@
+// Resources of wplus.exe (configured by src/app/CMakeLists.txt). The first icon is the one
+// Explorer, the taskbar and shortcuts show.
+#include <winver.h>
+
+IDI_ICON1 ICON "@WPLUS_ICO@"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,@WPLUS_BUILD_NUMBER@
+PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,@WPLUS_BUILD_NUMBER@
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Patrick Baumgartner"
+            VALUE "FileDescription", "w+ editor"
+            VALUE "FileVersion", "@PROJECT_VERSION@.@WPLUS_BUILD_NUMBER@"
+            VALUE "InternalName", "wplus"
+            VALUE "LegalCopyright", "(C) 2026 Patrick Baumgartner"
+            VALUE "OriginalFilename", "wplus.exe"
+            VALUE "ProductName", "w+"
+            VALUE "ProductVersion", "@PROJECT_VERSION@ (Build @WPLUS_BUILD_NUMBER@)"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

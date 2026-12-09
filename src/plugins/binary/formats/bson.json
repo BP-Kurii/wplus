@@ -1,0 +1,190 @@
+{
+  "id": "bson",
+  "name": "BSON (MongoDB)",
+  "extensions": [
+    "bson"
+  ],
+  "when": "peekle(0, 4) >= 5 && peekle(0, 4) < 16777216 && peek(4, 1) >= 1 && peek(4, 1) <= 0x13 && (peekle(0, 4) > size || peek(peekle(0, 4) - 1, 1) == 0)",
+  "byteOrder": "little",
+  "types": {
+    "document": {
+      "section": "Document",
+      "category": "data",
+      "items": [
+        {
+          "field": "Size",
+          "type": "i32",
+          "id": "docSize"
+        },
+        {
+          "repeat": "while",
+          "while": "peek(here, 1) != 0",
+          "section": "{bsonName}: {bsonType}",
+          "items": [
+            {
+              "field": "Type",
+              "type": "u8",
+              "id": "bsonType",
+              "enum": {
+                "1": "double",
+                "2": "string",
+                "3": "document",
+                "4": "array",
+                "5": "binary",
+                "6": "undefined",
+                "7": "ObjectId",
+                "8": "boolean",
+                "9": "date",
+                "10": "null",
+                "11": "regex",
+                "13": "JavaScript",
+                "16": "int32",
+                "17": "timestamp",
+                "18": "int64",
+                "19": "decimal128",
+                "255": "min key",
+                "127": "max key"
+              }
+            },
+            {
+              "field": "Name",
+              "type": "cstring",
+              "id": "bsonName"
+            },
+            {
+              "switch": "bsonType",
+              "cases": {
+                "1": [
+                  {
+                    "field": "Value",
+                    "type": "f64"
+                  }
+                ],
+                "2": [
+                  {
+                    "field": "Length",
+                    "type": "i32",
+                    "id": "strLength"
+                  },
+                  {
+                    "field": "Value",
+                    "type": "utf8[strLength]"
+                  }
+                ],
+                "13": [
+                  {
+                    "field": "Length",
+                    "type": "i32",
+                    "id": "strLength"
+                  },
+                  {
+                    "field": "Code",
+                    "type": "utf8[strLength]"
+                  }
+                ],
+                "3": [
+                  {
+                    "use": "document"
+                  }
+                ],
+                "4": [
+                  {
+                    "use": "document",
+                    "section": "Array"
+                  }
+                ],
+                "5": [
+                  {
+                    "field": "Length",
+                    "type": "i32",
+                    "id": "binLength"
+                  },
+                  {
+                    "field": "Subtype",
+                    "type": "u8",
+                    "enum": {
+                      "0": "generic",
+                      "3": "UUID (old)",
+                      "4": "UUID",
+                      "5": "MD5"
+                    }
+                  },
+                  {
+                    "field": "Bytes",
+                    "type": "bytes[binLength]"
+                  }
+                ],
+                "7": [
+                  {
+                    "field": "ObjectId",
+                    "type": "bytes[12]"
+                  }
+                ],
+                "8": [
+                  {
+                    "field": "Value",
+                    "type": "u8",
+                    "enum": {
+                      "0": "false",
+                      "1": "true"
+                    }
+                  }
+                ],
+                "9": [
+                  {
+                    "field": "Milliseconds",
+                    "type": "i64"
+                  }
+                ],
+                "11": [
+                  {
+                    "field": "Pattern",
+                    "type": "cstring"
+                  },
+                  {
+                    "field": "Options",
+                    "type": "cstring"
+                  }
+                ],
+                "16": [
+                  {
+                    "field": "Value",
+                    "type": "i32"
+                  }
+                ],
+                "17": [
+                  {
+                    "field": "Value",
+                    "type": "u64"
+                  }
+                ],
+                "18": [
+                  {
+                    "field": "Value",
+                    "type": "i64"
+                  }
+                ],
+                "19": [
+                  {
+                    "field": "Value",
+                    "type": "bytes[16]"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "field": "End",
+          "type": "u8"
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "repeat": "toEnd",
+      "use": "document"
+    }
+  ]
+}

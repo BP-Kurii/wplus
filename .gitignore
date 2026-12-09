@@ -1,0 +1,15 @@
+# Build output (CMake presets write to build/<preset>), packages, IDE caches
+/build/
+/dist/
+/.vs/
+/CMakeUserPresets.json
+*.user
+__pycache__/
+/aqtinstall.log
+
+# Test files that are generated (tools/testassets/generate_test_assets.py) or downloaded
+/assets-test/large/
+# Real product installers for local tests only (large, not ours to publish)
+/assets-test/*.exe
+/assets-test/dictionaries/*
+!/assets-test/dictionaries/README.md

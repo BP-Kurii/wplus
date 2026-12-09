@@ -1,0 +1,1055 @@
+{
+  "commands": {
+    "Get-ChildItem": {
+      "syntax": "Get-ChildItem [-Path] path [-Filter f] [-Recurse] [-File | -Directory] [-Force]",
+      "summary": {
+        "en": "Lists files and folders (dir, ls).",
+        "de": "Listet Dateien und Ordner (dir, ls)."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Filter": {
+          "en": "A filter like *.txt (fast)",
+          "de": "Ein Filter wie *.txt (schnell)"
+        },
+        "-Include": {
+          "en": "Only these names",
+          "de": "Nur diese Namen"
+        },
+        "-Exclude": {
+          "en": "Not these names",
+          "de": "Nicht diese Namen"
+        },
+        "-Recurse": {
+          "en": "Also in subfolders",
+          "de": "Auch in Unterordnern"
+        },
+        "-Depth": {
+          "en": "How deep with -Recurse",
+          "de": "Wie tief bei -Recurse"
+        },
+        "-File": {
+          "en": "Only files",
+          "de": "Nur Dateien"
+        },
+        "-Directory": {
+          "en": "Only folders",
+          "de": "Nur Ordner"
+        },
+        "-Force": {
+          "en": "Also hidden items",
+          "de": "Auch versteckte Elemente"
+        },
+        "-Name": {
+          "en": "Only the names",
+          "de": "Nur die Namen"
+        }
+      }
+    },
+    "Get-Content": {
+      "syntax": "Get-Content [-Path] path [-Raw] [-Encoding e] [-Tail n] [-Wait]",
+      "summary": {
+        "en": "Reads a file (line by line, or whole with -Raw).",
+        "de": "Liest eine Datei (zeilenweise, oder ganz mit -Raw)."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Raw": {
+          "en": "The whole file as one string",
+          "de": "Die ganze Datei als ein Text"
+        },
+        "-Encoding": {
+          "en": "UTF8, Default, Unicode ...",
+          "de": "UTF8, Default, Unicode ..."
+        },
+        "-Tail": {
+          "en": "Only the last n lines",
+          "de": "Nur die letzten n Zeilen"
+        },
+        "-TotalCount": {
+          "en": "Only the first n lines",
+          "de": "Nur die ersten n Zeilen"
+        },
+        "-Wait": {
+          "en": "Keep reading new lines",
+          "de": "Neue Zeilen weiter lesen"
+        }
+      }
+    },
+    "Set-Content": {
+      "syntax": "Set-Content [-Path] path [-Value] text [-Encoding e] [-NoNewline]",
+      "summary": {
+        "en": "Writes a file (replaces its content).",
+        "de": "Schreibt eine Datei (ersetzt den Inhalt)."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Value": {
+          "en": "What is written",
+          "de": "Was geschrieben wird"
+        },
+        "-Encoding": {
+          "en": "UTF8, Default, Unicode ...",
+          "de": "UTF8, Default, Unicode ..."
+        },
+        "-NoNewline": {
+          "en": "No line break at the end",
+          "de": "Kein Zeilenumbruch am Ende"
+        },
+        "-Force": {
+          "en": "Also read-only files",
+          "de": "Auch schreibgeschützte Dateien"
+        }
+      }
+    },
+    "Add-Content": {
+      "syntax": "Add-Content [-Path] path [-Value] text [-Encoding e]",
+      "summary": {
+        "en": "Appends to a file.",
+        "de": "Hängt an eine Datei an."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Value": {
+          "en": "What is appended",
+          "de": "Was angehängt wird"
+        },
+        "-Encoding": {
+          "en": "UTF8, Default, Unicode ...",
+          "de": "UTF8, Default, Unicode ..."
+        }
+      }
+    },
+    "Out-File": {
+      "syntax": "... | Out-File [-FilePath] path [-Encoding e] [-Append]",
+      "summary": {
+        "en": "Writes the output to a file.",
+        "de": "Schreibt die Ausgabe in eine Datei."
+      },
+      "parameters": {
+        "-FilePath": {
+          "en": "The file",
+          "de": "Die Datei"
+        },
+        "-Append": {
+          "en": "Append instead of replace",
+          "de": "Anhängen statt ersetzen"
+        },
+        "-Encoding": {
+          "en": "UTF8, Default, Unicode ...",
+          "de": "UTF8, Default, Unicode ..."
+        },
+        "-Width": {
+          "en": "Characters per line",
+          "de": "Zeichen pro Zeile"
+        }
+      }
+    },
+    "Copy-Item": {
+      "syntax": "Copy-Item [-Path] source [-Destination] target [-Recurse] [-Force]",
+      "summary": {
+        "en": "Copies files and folders.",
+        "de": "Kopiert Dateien und Ordner."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Destination": {
+          "en": "Where to",
+          "de": "Wohin"
+        },
+        "-Recurse": {
+          "en": "With subfolders",
+          "de": "Mit Unterordnern"
+        },
+        "-Force": {
+          "en": "Overwrite read-only files",
+          "de": "Schreibgeschützte Dateien überschreiben"
+        }
+      }
+    },
+    "Move-Item": {
+      "syntax": "Move-Item [-Path] source [-Destination] target [-Force]",
+      "summary": {
+        "en": "Moves or renames.",
+        "de": "Verschiebt oder benennt um."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Destination": {
+          "en": "Where to",
+          "de": "Wohin"
+        },
+        "-Force": {
+          "en": "Overwrite",
+          "de": "Überschreiben"
+        }
+      }
+    },
+    "Remove-Item": {
+      "syntax": "Remove-Item [-Path] path [-Recurse] [-Force]",
+      "summary": {
+        "en": "Deletes files, folders, registry keys ...",
+        "de": "Löscht Dateien, Ordner, Registry-Schlüssel ..."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Recurse": {
+          "en": "With everything in it",
+          "de": "Mit allem Inhalt"
+        },
+        "-Force": {
+          "en": "Also hidden and read-only items",
+          "de": "Auch versteckte und schreibgeschützte Elemente"
+        }
+      }
+    },
+    "New-Item": {
+      "syntax": "New-Item [-Path] path [-ItemType File|Directory] [-Value text] [-Force]",
+      "summary": {
+        "en": "Creates a file, folder or registry key.",
+        "de": "Legt eine Datei, einen Ordner oder Registry-Schlüssel an."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "Where",
+          "de": "Wo"
+        },
+        "-Name": {
+          "en": "The name",
+          "de": "Der Name"
+        },
+        "-ItemType": {
+          "en": "File, Directory, SymbolicLink ...",
+          "de": "File, Directory, SymbolicLink ..."
+        },
+        "-Value": {
+          "en": "The content",
+          "de": "Der Inhalt"
+        },
+        "-Force": {
+          "en": "Also the folders above; overwrite",
+          "de": "Auch die Ordner darüber; überschreiben"
+        }
+      }
+    },
+    "Rename-Item": {
+      "syntax": "Rename-Item [-Path] path [-NewName] name",
+      "summary": {
+        "en": "Renames an item.",
+        "de": "Benennt ein Element um."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-NewName": {
+          "en": "The new name (no folder)",
+          "de": "Der neue Name (ohne Ordner)"
+        }
+      }
+    },
+    "Test-Path": {
+      "syntax": "Test-Path [-Path] path [-PathType Leaf|Container]",
+      "summary": {
+        "en": "True if the path exists.",
+        "de": "True, wenn der Pfad existiert."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-PathType": {
+          "en": "Leaf: a file, Container: a folder",
+          "de": "Leaf: eine Datei, Container: ein Ordner"
+        }
+      }
+    },
+    "Join-Path": {
+      "syntax": "Join-Path [-Path] parent [-ChildPath] child",
+      "summary": {
+        "en": "Joins parts of a path.",
+        "de": "Fügt Teile eines Pfads zusammen."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The first part",
+          "de": "Der erste Teil"
+        },
+        "-ChildPath": {
+          "en": "The part below",
+          "de": "Der Teil darunter"
+        }
+      }
+    },
+    "Split-Path": {
+      "syntax": "Split-Path [-Path] path [-Parent | -Leaf | -Extension]",
+      "summary": {
+        "en": "Takes a path apart.",
+        "de": "Zerlegt einen Pfad."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path",
+          "de": "Der Pfad"
+        },
+        "-Parent": {
+          "en": "The folder (default)",
+          "de": "Der Ordner (Standard)"
+        },
+        "-Leaf": {
+          "en": "The last part",
+          "de": "Der letzte Teil"
+        },
+        "-Extension": {
+          "en": "The extension",
+          "de": "Die Endung"
+        }
+      }
+    },
+    "Get-Item": {
+      "syntax": "Get-Item [-Path] path",
+      "summary": {
+        "en": "Gets a file, folder or registry key.",
+        "de": "Holt eine Datei, einen Ordner oder Registry-Schlüssel."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        }
+      }
+    },
+    "Get-ItemProperty": {
+      "syntax": "Get-ItemProperty [-Path] path [-Name] name",
+      "summary": {
+        "en": "Reads properties, e.g. registry values.",
+        "de": "Liest Eigenschaften, z.B. Registry-Werte."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Name": {
+          "en": "The property",
+          "de": "Die Eigenschaft"
+        }
+      }
+    },
+    "Set-ItemProperty": {
+      "syntax": "Set-ItemProperty [-Path] path [-Name] name [-Value] value",
+      "summary": {
+        "en": "Changes properties, e.g. registry values.",
+        "de": "Ändert Eigenschaften, z.B. Registry-Werte."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The path (wildcards allowed)",
+          "de": "Der Pfad (Platzhalter erlaubt)"
+        },
+        "-LiteralPath": {
+          "en": "The path, taken literally",
+          "de": "Der Pfad, wörtlich genommen"
+        },
+        "-Name": {
+          "en": "The property",
+          "de": "Die Eigenschaft"
+        },
+        "-Value": {
+          "en": "The value",
+          "de": "Der Wert"
+        }
+      }
+    },
+    "Get-Process": {
+      "syntax": "Get-Process [[-Name] name] [-Id n]",
+      "summary": {
+        "en": "Lists processes.",
+        "de": "Listet Prozesse."
+      },
+      "parameters": {
+        "-Name": {
+          "en": "By name (without .exe)",
+          "de": "Nach Name (ohne .exe)"
+        },
+        "-Id": {
+          "en": "By process id",
+          "de": "Nach Prozess-ID"
+        }
+      }
+    },
+    "Stop-Process": {
+      "syntax": "Stop-Process [-Name name | -Id n] [-Force]",
+      "summary": {
+        "en": "Ends processes.",
+        "de": "Beendet Prozesse."
+      },
+      "parameters": {
+        "-Name": {
+          "en": "By name",
+          "de": "Nach Name"
+        },
+        "-Id": {
+          "en": "By process id",
+          "de": "Nach Prozess-ID"
+        },
+        "-Force": {
+          "en": "Without asking",
+          "de": "Ohne Rückfrage"
+        }
+      }
+    },
+    "Start-Process": {
+      "syntax": "Start-Process [-FilePath] program [-ArgumentList args] [-Wait] [-Verb RunAs] [-PassThru]",
+      "summary": {
+        "en": "Starts a program.",
+        "de": "Startet ein Programm."
+      },
+      "parameters": {
+        "-FilePath": {
+          "en": "The program or file",
+          "de": "Das Programm oder die Datei"
+        },
+        "-ArgumentList": {
+          "en": "The arguments",
+          "de": "Die Argumente"
+        },
+        "-Wait": {
+          "en": "Wait until it ends",
+          "de": "Warten, bis es endet"
+        },
+        "-Verb": {
+          "en": "RunAs: as administrator",
+          "de": "RunAs: als Administrator"
+        },
+        "-PassThru": {
+          "en": "Return the process (for its ExitCode)",
+          "de": "Den Prozess zurückgeben (für ExitCode)"
+        },
+        "-WorkingDirectory": {
+          "en": "The working folder",
+          "de": "Der Arbeitsordner"
+        },
+        "-NoNewWindow": {
+          "en": "In this window",
+          "de": "In diesem Fenster"
+        },
+        "-WindowStyle": {
+          "en": "Hidden, Minimized ...",
+          "de": "Hidden, Minimized ..."
+        }
+      }
+    },
+    "Get-Service": {
+      "syntax": "Get-Service [[-Name] name]",
+      "summary": {
+        "en": "Lists services.",
+        "de": "Listet Dienste."
+      },
+      "parameters": {
+        "-Name": {
+          "en": "The service name",
+          "de": "Der Dienstname"
+        }
+      }
+    },
+    "Start-Service": {
+      "syntax": "Start-Service [-Name] name",
+      "summary": {
+        "en": "Starts a service.",
+        "de": "Startet einen Dienst."
+      },
+      "parameters": {
+        "-Name": {
+          "en": "The service name",
+          "de": "Der Dienstname"
+        }
+      }
+    },
+    "Stop-Service": {
+      "syntax": "Stop-Service [-Name] name [-Force]",
+      "summary": {
+        "en": "Stops a service.",
+        "de": "Stoppt einen Dienst."
+      },
+      "parameters": {
+        "-Name": {
+          "en": "The service name",
+          "de": "Der Dienstname"
+        },
+        "-Force": {
+          "en": "Also with dependent services",
+          "de": "Auch mit abhängigen Diensten"
+        }
+      }
+    },
+    "Restart-Service": {
+      "syntax": "Restart-Service [-Name] name [-Force]",
+      "summary": {
+        "en": "Restarts a service.",
+        "de": "Startet einen Dienst neu."
+      },
+      "parameters": {
+        "-Name": {
+          "en": "The service name",
+          "de": "Der Dienstname"
+        }
+      }
+    },
+    "Invoke-WebRequest": {
+      "syntax": "Invoke-WebRequest [-Uri] url [-Method m] [-Headers h] [-Body b] [-OutFile f] [-UseBasicParsing]",
+      "summary": {
+        "en": "Sends an HTTP request; the answer has StatusCode, Headers and Content.",
+        "de": "Sendet eine HTTP-Anfrage; die Antwort hat StatusCode, Headers und Content."
+      },
+      "parameters": {
+        "-Uri": {
+          "en": "The address",
+          "de": "Die Adresse"
+        },
+        "-Method": {
+          "en": "Get, Post, Put, Delete ...",
+          "de": "Get, Post, Put, Delete ..."
+        },
+        "-Headers": {
+          "en": "A hashtable of headers",
+          "de": "Eine Hashtable mit Headern"
+        },
+        "-Body": {
+          "en": "What is sent",
+          "de": "Was gesendet wird"
+        },
+        "-ContentType": {
+          "en": "E.g. application/json",
+          "de": "Z.B. application/json"
+        },
+        "-OutFile": {
+          "en": "Save the answer to a file",
+          "de": "Die Antwort in eine Datei speichern"
+        },
+        "-UseBasicParsing": {
+          "en": "Without the Internet Explorer engine",
+          "de": "Ohne Internet-Explorer-Engine"
+        },
+        "-Credential": {
+          "en": "User and password",
+          "de": "Benutzer und Passwort"
+        },
+        "-TimeoutSec": {
+          "en": "Timeout in seconds",
+          "de": "Zeitlimit in Sekunden"
+        }
+      }
+    },
+    "Invoke-RestMethod": {
+      "syntax": "Invoke-RestMethod [-Uri] url [-Method m] [-Headers h] [-Body b] [-ContentType t]",
+      "summary": {
+        "en": "Sends an HTTP request and turns JSON or XML answers into objects.",
+        "de": "Sendet eine HTTP-Anfrage und macht aus JSON- oder XML-Antworten Objekte."
+      },
+      "parameters": {
+        "-Uri": {
+          "en": "The address",
+          "de": "Die Adresse"
+        },
+        "-Method": {
+          "en": "Get, Post, Put, Delete ...",
+          "de": "Get, Post, Put, Delete ..."
+        },
+        "-Headers": {
+          "en": "A hashtable of headers",
+          "de": "Eine Hashtable mit Headern"
+        },
+        "-Body": {
+          "en": "What is sent",
+          "de": "Was gesendet wird"
+        },
+        "-ContentType": {
+          "en": "E.g. application/json",
+          "de": "Z.B. application/json"
+        },
+        "-OutFile": {
+          "en": "Save the answer to a file",
+          "de": "Die Antwort in eine Datei speichern"
+        }
+      }
+    },
+    "ConvertTo-Json": {
+      "syntax": "... | ConvertTo-Json [-Depth n] [-Compress]",
+      "summary": {
+        "en": "Turns objects into JSON (only 2 levels deep by default!).",
+        "de": "Macht aus Objekten JSON (standardmäßig nur 2 Ebenen tief!)."
+      },
+      "parameters": {
+        "-Depth": {
+          "en": "How deep (default 2)",
+          "de": "Wie tief (Standard 2)"
+        },
+        "-Compress": {
+          "en": "On one line",
+          "de": "Auf einer Zeile"
+        }
+      }
+    },
+    "ConvertFrom-Json": {
+      "syntax": "... | ConvertFrom-Json",
+      "summary": {
+        "en": "Turns JSON into objects.",
+        "de": "Macht aus JSON Objekte."
+      }
+    },
+    "Select-Object": {
+      "syntax": "... | Select-Object [-Property] names [-First n] [-Last n] [-Unique] [-ExpandProperty name]",
+      "summary": {
+        "en": "Picks properties or items.",
+        "de": "Wählt Eigenschaften oder Elemente aus."
+      },
+      "parameters": {
+        "-Property": {
+          "en": "These properties",
+          "de": "Diese Eigenschaften"
+        },
+        "-First": {
+          "en": "The first n",
+          "de": "Die ersten n"
+        },
+        "-Last": {
+          "en": "The last n",
+          "de": "Die letzten n"
+        },
+        "-Unique": {
+          "en": "Without duplicates",
+          "de": "Ohne Duplikate"
+        },
+        "-ExpandProperty": {
+          "en": "Only the value of this property",
+          "de": "Nur der Wert dieser Eigenschaft"
+        }
+      }
+    },
+    "Where-Object": {
+      "syntax": "... | Where-Object { $_.Property -eq value }",
+      "summary": {
+        "en": "Keeps the items for which the condition is true.",
+        "de": "Behält die Elemente, für die die Bedingung wahr ist."
+      }
+    },
+    "ForEach-Object": {
+      "syntax": "... | ForEach-Object { ... $_ ... }",
+      "summary": {
+        "en": "Runs a block for every item ($_).",
+        "de": "Führt einen Block für jedes Element aus ($_)."
+      }
+    },
+    "Sort-Object": {
+      "syntax": "... | Sort-Object [-Property] names [-Descending] [-Unique]",
+      "summary": {
+        "en": "Sorts.",
+        "de": "Sortiert."
+      },
+      "parameters": {
+        "-Property": {
+          "en": "By these properties",
+          "de": "Nach diesen Eigenschaften"
+        },
+        "-Descending": {
+          "en": "Largest first",
+          "de": "Größte zuerst"
+        },
+        "-Unique": {
+          "en": "Without duplicates",
+          "de": "Ohne Duplikate"
+        }
+      }
+    },
+    "Group-Object": {
+      "syntax": "... | Group-Object [-Property] names",
+      "summary": {
+        "en": "Groups by properties.",
+        "de": "Gruppiert nach Eigenschaften."
+      }
+    },
+    "Measure-Object": {
+      "syntax": "... | Measure-Object [-Property p] [-Sum] [-Average] [-Maximum] [-Minimum]",
+      "summary": {
+        "en": "Counts and sums.",
+        "de": "Zählt und summiert."
+      }
+    },
+    "Select-String": {
+      "syntax": "Select-String [-Pattern] regex [-Path] files [-SimpleMatch] [-CaseSensitive]",
+      "summary": {
+        "en": "Searches text (like grep).",
+        "de": "Sucht Text (wie grep)."
+      },
+      "parameters": {
+        "-Pattern": {
+          "en": "A regular expression",
+          "de": "Ein regulärer Ausdruck"
+        },
+        "-Path": {
+          "en": "The files",
+          "de": "Die Dateien"
+        },
+        "-SimpleMatch": {
+          "en": "Literal text",
+          "de": "Text wörtlich"
+        },
+        "-CaseSensitive": {
+          "en": "Upper and lower case differ",
+          "de": "Groß-/Kleinschreibung beachten"
+        },
+        "-NotMatch": {
+          "en": "Lines without it",
+          "de": "Zeilen ohne den Text"
+        }
+      }
+    },
+    "Write-Host": {
+      "syntax": "Write-Host [text] [-ForegroundColor c] [-NoNewline]",
+      "summary": {
+        "en": "Writes to the console only (not to the output).",
+        "de": "Schreibt nur auf die Konsole (nicht in die Ausgabe)."
+      },
+      "parameters": {
+        "-ForegroundColor": {
+          "en": "Text color",
+          "de": "Textfarbe"
+        },
+        "-BackgroundColor": {
+          "en": "Background color",
+          "de": "Hintergrundfarbe"
+        },
+        "-NoNewline": {
+          "en": "No line break",
+          "de": "Kein Zeilenumbruch"
+        }
+      }
+    },
+    "Write-Output": {
+      "syntax": "Write-Output objects",
+      "summary": {
+        "en": "Writes to the output (the pipeline).",
+        "de": "Schreibt in die Ausgabe (die Pipeline)."
+      }
+    },
+    "Write-Error": {
+      "syntax": "Write-Error [-Message] text [-ErrorAction Stop]",
+      "summary": {
+        "en": "Reports an error.",
+        "de": "Meldet einen Fehler."
+      }
+    },
+    "Write-Warning": {
+      "syntax": "Write-Warning [-Message] text",
+      "summary": {
+        "en": "Shows a warning.",
+        "de": "Zeigt eine Warnung."
+      }
+    },
+    "Write-Verbose": {
+      "syntax": "Write-Verbose [-Message] text",
+      "summary": {
+        "en": "Shows text only with -Verbose.",
+        "de": "Zeigt Text nur mit -Verbose."
+      }
+    },
+    "Read-Host": {
+      "syntax": "Read-Host [[-Prompt] text] [-AsSecureString]",
+      "summary": {
+        "en": "Asks the user for a value.",
+        "de": "Fragt den Benutzer nach einem Wert."
+      },
+      "parameters": {
+        "-Prompt": {
+          "en": "The question",
+          "de": "Die Frage"
+        },
+        "-AsSecureString": {
+          "en": "Hidden input (passwords)",
+          "de": "Verdeckte Eingabe (Passwörter)"
+        }
+      }
+    },
+    "Get-Date": {
+      "syntax": "Get-Date [-Format f] [-Date d]",
+      "summary": {
+        "en": "The current date and time.",
+        "de": "Das aktuelle Datum und die Uhrzeit."
+      },
+      "parameters": {
+        "-Format": {
+          "en": "E.g. \"yyyy-MM-dd HH:mm\"",
+          "de": "Z.B. \"yyyy-MM-dd HH:mm\""
+        },
+        "-Date": {
+          "en": "Another date",
+          "de": "Ein anderes Datum"
+        }
+      }
+    },
+    "Start-Sleep": {
+      "syntax": "Start-Sleep [-Seconds] n | -Milliseconds n",
+      "summary": {
+        "en": "Waits.",
+        "de": "Wartet."
+      },
+      "parameters": {
+        "-Seconds": {
+          "en": "Seconds",
+          "de": "Sekunden"
+        },
+        "-Milliseconds": {
+          "en": "Milliseconds",
+          "de": "Millisekunden"
+        }
+      }
+    },
+    "Import-Module": {
+      "syntax": "Import-Module [-Name] module [-Force]",
+      "summary": {
+        "en": "Loads a module.",
+        "de": "Lädt ein Modul."
+      },
+      "parameters": {
+        "-Name": {
+          "en": "The module or its path",
+          "de": "Das Modul oder sein Pfad"
+        },
+        "-Force": {
+          "en": "Load again",
+          "de": "Erneut laden"
+        }
+      }
+    },
+    "Export-Csv": {
+      "syntax": "... | Export-Csv [-Path] file [-NoTypeInformation] [-Delimiter c] [-Encoding e]",
+      "summary": {
+        "en": "Writes objects as CSV.",
+        "de": "Schreibt Objekte als CSV."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The file",
+          "de": "Die Datei"
+        },
+        "-NoTypeInformation": {
+          "en": "Without the #TYPE line",
+          "de": "Ohne #TYPE-Zeile"
+        },
+        "-Delimiter": {
+          "en": "The separator, e.g. \";\"",
+          "de": "Das Trennzeichen, z.B. \";\""
+        },
+        "-Append": {
+          "en": "Append",
+          "de": "Anhängen"
+        }
+      }
+    },
+    "Import-Csv": {
+      "syntax": "Import-Csv [-Path] file [-Delimiter c] [-Header names]",
+      "summary": {
+        "en": "Reads CSV into objects.",
+        "de": "Liest CSV in Objekte."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The file",
+          "de": "Die Datei"
+        },
+        "-Delimiter": {
+          "en": "The separator, e.g. \";\"",
+          "de": "Das Trennzeichen, z.B. \";\""
+        },
+        "-Header": {
+          "en": "Column names",
+          "de": "Spaltennamen"
+        }
+      }
+    },
+    "Format-Table": {
+      "syntax": "... | Format-Table [-Property] names [-AutoSize]",
+      "summary": {
+        "en": "Shows as a table (for display only).",
+        "de": "Zeigt als Tabelle (nur zur Anzeige)."
+      }
+    },
+    "Format-List": {
+      "syntax": "... | Format-List [-Property] names",
+      "summary": {
+        "en": "Shows as a list (for display only).",
+        "de": "Zeigt als Liste (nur zur Anzeige)."
+      }
+    },
+    "Expand-Archive": {
+      "syntax": "Expand-Archive [-Path] zip [-DestinationPath] folder [-Force]",
+      "summary": {
+        "en": "Unpacks a ZIP file.",
+        "de": "Entpackt eine ZIP-Datei."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "The ZIP file",
+          "de": "Die ZIP-Datei"
+        },
+        "-DestinationPath": {
+          "en": "Where to",
+          "de": "Wohin"
+        },
+        "-Force": {
+          "en": "Overwrite",
+          "de": "Überschreiben"
+        }
+      }
+    },
+    "Compress-Archive": {
+      "syntax": "Compress-Archive [-Path] files [-DestinationPath] zip [-Force] [-Update]",
+      "summary": {
+        "en": "Creates a ZIP file.",
+        "de": "Erstellt eine ZIP-Datei."
+      },
+      "parameters": {
+        "-Path": {
+          "en": "What goes in",
+          "de": "Was hinein soll"
+        },
+        "-DestinationPath": {
+          "en": "The ZIP file",
+          "de": "Die ZIP-Datei"
+        },
+        "-Force": {
+          "en": "Overwrite",
+          "de": "Überschreiben"
+        },
+        "-Update": {
+          "en": "Add to it",
+          "de": "Ergänzen"
+        }
+      }
+    },
+    "Set-Location": {
+      "syntax": "Set-Location [-Path] folder",
+      "summary": {
+        "en": "Changes the current folder (cd).",
+        "de": "Wechselt den aktuellen Ordner (cd)."
+      }
+    },
+    "Get-Location": {
+      "syntax": "Get-Location",
+      "summary": {
+        "en": "The current folder (pwd).",
+        "de": "Der aktuelle Ordner (pwd)."
+      }
+    },
+    "Invoke-Command": {
+      "syntax": "Invoke-Command [-ComputerName c] [-ScriptBlock] { ... } [-ArgumentList a]",
+      "summary": {
+        "en": "Runs commands, also on other computers.",
+        "de": "Führt Befehle aus, auch auf anderen Rechnern."
+      }
+    },
+    "Get-Member": {
+      "syntax": "... | Get-Member",
+      "summary": {
+        "en": "Shows the properties and methods of objects.",
+        "de": "Zeigt die Eigenschaften und Methoden von Objekten."
+      }
+    },
+    "Get-CimInstance": {
+      "syntax": "Get-CimInstance [-ClassName] Win32_... [-Filter f]",
+      "summary": {
+        "en": "Reads system information (WMI).",
+        "de": "Liest Systeminformationen (WMI)."
+      }
+    },
+    "New-Object": {
+      "syntax": "New-Object [-TypeName] type [-ArgumentList args]",
+      "summary": {
+        "en": "Creates a .NET or COM object.",
+        "de": "Erzeugt ein .NET- oder COM-Objekt."
+      }
+    },
+    "Get-Credential": {
+      "syntax": "Get-Credential [[-UserName] name]",
+      "summary": {
+        "en": "Asks for user name and password.",
+        "de": "Fragt nach Benutzername und Passwort."
+      }
+    },
+    "Tee-Object": {
+      "syntax": "... | Tee-Object [-FilePath] file",
+      "summary": {
+        "en": "Writes to a file and passes the output on.",
+        "de": "Schreibt in eine Datei und gibt die Ausgabe weiter."
+      }
+    }
+  }
+}

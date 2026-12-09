@@ -1,0 +1,65 @@
+{
+  "id": "unityfs",
+  "name": "Unity asset bundle",
+  "extensions": ["unity3d", "bundle", "assetbundle", "ab"],
+  "magic": [{"offset": 0, "anyOf": ["556E697479465300", "556E69747957656200", "556E69747952617700"]}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "cstring", "id": "bundleKind"},
+        {"field": "FormatVersion", "type": "u32", "id": "bundleVersion"},
+        {"field": "UnityVersion", "type": "cstring"},
+        {"field": "UnityRevision", "type": "cstring"},
+        {
+          "if": "peek(0, 7) == 0x556E6974794653",
+          "items": [
+            {"field": "Size", "type": "i64"},
+            {"field": "CompressedBlocksInfoSize", "type": "u32", "id": "blocksInfoSize"},
+            {"field": "UncompressedBlocksInfoSize", "type": "u32"},
+            {"field": "Flags", "type": "u32", "id": "bundleFlags", "show": "hex"},
+            {
+              "let": "compression",
+              "value": "bundleFlags & 63",
+              "map": {"0": "none", "1": "LZMA", "2": "LZ4", "3": "LZ4HC"},
+              "default": "other"
+            },
+            {
+              "if": "bundleVersion >= 7",
+              "items": [{"let": "align", "value": "(16 - here % 16) % 16"}, {"field": "Padding", "type": "bytes[align]"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "peek(0, 7) == 0x556E6974794653",
+      "items": [
+        {
+          "if": "bundleFlags & 0x80",
+          "items": [
+            {"section": "Data blocks", "end": "size - blocksInfoSize", "category": "data", "items": []},
+            {
+              "section": "Blocks info and directory ({compression})",
+              "size": "blocksInfoSize",
+              "category": "index",
+              "items": []
+            }
+          ],
+          "else": [
+            {
+              "section": "Blocks info and directory ({compression})",
+              "size": "blocksInfoSize",
+              "category": "index",
+              "items": []
+            },
+            {"section": "Data blocks", "size": "rest", "category": "data", "items": []}
+          ]
+        }
+      ],
+      "else": [{"section": "Data", "size": "rest", "category": "data", "items": []}]
+    }
+  ]
+}

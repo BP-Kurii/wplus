@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bibliothek xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="bibliothek.xsd" version="1">
+  <name>Stadtbibliothek Köln</name>
+  <buch id="b1" art="gedruckt" sprache="de">
+    <titel>Der Process</titel>
+    <autor>Franz Kafka</autor>
+    <isbn>978-3-16-148410-0</isbn>
+    <erschienen>1925</erschienen>
+    <preis>12.90</preis>
+  </buch>
+  <buch id="b2" art="ebook">
+    <titel>Effi Briest</titel>
+    <autor>Theodor Fontane</autor>
+    <isbn>978-3-15-006961-7</isbn>
+  </buch>
+</bibliothek>

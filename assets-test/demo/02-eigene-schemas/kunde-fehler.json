@@ -1,0 +1,16 @@
+{
+  "$schema": "./kunde.schema.json",
+  "kundennummer": "4711",
+  "name": "X",
+  "email": "keine-adresse",
+  "status": "pausiert",
+  "rabatt": 45,
+  "adresse": {
+    "strasse": "Hauptstraße 12",
+    "plz": "5066",
+    "land": "FR"
+  },
+  "schlagworte": ["Praxis", "Praxis"],
+  "fax": "+49 221 555124",
+  "notiz": "Nicht im Schema"
+}

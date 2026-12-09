@@ -1,0 +1,286 @@
+{
+  "id": "csharp",
+  "name": "C#",
+  "extensions": [
+    "cs",
+    "csx"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "@\"",
+      "close": "\"",
+      "multiLine": true
+    },
+    {
+      "open": "$@\"",
+      "close": "\"",
+      "multiLine": true,
+      "interpolate": true,
+      "hole": "{"
+    },
+    {
+      "open": "$\"",
+      "escape": "\\",
+      "interpolate": true,
+      "hole": "{"
+    },
+    {
+      "open": "\"\"\"",
+      "close": "\"\"\"",
+      "multiLine": true
+    },
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "rules": [
+    {
+      "match": "#\\s*(?:if|else|elif|endif|define|undef|region|endregion|pragma|nullable|warning|error|line)\\b",
+      "kind": "directive"
+    },
+    {
+      "match": "\\{[^}\\\"]*\\}",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "\\[[A-Z][\\w.]*(?:\\([^)]*\\))?\\]",
+      "kind": "directive"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "abstract",
+      "as",
+      "base",
+      "break",
+      "case",
+      "catch",
+      "checked",
+      "class",
+      "const",
+      "continue",
+      "default",
+      "delegate",
+      "do",
+      "else",
+      "enum",
+      "event",
+      "explicit",
+      "extern",
+      "finally",
+      "fixed",
+      "for",
+      "foreach",
+      "goto",
+      "if",
+      "implicit",
+      "in",
+      "interface",
+      "internal",
+      "is",
+      "lock",
+      "namespace",
+      "new",
+      "operator",
+      "out",
+      "override",
+      "params",
+      "private",
+      "protected",
+      "public",
+      "readonly",
+      "ref",
+      "return",
+      "sealed",
+      "sizeof",
+      "stackalloc",
+      "static",
+      "struct",
+      "switch",
+      "this",
+      "throw",
+      "try",
+      "typeof",
+      "unchecked",
+      "unsafe",
+      "using",
+      "virtual",
+      "volatile",
+      "while",
+      "add",
+      "and",
+      "alias",
+      "ascending",
+      "async",
+      "await",
+      "by",
+      "descending",
+      "equals",
+      "from",
+      "get",
+      "global",
+      "group",
+      "init",
+      "into",
+      "join",
+      "let",
+      "managed",
+      "nameof",
+      "not",
+      "notnull",
+      "on",
+      "or",
+      "orderby",
+      "partial",
+      "record",
+      "remove",
+      "required",
+      "scoped",
+      "select",
+      "set",
+      "unmanaged",
+      "value",
+      "var",
+      "when",
+      "where",
+      "with",
+      "yield"
+    ],
+    "type": [
+      "bool",
+      "byte",
+      "char",
+      "decimal",
+      "double",
+      "float",
+      "int",
+      "long",
+      "nint",
+      "nuint",
+      "object",
+      "sbyte",
+      "short",
+      "string",
+      "uint",
+      "ulong",
+      "ushort",
+      "void",
+      "dynamic",
+      "String",
+      "Int32",
+      "Int64",
+      "Boolean",
+      "Double",
+      "Task",
+      "List",
+      "Dictionary",
+      "IEnumerable",
+      "Exception"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "null"
+    ],
+    "builtin": [
+      "Console",
+      "Math",
+      "DateTime",
+      "Guid",
+      "Convert",
+      "Path",
+      "File",
+      "Directory",
+      "Environment"
+    ]
+  },
+  "syntaxChecks": {"brackets": true, "strings": true, "semicolons": ["if", "else", "for", "foreach", "while", "do", "switch", "case", "default", "try", "catch", "finally", "using", "lock", "fixed", "namespace", "class", "struct", "interface", "record", "enum", "get", "set", "init", "add", "remove", "unsafe", "checked", "unchecked", "where", "new"]},
+  "folding": {
+    "brackets": "{}",
+    "blocks": [
+      {
+        "open": "#region",
+        "close": "#endregion",
+        "atLineStart": true
+      },
+      {
+        "open": "#if",
+        "close": "#endif",
+        "atLineStart": true
+      }
+    ]
+  },
+  "symbols": {
+    "classes": "\\b(?:class|struct|interface|record|enum)\\s+(?<name>[A-Za-z_]\\w*)",
+    "namespaces": "^\\s*namespace\\b",
+    "functions": [
+      {
+        "match": "^\\s*(?:\\[[^\\]]*\\]\\s*)*(?:(?:public|private|protected|internal|static|virtual|override|abstract|async|sealed|extern|unsafe|new|partial|readonly)\\s+)*(?<type>[A-Za-z_][\\w:.]*(?:<[^;(){}=]*>)?(?:\\[\\s*\\])*[?*&]*)\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:<[^>]*>)?\\s*(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      },
+      {
+        "match": "^\\s*(?:(?:public|private|protected|internal|static|virtual|override|abstract|async|sealed|extern|unsafe|new|partial|readonly)\\s+)+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+        "where": "class"
+      }
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:\\[[^\\]]*\\]\\s*)*(?:(?:public|private|protected|internal|static|readonly|const|volatile|event|new|required)\\s+)*(?<type>[A-Za-z_][\\w:.]*(?:<[^;(){}=]*>)?(?:\\[\\s*\\])*[?*&]*)\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:[=;]|\\{\\s*(?:get|set|init)|=>|$)",
+        "where": "class"
+      }
+    ],
+    "memberAccess": [
+      "this."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:\\[[^\\]]*\\]\\s*)*(?:(?:public|private|protected|internal|static|virtual|override|abstract|async|sealed|extern|unsafe|new|partial|readonly)\\s+)*(?<type>[A-Za-z_][\\w:.]*(?:<[^;(){}=]*>)?(?:\\[\\s*\\])*[?*&]*)\\s+(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "ownLine": true,
+      "text": "(${caret}) {\n\t${return}\n}",
+      "textOwnLine": "(${caret})\n{\n\t${return}\n}",
+      "return": "return ${value};",
+      "values": {
+        "int": "0",
+        "long": "0",
+        "short": "0",
+        "byte": "0",
+        "sbyte": "0",
+        "uint": "0",
+        "ulong": "0",
+        "ushort": "0",
+        "float": "0",
+        "double": "0",
+        "decimal": "0",
+        "nint": "0",
+        "nuint": "0",
+        "bool": "false",
+        "string": "\"\"",
+        "object": "null",
+        "*": "default"
+      },
+      "noReturn": [
+        "void",
+        "Task",
+        "ValueTask"
+      ]
+    }
+  ],
+  "spellIgnore": ["dotnet", "nuget", "msbuild", "csproj", "linq", "winforms", "wpf", "xaml", "asp", "blazor", "ef", "msg", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

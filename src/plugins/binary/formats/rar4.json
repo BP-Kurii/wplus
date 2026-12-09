@@ -1,0 +1,177 @@
+{
+  "id": "rar4",
+  "name": "RAR archive (version 1.5-4)",
+  "extensions": [
+    "rar"
+  ],
+  "magic": [
+    {
+      "offset": 0,
+      "hex": "526172211A0700"
+    }
+  ],
+  "byteOrder": "little",
+  "items": [
+    {
+      "repeat": "toEnd",
+      "section": "{blockType} block",
+      "categoryBy": {
+        "id": "blockType",
+        "default": "header",
+        "map": {
+          "116": "index",
+          "122": "metadata"
+        }
+      },
+      "items": [
+        {
+          "let": "addSize",
+          "value": "0"
+        },
+        {
+          "let": "blockSize",
+          "value": "peekle(here + 5, 2)"
+        },
+        {
+          "section": "Header",
+          "size": "blockSize",
+          "rest": "Rest",
+          "items": [
+            {
+              "field": "CRC16",
+              "type": "u16",
+              "show": "hex"
+            },
+            {
+              "field": "Type",
+              "type": "u8",
+              "id": "blockType",
+              "enum": {
+                "114": "marker",
+                "115": "archive",
+                "116": "file",
+                "117": "comment",
+                "118": "extra info",
+                "119": "subblock",
+                "120": "recovery record",
+                "121": "authenticity",
+                "122": "service",
+                "123": "end of archive"
+              }
+            },
+            {
+              "field": "Flags",
+              "type": "u16",
+              "id": "blockFlags",
+              "show": "hex"
+            },
+            {
+              "field": "HeaderSize",
+              "type": "u16",
+              "id": "blockSize"
+            },
+            {
+              "if": "(blockFlags & 0x8000) && blockType != 0x74",
+              "items": [
+                {
+                  "field": "AddSize",
+                  "type": "u32",
+                  "id": "addSize"
+                }
+              ]
+            },
+            {
+              "if": "blockType == 0x74",
+              "items": [
+                {
+                  "field": "PackedSize",
+                  "type": "u32",
+                  "id": "addSize"
+                },
+                {
+                  "field": "UnpackedSize",
+                  "type": "u32"
+                },
+                {
+                  "field": "HostOS",
+                  "type": "u8",
+                  "enum": {
+                    "0": "MS-DOS",
+                    "2": "Windows",
+                    "3": "Unix"
+                  }
+                },
+                {
+                  "field": "FileCRC",
+                  "type": "u32",
+                  "show": "hex"
+                },
+                {
+                  "field": "Modified",
+                  "type": "u32",
+                  "show": "dostime"
+                },
+                {
+                  "field": "Version",
+                  "type": "u8"
+                },
+                {
+                  "field": "Method",
+                  "type": "u8",
+                  "enum": {
+                    "48": "store",
+                    "49": "fastest",
+                    "51": "normal",
+                    "53": "best"
+                  }
+                },
+                {
+                  "field": "NameSize",
+                  "type": "u16",
+                  "id": "nameSize"
+                },
+                {
+                  "field": "Attributes",
+                  "type": "u32",
+                  "show": "hex"
+                },
+                {
+                  "if": "blockFlags & 0x100",
+                  "items": [
+                    {
+                      "field": "HighPackedSize",
+                      "type": "u32"
+                    },
+                    {
+                      "field": "HighUnpackedSize",
+                      "type": "u32"
+                    }
+                  ]
+                },
+                {
+                  "field": "Name",
+                  "type": "char[nameSize]",
+                  "id": "fileName"
+                },
+                {
+                  "rename": "File {fileName}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": "addSize > 0",
+          "items": [
+            {
+              "section": "Data",
+              "size": "addSize",
+              "category": "data",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

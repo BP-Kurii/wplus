@@ -1,0 +1,84 @@
+{
+  "id": "pdf",
+  "name": "PDF document",
+  "extensions": ["pdf", "ai"],
+  "magic": [{"offset": 0, "within": 1024, "text": "%PDF-"}],
+  "items": [
+    {"let": "startxref", "value": "findLast('startxref')"},
+    {"let": "xrefOffset", "value": "startxref >= 0 ? num(startxref + 9) : -1"},
+    {"let": "bodyEnd", "value": "xrefOffset > 0 ? xrefOffset : (startxref > 0 ? startxref : size)"},
+    {
+      "section": "Header",
+      "end": "find(x'0A', here) + 1",
+      "category": "header",
+      "items": [{"field": "Version", "type": "char[8]"}]
+    },
+    {
+      "section": "Body",
+      "end": "bodyEnd",
+      "category": "other",
+      "items": [
+        {
+          "repeat": "while",
+          "while": "find(' obj', here, bodyEnd) > 0",
+          "items": [
+            {"let": "objKeyword", "value": "find(' obj', here, bodyEnd)"},
+            {"let": "objStart", "value": "max(findLast(x'0A', objKeyword), findLast(x'0D', objKeyword)) + 1"},
+            {"let": "objEnd", "value": "find('endobj', objKeyword) < 0 ? bodyEnd : find('endobj', objKeyword) + 6"},
+            {"let": "objNumber", "value": "num(objStart)"},
+            {"let": "streamStart", "value": "find('stream', objKeyword, objEnd)"},
+            {
+              "section": "Object {objNumber}",
+              "offset": "objStart",
+              "end": "objEnd",
+              "category": "text",
+              "items": [
+                {
+                  "if": "streamStart > 0",
+                  "items": [
+                    {
+                      "section": "Stream data",
+                      "offset": "streamStart + 6 + (peek(streamStart + 6, 1) == 0x0D ? 2 : 1)",
+                      "end": "find('endstream', streamStart) > 0 ? find('endstream', streamStart) : objEnd",
+                      "category": "data",
+                      "return": true,
+                      "items": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "xrefOffset > 0",
+      "items": [
+        {
+          "section": "Cross-reference table",
+          "offset": "xrefOffset",
+          "end": "find('trailer', xrefOffset) > 0 ? find('trailer', xrefOffset) : startxref",
+          "category": "index",
+          "items": []
+        }
+      ]
+    },
+    {
+      "if": "startxref > 0 && find('trailer', here, startxref) >= 0",
+      "items": [
+        {
+          "section": "Trailer",
+          "offset": "find('trailer', here, startxref)",
+          "end": "startxref",
+          "category": "header",
+          "items": []
+        }
+      ]
+    },
+    {
+      "if": "startxref > 0",
+      "items": [{"section": "startxref", "offset": "startxref", "end": "size", "category": "index", "items": []}]
+    }
+  ]
+}

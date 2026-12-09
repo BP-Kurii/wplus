@@ -1,0 +1,71 @@
+{
+  "id": "evtx",
+  "name": "Windows event log",
+  "extensions": ["evtx"],
+  "magic": [{"offset": 0, "hex": "456C6646696C6500"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "File header",
+      "size": 4096,
+      "rest": "Unused",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[8]"},
+        {"field": "FirstChunk", "type": "u64"},
+        {"field": "LastChunk", "type": "u64"},
+        {"field": "NextRecordId", "type": "u64"},
+        {"field": "HeaderSize", "type": "u32"},
+        {"field": "MinorVersion", "type": "u16"},
+        {"field": "MajorVersion", "type": "u16"},
+        {"field": "HeaderBlockSize", "type": "u16"},
+        {"field": "ChunkCount", "type": "u16"},
+        {"field": "Unknown", "type": "bytes[76]"},
+        {"field": "Flags", "type": "u32", "show": "hex", "enum": {"0": "clean", "1": "dirty", "2": "full"}},
+        {"field": "Checksum", "type": "u32", "show": "hex"}
+      ]
+    },
+    {
+      "repeat": "while",
+      "while": "peek(here, 8) == 0x456C6643686E6B00",
+      "section": "Chunk {chunkFirst}–{chunkLast}",
+      "size": 65536,
+      "category": "data",
+      "items": [
+        {
+          "section": "Chunk header",
+          "size": 512,
+          "rest": "String and template tables",
+          "category": "header",
+          "items": [
+            {"field": "Signature", "type": "char[8]"},
+            {"field": "FirstRecordNumber", "type": "u64", "id": "chunkFirst"},
+            {"field": "LastRecordNumber", "type": "u64", "id": "chunkLast"},
+            {"field": "FirstRecordId", "type": "u64"},
+            {"field": "LastRecordId", "type": "u64"},
+            {"field": "HeaderSize", "type": "u32"},
+            {"field": "LastRecordOffset", "type": "u32"},
+            {"field": "FreeSpaceOffset", "type": "u32"},
+            {"field": "RecordsChecksum", "type": "u32", "show": "hex"},
+            {"field": "Unknown", "type": "bytes[68]"},
+            {"field": "Flags", "type": "u32"},
+            {"field": "Checksum", "type": "u32", "show": "hex"}
+          ]
+        },
+        {
+          "repeat": "while",
+          "while": "peekle(here, 4) == 0x2A2A",
+          "section": "Event record {recordId}",
+          "items": [
+            {"field": "Signature", "type": "u32", "show": "hex"},
+            {"field": "Size", "type": "u32", "id": "recordSize"},
+            {"field": "RecordId", "type": "u64", "id": "recordId"},
+            {"field": "Written", "type": "u64", "show": "filetime"},
+            {"section": "Event (binary XML)", "size": "recordSize - 28", "category": "data", "items": []},
+            {"field": "SizeCopy", "type": "u32"}
+          ]
+        }
+      ]
+    }
+  ]
+}

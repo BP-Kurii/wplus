@@ -1,0 +1,124 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "extensions": [
+    "pl",
+    "pm",
+    "t"
+  ],
+  "shebang": [
+    "perl"
+  ],
+  "lineComments": [
+    "#"
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\",
+      "multiLine": true,
+      "interpolate": true
+    },
+    {
+      "open": "'",
+      "escape": "\\",
+      "multiLine": true
+    }
+  ],
+  "heredoc": "<<~?\\s*['\\\"]?([A-Za-z_][A-Za-z0-9_]*)['\\\"]?",
+  "rules": [
+    {
+      "match": "[$@%][A-Za-z_][\\w:]*|\\$[0-9_&`'+!@/\\\\,;.]",
+      "kind": "variable",
+      "inStrings": true
+    }
+  ],
+  "words": {
+    "keyword": [
+      "if",
+      "elsif",
+      "else",
+      "unless",
+      "while",
+      "until",
+      "for",
+      "foreach",
+      "do",
+      "last",
+      "next",
+      "redo",
+      "return",
+      "sub",
+      "my",
+      "our",
+      "local",
+      "use",
+      "no",
+      "package",
+      "require",
+      "BEGIN",
+      "END",
+      "and",
+      "or",
+      "not",
+      "eq",
+      "ne",
+      "lt",
+      "gt",
+      "le",
+      "ge",
+      "cmp"
+    ],
+    "builtin": [
+      "print",
+      "printf",
+      "say",
+      "open",
+      "close",
+      "die",
+      "warn",
+      "chomp",
+      "chop",
+      "split",
+      "join",
+      "push",
+      "pop",
+      "shift",
+      "unshift",
+      "keys",
+      "values",
+      "each",
+      "exists",
+      "delete",
+      "defined",
+      "ref",
+      "bless",
+      "scalar",
+      "wantarray",
+      "sort",
+      "map",
+      "grep",
+      "sprintf",
+      "length",
+      "substr",
+      "index",
+      "lc",
+      "uc"
+    ]
+  },
+  "folding": {
+    "brackets": "{}"
+  },
+  "symbols": {
+    "functions": [
+      "^\\s*sub\\s+(?<name>[A-Za-z_]\\w*)"
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*sub\\s+(?<name>[A-Za-z_]\\w*)$",
+      "text": " {\n\t${caret}\n}"
+    }
+  ],
+  "spellIgnore": ["perl", "cpan", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

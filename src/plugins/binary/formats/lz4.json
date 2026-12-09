@@ -1,0 +1,34 @@
+{
+  "id": "lz4",
+  "name": "LZ4 frame",
+  "extensions": ["lz4"],
+  "magic": [{"offset": 0, "hex": "04224D18"}],
+  "byteOrder": "little",
+  "trailing": "After the frame",
+  "items": [
+    {"section": "Frame header", "category": "header", "items": [
+      {"field": "Magic", "type": "u32", "show": "hex"},
+      {"field": "Flags", "type": "u8", "id": "flags", "show": "hex"},
+      {"field": "BlockDescriptor", "type": "u8", "id": "bd", "show": "hex"},
+      {"let": "maxBlock", "value": "(bd >> 4) & 7", "map": {"4": "64 KB", "5": "256 KB", "6": "1 MB", "7": "4 MB"}, "default": "?"},
+      {"inspect": [["Largest block", "{maxBlock}"]]},
+      {"if": "flags & 8", "items": [{"field": "ContentSize", "type": "u64"}]},
+      {"if": "flags & 1", "items": [{"field": "DictionaryId", "type": "u32", "show": "hex"}]},
+      {"field": "HeaderChecksum", "type": "u8", "show": "hex"}
+    ]},
+    {"let": "blockSize", "value": "1"},
+    {"repeat": "toEnd", "section": "Block {index}", "local": ["raw"], "category": "data", "until": "blockSize == 0",
+     "items": [
+      {"field": "Size", "type": "u32", "id": "blockSize"},
+      {"if": "blockSize == 0", "items": [{"rename": "End mark"}], "else": [
+        {"let": "raw", "value": "(blockSize >> 31) & 1", "map": {"0": "compressed", "1": "stored"}},
+        {"rename": "Block {index} ({raw})"},
+        {"field": "Data", "type": "bytes[blockSize & 0x7FFFFFFF]"},
+        {"if": "flags & 16", "items": [{"field": "BlockChecksum", "type": "u32", "show": "hex"}]}
+      ]}
+    ]},
+    {"if": "flags & 4", "items": [
+      {"section": "Content checksum", "category": "signature", "items": [{"field": "Checksum", "type": "u32", "show": "hex"}]}
+    ]}
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "iso9660",
+  "name": "ISO 9660 disc image",
+  "extensions": ["iso"],
+  "magic": [{"offset": 32769, "text": "CD001"}],
+  "byteOrder": "little",
+  "items": [
+    {"section": "System area", "size": 32768, "category": "padding", "items": []},
+    {
+      "repeat": "while",
+      "while": "peek(here + 1, 5) == 0x4344303031",
+      "until": "descriptorType == 255",
+      "section": "{descriptorType} volume descriptor",
+      "size": 2048,
+      "category": "header",
+      "items": [
+        {
+          "field": "Type",
+          "type": "u8",
+          "id": "descriptorType",
+          "enum": {"0": "boot record", "1": "primary", "2": "supplementary (Joliet)", "3": "partition", "255": "terminator"}
+        },
+        {"field": "Identifier", "type": "char[5]"},
+        {"field": "Version", "type": "u8"},
+        {
+          "if": "descriptorType == 1 || descriptorType == 2",
+          "items": [
+            {"field": "Flags", "type": "u8"},
+            {"field": "SystemId", "type": "char[32]"},
+            {"field": "VolumeId", "type": "char[32]", "id": "volumeId"},
+            {"field": "Unused", "type": "bytes[8]"},
+            {"field": "VolumeSpaceSize", "type": "u32"},
+            {"field": "VolumeSpaceSizeBE", "type": "u32be"},
+            {"field": "EscapeSequences", "type": "bytes[32]"},
+            {"field": "VolumeSetSize", "type": "u16"},
+            {"field": "VolumeSetSizeBE", "type": "u16be"},
+            {"field": "VolumeSequence", "type": "u16"},
+            {"field": "VolumeSequenceBE", "type": "u16be"},
+            {"field": "LogicalBlockSize", "type": "u16"},
+            {"field": "LogicalBlockSizeBE", "type": "u16be"},
+            {"field": "PathTableSize", "type": "u32"},
+            {"field": "PathTableSizeBE", "type": "u32be"},
+            {"field": "PathTableL", "type": "u32"},
+            {"field": "OptionalPathTableL", "type": "u32"},
+            {"field": "PathTableM", "type": "u32be"},
+            {"field": "OptionalPathTableM", "type": "u32be"},
+            {
+              "section": "Root directory record",
+              "size": 34,
+              "items": [
+                {"field": "Length", "type": "u8"},
+                {"field": "ExtendedLength", "type": "u8"},
+                {"field": "Extent", "type": "u32"},
+                {"field": "ExtentBE", "type": "u32be"},
+                {"field": "DataLength", "type": "u32"},
+                {"field": "DataLengthBE", "type": "u32be"},
+                {"field": "Recorded", "type": "bytes[7]"},
+                {"field": "Flags", "type": "u8"}
+              ]
+            },
+            {"field": "VolumeSetId", "type": "char[128]"},
+            {"field": "PublisherId", "type": "char[128]"},
+            {"field": "PreparerId", "type": "char[128]"},
+            {"field": "ApplicationId", "type": "char[128]"},
+            {"field": "CopyrightFile", "type": "char[37]"},
+            {"field": "AbstractFile", "type": "char[37]"},
+            {"field": "BibliographicFile", "type": "char[37]"},
+            {"field": "Created", "type": "char[17]"},
+            {"field": "Modified", "type": "char[17]"},
+            {"field": "Expires", "type": "char[17]"},
+            {"field": "Effective", "type": "char[17]"},
+            {"field": "FileStructureVersion", "type": "u8"},
+            {"rename": "{descriptorType} volume descriptor: {volumeId}"}
+          ]
+        },
+        {
+          "if": "descriptorType == 0",
+          "items": [{"field": "BootSystemId", "type": "char[32]"}, {"field": "BootId", "type": "char[32]"}]
+        }
+      ],
+      "rest": "Data"
+    },
+    {"section": "Path tables, directories and files", "size": "rest", "category": "data", "items": []}
+  ]
+}

@@ -1,0 +1,10 @@
+2026-11-10 08:00:00.001 INFO  [main] Starting application version 1.2.0
+2026-11-10 08:00:00.120 INFO  [main] Listening on 0.0.0.0:8080
+2026-11-10 08:00:05.433 WARN  [worker-1] Slow response from db (1520 ms)
+2026-11-10 08:00:07.002 ERROR [worker-2] Connection refused while calling http://service:9000/api
+2026-11-10 08:00:07.950 ERROR [worker-3] Connection refused while calling http://service:9000/api
+2026-11-10 08:00:09.100 ERROR [worker-2] NullPointerException in OrderService.process(OrderService.java:42)
+    at com.example.OrderService.process(OrderService.java:42)
+    at com.example.Worker.run(Worker.java:17)
+2026-11-10 08:00:12.000 INFO  [main] Health check ok
+2026-11-10 08:00:15.777 ERROR [worker-1] Connection refused while calling http://service:9000/api

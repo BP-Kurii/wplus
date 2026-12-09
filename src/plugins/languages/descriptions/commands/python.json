@@ -1,0 +1,7214 @@
+{
+  "preferredTypes": [
+    "str",
+    "list",
+    "dict",
+    "set",
+    "file",
+    "Path"
+  ],
+  "functions": {
+    "print": {
+      "signatures": [
+        "(*objects, sep=' ', end='\\n', file=None, flush=False)"
+      ],
+      "summary": {
+        "en": "Prints objects to a text stream, by default stdout.",
+        "de": "Gibt Objekte in einen Textstrom aus, standardmäßig stdout."
+      }
+    },
+    "len": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Returns the number of items in a container.",
+        "de": "Gibt die Anzahl der Elemente eines Containers zurück."
+      }
+    },
+    "range": {
+      "signatures": [
+        "(stop)",
+        "(start, stop, step=1)"
+      ],
+      "summary": {
+        "en": "Returns an immutable sequence of integers.",
+        "de": "Gibt eine unveränderliche Folge von ganzen Zahlen zurück."
+      }
+    },
+    "open": {
+      "signatures": [
+        "(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)"
+      ],
+      "summary": {
+        "en": "Opens a file and returns a file object.",
+        "de": "Öffnet eine Datei und gibt ein Dateiobjekt zurück."
+      }
+    },
+    "input": {
+      "signatures": [
+        "(prompt='')"
+      ],
+      "summary": {
+        "en": "Reads a line from standard input.",
+        "de": "Liest eine Zeile von der Standardeingabe."
+      }
+    },
+    "int": {
+      "signatures": [
+        "(x=0)",
+        "(x, base=10)"
+      ],
+      "summary": {
+        "en": "Converts a value to an integer.",
+        "de": "Wandelt einen Wert in eine ganze Zahl um."
+      }
+    },
+    "str": {
+      "signatures": [
+        "(object='')",
+        "(object, encoding='utf-8', errors='strict')"
+      ],
+      "summary": {
+        "en": "Returns the string version of an object.",
+        "de": "Gibt die Zeichenkettendarstellung eines Objekts zurück."
+      }
+    },
+    "float": {
+      "signatures": [
+        "(x=0.0)"
+      ],
+      "summary": {
+        "en": "Converts a value to a floating point number.",
+        "de": "Wandelt einen Wert in eine Gleitkommazahl um."
+      }
+    },
+    "bool": {
+      "signatures": [
+        "(x=False)"
+      ],
+      "summary": {
+        "en": "Converts a value to a Boolean.",
+        "de": "Wandelt einen Wert in einen Wahrheitswert um."
+      }
+    },
+    "complex": {
+      "signatures": [
+        "(real=0, imag=0)"
+      ],
+      "summary": {
+        "en": "Creates a complex number.",
+        "de": "Erzeugt eine komplexe Zahl."
+      }
+    },
+    "list": {
+      "signatures": [
+        "(iterable=())"
+      ],
+      "summary": {
+        "en": "Creates a list from an iterable.",
+        "de": "Erzeugt eine Liste aus einem iterierbaren Objekt."
+      }
+    },
+    "dict": {
+      "signatures": [
+        "(**kwargs)",
+        "(mapping, **kwargs)",
+        "(iterable, **kwargs)"
+      ],
+      "summary": {
+        "en": "Creates a dictionary.",
+        "de": "Erzeugt ein Dictionary."
+      }
+    },
+    "set": {
+      "signatures": [
+        "(iterable=())"
+      ],
+      "summary": {
+        "en": "Creates a set from an iterable.",
+        "de": "Erzeugt eine Menge aus einem iterierbaren Objekt."
+      }
+    },
+    "frozenset": {
+      "signatures": [
+        "(iterable=())"
+      ],
+      "summary": {
+        "en": "Creates an immutable set.",
+        "de": "Erzeugt eine unveränderliche Menge."
+      }
+    },
+    "tuple": {
+      "signatures": [
+        "(iterable=())"
+      ],
+      "summary": {
+        "en": "Creates a tuple from an iterable.",
+        "de": "Erzeugt ein Tupel aus einem iterierbaren Objekt."
+      }
+    },
+    "bytes": {
+      "signatures": [
+        "(source=b'')",
+        "(source, encoding, errors='strict')"
+      ],
+      "summary": {
+        "en": "Creates an immutable bytes object.",
+        "de": "Erzeugt ein unveränderliches Bytes-Objekt."
+      }
+    },
+    "bytearray": {
+      "signatures": [
+        "(source=b'')",
+        "(source, encoding, errors='strict')"
+      ],
+      "summary": {
+        "en": "Creates a mutable byte array.",
+        "de": "Erzeugt ein veränderliches Byte-Array."
+      }
+    },
+    "memoryview": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Creates a memory view of a bytes-like object.",
+        "de": "Erzeugt eine Speichersicht auf ein bytesartiges Objekt."
+      }
+    },
+    "object": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a new featureless object.",
+        "de": "Erzeugt ein neues, leeres Objekt."
+      }
+    },
+    "type": {
+      "signatures": [
+        "(object)",
+        "(name, bases, dict, **kwds)"
+      ],
+      "summary": {
+        "en": "Returns the type of an object or creates a new class.",
+        "de": "Gibt den Typ eines Objekts zurück oder erzeugt eine neue Klasse."
+      }
+    },
+    "sorted": {
+      "signatures": [
+        "(iterable, *, key=None, reverse=False)"
+      ],
+      "summary": {
+        "en": "Returns a new sorted list from an iterable.",
+        "de": "Gibt eine neue sortierte Liste aus einem iterierbaren Objekt zurück."
+      }
+    },
+    "reversed": {
+      "signatures": [
+        "(seq)"
+      ],
+      "summary": {
+        "en": "Returns a reverse iterator.",
+        "de": "Gibt einen umgekehrten Iterator zurück."
+      }
+    },
+    "enumerate": {
+      "signatures": [
+        "(iterable, start=0)"
+      ],
+      "summary": {
+        "en": "Yields pairs of index and item.",
+        "de": "Liefert Paare aus Index und Element."
+      }
+    },
+    "zip": {
+      "signatures": [
+        "(*iterables, strict=False)"
+      ],
+      "summary": {
+        "en": "Combines iterables element by element into tuples.",
+        "de": "Fasst iterierbare Objekte elementweise zu Tupeln zusammen."
+      }
+    },
+    "map": {
+      "signatures": [
+        "(function, iterable, *iterables)"
+      ],
+      "summary": {
+        "en": "Applies a function to every item of an iterable.",
+        "de": "Wendet eine Funktion auf jedes Element eines iterierbaren Objekts an."
+      }
+    },
+    "filter": {
+      "signatures": [
+        "(function, iterable)"
+      ],
+      "summary": {
+        "en": "Keeps the items for which the function is true.",
+        "de": "Behält die Elemente, für die die Funktion wahr ist."
+      }
+    },
+    "min": {
+      "signatures": [
+        "(iterable, *, key=None, default=None)",
+        "(arg1, arg2, *args, key=None)"
+      ],
+      "summary": {
+        "en": "Returns the smallest item.",
+        "de": "Gibt das kleinste Element zurück."
+      }
+    },
+    "max": {
+      "signatures": [
+        "(iterable, *, key=None, default=None)",
+        "(arg1, arg2, *args, key=None)"
+      ],
+      "summary": {
+        "en": "Returns the largest item.",
+        "de": "Gibt das größte Element zurück."
+      }
+    },
+    "sum": {
+      "signatures": [
+        "(iterable, start=0)"
+      ],
+      "summary": {
+        "en": "Sums the items of an iterable.",
+        "de": "Summiert die Elemente eines iterierbaren Objekts."
+      }
+    },
+    "abs": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value of a number.",
+        "de": "Gibt den Absolutbetrag einer Zahl zurück."
+      }
+    },
+    "round": {
+      "signatures": [
+        "(number, ndigits=None)"
+      ],
+      "summary": {
+        "en": "Rounds a number to the given number of digits.",
+        "de": "Rundet eine Zahl auf die angegebene Stellenzahl."
+      }
+    },
+    "pow": {
+      "signatures": [
+        "(base, exp, mod=None)"
+      ],
+      "summary": {
+        "en": "Returns base to the power of exp, optionally modulo mod.",
+        "de": "Gibt base hoch exp zurück, optional modulo mod."
+      }
+    },
+    "divmod": {
+      "signatures": [
+        "(a, b)"
+      ],
+      "summary": {
+        "en": "Returns the quotient and remainder of a division.",
+        "de": "Gibt Quotient und Rest einer Division zurück."
+      }
+    },
+    "isinstance": {
+      "signatures": [
+        "(object, classinfo)"
+      ],
+      "summary": {
+        "en": "Checks whether an object is an instance of a class.",
+        "de": "Prüft, ob ein Objekt eine Instanz einer Klasse ist."
+      }
+    },
+    "issubclass": {
+      "signatures": [
+        "(class, classinfo)"
+      ],
+      "summary": {
+        "en": "Checks whether a class is a subclass of another.",
+        "de": "Prüft, ob eine Klasse eine Unterklasse einer anderen ist."
+      }
+    },
+    "getattr": {
+      "signatures": [
+        "(object, name)",
+        "(object, name, default)"
+      ],
+      "summary": {
+        "en": "Returns the value of a named attribute.",
+        "de": "Gibt den Wert eines benannten Attributs zurück."
+      }
+    },
+    "setattr": {
+      "signatures": [
+        "(object, name, value)"
+      ],
+      "summary": {
+        "en": "Sets a named attribute on an object.",
+        "de": "Setzt ein benanntes Attribut an einem Objekt."
+      }
+    },
+    "hasattr": {
+      "signatures": [
+        "(object, name)"
+      ],
+      "summary": {
+        "en": "Checks whether an object has a named attribute.",
+        "de": "Prüft, ob ein Objekt ein benanntes Attribut besitzt."
+      }
+    },
+    "delattr": {
+      "signatures": [
+        "(object, name)"
+      ],
+      "summary": {
+        "en": "Deletes a named attribute from an object.",
+        "de": "Löscht ein benanntes Attribut eines Objekts."
+      }
+    },
+    "callable": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Checks whether an object is callable.",
+        "de": "Prüft, ob ein Objekt aufrufbar ist."
+      }
+    },
+    "any": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Returns True if any item is true.",
+        "de": "Gibt True zurück, wenn mindestens ein Element wahr ist."
+      }
+    },
+    "all": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Returns True if all items are true.",
+        "de": "Gibt True zurück, wenn alle Elemente wahr sind."
+      }
+    },
+    "iter": {
+      "signatures": [
+        "(object)",
+        "(object, sentinel)"
+      ],
+      "summary": {
+        "en": "Returns an iterator for an object.",
+        "de": "Gibt einen Iterator für ein Objekt zurück."
+      }
+    },
+    "next": {
+      "signatures": [
+        "(iterator)",
+        "(iterator, default)"
+      ],
+      "summary": {
+        "en": "Returns the next item of an iterator.",
+        "de": "Gibt das nächste Element eines Iterators zurück."
+      }
+    },
+    "id": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns the identity of an object.",
+        "de": "Gibt die Identität eines Objekts zurück."
+      }
+    },
+    "hash": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns the hash value of an object.",
+        "de": "Gibt den Hashwert eines Objekts zurück."
+      }
+    },
+    "repr": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns a printable representation of an object.",
+        "de": "Gibt eine druckbare Darstellung eines Objekts zurück."
+      }
+    },
+    "ascii": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns a printable representation with non-ASCII characters escaped.",
+        "de": "Gibt eine druckbare Darstellung mit maskierten Nicht-ASCII-Zeichen zurück."
+      }
+    },
+    "format": {
+      "signatures": [
+        "(value, format_spec='')"
+      ],
+      "summary": {
+        "en": "Formats a value according to a format specification.",
+        "de": "Formatiert einen Wert gemäß einer Formatangabe."
+      }
+    },
+    "chr": {
+      "signatures": [
+        "(i)"
+      ],
+      "summary": {
+        "en": "Returns the character for a Unicode code point.",
+        "de": "Gibt das Zeichen zu einem Unicode-Codepoint zurück."
+      }
+    },
+    "ord": {
+      "signatures": [
+        "(c)"
+      ],
+      "summary": {
+        "en": "Returns the Unicode code point of a character.",
+        "de": "Gibt den Unicode-Codepoint eines Zeichens zurück."
+      }
+    },
+    "bin": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Converts an integer to a binary string.",
+        "de": "Wandelt eine ganze Zahl in eine Binärzeichenkette um."
+      }
+    },
+    "oct": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Converts an integer to an octal string.",
+        "de": "Wandelt eine ganze Zahl in eine Oktalzeichenkette um."
+      }
+    },
+    "hex": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Converts an integer to a hexadecimal string.",
+        "de": "Wandelt eine ganze Zahl in eine Hexadezimalzeichenkette um."
+      }
+    },
+    "dir": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Lists the names in a scope or the attributes of an object.",
+        "de": "Listet die Namen eines Gültigkeitsbereichs oder die Attribute eines Objekts auf."
+      }
+    },
+    "vars": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns the __dict__ attribute of an object.",
+        "de": "Gibt das Attribut __dict__ eines Objekts zurück."
+      }
+    },
+    "globals": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the dictionary of the current global namespace.",
+        "de": "Gibt das Dictionary des aktuellen globalen Namensraums zurück."
+      }
+    },
+    "locals": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the dictionary of the current local namespace.",
+        "de": "Gibt das Dictionary des aktuellen lokalen Namensraums zurück."
+      }
+    },
+    "eval": {
+      "signatures": [
+        "(expression, globals=None, locals=None)"
+      ],
+      "summary": {
+        "en": "Evaluates a Python expression.",
+        "de": "Wertet einen Python-Ausdruck aus."
+      }
+    },
+    "exec": {
+      "signatures": [
+        "(object, globals=None, locals=None, *, closure=None)"
+      ],
+      "summary": {
+        "en": "Executes Python code.",
+        "de": "Führt Python-Code aus."
+      }
+    },
+    "compile": {
+      "signatures": [
+        "(source, filename, mode, flags=0, dont_inherit=False, optimize=-1)"
+      ],
+      "summary": {
+        "en": "Compiles source into a code object.",
+        "de": "Kompiliert Quelltext in ein Code-Objekt."
+      }
+    },
+    "slice": {
+      "signatures": [
+        "(stop)",
+        "(start, stop, step=None)"
+      ],
+      "summary": {
+        "en": "Creates a slice object.",
+        "de": "Erzeugt ein Slice-Objekt."
+      }
+    },
+    "super": {
+      "signatures": [
+        "()",
+        "(type, object_or_type=None)"
+      ],
+      "summary": {
+        "en": "Returns a proxy to a parent class.",
+        "de": "Gibt einen Proxy auf eine Elternklasse zurück."
+      }
+    },
+    "property": {
+      "signatures": [
+        "(fget=None, fset=None, fdel=None, doc=None)"
+      ],
+      "summary": {
+        "en": "Creates a property attribute.",
+        "de": "Erzeugt ein Property-Attribut."
+      }
+    },
+    "staticmethod": {
+      "signatures": [
+        "(function)"
+      ],
+      "summary": {
+        "en": "Turns a function into a static method.",
+        "de": "Macht eine Funktion zu einer statischen Methode."
+      }
+    },
+    "classmethod": {
+      "signatures": [
+        "(function)"
+      ],
+      "summary": {
+        "en": "Turns a function into a class method.",
+        "de": "Macht eine Funktion zu einer Klassenmethode."
+      }
+    },
+    "__import__": {
+      "signatures": [
+        "(name, globals=None, locals=None, fromlist=(), level=0)"
+      ],
+      "summary": {
+        "en": "Imports a module by name.",
+        "de": "Importiert ein Modul anhand seines Namens."
+      }
+    },
+    "breakpoint": {
+      "signatures": [
+        "(*args, **kws)"
+      ],
+      "summary": {
+        "en": "Drops into the debugger.",
+        "de": "Wechselt in den Debugger."
+      }
+    },
+    "aiter": {
+      "signatures": [
+        "(async_iterable)"
+      ],
+      "summary": {
+        "en": "Returns an asynchronous iterator.",
+        "de": "Gibt einen asynchronen Iterator zurück."
+      }
+    },
+    "anext": {
+      "signatures": [
+        "(async_iterator)",
+        "(async_iterator, default)"
+      ],
+      "summary": {
+        "en": "Returns the next item of an asynchronous iterator.",
+        "de": "Gibt das nächste Element eines asynchronen Iterators zurück."
+      }
+    },
+    "os.getcwd": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current working directory.",
+        "de": "Gibt das aktuelle Arbeitsverzeichnis zurück."
+      }
+    },
+    "os.chdir": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Changes the current working directory.",
+        "de": "Wechselt das aktuelle Arbeitsverzeichnis."
+      }
+    },
+    "os.listdir": {
+      "signatures": [
+        "(path='.')"
+      ],
+      "summary": {
+        "en": "Lists the entries of a directory.",
+        "de": "Listet die Einträge eines Verzeichnisses auf."
+      }
+    },
+    "os.scandir": {
+      "signatures": [
+        "(path='.')"
+      ],
+      "summary": {
+        "en": "Returns an iterator of directory entries.",
+        "de": "Gibt einen Iterator über Verzeichniseinträge zurück."
+      }
+    },
+    "os.mkdir": {
+      "signatures": [
+        "(path, mode=0o777, *, dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Creates a directory.",
+        "de": "Erstellt ein Verzeichnis."
+      }
+    },
+    "os.makedirs": {
+      "signatures": [
+        "(name, mode=0o777, exist_ok=False)"
+      ],
+      "summary": {
+        "en": "Creates a directory and all missing parents.",
+        "de": "Erstellt ein Verzeichnis samt aller fehlenden übergeordneten Verzeichnisse."
+      }
+    },
+    "os.remove": {
+      "signatures": [
+        "(path, *, dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Deletes a file.",
+        "de": "Löscht eine Datei."
+      }
+    },
+    "os.unlink": {
+      "signatures": [
+        "(path, *, dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Deletes a file.",
+        "de": "Löscht eine Datei."
+      }
+    },
+    "os.rmdir": {
+      "signatures": [
+        "(path, *, dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Deletes an empty directory.",
+        "de": "Löscht ein leeres Verzeichnis."
+      }
+    },
+    "os.removedirs": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Deletes a directory and empty parents.",
+        "de": "Löscht ein Verzeichnis und leere übergeordnete Verzeichnisse."
+      }
+    },
+    "os.rename": {
+      "signatures": [
+        "(src, dst, *, src_dir_fd=None, dst_dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Renames a file or directory.",
+        "de": "Benennt eine Datei oder ein Verzeichnis um."
+      }
+    },
+    "os.replace": {
+      "signatures": [
+        "(src, dst, *, src_dir_fd=None, dst_dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Renames and overwrites an existing target.",
+        "de": "Benennt um und überschreibt ein vorhandenes Ziel."
+      }
+    },
+    "os.stat": {
+      "signatures": [
+        "(path, *, dir_fd=None, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Returns file status information.",
+        "de": "Gibt Statusinformationen zu einer Datei zurück."
+      }
+    },
+    "os.walk": {
+      "signatures": [
+        "(top, topdown=True, onerror=None, followlinks=False)"
+      ],
+      "summary": {
+        "en": "Walks a directory tree.",
+        "de": "Durchläuft einen Verzeichnisbaum."
+      }
+    },
+    "os.getenv": {
+      "signatures": [
+        "(key, default=None)"
+      ],
+      "summary": {
+        "en": "Returns the value of an environment variable.",
+        "de": "Gibt den Wert einer Umgebungsvariablen zurück."
+      }
+    },
+    "os.putenv": {
+      "signatures": [
+        "(key, value)"
+      ],
+      "summary": {
+        "en": "Sets an environment variable for child processes.",
+        "de": "Setzt eine Umgebungsvariable für Kindprozesse."
+      }
+    },
+    "os.system": {
+      "signatures": [
+        "(command)"
+      ],
+      "summary": {
+        "en": "Runs a command in the system shell.",
+        "de": "Führt einen Befehl in der System-Shell aus."
+      }
+    },
+    "os.startfile": {
+      "signatures": [
+        "(filepath, operation='open')"
+      ],
+      "summary": {
+        "en": "Opens a file with its associated program (Windows).",
+        "de": "Öffnet eine Datei mit dem zugeordneten Programm (Windows)."
+      }
+    },
+    "os.getpid": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current process ID.",
+        "de": "Gibt die ID des aktuellen Prozesses zurück."
+      }
+    },
+    "os.cpu_count": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of CPUs.",
+        "de": "Gibt die Anzahl der CPUs zurück."
+      }
+    },
+    "os.urandom": {
+      "signatures": [
+        "(size)"
+      ],
+      "summary": {
+        "en": "Returns random bytes from the operating system.",
+        "de": "Gibt zufällige Bytes des Betriebssystems zurück."
+      }
+    },
+    "os.access": {
+      "signatures": [
+        "(path, mode, *, dir_fd=None, effective_ids=False, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Tests access rights for a path.",
+        "de": "Prüft Zugriffsrechte für einen Pfad."
+      }
+    },
+    "os.chmod": {
+      "signatures": [
+        "(path, mode, *, dir_fd=None, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Changes the mode of a file.",
+        "de": "Ändert den Modus einer Datei."
+      }
+    },
+    "os.symlink": {
+      "signatures": [
+        "(src, dst, target_is_directory=False, *, dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Creates a symbolic link.",
+        "de": "Erstellt einen symbolischen Link."
+      }
+    },
+    "os.readlink": {
+      "signatures": [
+        "(path, *, dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Returns the target of a symbolic link.",
+        "de": "Gibt das Ziel eines symbolischen Links zurück."
+      }
+    },
+    "os.utime": {
+      "signatures": [
+        "(path, times=None, *, ns, dir_fd=None, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Sets access and modification times.",
+        "de": "Setzt Zugriffs- und Änderungszeit."
+      }
+    },
+    "os.get_terminal_size": {
+      "signatures": [
+        "(fd=1)"
+      ],
+      "summary": {
+        "en": "Returns the size of the terminal.",
+        "de": "Gibt die Größe des Terminals zurück."
+      }
+    },
+    "os.kill": {
+      "signatures": [
+        "(pid, sig)"
+      ],
+      "summary": {
+        "en": "Sends a signal to a process.",
+        "de": "Sendet ein Signal an einen Prozess."
+      }
+    },
+    "os.fspath": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns the string or bytes representation of a path.",
+        "de": "Gibt die Zeichenketten- oder Bytes-Darstellung eines Pfads zurück."
+      }
+    },
+    "os.path.join": {
+      "signatures": [
+        "(path, *paths)"
+      ],
+      "summary": {
+        "en": "Joins path components.",
+        "de": "Fügt Pfadbestandteile zusammen."
+      }
+    },
+    "os.path.exists": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Checks whether a path exists.",
+        "de": "Prüft, ob ein Pfad existiert."
+      }
+    },
+    "os.path.isfile": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Checks whether a path is a regular file.",
+        "de": "Prüft, ob ein Pfad eine normale Datei ist."
+      }
+    },
+    "os.path.isdir": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Checks whether a path is a directory.",
+        "de": "Prüft, ob ein Pfad ein Verzeichnis ist."
+      }
+    },
+    "os.path.islink": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Checks whether a path is a symbolic link.",
+        "de": "Prüft, ob ein Pfad ein symbolischer Link ist."
+      }
+    },
+    "os.path.isabs": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Checks whether a path is absolute.",
+        "de": "Prüft, ob ein Pfad absolut ist."
+      }
+    },
+    "os.path.basename": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns the final component of a path.",
+        "de": "Gibt den letzten Bestandteil eines Pfads zurück."
+      }
+    },
+    "os.path.dirname": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns the directory part of a path.",
+        "de": "Gibt den Verzeichnisteil eines Pfads zurück."
+      }
+    },
+    "os.path.split": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Splits a path into directory and file name.",
+        "de": "Teilt einen Pfad in Verzeichnis und Dateinamen."
+      }
+    },
+    "os.path.splitext": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Splits a path into root and extension.",
+        "de": "Teilt einen Pfad in Stamm und Erweiterung."
+      }
+    },
+    "os.path.abspath": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns the absolute version of a path.",
+        "de": "Gibt die absolute Form eines Pfads zurück."
+      }
+    },
+    "os.path.realpath": {
+      "signatures": [
+        "(filename, *, strict=False)"
+      ],
+      "summary": {
+        "en": "Returns the canonical path, resolving links.",
+        "de": "Gibt den kanonischen Pfad zurück und löst Links auf."
+      }
+    },
+    "os.path.relpath": {
+      "signatures": [
+        "(path, start=os.curdir)"
+      ],
+      "summary": {
+        "en": "Returns a path relative to a start directory.",
+        "de": "Gibt einen Pfad relativ zu einem Startverzeichnis zurück."
+      }
+    },
+    "os.path.normpath": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Normalizes a path.",
+        "de": "Normalisiert einen Pfad."
+      }
+    },
+    "os.path.expanduser": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Expands ~ to the user's home directory.",
+        "de": "Ersetzt ~ durch das Home-Verzeichnis des Benutzers."
+      }
+    },
+    "os.path.expandvars": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Expands environment variables in a path.",
+        "de": "Ersetzt Umgebungsvariablen in einem Pfad."
+      }
+    },
+    "os.path.getsize": {
+      "signatures": [
+        "(filename)"
+      ],
+      "summary": {
+        "en": "Returns the size of a file in bytes.",
+        "de": "Gibt die Größe einer Datei in Bytes zurück."
+      }
+    },
+    "os.path.getmtime": {
+      "signatures": [
+        "(filename)"
+      ],
+      "summary": {
+        "en": "Returns the last modification time.",
+        "de": "Gibt den Zeitpunkt der letzten Änderung zurück."
+      }
+    },
+    "os.path.getctime": {
+      "signatures": [
+        "(filename)"
+      ],
+      "summary": {
+        "en": "Returns the creation or metadata change time.",
+        "de": "Gibt den Erstellungs- bzw. Metadaten-Änderungszeitpunkt zurück."
+      }
+    },
+    "os.path.getatime": {
+      "signatures": [
+        "(filename)"
+      ],
+      "summary": {
+        "en": "Returns the last access time.",
+        "de": "Gibt den Zeitpunkt des letzten Zugriffs zurück."
+      }
+    },
+    "os.path.commonpath": {
+      "signatures": [
+        "(paths)"
+      ],
+      "summary": {
+        "en": "Returns the longest common sub-path.",
+        "de": "Gibt den längsten gemeinsamen Teilpfad zurück."
+      }
+    },
+    "os.path.commonprefix": {
+      "signatures": [
+        "(list)"
+      ],
+      "summary": {
+        "en": "Returns the longest common prefix.",
+        "de": "Gibt das längste gemeinsame Präfix zurück."
+      }
+    },
+    "os.path.samefile": {
+      "signatures": [
+        "(path1, path2)"
+      ],
+      "summary": {
+        "en": "Checks whether two paths refer to the same file.",
+        "de": "Prüft, ob zwei Pfade dieselbe Datei bezeichnen."
+      }
+    },
+    "sys.exit": {
+      "signatures": [
+        "(status=None)"
+      ],
+      "summary": {
+        "en": "Exits the program.",
+        "de": "Beendet das Programm."
+      }
+    },
+    "sys.getsizeof": {
+      "signatures": [
+        "(object, default=None)"
+      ],
+      "summary": {
+        "en": "Returns the size of an object in bytes.",
+        "de": "Gibt die Größe eines Objekts in Bytes zurück."
+      }
+    },
+    "sys.getrecursionlimit": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the maximum recursion depth.",
+        "de": "Gibt die maximale Rekursionstiefe zurück."
+      }
+    },
+    "sys.setrecursionlimit": {
+      "signatures": [
+        "(limit)"
+      ],
+      "summary": {
+        "en": "Sets the maximum recursion depth.",
+        "de": "Setzt die maximale Rekursionstiefe."
+      }
+    },
+    "sys.exc_info": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns information about the exception being handled.",
+        "de": "Gibt Informationen zur gerade behandelten Ausnahme zurück."
+      }
+    },
+    "sys.getdefaultencoding": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the default string encoding.",
+        "de": "Gibt die Standardkodierung für Zeichenketten zurück."
+      }
+    },
+    "sys.getfilesystemencoding": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the file system encoding.",
+        "de": "Gibt die Dateisystemkodierung zurück."
+      }
+    },
+    "sys.intern": {
+      "signatures": [
+        "(string)"
+      ],
+      "summary": {
+        "en": "Interns a string.",
+        "de": "Internalisiert eine Zeichenkette."
+      }
+    },
+    "sys.getrefcount": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns the reference count of an object.",
+        "de": "Gibt den Referenzzähler eines Objekts zurück."
+      }
+    },
+    "sys.stdout.write": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Writes a string to standard output.",
+        "de": "Schreibt eine Zeichenkette auf die Standardausgabe."
+      }
+    },
+    "sys.stderr.write": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Writes a string to standard error.",
+        "de": "Schreibt eine Zeichenkette auf die Standardfehlerausgabe."
+      }
+    },
+    "sys.stdin.readline": {
+      "signatures": [
+        "(size=-1)"
+      ],
+      "summary": {
+        "en": "Reads a line from standard input.",
+        "de": "Liest eine Zeile von der Standardeingabe."
+      }
+    },
+    "json.dumps": {
+      "signatures": [
+        "(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False)"
+      ],
+      "summary": {
+        "en": "Serializes an object to a JSON string.",
+        "de": "Serialisiert ein Objekt in eine JSON-Zeichenkette."
+      }
+    },
+    "json.dump": {
+      "signatures": [
+        "(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False)"
+      ],
+      "summary": {
+        "en": "Serializes an object as JSON into a file.",
+        "de": "Serialisiert ein Objekt als JSON in eine Datei."
+      }
+    },
+    "json.loads": {
+      "signatures": [
+        "(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None)"
+      ],
+      "summary": {
+        "en": "Parses a JSON string.",
+        "de": "Liest eine JSON-Zeichenkette ein."
+      }
+    },
+    "json.load": {
+      "signatures": [
+        "(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None)"
+      ],
+      "summary": {
+        "en": "Parses JSON from a file.",
+        "de": "Liest JSON aus einer Datei ein."
+      }
+    },
+    "re.compile": {
+      "signatures": [
+        "(pattern, flags=0)"
+      ],
+      "summary": {
+        "en": "Compiles a regular expression into a pattern object.",
+        "de": "Kompiliert einen regulären Ausdruck zu einem Pattern-Objekt."
+      }
+    },
+    "re.match": {
+      "signatures": [
+        "(pattern, string, flags=0)"
+      ],
+      "summary": {
+        "en": "Matches a pattern at the start of a string.",
+        "de": "Prüft ein Muster am Anfang einer Zeichenkette."
+      }
+    },
+    "re.search": {
+      "signatures": [
+        "(pattern, string, flags=0)"
+      ],
+      "summary": {
+        "en": "Searches a string for the first match.",
+        "de": "Sucht in einer Zeichenkette den ersten Treffer."
+      }
+    },
+    "re.fullmatch": {
+      "signatures": [
+        "(pattern, string, flags=0)"
+      ],
+      "summary": {
+        "en": "Matches a pattern against the whole string.",
+        "de": "Prüft ein Muster gegen die gesamte Zeichenkette."
+      }
+    },
+    "re.findall": {
+      "signatures": [
+        "(pattern, string, flags=0)"
+      ],
+      "summary": {
+        "en": "Returns all matches as a list.",
+        "de": "Gibt alle Treffer als Liste zurück."
+      }
+    },
+    "re.finditer": {
+      "signatures": [
+        "(pattern, string, flags=0)"
+      ],
+      "summary": {
+        "en": "Returns an iterator of match objects.",
+        "de": "Gibt einen Iterator über Match-Objekte zurück."
+      }
+    },
+    "re.sub": {
+      "signatures": [
+        "(pattern, repl, string, count=0, flags=0)"
+      ],
+      "summary": {
+        "en": "Replaces matches in a string.",
+        "de": "Ersetzt Treffer in einer Zeichenkette."
+      }
+    },
+    "re.subn": {
+      "signatures": [
+        "(pattern, repl, string, count=0, flags=0)"
+      ],
+      "summary": {
+        "en": "Replaces matches and returns the new string and the count.",
+        "de": "Ersetzt Treffer und gibt die neue Zeichenkette und die Anzahl zurück."
+      }
+    },
+    "re.split": {
+      "signatures": [
+        "(pattern, string, maxsplit=0, flags=0)"
+      ],
+      "summary": {
+        "en": "Splits a string at matches.",
+        "de": "Teilt eine Zeichenkette an den Treffern."
+      }
+    },
+    "re.escape": {
+      "signatures": [
+        "(pattern)"
+      ],
+      "summary": {
+        "en": "Escapes special characters in a pattern.",
+        "de": "Maskiert Sonderzeichen in einem Muster."
+      }
+    },
+    "math.sqrt": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the square root.",
+        "de": "Gibt die Quadratwurzel zurück."
+      }
+    },
+    "math.pow": {
+      "signatures": [
+        "(x, y)"
+      ],
+      "summary": {
+        "en": "Returns x raised to the power y.",
+        "de": "Gibt x hoch y zurück."
+      }
+    },
+    "math.exp": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns e raised to the power x.",
+        "de": "Gibt e hoch x zurück."
+      }
+    },
+    "math.log": {
+      "signatures": [
+        "(x, base=math.e)"
+      ],
+      "summary": {
+        "en": "Returns the logarithm of x.",
+        "de": "Gibt den Logarithmus von x zurück."
+      }
+    },
+    "math.log10": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the base 10 logarithm.",
+        "de": "Gibt den Logarithmus zur Basis 10 zurück."
+      }
+    },
+    "math.log2": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the base 2 logarithm.",
+        "de": "Gibt den Logarithmus zur Basis 2 zurück."
+      }
+    },
+    "math.sin": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the sine of x in radians.",
+        "de": "Gibt den Sinus von x (Bogenmaß) zurück."
+      }
+    },
+    "math.cos": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the cosine of x in radians.",
+        "de": "Gibt den Kosinus von x (Bogenmaß) zurück."
+      }
+    },
+    "math.tan": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the tangent of x in radians.",
+        "de": "Gibt den Tangens von x (Bogenmaß) zurück."
+      }
+    },
+    "math.asin": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the arc sine in radians.",
+        "de": "Gibt den Arkussinus im Bogenmaß zurück."
+      }
+    },
+    "math.acos": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the arc cosine in radians.",
+        "de": "Gibt den Arkuskosinus im Bogenmaß zurück."
+      }
+    },
+    "math.atan": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the arc tangent in radians.",
+        "de": "Gibt den Arkustangens im Bogenmaß zurück."
+      }
+    },
+    "math.atan2": {
+      "signatures": [
+        "(y, x)"
+      ],
+      "summary": {
+        "en": "Returns atan(y / x) in the correct quadrant.",
+        "de": "Gibt atan(y / x) im richtigen Quadranten zurück."
+      }
+    },
+    "math.hypot": {
+      "signatures": [
+        "(*coordinates)"
+      ],
+      "summary": {
+        "en": "Returns the Euclidean norm.",
+        "de": "Gibt die euklidische Norm zurück."
+      }
+    },
+    "math.ceil": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Rounds up to the next integer.",
+        "de": "Rundet auf die nächste ganze Zahl auf."
+      }
+    },
+    "math.floor": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Rounds down to the previous integer.",
+        "de": "Rundet auf die vorherige ganze Zahl ab."
+      }
+    },
+    "math.trunc": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Truncates to an integer.",
+        "de": "Schneidet die Nachkommastellen ab."
+      }
+    },
+    "math.fabs": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value as a float.",
+        "de": "Gibt den Absolutbetrag als Float zurück."
+      }
+    },
+    "math.fmod": {
+      "signatures": [
+        "(x, y)"
+      ],
+      "summary": {
+        "en": "Returns the floating point remainder.",
+        "de": "Gibt den Gleitkomma-Rest zurück."
+      }
+    },
+    "math.factorial": {
+      "signatures": [
+        "(n)"
+      ],
+      "summary": {
+        "en": "Returns the factorial of n.",
+        "de": "Gibt die Fakultät von n zurück."
+      }
+    },
+    "math.gcd": {
+      "signatures": [
+        "(*integers)"
+      ],
+      "summary": {
+        "en": "Returns the greatest common divisor.",
+        "de": "Gibt den größten gemeinsamen Teiler zurück."
+      }
+    },
+    "math.lcm": {
+      "signatures": [
+        "(*integers)"
+      ],
+      "summary": {
+        "en": "Returns the least common multiple.",
+        "de": "Gibt das kleinste gemeinsame Vielfache zurück."
+      }
+    },
+    "math.comb": {
+      "signatures": [
+        "(n, k)"
+      ],
+      "summary": {
+        "en": "Returns the number of combinations.",
+        "de": "Gibt die Anzahl der Kombinationen zurück."
+      }
+    },
+    "math.perm": {
+      "signatures": [
+        "(n, k=None)"
+      ],
+      "summary": {
+        "en": "Returns the number of permutations.",
+        "de": "Gibt die Anzahl der Permutationen zurück."
+      }
+    },
+    "math.isclose": {
+      "signatures": [
+        "(a, b, *, rel_tol=1e-09, abs_tol=0.0)"
+      ],
+      "summary": {
+        "en": "Checks whether two values are close.",
+        "de": "Prüft, ob zwei Werte nahe beieinander liegen."
+      }
+    },
+    "math.isnan": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is NaN.",
+        "de": "Prüft, ob ein Wert NaN ist."
+      }
+    },
+    "math.isinf": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is infinite.",
+        "de": "Prüft, ob ein Wert unendlich ist."
+      }
+    },
+    "math.isfinite": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is finite.",
+        "de": "Prüft, ob ein Wert endlich ist."
+      }
+    },
+    "math.isqrt": {
+      "signatures": [
+        "(n)"
+      ],
+      "summary": {
+        "en": "Returns the integer square root.",
+        "de": "Gibt die ganzzahlige Quadratwurzel zurück."
+      }
+    },
+    "math.degrees": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Converts radians to degrees.",
+        "de": "Wandelt Bogenmaß in Grad um."
+      }
+    },
+    "math.radians": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Converts degrees to radians.",
+        "de": "Wandelt Grad in Bogenmaß um."
+      }
+    },
+    "math.prod": {
+      "signatures": [
+        "(iterable, *, start=1)"
+      ],
+      "summary": {
+        "en": "Returns the product of the items.",
+        "de": "Gibt das Produkt der Elemente zurück."
+      }
+    },
+    "math.fsum": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Returns an accurate floating point sum.",
+        "de": "Gibt eine genaue Gleitkommasumme zurück."
+      }
+    },
+    "math.copysign": {
+      "signatures": [
+        "(x, y)"
+      ],
+      "summary": {
+        "en": "Returns x with the sign of y.",
+        "de": "Gibt x mit dem Vorzeichen von y zurück."
+      }
+    },
+    "math.dist": {
+      "signatures": [
+        "(p, q)"
+      ],
+      "summary": {
+        "en": "Returns the Euclidean distance between two points.",
+        "de": "Gibt den euklidischen Abstand zweier Punkte zurück."
+      }
+    },
+    "random.random": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a random float in [0.0, 1.0).",
+        "de": "Gibt eine Zufallszahl im Bereich [0.0, 1.0) zurück."
+      }
+    },
+    "random.randint": {
+      "signatures": [
+        "(a, b)"
+      ],
+      "summary": {
+        "en": "Returns a random integer between a and b inclusive.",
+        "de": "Gibt eine zufällige ganze Zahl zwischen a und b einschließlich zurück."
+      }
+    },
+    "random.randrange": {
+      "signatures": [
+        "(stop)",
+        "(start, stop, step=1)"
+      ],
+      "summary": {
+        "en": "Returns a random item from a range.",
+        "de": "Gibt ein zufälliges Element aus einem Bereich zurück."
+      }
+    },
+    "random.choice": {
+      "signatures": [
+        "(seq)"
+      ],
+      "summary": {
+        "en": "Returns a random element of a sequence.",
+        "de": "Gibt ein zufälliges Element einer Folge zurück."
+      }
+    },
+    "random.choices": {
+      "signatures": [
+        "(population, weights=None, *, cum_weights=None, k=1)"
+      ],
+      "summary": {
+        "en": "Returns k elements chosen with replacement.",
+        "de": "Gibt k Elemente mit Zurücklegen gezogen zurück."
+      }
+    },
+    "random.sample": {
+      "signatures": [
+        "(population, k, *, counts=None)"
+      ],
+      "summary": {
+        "en": "Returns k unique elements.",
+        "de": "Gibt k verschiedene Elemente zurück."
+      }
+    },
+    "random.shuffle": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Shuffles a list in place.",
+        "de": "Mischt eine Liste an Ort und Stelle."
+      }
+    },
+    "random.uniform": {
+      "signatures": [
+        "(a, b)"
+      ],
+      "summary": {
+        "en": "Returns a random float between a and b.",
+        "de": "Gibt eine Zufallszahl zwischen a und b zurück."
+      }
+    },
+    "random.gauss": {
+      "signatures": [
+        "(mu=0.0, sigma=1.0)"
+      ],
+      "summary": {
+        "en": "Returns a normally distributed random number.",
+        "de": "Gibt eine normalverteilte Zufallszahl zurück."
+      }
+    },
+    "random.seed": {
+      "signatures": [
+        "(a=None, version=2)"
+      ],
+      "summary": {
+        "en": "Initializes the random number generator.",
+        "de": "Initialisiert den Zufallszahlengenerator."
+      }
+    },
+    "random.getrandbits": {
+      "signatures": [
+        "(k)"
+      ],
+      "summary": {
+        "en": "Returns an integer with k random bits.",
+        "de": "Gibt eine ganze Zahl mit k Zufallsbits zurück."
+      }
+    },
+    "random.randbytes": {
+      "signatures": [
+        "(n)"
+      ],
+      "summary": {
+        "en": "Returns n random bytes.",
+        "de": "Gibt n zufällige Bytes zurück."
+      }
+    },
+    "time.time": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current time in seconds since the epoch.",
+        "de": "Gibt die aktuelle Zeit in Sekunden seit der Epoche zurück."
+      }
+    },
+    "time.sleep": {
+      "signatures": [
+        "(secs)"
+      ],
+      "summary": {
+        "en": "Suspends execution for the given seconds.",
+        "de": "Hält die Ausführung für die angegebenen Sekunden an."
+      }
+    },
+    "time.perf_counter": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a high-resolution timer value.",
+        "de": "Gibt einen hochauflösenden Zeitgeberwert zurück."
+      }
+    },
+    "time.monotonic": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a monotonic clock value.",
+        "de": "Gibt den Wert einer monotonen Uhr zurück."
+      }
+    },
+    "time.process_time": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the CPU time of the process.",
+        "de": "Gibt die CPU-Zeit des Prozesses zurück."
+      }
+    },
+    "time.time_ns": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current time in nanoseconds.",
+        "de": "Gibt die aktuelle Zeit in Nanosekunden zurück."
+      }
+    },
+    "time.strftime": {
+      "signatures": [
+        "(format, t)"
+      ],
+      "summary": {
+        "en": "Formats a time tuple as a string.",
+        "de": "Formatiert ein Zeittupel als Zeichenkette."
+      }
+    },
+    "time.strptime": {
+      "signatures": [
+        "(string, format)"
+      ],
+      "summary": {
+        "en": "Parses a string into a time tuple.",
+        "de": "Liest eine Zeichenkette in ein Zeittupel ein."
+      }
+    },
+    "time.localtime": {
+      "signatures": [
+        "(secs)"
+      ],
+      "summary": {
+        "en": "Converts seconds to local time.",
+        "de": "Wandelt Sekunden in lokale Zeit um."
+      }
+    },
+    "time.gmtime": {
+      "signatures": [
+        "(secs)"
+      ],
+      "summary": {
+        "en": "Converts seconds to UTC time.",
+        "de": "Wandelt Sekunden in UTC-Zeit um."
+      }
+    },
+    "time.mktime": {
+      "signatures": [
+        "(t)"
+      ],
+      "summary": {
+        "en": "Converts local time to seconds since the epoch.",
+        "de": "Wandelt lokale Zeit in Sekunden seit der Epoche um."
+      }
+    },
+    "time.ctime": {
+      "signatures": [
+        "(secs)"
+      ],
+      "summary": {
+        "en": "Converts seconds to a readable string.",
+        "de": "Wandelt Sekunden in eine lesbare Zeichenkette um."
+      }
+    },
+    "datetime.datetime": {
+      "signatures": [
+        "(year, month, day, hour=0, minute=0, second=0, microsecond=0, tzinfo=None, *, fold=0)"
+      ],
+      "summary": {
+        "en": "Creates a date and time value.",
+        "de": "Erzeugt einen Datums- und Zeitwert."
+      }
+    },
+    "datetime.datetime.now": {
+      "signatures": [
+        "(tz=None)"
+      ],
+      "summary": {
+        "en": "Returns the current local date and time.",
+        "de": "Gibt das aktuelle lokale Datum und die Uhrzeit zurück."
+      }
+    },
+    "datetime.datetime.utcnow": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current UTC date and time (deprecated).",
+        "de": "Gibt das aktuelle UTC-Datum und die Uhrzeit zurück (veraltet)."
+      }
+    },
+    "datetime.datetime.today": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current local date and time.",
+        "de": "Gibt das aktuelle lokale Datum und die Uhrzeit zurück."
+      }
+    },
+    "datetime.datetime.strptime": {
+      "signatures": [
+        "(date_string, format)"
+      ],
+      "summary": {
+        "en": "Parses a string into a datetime.",
+        "de": "Liest eine Zeichenkette in ein datetime ein."
+      }
+    },
+    "datetime.datetime.fromtimestamp": {
+      "signatures": [
+        "(timestamp, tz=None)"
+      ],
+      "summary": {
+        "en": "Creates a datetime from a POSIX timestamp.",
+        "de": "Erzeugt ein datetime aus einem POSIX-Zeitstempel."
+      }
+    },
+    "datetime.datetime.fromisoformat": {
+      "signatures": [
+        "(date_string)"
+      ],
+      "summary": {
+        "en": "Creates a datetime from an ISO 8601 string.",
+        "de": "Erzeugt ein datetime aus einer ISO-8601-Zeichenkette."
+      }
+    },
+    "datetime.datetime.combine": {
+      "signatures": [
+        "(date, time, tzinfo=time.tzinfo)"
+      ],
+      "summary": {
+        "en": "Combines a date and a time.",
+        "de": "Kombiniert ein Datum und eine Uhrzeit."
+      }
+    },
+    "datetime.date": {
+      "signatures": [
+        "(year, month, day)"
+      ],
+      "summary": {
+        "en": "Creates a date.",
+        "de": "Erzeugt ein Datum."
+      }
+    },
+    "datetime.date.today": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current local date.",
+        "de": "Gibt das aktuelle lokale Datum zurück."
+      }
+    },
+    "datetime.date.fromisoformat": {
+      "signatures": [
+        "(date_string)"
+      ],
+      "summary": {
+        "en": "Creates a date from an ISO 8601 string.",
+        "de": "Erzeugt ein Datum aus einer ISO-8601-Zeichenkette."
+      }
+    },
+    "datetime.date.fromtimestamp": {
+      "signatures": [
+        "(timestamp)"
+      ],
+      "summary": {
+        "en": "Creates a date from a POSIX timestamp.",
+        "de": "Erzeugt ein Datum aus einem POSIX-Zeitstempel."
+      }
+    },
+    "datetime.time": {
+      "signatures": [
+        "(hour=0, minute=0, second=0, microsecond=0, tzinfo=None, *, fold=0)"
+      ],
+      "summary": {
+        "en": "Creates a time of day.",
+        "de": "Erzeugt eine Uhrzeit."
+      }
+    },
+    "datetime.timedelta": {
+      "signatures": [
+        "(days=0, seconds=0, microseconds=0, milliseconds=0, minutes=0, hours=0, weeks=0)"
+      ],
+      "summary": {
+        "en": "Creates a duration.",
+        "de": "Erzeugt eine Zeitspanne."
+      }
+    },
+    "datetime.timezone": {
+      "signatures": [
+        "(offset, name=None)"
+      ],
+      "summary": {
+        "en": "Creates a fixed UTC offset time zone.",
+        "de": "Erzeugt eine Zeitzone mit festem UTC-Versatz."
+      }
+    },
+    "subprocess.run": {
+      "signatures": [
+        "(args, *, stdin=None, input=None, stdout=None, stderr=None, capture_output=False, shell=False, cwd=None, timeout=None, check=False, encoding=None, errors=None, text=None, env=None)"
+      ],
+      "summary": {
+        "en": "Runs a command and waits for it to finish.",
+        "de": "Führt einen Befehl aus und wartet auf sein Ende."
+      }
+    },
+    "subprocess.Popen": {
+      "signatures": [
+        "(args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, text=None, encoding=None, errors=None)"
+      ],
+      "summary": {
+        "en": "Starts a child process.",
+        "de": "Startet einen Kindprozess."
+      }
+    },
+    "subprocess.call": {
+      "signatures": [
+        "(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None)"
+      ],
+      "summary": {
+        "en": "Runs a command and returns its exit code.",
+        "de": "Führt einen Befehl aus und gibt seinen Rückgabecode zurück."
+      }
+    },
+    "subprocess.check_call": {
+      "signatures": [
+        "(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None)"
+      ],
+      "summary": {
+        "en": "Runs a command and raises an error on failure.",
+        "de": "Führt einen Befehl aus und löst bei Fehlschlag eine Ausnahme aus."
+      }
+    },
+    "subprocess.check_output": {
+      "signatures": [
+        "(args, *, stdin=None, stderr=None, shell=False, cwd=None, encoding=None, errors=None, universal_newlines=None, timeout=None, text=None)"
+      ],
+      "summary": {
+        "en": "Runs a command and returns its output.",
+        "de": "Führt einen Befehl aus und gibt seine Ausgabe zurück."
+      }
+    },
+    "shutil.copy": {
+      "signatures": [
+        "(src, dst, *, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Copies a file and its permissions.",
+        "de": "Kopiert eine Datei samt Berechtigungen."
+      }
+    },
+    "shutil.copy2": {
+      "signatures": [
+        "(src, dst, *, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Copies a file with its metadata.",
+        "de": "Kopiert eine Datei samt Metadaten."
+      }
+    },
+    "shutil.copyfile": {
+      "signatures": [
+        "(src, dst, *, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Copies the contents of a file.",
+        "de": "Kopiert den Inhalt einer Datei."
+      }
+    },
+    "shutil.copyfileobj": {
+      "signatures": [
+        "(fsrc, fdst, length=0)"
+      ],
+      "summary": {
+        "en": "Copies data between file objects.",
+        "de": "Kopiert Daten zwischen Dateiobjekten."
+      }
+    },
+    "shutil.copytree": {
+      "signatures": [
+        "(src, dst, symlinks=False, ignore=None, copy_function=copy2, ignore_dangling_symlinks=False, dirs_exist_ok=False)"
+      ],
+      "summary": {
+        "en": "Copies a directory tree.",
+        "de": "Kopiert einen Verzeichnisbaum."
+      }
+    },
+    "shutil.move": {
+      "signatures": [
+        "(src, dst, copy_function=copy2)"
+      ],
+      "summary": {
+        "en": "Moves a file or directory.",
+        "de": "Verschiebt eine Datei oder ein Verzeichnis."
+      }
+    },
+    "shutil.rmtree": {
+      "signatures": [
+        "(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None)"
+      ],
+      "summary": {
+        "en": "Deletes a directory tree.",
+        "de": "Löscht einen Verzeichnisbaum."
+      }
+    },
+    "shutil.which": {
+      "signatures": [
+        "(cmd, mode, path=None)"
+      ],
+      "summary": {
+        "en": "Returns the path of an executable.",
+        "de": "Gibt den Pfad einer ausführbaren Datei zurück."
+      }
+    },
+    "shutil.disk_usage": {
+      "signatures": [
+        "(path)"
+      ],
+      "summary": {
+        "en": "Returns total, used and free disk space.",
+        "de": "Gibt gesamten, belegten und freien Speicherplatz zurück."
+      }
+    },
+    "shutil.make_archive": {
+      "signatures": [
+        "(base_name, format, root_dir=None, base_dir=None)"
+      ],
+      "summary": {
+        "en": "Creates an archive file.",
+        "de": "Erstellt eine Archivdatei."
+      }
+    },
+    "shutil.unpack_archive": {
+      "signatures": [
+        "(filename, extract_dir=None, format=None)"
+      ],
+      "summary": {
+        "en": "Unpacks an archive.",
+        "de": "Entpackt ein Archiv."
+      }
+    },
+    "shutil.get_terminal_size": {
+      "signatures": [
+        "(fallback=(80, 24))"
+      ],
+      "summary": {
+        "en": "Returns the terminal size.",
+        "de": "Gibt die Terminalgröße zurück."
+      }
+    },
+    "glob.glob": {
+      "signatures": [
+        "(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)"
+      ],
+      "summary": {
+        "en": "Returns paths matching a pattern.",
+        "de": "Gibt Pfade zurück, die zu einem Muster passen."
+      }
+    },
+    "glob.iglob": {
+      "signatures": [
+        "(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)"
+      ],
+      "summary": {
+        "en": "Returns an iterator over matching paths.",
+        "de": "Gibt einen Iterator über passende Pfade zurück."
+      }
+    },
+    "glob.escape": {
+      "signatures": [
+        "(pathname)"
+      ],
+      "summary": {
+        "en": "Escapes special characters in a path.",
+        "de": "Maskiert Sonderzeichen in einem Pfad."
+      }
+    },
+    "fnmatch.fnmatch": {
+      "signatures": [
+        "(name, pat)"
+      ],
+      "summary": {
+        "en": "Checks a file name against a pattern.",
+        "de": "Prüft einen Dateinamen gegen ein Muster."
+      }
+    },
+    "fnmatch.filter": {
+      "signatures": [
+        "(names, pat)"
+      ],
+      "summary": {
+        "en": "Filters names matching a pattern.",
+        "de": "Filtert Namen, die zu einem Muster passen."
+      }
+    },
+    "pathlib.Path": {
+      "signatures": [
+        "(*pathsegments)"
+      ],
+      "summary": {
+        "en": "Creates a path object.",
+        "de": "Erzeugt ein Pfadobjekt."
+      }
+    },
+    "pathlib.Path.cwd": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current working directory as a path.",
+        "de": "Gibt das aktuelle Arbeitsverzeichnis als Pfad zurück."
+      }
+    },
+    "pathlib.Path.home": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the user's home directory as a path.",
+        "de": "Gibt das Home-Verzeichnis des Benutzers als Pfad zurück."
+      }
+    },
+    "collections.namedtuple": {
+      "signatures": [
+        "(typename, field_names, *, rename=False, defaults=None, module=None)"
+      ],
+      "summary": {
+        "en": "Creates a tuple subclass with named fields.",
+        "de": "Erzeugt eine Tupel-Unterklasse mit benannten Feldern."
+      }
+    },
+    "collections.Counter": {
+      "signatures": [
+        "(iterable=None, **kwds)"
+      ],
+      "summary": {
+        "en": "Creates a counter of hashable items.",
+        "de": "Erzeugt einen Zähler für hashbare Elemente."
+      }
+    },
+    "collections.defaultdict": {
+      "signatures": [
+        "(default_factory=None, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Creates a dictionary with default values.",
+        "de": "Erzeugt ein Dictionary mit Standardwerten."
+      }
+    },
+    "collections.deque": {
+      "signatures": [
+        "(iterable=(), maxlen=None)"
+      ],
+      "summary": {
+        "en": "Creates a double-ended queue.",
+        "de": "Erzeugt eine doppelseitige Warteschlange."
+      }
+    },
+    "collections.OrderedDict": {
+      "signatures": [
+        "(items=(), **kwds)"
+      ],
+      "summary": {
+        "en": "Creates a dictionary that remembers insertion order.",
+        "de": "Erzeugt ein Dictionary, das die Einfügereihenfolge merkt."
+      }
+    },
+    "collections.ChainMap": {
+      "signatures": [
+        "(*maps)"
+      ],
+      "summary": {
+        "en": "Groups several mappings into one view.",
+        "de": "Fasst mehrere Zuordnungen zu einer Sicht zusammen."
+      }
+    },
+    "itertools.chain": {
+      "signatures": [
+        "(*iterables)"
+      ],
+      "summary": {
+        "en": "Chains iterables one after another.",
+        "de": "Verkettet iterierbare Objekte hintereinander."
+      }
+    },
+    "itertools.count": {
+      "signatures": [
+        "(start=0, step=1)"
+      ],
+      "summary": {
+        "en": "Counts endlessly from a start value.",
+        "de": "Zählt endlos ab einem Startwert."
+      }
+    },
+    "itertools.cycle": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Repeats an iterable endlessly.",
+        "de": "Wiederholt ein iterierbares Objekt endlos."
+      }
+    },
+    "itertools.repeat": {
+      "signatures": [
+        "(object, times=None)"
+      ],
+      "summary": {
+        "en": "Repeats an object.",
+        "de": "Wiederholt ein Objekt."
+      }
+    },
+    "itertools.islice": {
+      "signatures": [
+        "(iterable, stop)",
+        "(iterable, start, stop, step=1)"
+      ],
+      "summary": {
+        "en": "Slices an iterator.",
+        "de": "Schneidet einen Iterator in Scheiben."
+      }
+    },
+    "itertools.product": {
+      "signatures": [
+        "(*iterables, repeat=1)"
+      ],
+      "summary": {
+        "en": "Returns the Cartesian product.",
+        "de": "Gibt das kartesische Produkt zurück."
+      }
+    },
+    "itertools.permutations": {
+      "signatures": [
+        "(iterable, r=None)"
+      ],
+      "summary": {
+        "en": "Returns successive permutations.",
+        "de": "Gibt aufeinanderfolgende Permutationen zurück."
+      }
+    },
+    "itertools.combinations": {
+      "signatures": [
+        "(iterable, r)"
+      ],
+      "summary": {
+        "en": "Returns combinations without repetition.",
+        "de": "Gibt Kombinationen ohne Wiederholung zurück."
+      }
+    },
+    "itertools.combinations_with_replacement": {
+      "signatures": [
+        "(iterable, r)"
+      ],
+      "summary": {
+        "en": "Returns combinations with repetition.",
+        "de": "Gibt Kombinationen mit Wiederholung zurück."
+      }
+    },
+    "itertools.groupby": {
+      "signatures": [
+        "(iterable, key=None)"
+      ],
+      "summary": {
+        "en": "Groups consecutive items by key.",
+        "de": "Gruppiert aufeinanderfolgende Elemente nach Schlüssel."
+      }
+    },
+    "itertools.accumulate": {
+      "signatures": [
+        "(iterable, func=operator.add, *, initial=None)"
+      ],
+      "summary": {
+        "en": "Returns running totals.",
+        "de": "Gibt laufende Summen zurück."
+      }
+    },
+    "itertools.zip_longest": {
+      "signatures": [
+        "(*iterables, fillvalue=None)"
+      ],
+      "summary": {
+        "en": "Zips iterables, padding the shorter ones.",
+        "de": "Verbindet iterierbare Objekte und füllt kürzere auf."
+      }
+    },
+    "itertools.takewhile": {
+      "signatures": [
+        "(predicate, iterable)"
+      ],
+      "summary": {
+        "en": "Takes items while the predicate is true.",
+        "de": "Nimmt Elemente, solange das Prädikat wahr ist."
+      }
+    },
+    "itertools.dropwhile": {
+      "signatures": [
+        "(predicate, iterable)"
+      ],
+      "summary": {
+        "en": "Skips items while the predicate is true.",
+        "de": "Überspringt Elemente, solange das Prädikat wahr ist."
+      }
+    },
+    "itertools.starmap": {
+      "signatures": [
+        "(function, iterable)"
+      ],
+      "summary": {
+        "en": "Applies a function to argument tuples.",
+        "de": "Wendet eine Funktion auf Argumenttupel an."
+      }
+    },
+    "itertools.tee": {
+      "signatures": [
+        "(iterable, n=2)"
+      ],
+      "summary": {
+        "en": "Splits an iterator into n independent iterators.",
+        "de": "Teilt einen Iterator in n unabhängige Iteratoren."
+      }
+    },
+    "itertools.pairwise": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Returns overlapping pairs of items.",
+        "de": "Gibt überlappende Elementpaare zurück."
+      }
+    },
+    "itertools.batched": {
+      "signatures": [
+        "(iterable, n)"
+      ],
+      "summary": {
+        "en": "Groups items into tuples of length n.",
+        "de": "Gruppiert Elemente zu Tupeln der Länge n."
+      }
+    },
+    "functools.partial": {
+      "signatures": [
+        "(func, *args, **keywords)"
+      ],
+      "summary": {
+        "en": "Creates a function with some arguments fixed.",
+        "de": "Erzeugt eine Funktion mit festgelegten Argumenten."
+      }
+    },
+    "functools.reduce": {
+      "signatures": [
+        "(function, iterable, initial=None)"
+      ],
+      "summary": {
+        "en": "Reduces an iterable to a single value.",
+        "de": "Reduziert ein iterierbares Objekt auf einen Wert."
+      }
+    },
+    "functools.wraps": {
+      "signatures": [
+        "(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)"
+      ],
+      "summary": {
+        "en": "Decorator that copies metadata to a wrapper.",
+        "de": "Dekorator, der Metadaten auf einen Wrapper kopiert."
+      }
+    },
+    "functools.lru_cache": {
+      "signatures": [
+        "(maxsize=128, typed=False)"
+      ],
+      "summary": {
+        "en": "Decorator that caches function results.",
+        "de": "Dekorator, der Funktionsergebnisse zwischenspeichert."
+      }
+    },
+    "functools.cache": {
+      "signatures": [
+        "(user_function)"
+      ],
+      "summary": {
+        "en": "Decorator that caches results without a size limit.",
+        "de": "Dekorator, der Ergebnisse ohne Größenlimit zwischenspeichert."
+      }
+    },
+    "functools.cmp_to_key": {
+      "signatures": [
+        "(func)"
+      ],
+      "summary": {
+        "en": "Converts a comparison function to a key function.",
+        "de": "Wandelt eine Vergleichsfunktion in eine Schlüsselfunktion um."
+      }
+    },
+    "functools.total_ordering": {
+      "signatures": [
+        "(cls)"
+      ],
+      "summary": {
+        "en": "Class decorator that fills in comparison methods.",
+        "de": "Klassendekorator, der Vergleichsmethoden ergänzt."
+      }
+    },
+    "functools.singledispatch": {
+      "signatures": [
+        "(func)"
+      ],
+      "summary": {
+        "en": "Turns a function into a single-dispatch generic function.",
+        "de": "Macht eine Funktion zu einer generischen Funktion mit Typdispatch."
+      }
+    },
+    "operator.itemgetter": {
+      "signatures": [
+        "(*items)"
+      ],
+      "summary": {
+        "en": "Creates a function that fetches items.",
+        "de": "Erzeugt eine Funktion, die Elemente abruft."
+      }
+    },
+    "operator.attrgetter": {
+      "signatures": [
+        "(*attrs)"
+      ],
+      "summary": {
+        "en": "Creates a function that fetches attributes.",
+        "de": "Erzeugt eine Funktion, die Attribute abruft."
+      }
+    },
+    "operator.methodcaller": {
+      "signatures": [
+        "(name, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Creates a function that calls a method.",
+        "de": "Erzeugt eine Funktion, die eine Methode aufruft."
+      }
+    },
+    "logging.basicConfig": {
+      "signatures": [
+        "(*, filename=None, filemode='a', format=None, datefmt=None, style='%', level=None, stream=None, handlers=None, force=False, encoding=None, errors='backslashreplace')"
+      ],
+      "summary": {
+        "en": "Configures the root logger.",
+        "de": "Konfiguriert den Root-Logger."
+      }
+    },
+    "logging.getLogger": {
+      "signatures": [
+        "(name=None)"
+      ],
+      "summary": {
+        "en": "Returns a logger by name.",
+        "de": "Gibt einen Logger anhand seines Namens zurück."
+      }
+    },
+    "logging.debug": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs a DEBUG message on the root logger.",
+        "de": "Protokolliert eine DEBUG-Meldung im Root-Logger."
+      }
+    },
+    "logging.info": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs an INFO message on the root logger.",
+        "de": "Protokolliert eine INFO-Meldung im Root-Logger."
+      }
+    },
+    "logging.warning": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs a WARNING message on the root logger.",
+        "de": "Protokolliert eine WARNING-Meldung im Root-Logger."
+      }
+    },
+    "logging.error": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs an ERROR message on the root logger.",
+        "de": "Protokolliert eine ERROR-Meldung im Root-Logger."
+      }
+    },
+    "logging.exception": {
+      "signatures": [
+        "(msg, *args, exc_info=True, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs an ERROR message with exception information.",
+        "de": "Protokolliert eine ERROR-Meldung mit Ausnahmeinformationen."
+      }
+    },
+    "logging.critical": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs a CRITICAL message on the root logger.",
+        "de": "Protokolliert eine CRITICAL-Meldung im Root-Logger."
+      }
+    },
+    "logging.FileHandler": {
+      "signatures": [
+        "(filename, mode='a', encoding=None, delay=False, errors=None)"
+      ],
+      "summary": {
+        "en": "Creates a handler that writes to a file.",
+        "de": "Erzeugt einen Handler, der in eine Datei schreibt."
+      }
+    },
+    "logging.StreamHandler": {
+      "signatures": [
+        "(stream=None)"
+      ],
+      "summary": {
+        "en": "Creates a handler that writes to a stream.",
+        "de": "Erzeugt einen Handler, der in einen Datenstrom schreibt."
+      }
+    },
+    "logging.Formatter": {
+      "signatures": [
+        "(fmt=None, datefmt=None, style='%', validate=True, *, defaults=None)"
+      ],
+      "summary": {
+        "en": "Creates a log message formatter.",
+        "de": "Erzeugt einen Formatierer für Protokollmeldungen."
+      }
+    },
+    "logging.handlers.RotatingFileHandler": {
+      "signatures": [
+        "(filename, mode='a', maxBytes=0, backupCount=0, encoding=None, delay=False, errors=None)"
+      ],
+      "summary": {
+        "en": "Creates a file handler that rotates by size.",
+        "de": "Erzeugt einen Datei-Handler mit Rotation nach Größe."
+      }
+    },
+    "argparse.ArgumentParser": {
+      "signatures": [
+        "(prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=argparse.HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True)"
+      ],
+      "summary": {
+        "en": "Creates a command-line argument parser.",
+        "de": "Erzeugt einen Parser für Kommandozeilenargumente."
+      }
+    },
+    "argparse.Namespace": {
+      "signatures": [
+        "(**kwargs)"
+      ],
+      "summary": {
+        "en": "Creates a simple object holding attributes.",
+        "de": "Erzeugt ein einfaches Objekt, das Attribute hält."
+      }
+    },
+    "csv.reader": {
+      "signatures": [
+        "(csvfile, dialect='excel', **fmtparams)"
+      ],
+      "summary": {
+        "en": "Creates a reader that yields rows as lists.",
+        "de": "Erzeugt einen Reader, der Zeilen als Listen liefert."
+      }
+    },
+    "csv.writer": {
+      "signatures": [
+        "(csvfile, dialect='excel', **fmtparams)"
+      ],
+      "summary": {
+        "en": "Creates a writer for CSV rows.",
+        "de": "Erzeugt einen Writer für CSV-Zeilen."
+      }
+    },
+    "csv.DictReader": {
+      "signatures": [
+        "(f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)"
+      ],
+      "summary": {
+        "en": "Creates a reader that yields rows as dictionaries.",
+        "de": "Erzeugt einen Reader, der Zeilen als Dictionaries liefert."
+      }
+    },
+    "csv.DictWriter": {
+      "signatures": [
+        "(f, fieldnames, restval='', extrasaction='raise', dialect='excel', *args, **kwds)"
+      ],
+      "summary": {
+        "en": "Creates a writer that writes dictionaries as rows.",
+        "de": "Erzeugt einen Writer, der Dictionaries als Zeilen schreibt."
+      }
+    },
+    "csv.Sniffer": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a detector for the CSV dialect.",
+        "de": "Erzeugt eine Erkennung für den CSV-Dialekt."
+      }
+    },
+    "hashlib.md5": {
+      "signatures": [
+        "(data=b'', *, usedforsecurity=True)"
+      ],
+      "summary": {
+        "en": "Creates an MD5 hash object.",
+        "de": "Erzeugt ein MD5-Hashobjekt."
+      }
+    },
+    "hashlib.sha1": {
+      "signatures": [
+        "(data=b'', *, usedforsecurity=True)"
+      ],
+      "summary": {
+        "en": "Creates a SHA-1 hash object.",
+        "de": "Erzeugt ein SHA-1-Hashobjekt."
+      }
+    },
+    "hashlib.sha256": {
+      "signatures": [
+        "(data=b'', *, usedforsecurity=True)"
+      ],
+      "summary": {
+        "en": "Creates a SHA-256 hash object.",
+        "de": "Erzeugt ein SHA-256-Hashobjekt."
+      }
+    },
+    "hashlib.sha512": {
+      "signatures": [
+        "(data=b'', *, usedforsecurity=True)"
+      ],
+      "summary": {
+        "en": "Creates a SHA-512 hash object.",
+        "de": "Erzeugt ein SHA-512-Hashobjekt."
+      }
+    },
+    "hashlib.new": {
+      "signatures": [
+        "(name, data=b'', *, usedforsecurity=True)"
+      ],
+      "summary": {
+        "en": "Creates a hash object by algorithm name.",
+        "de": "Erzeugt ein Hashobjekt anhand des Algorithmusnamens."
+      }
+    },
+    "hashlib.pbkdf2_hmac": {
+      "signatures": [
+        "(hash_name, password, salt, iterations, dklen=None)"
+      ],
+      "summary": {
+        "en": "Derives a key with PBKDF2.",
+        "de": "Leitet einen Schlüssel mit PBKDF2 ab."
+      }
+    },
+    "hashlib.file_digest": {
+      "signatures": [
+        "(fileobj, digest, *, _bufsize=2**18)"
+      ],
+      "summary": {
+        "en": "Computes the digest of a file object.",
+        "de": "Berechnet den Hashwert eines Dateiobjekts."
+      }
+    },
+    "hmac.new": {
+      "signatures": [
+        "(key, msg=None, digestmod=None)"
+      ],
+      "summary": {
+        "en": "Creates an HMAC object.",
+        "de": "Erzeugt ein HMAC-Objekt."
+      }
+    },
+    "hmac.compare_digest": {
+      "signatures": [
+        "(a, b)"
+      ],
+      "summary": {
+        "en": "Compares two digests in constant time.",
+        "de": "Vergleicht zwei Hashwerte in konstanter Zeit."
+      }
+    },
+    "base64.b64encode": {
+      "signatures": [
+        "(s, altchars=None)"
+      ],
+      "summary": {
+        "en": "Encodes bytes as Base64.",
+        "de": "Kodiert Bytes als Base64."
+      }
+    },
+    "base64.b64decode": {
+      "signatures": [
+        "(s, altchars=None, validate=False)"
+      ],
+      "summary": {
+        "en": "Decodes Base64 data.",
+        "de": "Dekodiert Base64-Daten."
+      }
+    },
+    "base64.urlsafe_b64encode": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Encodes bytes as URL-safe Base64.",
+        "de": "Kodiert Bytes als URL-sicheres Base64."
+      }
+    },
+    "base64.urlsafe_b64decode": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Decodes URL-safe Base64 data.",
+        "de": "Dekodiert URL-sicheres Base64."
+      }
+    },
+    "base64.b32encode": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Encodes bytes as Base32.",
+        "de": "Kodiert Bytes als Base32."
+      }
+    },
+    "base64.b16encode": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Encodes bytes as Base16 (hex).",
+        "de": "Kodiert Bytes als Base16 (Hex)."
+      }
+    },
+    "uuid.uuid1": {
+      "signatures": [
+        "(node=None, clock_seq=None)"
+      ],
+      "summary": {
+        "en": "Creates a time-based UUID.",
+        "de": "Erzeugt eine zeitbasierte UUID."
+      }
+    },
+    "uuid.uuid3": {
+      "signatures": [
+        "(namespace, name)"
+      ],
+      "summary": {
+        "en": "Creates an MD5 name-based UUID.",
+        "de": "Erzeugt eine namensbasierte UUID mit MD5."
+      }
+    },
+    "uuid.uuid4": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a random UUID.",
+        "de": "Erzeugt eine zufällige UUID."
+      }
+    },
+    "uuid.uuid5": {
+      "signatures": [
+        "(namespace, name)"
+      ],
+      "summary": {
+        "en": "Creates a SHA-1 name-based UUID.",
+        "de": "Erzeugt eine namensbasierte UUID mit SHA-1."
+      }
+    },
+    "uuid.UUID": {
+      "signatures": [
+        "(hex=None, bytes=None, bytes_le=None, fields=None, int=None, version=None, *, is_safe=SafeUUID.unknown)"
+      ],
+      "summary": {
+        "en": "Creates a UUID object.",
+        "de": "Erzeugt ein UUID-Objekt."
+      }
+    },
+    "copy.copy": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Returns a shallow copy.",
+        "de": "Gibt eine flache Kopie zurück."
+      }
+    },
+    "copy.deepcopy": {
+      "signatures": [
+        "(x, memo=None)"
+      ],
+      "summary": {
+        "en": "Returns a deep copy.",
+        "de": "Gibt eine tiefe Kopie zurück."
+      }
+    },
+    "string.capwords": {
+      "signatures": [
+        "(s, sep=None)"
+      ],
+      "summary": {
+        "en": "Capitalizes each word of a string.",
+        "de": "Schreibt jedes Wort einer Zeichenkette groß."
+      }
+    },
+    "string.Template": {
+      "signatures": [
+        "(template)"
+      ],
+      "summary": {
+        "en": "Creates a template string with $ placeholders.",
+        "de": "Erzeugt eine Vorlagenzeichenkette mit $-Platzhaltern."
+      }
+    },
+    "textwrap.wrap": {
+      "signatures": [
+        "(text, width=70, *, initial_indent='', subsequent_indent='', expand_tabs=True, tabsize=8, replace_whitespace=True, fix_sentence_endings=False, break_long_words=True, break_on_hyphens=True, drop_whitespace=True, max_lines=None, placeholder=' [...]')"
+      ],
+      "summary": {
+        "en": "Wraps text into a list of lines.",
+        "de": "Bricht Text in eine Liste von Zeilen um."
+      }
+    },
+    "textwrap.fill": {
+      "signatures": [
+        "(text, width=70, *, initial_indent='', subsequent_indent='', expand_tabs=True, tabsize=8, replace_whitespace=True, fix_sentence_endings=False, break_long_words=True, break_on_hyphens=True, drop_whitespace=True, max_lines=None, placeholder=' [...]')"
+      ],
+      "summary": {
+        "en": "Wraps text into a single string.",
+        "de": "Bricht Text in eine einzelne Zeichenkette um."
+      }
+    },
+    "textwrap.dedent": {
+      "signatures": [
+        "(text)"
+      ],
+      "summary": {
+        "en": "Removes common leading whitespace.",
+        "de": "Entfernt gemeinsamen führenden Leerraum."
+      }
+    },
+    "textwrap.indent": {
+      "signatures": [
+        "(text, prefix, predicate=None)"
+      ],
+      "summary": {
+        "en": "Adds a prefix to the lines of text.",
+        "de": "Fügt den Zeilen eines Texts ein Präfix hinzu."
+      }
+    },
+    "textwrap.shorten": {
+      "signatures": [
+        "(text, width, *, placeholder=' [...]')"
+      ],
+      "summary": {
+        "en": "Shortens text to fit a width.",
+        "de": "Kürzt Text auf eine Breite."
+      }
+    },
+    "tempfile.mkdtemp": {
+      "signatures": [
+        "(suffix=None, prefix=None, dir=None)"
+      ],
+      "summary": {
+        "en": "Creates a temporary directory.",
+        "de": "Erstellt ein temporäres Verzeichnis."
+      }
+    },
+    "tempfile.mkstemp": {
+      "signatures": [
+        "(suffix=None, prefix=None, dir=None, text=False)"
+      ],
+      "summary": {
+        "en": "Creates a temporary file and returns its handle and path.",
+        "de": "Erstellt eine temporäre Datei und gibt Handle und Pfad zurück."
+      }
+    },
+    "tempfile.gettempdir": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the directory for temporary files.",
+        "de": "Gibt das Verzeichnis für temporäre Dateien zurück."
+      }
+    },
+    "tempfile.TemporaryFile": {
+      "signatures": [
+        "(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)"
+      ],
+      "summary": {
+        "en": "Creates an anonymous temporary file.",
+        "de": "Erzeugt eine anonyme temporäre Datei."
+      }
+    },
+    "tempfile.NamedTemporaryFile": {
+      "signatures": [
+        "(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True, *, errors=None)"
+      ],
+      "summary": {
+        "en": "Creates a named temporary file.",
+        "de": "Erzeugt eine benannte temporäre Datei."
+      }
+    },
+    "tempfile.TemporaryDirectory": {
+      "signatures": [
+        "(suffix=None, prefix=None, dir=None, ignore_cleanup_errors=False)"
+      ],
+      "summary": {
+        "en": "Creates a temporary directory that is removed on exit.",
+        "de": "Erzeugt ein temporäres Verzeichnis, das beim Verlassen entfernt wird."
+      }
+    },
+    "urllib.parse.urlparse": {
+      "signatures": [
+        "(urlstring, scheme='', allow_fragments=True)"
+      ],
+      "summary": {
+        "en": "Splits a URL into its components.",
+        "de": "Zerlegt eine URL in ihre Bestandteile."
+      }
+    },
+    "urllib.parse.urlsplit": {
+      "signatures": [
+        "(urlstring, scheme='', allow_fragments=True)"
+      ],
+      "summary": {
+        "en": "Splits a URL into five components.",
+        "de": "Zerlegt eine URL in fünf Bestandteile."
+      }
+    },
+    "urllib.parse.urlunparse": {
+      "signatures": [
+        "(components)"
+      ],
+      "summary": {
+        "en": "Builds a URL from its components.",
+        "de": "Setzt eine URL aus ihren Bestandteilen zusammen."
+      }
+    },
+    "urllib.parse.urljoin": {
+      "signatures": [
+        "(base, url, allow_fragments=True)"
+      ],
+      "summary": {
+        "en": "Joins a base URL and a relative URL.",
+        "de": "Verbindet eine Basis-URL mit einer relativen URL."
+      }
+    },
+    "urllib.parse.urlencode": {
+      "signatures": [
+        "(query, doseq=False, safe='', encoding=None, errors=None, quote_via=quote_plus)"
+      ],
+      "summary": {
+        "en": "Encodes a mapping as a query string.",
+        "de": "Kodiert eine Zuordnung als Query-String."
+      }
+    },
+    "urllib.parse.quote": {
+      "signatures": [
+        "(string, safe='/', encoding=None, errors=None)"
+      ],
+      "summary": {
+        "en": "Percent-encodes a string for a URL.",
+        "de": "Kodiert eine Zeichenkette für eine URL prozentual."
+      }
+    },
+    "urllib.parse.quote_plus": {
+      "signatures": [
+        "(string, safe='', encoding=None, errors=None)"
+      ],
+      "summary": {
+        "en": "Percent-encodes a string, spaces as plus.",
+        "de": "Kodiert eine Zeichenkette prozentual, Leerzeichen als Plus."
+      }
+    },
+    "urllib.parse.unquote": {
+      "signatures": [
+        "(string, encoding='utf-8', errors='replace')"
+      ],
+      "summary": {
+        "en": "Decodes percent-encoding.",
+        "de": "Dekodiert Prozentkodierung."
+      }
+    },
+    "urllib.parse.unquote_plus": {
+      "signatures": [
+        "(string, encoding='utf-8', errors='replace')"
+      ],
+      "summary": {
+        "en": "Decodes percent-encoding and plus signs.",
+        "de": "Dekodiert Prozentkodierung und Pluszeichen."
+      }
+    },
+    "urllib.parse.parse_qs": {
+      "signatures": [
+        "(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&')"
+      ],
+      "summary": {
+        "en": "Parses a query string into a dictionary of lists.",
+        "de": "Liest einen Query-String in ein Dictionary von Listen ein."
+      }
+    },
+    "urllib.parse.parse_qsl": {
+      "signatures": [
+        "(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&')"
+      ],
+      "summary": {
+        "en": "Parses a query string into a list of pairs.",
+        "de": "Liest einen Query-String in eine Liste von Paaren ein."
+      }
+    },
+    "urllib.request.urlopen": {
+      "signatures": [
+        "(url, data=None, timeout=None, *, context=None)"
+      ],
+      "summary": {
+        "en": "Opens a URL and returns a response object.",
+        "de": "Öffnet eine URL und gibt ein Antwortobjekt zurück."
+      }
+    },
+    "urllib.request.urlretrieve": {
+      "signatures": [
+        "(url, filename=None, reporthook=None, data=None)"
+      ],
+      "summary": {
+        "en": "Downloads a URL into a local file.",
+        "de": "Lädt eine URL in eine lokale Datei herunter."
+      }
+    },
+    "urllib.request.Request": {
+      "signatures": [
+        "(url, data=None, headers={}, origin_req_host=None, unverifiable=False, method=None)"
+      ],
+      "summary": {
+        "en": "Creates a request object.",
+        "de": "Erzeugt ein Anfrageobjekt."
+      }
+    },
+    "threading.Thread": {
+      "signatures": [
+        "(group=None, target=None, name=None, args=(), kwargs=None, *, daemon=None)"
+      ],
+      "summary": {
+        "en": "Creates a thread.",
+        "de": "Erzeugt einen Thread."
+      }
+    },
+    "threading.Lock": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a lock.",
+        "de": "Erzeugt eine Sperre."
+      }
+    },
+    "threading.RLock": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a reentrant lock.",
+        "de": "Erzeugt eine wiedereintrittsfähige Sperre."
+      }
+    },
+    "threading.Event": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates an event flag for threads.",
+        "de": "Erzeugt ein Ereignis-Flag für Threads."
+      }
+    },
+    "threading.Semaphore": {
+      "signatures": [
+        "(value=1)"
+      ],
+      "summary": {
+        "en": "Creates a semaphore.",
+        "de": "Erzeugt ein Semaphor."
+      }
+    },
+    "threading.Timer": {
+      "signatures": [
+        "(interval, function, args=None, kwargs=None)"
+      ],
+      "summary": {
+        "en": "Runs a function after a delay.",
+        "de": "Führt eine Funktion nach einer Verzögerung aus."
+      }
+    },
+    "threading.Condition": {
+      "signatures": [
+        "(lock=None)"
+      ],
+      "summary": {
+        "en": "Creates a condition variable.",
+        "de": "Erzeugt eine Bedingungsvariable."
+      }
+    },
+    "threading.current_thread": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current thread.",
+        "de": "Gibt den aktuellen Thread zurück."
+      }
+    },
+    "queue.Queue": {
+      "signatures": [
+        "(maxsize=0)"
+      ],
+      "summary": {
+        "en": "Creates a FIFO queue.",
+        "de": "Erzeugt eine FIFO-Warteschlange."
+      }
+    },
+    "concurrent.futures.ThreadPoolExecutor": {
+      "signatures": [
+        "(max_workers=None, thread_name_prefix='', initializer=None, initargs=())"
+      ],
+      "summary": {
+        "en": "Creates a pool of worker threads.",
+        "de": "Erzeugt einen Pool von Arbeitsthreads."
+      }
+    },
+    "concurrent.futures.ProcessPoolExecutor": {
+      "signatures": [
+        "(max_workers=None, mp_context=None, initializer=None, initargs=(), max_tasks_per_child=None)"
+      ],
+      "summary": {
+        "en": "Creates a pool of worker processes.",
+        "de": "Erzeugt einen Pool von Arbeitsprozessen."
+      }
+    },
+    "concurrent.futures.as_completed": {
+      "signatures": [
+        "(fs, timeout=None)"
+      ],
+      "summary": {
+        "en": "Yields futures as they complete.",
+        "de": "Liefert Futures, sobald sie fertig sind."
+      }
+    },
+    "multiprocessing.Process": {
+      "signatures": [
+        "(group=None, target=None, name=None, args=(), kwargs={}, *, daemon=None)"
+      ],
+      "summary": {
+        "en": "Creates a process.",
+        "de": "Erzeugt einen Prozess."
+      }
+    },
+    "multiprocessing.Pool": {
+      "signatures": [
+        "(processes=None, initializer=None, initargs=(), maxtasksperchild=None)"
+      ],
+      "summary": {
+        "en": "Creates a pool of worker processes.",
+        "de": "Erzeugt einen Pool von Arbeitsprozessen."
+      }
+    },
+    "asyncio.run": {
+      "signatures": [
+        "(main, *, debug=None)"
+      ],
+      "summary": {
+        "en": "Runs a coroutine as the program's main entry.",
+        "de": "Führt eine Coroutine als Haupteinstieg des Programms aus."
+      }
+    },
+    "asyncio.sleep": {
+      "signatures": [
+        "(delay, result=None)"
+      ],
+      "summary": {
+        "en": "Suspends the coroutine for the given seconds.",
+        "de": "Hält die Coroutine für die angegebenen Sekunden an."
+      }
+    },
+    "asyncio.gather": {
+      "signatures": [
+        "(*aws, return_exceptions=False)"
+      ],
+      "summary": {
+        "en": "Runs awaitables concurrently and collects the results.",
+        "de": "Führt awaitables nebenläufig aus und sammelt die Ergebnisse."
+      }
+    },
+    "asyncio.create_task": {
+      "signatures": [
+        "(coro, *, name=None, context=None)"
+      ],
+      "summary": {
+        "en": "Schedules a coroutine as a task.",
+        "de": "Plant eine Coroutine als Task ein."
+      }
+    },
+    "asyncio.wait_for": {
+      "signatures": [
+        "(aw, timeout)"
+      ],
+      "summary": {
+        "en": "Waits for an awaitable with a timeout.",
+        "de": "Wartet mit Zeitlimit auf ein awaitable."
+      }
+    },
+    "asyncio.wait": {
+      "signatures": [
+        "(aws, *, timeout=None, return_when=ALL_COMPLETED)"
+      ],
+      "summary": {
+        "en": "Waits for several awaitables.",
+        "de": "Wartet auf mehrere awaitables."
+      }
+    },
+    "asyncio.Queue": {
+      "signatures": [
+        "(maxsize=0)"
+      ],
+      "summary": {
+        "en": "Creates an asynchronous FIFO queue.",
+        "de": "Erzeugt eine asynchrone FIFO-Warteschlange."
+      }
+    },
+    "asyncio.Lock": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates an asynchronous lock.",
+        "de": "Erzeugt eine asynchrone Sperre."
+      }
+    },
+    "asyncio.Event": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates an asynchronous event.",
+        "de": "Erzeugt ein asynchrones Ereignis."
+      }
+    },
+    "asyncio.Semaphore": {
+      "signatures": [
+        "(value=1)"
+      ],
+      "summary": {
+        "en": "Creates an asynchronous semaphore.",
+        "de": "Erzeugt ein asynchrones Semaphor."
+      }
+    },
+    "asyncio.get_event_loop": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current event loop.",
+        "de": "Gibt die aktuelle Ereignisschleife zurück."
+      }
+    },
+    "asyncio.to_thread": {
+      "signatures": [
+        "(func, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Runs a function in a separate thread.",
+        "de": "Führt eine Funktion in einem eigenen Thread aus."
+      }
+    },
+    "asyncio.open_connection": {
+      "signatures": [
+        "(host=None, port=None, *, limit=2**16, ssl=None, **kwds)"
+      ],
+      "summary": {
+        "en": "Opens a network connection.",
+        "de": "Öffnet eine Netzwerkverbindung."
+      }
+    },
+    "asyncio.timeout": {
+      "signatures": [
+        "(delay)"
+      ],
+      "summary": {
+        "en": "Creates a context manager with a time limit.",
+        "de": "Erzeugt einen Kontextmanager mit Zeitlimit."
+      }
+    },
+    "typing.cast": {
+      "signatures": [
+        "(typ, val)"
+      ],
+      "summary": {
+        "en": "Tells the type checker to treat a value as a type.",
+        "de": "Weist den Typprüfer an, einen Wert als Typ zu behandeln."
+      }
+    },
+    "typing.TypeVar": {
+      "signatures": [
+        "(name, *constraints, bound=None, covariant=False, contravariant=False)"
+      ],
+      "summary": {
+        "en": "Creates a type variable.",
+        "de": "Erzeugt eine Typvariable."
+      }
+    },
+    "typing.NamedTuple": {
+      "signatures": [
+        "(typename, fields)"
+      ],
+      "summary": {
+        "en": "Creates a typed named tuple.",
+        "de": "Erzeugt ein typisiertes benanntes Tupel."
+      }
+    },
+    "typing.NewType": {
+      "signatures": [
+        "(name, tp)"
+      ],
+      "summary": {
+        "en": "Creates a distinct type.",
+        "de": "Erzeugt einen eigenen Typ."
+      }
+    },
+    "typing.get_type_hints": {
+      "signatures": [
+        "(obj, globalns=None, localns=None, include_extras=False)"
+      ],
+      "summary": {
+        "en": "Returns the type hints of an object.",
+        "de": "Gibt die Typannotationen eines Objekts zurück."
+      }
+    },
+    "dataclasses.dataclass": {
+      "signatures": [
+        "(cls=None, *, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False)"
+      ],
+      "summary": {
+        "en": "Class decorator that generates special methods.",
+        "de": "Klassendekorator, der spezielle Methoden erzeugt."
+      }
+    },
+    "dataclasses.field": {
+      "signatures": [
+        "(*, default=MISSING, default_factory=MISSING, init=True, repr=True, hash=None, compare=True, metadata=None, kw_only=MISSING)"
+      ],
+      "summary": {
+        "en": "Configures a dataclass field.",
+        "de": "Konfiguriert ein Feld einer Dataclass."
+      }
+    },
+    "dataclasses.asdict": {
+      "signatures": [
+        "(obj, *, dict_factory=dict)"
+      ],
+      "summary": {
+        "en": "Converts a dataclass to a dictionary.",
+        "de": "Wandelt eine Dataclass in ein Dictionary um."
+      }
+    },
+    "dataclasses.astuple": {
+      "signatures": [
+        "(obj, *, tuple_factory=tuple)"
+      ],
+      "summary": {
+        "en": "Converts a dataclass to a tuple.",
+        "de": "Wandelt eine Dataclass in ein Tupel um."
+      }
+    },
+    "dataclasses.replace": {
+      "signatures": [
+        "(obj, **changes)"
+      ],
+      "summary": {
+        "en": "Creates a copy of a dataclass with changed fields.",
+        "de": "Erzeugt eine Kopie einer Dataclass mit geänderten Feldern."
+      }
+    },
+    "dataclasses.fields": {
+      "signatures": [
+        "(class_or_instance)"
+      ],
+      "summary": {
+        "en": "Returns the fields of a dataclass.",
+        "de": "Gibt die Felder einer Dataclass zurück."
+      }
+    },
+    "enum.Enum": {
+      "signatures": [
+        "(value, names=None, *, module=None, qualname=None, type=None, start=1)"
+      ],
+      "summary": {
+        "en": "Creates an enumeration.",
+        "de": "Erzeugt eine Aufzählung."
+      }
+    },
+    "enum.auto": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Generates automatic values for enum members.",
+        "de": "Erzeugt automatische Werte für Enum-Mitglieder."
+      }
+    },
+    "enum.IntEnum": {
+      "signatures": [
+        "(value, names=None, *, module=None, qualname=None, type=None, start=1)"
+      ],
+      "summary": {
+        "en": "Creates an enumeration of integers.",
+        "de": "Erzeugt eine Aufzählung von ganzen Zahlen."
+      }
+    },
+    "enum.Flag": {
+      "signatures": [
+        "(value, names=None, *, module=None, qualname=None, type=None, start=1)"
+      ],
+      "summary": {
+        "en": "Creates an enumeration of combinable flags.",
+        "de": "Erzeugt eine Aufzählung kombinierbarer Flags."
+      }
+    },
+    "zipfile.ZipFile": {
+      "signatures": [
+        "(file, mode='r', compression=ZIP_STORED, allowZip64=True, compresslevel=None, *, strict_timestamps=True, metadata_encoding=None)"
+      ],
+      "summary": {
+        "en": "Opens a ZIP archive.",
+        "de": "Öffnet ein ZIP-Archiv."
+      }
+    },
+    "zipfile.is_zipfile": {
+      "signatures": [
+        "(filename)"
+      ],
+      "summary": {
+        "en": "Checks whether a file is a ZIP archive.",
+        "de": "Prüft, ob eine Datei ein ZIP-Archiv ist."
+      }
+    },
+    "tarfile.open": {
+      "signatures": [
+        "(name=None, mode='r', fileobj=None, bufsize=10240, **kwargs)"
+      ],
+      "summary": {
+        "en": "Opens a TAR archive.",
+        "de": "Öffnet ein TAR-Archiv."
+      }
+    },
+    "gzip.open": {
+      "signatures": [
+        "(filename, mode='rb', compresslevel=9, encoding=None, errors=None, newline=None)"
+      ],
+      "summary": {
+        "en": "Opens a gzip-compressed file.",
+        "de": "Öffnet eine gzip-komprimierte Datei."
+      }
+    },
+    "gzip.compress": {
+      "signatures": [
+        "(data, compresslevel=9, *, mtime=None)"
+      ],
+      "summary": {
+        "en": "Compresses data with gzip.",
+        "de": "Komprimiert Daten mit gzip."
+      }
+    },
+    "gzip.decompress": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Decompresses gzip data.",
+        "de": "Dekomprimiert gzip-Daten."
+      }
+    },
+    "zlib.compress": {
+      "signatures": [
+        "(data, level=-1, wbits=15)"
+      ],
+      "summary": {
+        "en": "Compresses data with zlib.",
+        "de": "Komprimiert Daten mit zlib."
+      }
+    },
+    "zlib.decompress": {
+      "signatures": [
+        "(data, wbits=15, bufsize=16384)"
+      ],
+      "summary": {
+        "en": "Decompresses zlib data.",
+        "de": "Dekomprimiert zlib-Daten."
+      }
+    },
+    "zlib.crc32": {
+      "signatures": [
+        "(data, value=0)"
+      ],
+      "summary": {
+        "en": "Computes a CRC-32 checksum.",
+        "de": "Berechnet eine CRC-32-Prüfsumme."
+      }
+    },
+    "sqlite3.connect": {
+      "signatures": [
+        "(database, timeout=5.0, detect_types=0, isolation_level='DEFERRED', check_same_thread=True, factory=sqlite3.Connection, cached_statements=128, uri=False)"
+      ],
+      "summary": {
+        "en": "Opens a connection to an SQLite database.",
+        "de": "Öffnet eine Verbindung zu einer SQLite-Datenbank."
+      }
+    },
+    "struct.pack": {
+      "signatures": [
+        "(format, *values)"
+      ],
+      "summary": {
+        "en": "Packs values into a bytes object.",
+        "de": "Packt Werte in ein Bytes-Objekt."
+      }
+    },
+    "struct.unpack": {
+      "signatures": [
+        "(format, buffer)"
+      ],
+      "summary": {
+        "en": "Unpacks a bytes object into a tuple.",
+        "de": "Entpackt ein Bytes-Objekt in ein Tupel."
+      }
+    },
+    "struct.calcsize": {
+      "signatures": [
+        "(format)"
+      ],
+      "summary": {
+        "en": "Returns the size of a format in bytes.",
+        "de": "Gibt die Größe eines Formats in Bytes zurück."
+      }
+    },
+    "struct.pack_into": {
+      "signatures": [
+        "(format, buffer, offset, *values)"
+      ],
+      "summary": {
+        "en": "Packs values into a buffer.",
+        "de": "Packt Werte in einen Puffer."
+      }
+    },
+    "struct.unpack_from": {
+      "signatures": [
+        "(format, buffer, offset=0)"
+      ],
+      "summary": {
+        "en": "Unpacks values from a buffer at an offset.",
+        "de": "Entpackt Werte aus einem Puffer ab einem Offset."
+      }
+    },
+    "platform.system": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the operating system name.",
+        "de": "Gibt den Namen des Betriebssystems zurück."
+      }
+    },
+    "platform.machine": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the machine type.",
+        "de": "Gibt den Maschinentyp zurück."
+      }
+    },
+    "platform.node": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the computer's network name.",
+        "de": "Gibt den Netzwerknamen des Rechners zurück."
+      }
+    },
+    "platform.platform": {
+      "signatures": [
+        "(aliased=False, terse=False)"
+      ],
+      "summary": {
+        "en": "Returns a descriptive string of the platform.",
+        "de": "Gibt eine beschreibende Zeichenkette der Plattform zurück."
+      }
+    },
+    "platform.python_version": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the Python version as a string.",
+        "de": "Gibt die Python-Version als Zeichenkette zurück."
+      }
+    },
+    "platform.release": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the operating system release.",
+        "de": "Gibt die Version des Betriebssystems zurück."
+      }
+    },
+    "platform.uname": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns system information.",
+        "de": "Gibt Systeminformationen zurück."
+      }
+    },
+    "getpass.getpass": {
+      "signatures": [
+        "(prompt='Password: ', stream=None)"
+      ],
+      "summary": {
+        "en": "Reads a password without echoing it.",
+        "de": "Liest ein Passwort ohne Anzeige ein."
+      }
+    },
+    "getpass.getuser": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the login name of the user.",
+        "de": "Gibt den Anmeldenamen des Benutzers zurück."
+      }
+    },
+    "pprint.pprint": {
+      "signatures": [
+        "(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)"
+      ],
+      "summary": {
+        "en": "Pretty-prints an object.",
+        "de": "Gibt ein Objekt formatiert aus."
+      }
+    },
+    "pprint.pformat": {
+      "signatures": [
+        "(object, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)"
+      ],
+      "summary": {
+        "en": "Returns the pretty-printed string of an object.",
+        "de": "Gibt die formatierte Zeichenkette eines Objekts zurück."
+      }
+    },
+    "statistics.mean": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Returns the arithmetic mean.",
+        "de": "Gibt den arithmetischen Mittelwert zurück."
+      }
+    },
+    "statistics.median": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Returns the median.",
+        "de": "Gibt den Median zurück."
+      }
+    },
+    "statistics.mode": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Returns the most common value.",
+        "de": "Gibt den häufigsten Wert zurück."
+      }
+    },
+    "statistics.stdev": {
+      "signatures": [
+        "(data, xbar=None)"
+      ],
+      "summary": {
+        "en": "Returns the sample standard deviation.",
+        "de": "Gibt die Stichproben-Standardabweichung zurück."
+      }
+    },
+    "statistics.pstdev": {
+      "signatures": [
+        "(data, mu=None)"
+      ],
+      "summary": {
+        "en": "Returns the population standard deviation.",
+        "de": "Gibt die Standardabweichung der Grundgesamtheit zurück."
+      }
+    },
+    "statistics.variance": {
+      "signatures": [
+        "(data, xbar=None)"
+      ],
+      "summary": {
+        "en": "Returns the sample variance.",
+        "de": "Gibt die Stichprobenvarianz zurück."
+      }
+    },
+    "statistics.fmean": {
+      "signatures": [
+        "(data, weights=None)"
+      ],
+      "summary": {
+        "en": "Returns the arithmetic mean as a float.",
+        "de": "Gibt den arithmetischen Mittelwert als Float zurück."
+      }
+    },
+    "statistics.quantiles": {
+      "signatures": [
+        "(data, *, n=4, method='exclusive')"
+      ],
+      "summary": {
+        "en": "Returns cut points dividing data into n groups.",
+        "de": "Gibt Trennwerte zurück, die Daten in n Gruppen teilen."
+      }
+    },
+    "bisect.bisect_left": {
+      "signatures": [
+        "(a, x, lo=0, hi=len(a), *, key=None)"
+      ],
+      "summary": {
+        "en": "Returns the insertion point left of equal items.",
+        "de": "Gibt die Einfügeposition links von gleichen Elementen zurück."
+      }
+    },
+    "bisect.bisect_right": {
+      "signatures": [
+        "(a, x, lo=0, hi=len(a), *, key=None)"
+      ],
+      "summary": {
+        "en": "Returns the insertion point right of equal items.",
+        "de": "Gibt die Einfügeposition rechts von gleichen Elementen zurück."
+      }
+    },
+    "bisect.insort": {
+      "signatures": [
+        "(a, x, lo=0, hi=len(a), *, key=None)"
+      ],
+      "summary": {
+        "en": "Inserts an item keeping the list sorted.",
+        "de": "Fügt ein Element ein und hält die Liste sortiert."
+      }
+    },
+    "heapq.heappush": {
+      "signatures": [
+        "(heap, item)"
+      ],
+      "summary": {
+        "en": "Pushes an item onto a heap.",
+        "de": "Legt ein Element auf einen Heap."
+      }
+    },
+    "heapq.heappop": {
+      "signatures": [
+        "(heap)"
+      ],
+      "summary": {
+        "en": "Pops the smallest item from a heap.",
+        "de": "Entnimmt das kleinste Element eines Heaps."
+      }
+    },
+    "heapq.heapify": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Turns a list into a heap in place.",
+        "de": "Wandelt eine Liste an Ort und Stelle in einen Heap um."
+      }
+    },
+    "heapq.nlargest": {
+      "signatures": [
+        "(n, iterable, key=None)"
+      ],
+      "summary": {
+        "en": "Returns the n largest items.",
+        "de": "Gibt die n größten Elemente zurück."
+      }
+    },
+    "heapq.nsmallest": {
+      "signatures": [
+        "(n, iterable, key=None)"
+      ],
+      "summary": {
+        "en": "Returns the n smallest items.",
+        "de": "Gibt die n kleinsten Elemente zurück."
+      }
+    },
+    "heapq.heappushpop": {
+      "signatures": [
+        "(heap, item)"
+      ],
+      "summary": {
+        "en": "Pushes an item and pops the smallest.",
+        "de": "Legt ein Element auf den Heap und entnimmt das kleinste."
+      }
+    },
+    "decimal.Decimal": {
+      "signatures": [
+        "(value='0', context=None)"
+      ],
+      "summary": {
+        "en": "Creates a decimal number.",
+        "de": "Erzeugt eine Dezimalzahl."
+      }
+    },
+    "fractions.Fraction": {
+      "signatures": [
+        "(numerator=0, denominator=1)"
+      ],
+      "summary": {
+        "en": "Creates a rational number.",
+        "de": "Erzeugt eine rationale Zahl."
+      }
+    },
+    "secrets.token_hex": {
+      "signatures": [
+        "(nbytes=None)"
+      ],
+      "summary": {
+        "en": "Returns a random hexadecimal string.",
+        "de": "Gibt eine zufällige Hexadezimalzeichenkette zurück."
+      }
+    },
+    "secrets.token_bytes": {
+      "signatures": [
+        "(nbytes=None)"
+      ],
+      "summary": {
+        "en": "Returns random bytes.",
+        "de": "Gibt zufällige Bytes zurück."
+      }
+    },
+    "secrets.token_urlsafe": {
+      "signatures": [
+        "(nbytes=None)"
+      ],
+      "summary": {
+        "en": "Returns a random URL-safe string.",
+        "de": "Gibt eine zufällige URL-sichere Zeichenkette zurück."
+      }
+    },
+    "secrets.choice": {
+      "signatures": [
+        "(seq)"
+      ],
+      "summary": {
+        "en": "Returns a securely random element.",
+        "de": "Gibt ein kryptografisch zufälliges Element zurück."
+      }
+    },
+    "secrets.randbelow": {
+      "signatures": [
+        "(exclusive_upper_bound)"
+      ],
+      "summary": {
+        "en": "Returns a secure random integer below a bound.",
+        "de": "Gibt eine sichere Zufallszahl unterhalb einer Grenze zurück."
+      }
+    },
+    "secrets.compare_digest": {
+      "signatures": [
+        "(a, b)"
+      ],
+      "summary": {
+        "en": "Compares two values in constant time.",
+        "de": "Vergleicht zwei Werte in konstanter Zeit."
+      }
+    },
+    "contextlib.contextmanager": {
+      "signatures": [
+        "(func)"
+      ],
+      "summary": {
+        "en": "Decorator that turns a generator into a context manager.",
+        "de": "Dekorator, der einen Generator in einen Kontextmanager verwandelt."
+      }
+    },
+    "contextlib.suppress": {
+      "signatures": [
+        "(*exceptions)"
+      ],
+      "summary": {
+        "en": "Context manager that ignores the given exceptions.",
+        "de": "Kontextmanager, der die angegebenen Ausnahmen ignoriert."
+      }
+    },
+    "contextlib.redirect_stdout": {
+      "signatures": [
+        "(new_target)"
+      ],
+      "summary": {
+        "en": "Context manager that redirects stdout.",
+        "de": "Kontextmanager, der stdout umleitet."
+      }
+    },
+    "contextlib.closing": {
+      "signatures": [
+        "(thing)"
+      ],
+      "summary": {
+        "en": "Context manager that calls close() on exit.",
+        "de": "Kontextmanager, der beim Verlassen close() aufruft."
+      }
+    },
+    "contextlib.ExitStack": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Manages a dynamic set of context managers.",
+        "de": "Verwaltet eine dynamische Menge von Kontextmanagern."
+      }
+    },
+    "abc.abstractmethod": {
+      "signatures": [
+        "(funcobj)"
+      ],
+      "summary": {
+        "en": "Marks a method as abstract.",
+        "de": "Markiert eine Methode als abstrakt."
+      }
+    },
+    "inspect.signature": {
+      "signatures": [
+        "(obj, *, follow_wrapped=True, globals=None, locals=None, eval_str=False)"
+      ],
+      "summary": {
+        "en": "Returns the signature of a callable.",
+        "de": "Gibt die Signatur eines aufrufbaren Objekts zurück."
+      }
+    },
+    "inspect.getmembers": {
+      "signatures": [
+        "(object, predicate=None)"
+      ],
+      "summary": {
+        "en": "Returns the members of an object as pairs.",
+        "de": "Gibt die Mitglieder eines Objekts als Paare zurück."
+      }
+    },
+    "inspect.getsource": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Returns the source code of an object.",
+        "de": "Gibt den Quelltext eines Objekts zurück."
+      }
+    },
+    "inspect.isfunction": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Checks whether an object is a function.",
+        "de": "Prüft, ob ein Objekt eine Funktion ist."
+      }
+    },
+    "inspect.isclass": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Checks whether an object is a class.",
+        "de": "Prüft, ob ein Objekt eine Klasse ist."
+      }
+    },
+    "importlib.import_module": {
+      "signatures": [
+        "(name, package=None)"
+      ],
+      "summary": {
+        "en": "Imports a module by name.",
+        "de": "Importiert ein Modul anhand seines Namens."
+      }
+    },
+    "importlib.reload": {
+      "signatures": [
+        "(module)"
+      ],
+      "summary": {
+        "en": "Reloads a module.",
+        "de": "Lädt ein Modul neu."
+      }
+    },
+    "traceback.print_exc": {
+      "signatures": [
+        "(limit=None, file=None, chain=True)"
+      ],
+      "summary": {
+        "en": "Prints the current exception's traceback.",
+        "de": "Gibt den Traceback der aktuellen Ausnahme aus."
+      }
+    },
+    "traceback.format_exc": {
+      "signatures": [
+        "(limit=None, chain=True)"
+      ],
+      "summary": {
+        "en": "Returns the current traceback as a string.",
+        "de": "Gibt den aktuellen Traceback als Zeichenkette zurück."
+      }
+    },
+    "traceback.print_stack": {
+      "signatures": [
+        "(f=None, limit=None, file=None)"
+      ],
+      "summary": {
+        "en": "Prints the current stack.",
+        "de": "Gibt den aktuellen Aufrufstapel aus."
+      }
+    },
+    "warnings.warn": {
+      "signatures": [
+        "(message, category=None, stacklevel=1, source=None)"
+      ],
+      "summary": {
+        "en": "Issues a warning.",
+        "de": "Gibt eine Warnung aus."
+      }
+    },
+    "warnings.filterwarnings": {
+      "signatures": [
+        "(action, message='', category=Warning, module='', lineno=0, append=False)"
+      ],
+      "summary": {
+        "en": "Adds a filter to the warning list.",
+        "de": "Fügt der Warnungsliste einen Filter hinzu."
+      }
+    },
+    "warnings.simplefilter": {
+      "signatures": [
+        "(action, category=Warning, lineno=0, append=False)"
+      ],
+      "summary": {
+        "en": "Adds a simple filter to the warning list.",
+        "de": "Fügt der Warnungsliste einen einfachen Filter hinzu."
+      }
+    },
+    "atexit.register": {
+      "signatures": [
+        "(func, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Registers a function to run at exit.",
+        "de": "Registriert eine Funktion, die beim Beenden läuft."
+      }
+    },
+    "signal.signal": {
+      "signatures": [
+        "(signalnum, handler)"
+      ],
+      "summary": {
+        "en": "Sets a handler for a signal.",
+        "de": "Setzt einen Handler für ein Signal."
+      }
+    },
+    "signal.alarm": {
+      "signatures": [
+        "(time)"
+      ],
+      "summary": {
+        "en": "Schedules a SIGALRM after the given seconds.",
+        "de": "Plant ein SIGALRM nach den angegebenen Sekunden ein."
+      }
+    },
+    "socket.socket": {
+      "signatures": [
+        "(family=AF_INET, type=SOCK_STREAM, proto=0, fileno=None)"
+      ],
+      "summary": {
+        "en": "Creates a socket.",
+        "de": "Erzeugt einen Socket."
+      }
+    },
+    "socket.gethostname": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the host name of the computer.",
+        "de": "Gibt den Hostnamen des Rechners zurück."
+      }
+    },
+    "socket.gethostbyname": {
+      "signatures": [
+        "(hostname)"
+      ],
+      "summary": {
+        "en": "Resolves a host name to an IPv4 address.",
+        "de": "Löst einen Hostnamen in eine IPv4-Adresse auf."
+      }
+    },
+    "socket.create_connection": {
+      "signatures": [
+        "(address, timeout=GLOBAL_DEFAULT, source_address=None, *, all_errors=False)"
+      ],
+      "summary": {
+        "en": "Connects to a TCP address.",
+        "de": "Verbindet zu einer TCP-Adresse."
+      }
+    },
+    "ssl.create_default_context": {
+      "signatures": [
+        "(purpose=Purpose.SERVER_AUTH, *, cafile=None, capath=None, cadata=None)"
+      ],
+      "summary": {
+        "en": "Creates an SSL context with safe defaults.",
+        "de": "Erzeugt einen SSL-Kontext mit sicheren Standardwerten."
+      }
+    },
+    "http.client.HTTPSConnection": {
+      "signatures": [
+        "(host, port=None, *, timeout=None, source_address=None, context=None, blocksize=8192)"
+      ],
+      "summary": {
+        "en": "Creates an HTTPS connection.",
+        "de": "Erzeugt eine HTTPS-Verbindung."
+      }
+    },
+    "http.client.HTTPConnection": {
+      "signatures": [
+        "(host, port=None, timeout=None, source_address=None, blocksize=8192)"
+      ],
+      "summary": {
+        "en": "Creates an HTTP connection.",
+        "de": "Erzeugt eine HTTP-Verbindung."
+      }
+    },
+    "http.server.HTTPServer": {
+      "signatures": [
+        "(server_address, RequestHandlerClass)"
+      ],
+      "summary": {
+        "en": "Creates an HTTP server.",
+        "de": "Erzeugt einen HTTP-Server."
+      }
+    },
+    "smtplib.SMTP": {
+      "signatures": [
+        "(host='', port=0, local_hostname=None, timeout=None, source_address=None)"
+      ],
+      "summary": {
+        "en": "Opens a connection to an SMTP server.",
+        "de": "Öffnet eine Verbindung zu einem SMTP-Server."
+      }
+    },
+    "smtplib.SMTP_SSL": {
+      "signatures": [
+        "(host='', port=0, local_hostname=None, *, timeout=None, source_address=None, context=None)"
+      ],
+      "summary": {
+        "en": "Opens an SSL connection to an SMTP server.",
+        "de": "Öffnet eine SSL-Verbindung zu einem SMTP-Server."
+      }
+    },
+    "email.message.EmailMessage": {
+      "signatures": [
+        "(policy=email.policy.default)"
+      ],
+      "summary": {
+        "en": "Creates an email message.",
+        "de": "Erzeugt eine E-Mail-Nachricht."
+      }
+    },
+    "xml.etree.ElementTree.parse": {
+      "signatures": [
+        "(source, parser=None)"
+      ],
+      "summary": {
+        "en": "Parses an XML file into a tree.",
+        "de": "Liest eine XML-Datei in einen Baum ein."
+      }
+    },
+    "xml.etree.ElementTree.fromstring": {
+      "signatures": [
+        "(text, parser=None)"
+      ],
+      "summary": {
+        "en": "Parses an XML string into an element.",
+        "de": "Liest eine XML-Zeichenkette in ein Element ein."
+      }
+    },
+    "xml.etree.ElementTree.tostring": {
+      "signatures": [
+        "(element, encoding='us-ascii', method='xml', *, xml_declaration=None, default_namespace=None, short_empty_elements=True)"
+      ],
+      "summary": {
+        "en": "Serializes an element to bytes or a string.",
+        "de": "Serialisiert ein Element in Bytes oder eine Zeichenkette."
+      }
+    },
+    "xml.etree.ElementTree.SubElement": {
+      "signatures": [
+        "(parent, tag, attrib={}, **extra)"
+      ],
+      "summary": {
+        "en": "Creates a child element.",
+        "de": "Erzeugt ein Kindelement."
+      }
+    },
+    "xml.etree.ElementTree.Element": {
+      "signatures": [
+        "(tag, attrib={}, **extra)"
+      ],
+      "summary": {
+        "en": "Creates an XML element.",
+        "de": "Erzeugt ein XML-Element."
+      }
+    },
+    "xml.etree.ElementTree.indent": {
+      "signatures": [
+        "(tree, space='  ', level=0)"
+      ],
+      "summary": {
+        "en": "Indents an XML tree for pretty output.",
+        "de": "Rückt einen XML-Baum für eine lesbare Ausgabe ein."
+      }
+    },
+    "configparser.ConfigParser": {
+      "signatures": [
+        "(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section='DEFAULT', interpolation=BasicInterpolation(), converters={})"
+      ],
+      "summary": {
+        "en": "Creates an INI file parser.",
+        "de": "Erzeugt einen Parser für INI-Dateien."
+      }
+    },
+    "tomllib.load": {
+      "signatures": [
+        "(fp, *, parse_float=float)"
+      ],
+      "summary": {
+        "en": "Parses TOML from a binary file.",
+        "de": "Liest TOML aus einer Binärdatei ein."
+      }
+    },
+    "tomllib.loads": {
+      "signatures": [
+        "(s, *, parse_float=float)"
+      ],
+      "summary": {
+        "en": "Parses a TOML string.",
+        "de": "Liest eine TOML-Zeichenkette ein."
+      }
+    },
+    "pickle.dump": {
+      "signatures": [
+        "(obj, file, protocol=None, *, fix_imports=True, buffer_callback=None)"
+      ],
+      "summary": {
+        "en": "Serializes an object into a file.",
+        "de": "Serialisiert ein Objekt in eine Datei."
+      }
+    },
+    "pickle.dumps": {
+      "signatures": [
+        "(obj, protocol=None, *, fix_imports=True, buffer_callback=None)"
+      ],
+      "summary": {
+        "en": "Serializes an object to bytes.",
+        "de": "Serialisiert ein Objekt in Bytes."
+      }
+    },
+    "pickle.load": {
+      "signatures": [
+        "(file, *, fix_imports=True, encoding='ASCII', errors='strict', buffers=None)"
+      ],
+      "summary": {
+        "en": "Reads a pickled object from a file.",
+        "de": "Liest ein serialisiertes Objekt aus einer Datei."
+      }
+    },
+    "pickle.loads": {
+      "signatures": [
+        "(data, *, fix_imports=True, encoding='ASCII', errors='strict', buffers=None)"
+      ],
+      "summary": {
+        "en": "Reads a pickled object from bytes.",
+        "de": "Liest ein serialisiertes Objekt aus Bytes."
+      }
+    },
+    "html.escape": {
+      "signatures": [
+        "(s, quote=True)"
+      ],
+      "summary": {
+        "en": "Escapes HTML special characters.",
+        "de": "Maskiert HTML-Sonderzeichen."
+      }
+    },
+    "html.unescape": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Converts HTML entities back to characters.",
+        "de": "Wandelt HTML-Entitäten in Zeichen zurück."
+      }
+    },
+    "shlex.split": {
+      "signatures": [
+        "(s, comments=False, posix=True)"
+      ],
+      "summary": {
+        "en": "Splits a command line like a shell.",
+        "de": "Zerlegt eine Kommandozeile wie eine Shell."
+      }
+    },
+    "shlex.quote": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Quotes a string for use in a shell.",
+        "de": "Setzt eine Zeichenkette für die Shell in Anführungszeichen."
+      }
+    },
+    "shlex.join": {
+      "signatures": [
+        "(split_command)"
+      ],
+      "summary": {
+        "en": "Joins a list into a shell command line.",
+        "de": "Fügt eine Liste zu einer Shell-Kommandozeile zusammen."
+      }
+    },
+    "difflib.unified_diff": {
+      "signatures": [
+        "(a, b, fromfile='', tofile='', fromfiledate='', tofiledate='', n=3, lineterm='\\n')"
+      ],
+      "summary": {
+        "en": "Returns a unified diff of two line lists.",
+        "de": "Gibt ein Unified-Diff zweier Zeilenlisten zurück."
+      }
+    },
+    "difflib.SequenceMatcher": {
+      "signatures": [
+        "(isjunk=None, a='', b='', autojunk=True)"
+      ],
+      "summary": {
+        "en": "Compares two sequences.",
+        "de": "Vergleicht zwei Folgen."
+      }
+    },
+    "difflib.get_close_matches": {
+      "signatures": [
+        "(word, possibilities, n=3, cutoff=0.6)"
+      ],
+      "summary": {
+        "en": "Returns the best approximate matches.",
+        "de": "Gibt die besten ungefähren Treffer zurück."
+      }
+    },
+    "locale.setlocale": {
+      "signatures": [
+        "(category, locale=None)"
+      ],
+      "summary": {
+        "en": "Sets the locale.",
+        "de": "Setzt die Locale."
+      }
+    },
+    "locale.getlocale": {
+      "signatures": [
+        "(category=LC_CTYPE)"
+      ],
+      "summary": {
+        "en": "Returns the current locale.",
+        "de": "Gibt die aktuelle Locale zurück."
+      }
+    },
+    "calendar.monthrange": {
+      "signatures": [
+        "(year, month)"
+      ],
+      "summary": {
+        "en": "Returns the weekday of the first day and the number of days.",
+        "de": "Gibt den Wochentag des ersten Tags und die Anzahl der Tage zurück."
+      }
+    },
+    "calendar.isleap": {
+      "signatures": [
+        "(year)"
+      ],
+      "summary": {
+        "en": "Checks whether a year is a leap year.",
+        "de": "Prüft, ob ein Jahr ein Schaltjahr ist."
+      }
+    },
+    "calendar.month": {
+      "signatures": [
+        "(theyear, themonth, w=0, l=0)"
+      ],
+      "summary": {
+        "en": "Returns a month calendar as text.",
+        "de": "Gibt einen Monatskalender als Text zurück."
+      }
+    },
+    "zoneinfo.ZoneInfo": {
+      "signatures": [
+        "(key)"
+      ],
+      "summary": {
+        "en": "Creates a time zone from the IANA database.",
+        "de": "Erzeugt eine Zeitzone aus der IANA-Datenbank."
+      }
+    },
+    "unittest.main": {
+      "signatures": [
+        "(module='__main__', defaultTest=None, argv=None, testRunner=None, testLoader=unittest.defaultTestLoader, exit=True, verbosity=1, failfast=None, catchbreak=None, buffer=None, warnings=None)"
+      ],
+      "summary": {
+        "en": "Runs the tests of a module.",
+        "de": "Führt die Tests eines Moduls aus."
+      }
+    },
+    "unittest.mock.patch": {
+      "signatures": [
+        "(target, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)"
+      ],
+      "summary": {
+        "en": "Replaces an object with a mock for a test.",
+        "de": "Ersetzt ein Objekt für einen Test durch einen Mock."
+      }
+    },
+    "unittest.mock.Mock": {
+      "signatures": [
+        "(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)"
+      ],
+      "summary": {
+        "en": "Creates a mock object.",
+        "de": "Erzeugt ein Mock-Objekt."
+      }
+    },
+    "timeit.timeit": {
+      "signatures": [
+        "(stmt='pass', setup='pass', timer=None, number=1000000, globals=None)"
+      ],
+      "summary": {
+        "en": "Measures the run time of a statement.",
+        "de": "Misst die Laufzeit einer Anweisung."
+      }
+    },
+    "io.StringIO": {
+      "signatures": [
+        "(initial_value='', newline='\\n')"
+      ],
+      "summary": {
+        "en": "Creates an in-memory text stream.",
+        "de": "Erzeugt einen Textstrom im Speicher."
+      }
+    },
+    "io.BytesIO": {
+      "signatures": [
+        "(initial_bytes=b'')"
+      ],
+      "summary": {
+        "en": "Creates an in-memory binary stream.",
+        "de": "Erzeugt einen Binärstrom im Speicher."
+      }
+    },
+    "io.open": {
+      "signatures": [
+        "(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)"
+      ],
+      "summary": {
+        "en": "Opens a file and returns a file object.",
+        "de": "Öffnet eine Datei und gibt ein Dateiobjekt zurück."
+      }
+    },
+    "codecs.open": {
+      "signatures": [
+        "(filename, mode='r', encoding=None, errors='strict', buffering=-1)"
+      ],
+      "summary": {
+        "en": "Opens a file with the given encoding.",
+        "de": "Öffnet eine Datei mit der angegebenen Kodierung."
+      }
+    },
+    "codecs.encode": {
+      "signatures": [
+        "(obj, encoding='utf-8', errors='strict')"
+      ],
+      "summary": {
+        "en": "Encodes an object with a codec.",
+        "de": "Kodiert ein Objekt mit einem Codec."
+      }
+    },
+    "codecs.decode": {
+      "signatures": [
+        "(obj, encoding='utf-8', errors='strict')"
+      ],
+      "summary": {
+        "en": "Decodes an object with a codec.",
+        "de": "Dekodiert ein Objekt mit einem Codec."
+      }
+    },
+    "unicodedata.normalize": {
+      "signatures": [
+        "(form, unistr)"
+      ],
+      "summary": {
+        "en": "Normalizes a Unicode string.",
+        "de": "Normalisiert eine Unicode-Zeichenkette."
+      }
+    },
+    "unicodedata.name": {
+      "signatures": [
+        "(chr, default=None)"
+      ],
+      "summary": {
+        "en": "Returns the Unicode name of a character.",
+        "de": "Gibt den Unicode-Namen eines Zeichens zurück."
+      }
+    },
+    "webbrowser.open": {
+      "signatures": [
+        "(url, new=0, autoraise=True)"
+      ],
+      "summary": {
+        "en": "Opens a URL in the web browser.",
+        "de": "Öffnet eine URL im Webbrowser."
+      }
+    },
+    "ctypes.CDLL": {
+      "signatures": [
+        "(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)"
+      ],
+      "summary": {
+        "en": "Loads a shared library.",
+        "de": "Lädt eine gemeinsam genutzte Bibliothek."
+      }
+    },
+    "ast.literal_eval": {
+      "signatures": [
+        "(node_or_string)"
+      ],
+      "summary": {
+        "en": "Safely evaluates a Python literal.",
+        "de": "Wertet ein Python-Literal sicher aus."
+      }
+    },
+    "ast.parse": {
+      "signatures": [
+        "(source, filename='<unknown>', mode='exec', *, type_comments=False, feature_version=None)"
+      ],
+      "summary": {
+        "en": "Parses source code into a syntax tree.",
+        "de": "Liest Quelltext in einen Syntaxbaum ein."
+      }
+    },
+    "sched.scheduler": {
+      "signatures": [
+        "(timefunc=time.monotonic, delayfunc=time.sleep)"
+      ],
+      "summary": {
+        "en": "Creates an event scheduler.",
+        "de": "Erzeugt einen Ereignisplaner."
+      }
+    }
+  },
+  "methods": {
+    "str.split": {
+      "signatures": [
+        "(sep=None, maxsplit=-1)"
+      ],
+      "summary": {
+        "en": "Splits a string into a list at a separator.",
+        "de": "Teilt eine Zeichenkette an einem Trennzeichen in eine Liste."
+      }
+    },
+    "str.rsplit": {
+      "signatures": [
+        "(sep=None, maxsplit=-1)"
+      ],
+      "summary": {
+        "en": "Splits a string from the right.",
+        "de": "Teilt eine Zeichenkette von rechts."
+      }
+    },
+    "str.splitlines": {
+      "signatures": [
+        "(keepends=False)"
+      ],
+      "summary": {
+        "en": "Splits a string at line boundaries.",
+        "de": "Teilt eine Zeichenkette an Zeilengrenzen."
+      }
+    },
+    "str.join": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Joins strings using this string as separator.",
+        "de": "Verbindet Zeichenketten mit dieser Zeichenkette als Trenner."
+      }
+    },
+    "str.strip": {
+      "signatures": [
+        "(chars=None)"
+      ],
+      "summary": {
+        "en": "Removes leading and trailing characters.",
+        "de": "Entfernt führende und folgende Zeichen."
+      }
+    },
+    "str.lstrip": {
+      "signatures": [
+        "(chars=None)"
+      ],
+      "summary": {
+        "en": "Removes leading characters.",
+        "de": "Entfernt führende Zeichen."
+      }
+    },
+    "str.rstrip": {
+      "signatures": [
+        "(chars=None)"
+      ],
+      "summary": {
+        "en": "Removes trailing characters.",
+        "de": "Entfernt folgende Zeichen."
+      }
+    },
+    "str.replace": {
+      "signatures": [
+        "(old, new, count=-1)"
+      ],
+      "summary": {
+        "en": "Replaces occurrences of a substring.",
+        "de": "Ersetzt Vorkommen einer Teilzeichenkette."
+      }
+    },
+    "str.find": {
+      "signatures": [
+        "(sub, start=None, end=None)"
+      ],
+      "summary": {
+        "en": "Returns the lowest index of a substring or -1.",
+        "de": "Gibt den kleinsten Index einer Teilzeichenkette oder -1 zurück."
+      }
+    },
+    "str.rfind": {
+      "signatures": [
+        "(sub, start=None, end=None)"
+      ],
+      "summary": {
+        "en": "Returns the highest index of a substring or -1.",
+        "de": "Gibt den größten Index einer Teilzeichenkette oder -1 zurück."
+      }
+    },
+    "str.index": {
+      "signatures": [
+        "(sub, start=None, end=None)"
+      ],
+      "summary": {
+        "en": "Like find, but raises ValueError if missing.",
+        "de": "Wie find, löst aber ValueError aus, wenn nichts gefunden wird."
+      }
+    },
+    "str.rindex": {
+      "signatures": [
+        "(sub, start=None, end=None)"
+      ],
+      "summary": {
+        "en": "Like rfind, but raises ValueError if missing.",
+        "de": "Wie rfind, löst aber ValueError aus, wenn nichts gefunden wird."
+      }
+    },
+    "str.count": {
+      "signatures": [
+        "(sub, start=None, end=None)"
+      ],
+      "summary": {
+        "en": "Counts non-overlapping occurrences of a substring.",
+        "de": "Zählt nicht überlappende Vorkommen einer Teilzeichenkette."
+      }
+    },
+    "str.startswith": {
+      "signatures": [
+        "(prefix, start=None, end=None)"
+      ],
+      "summary": {
+        "en": "Checks whether the string starts with a prefix.",
+        "de": "Prüft, ob die Zeichenkette mit einem Präfix beginnt."
+      }
+    },
+    "str.endswith": {
+      "signatures": [
+        "(suffix, start=None, end=None)"
+      ],
+      "summary": {
+        "en": "Checks whether the string ends with a suffix.",
+        "de": "Prüft, ob die Zeichenkette mit einem Suffix endet."
+      }
+    },
+    "str.format": {
+      "signatures": [
+        "(*args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Formats the string with replacement fields.",
+        "de": "Formatiert die Zeichenkette mit Ersetzungsfeldern."
+      }
+    },
+    "str.format_map": {
+      "signatures": [
+        "(mapping)"
+      ],
+      "summary": {
+        "en": "Formats the string using a mapping.",
+        "de": "Formatiert die Zeichenkette mithilfe einer Zuordnung."
+      }
+    },
+    "str.encode": {
+      "signatures": [
+        "(encoding='utf-8', errors='strict')"
+      ],
+      "summary": {
+        "en": "Encodes the string to bytes.",
+        "de": "Kodiert die Zeichenkette in Bytes."
+      }
+    },
+    "str.upper": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the string in upper case.",
+        "de": "Gibt die Zeichenkette in Großbuchstaben zurück."
+      }
+    },
+    "str.lower": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the string in lower case.",
+        "de": "Gibt die Zeichenkette in Kleinbuchstaben zurück."
+      }
+    },
+    "str.casefold": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a caseless version for comparisons.",
+        "de": "Gibt eine Version ohne Groß-/Kleinschreibung für Vergleiche zurück."
+      }
+    },
+    "str.title": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the string in title case.",
+        "de": "Gibt die Zeichenkette mit großen Wortanfängen zurück."
+      }
+    },
+    "str.capitalize": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Capitalizes the first character.",
+        "de": "Schreibt das erste Zeichen groß."
+      }
+    },
+    "str.swapcase": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Swaps upper and lower case.",
+        "de": "Vertauscht Groß- und Kleinschreibung."
+      }
+    },
+    "str.center": {
+      "signatures": [
+        "(width, fillchar=' ')"
+      ],
+      "summary": {
+        "en": "Centers the string in a field of the given width.",
+        "de": "Zentriert die Zeichenkette in einem Feld der angegebenen Breite."
+      }
+    },
+    "str.ljust": {
+      "signatures": [
+        "(width, fillchar=' ')"
+      ],
+      "summary": {
+        "en": "Left-aligns the string in a field.",
+        "de": "Richtet die Zeichenkette in einem Feld linksbündig aus."
+      }
+    },
+    "str.rjust": {
+      "signatures": [
+        "(width, fillchar=' ')"
+      ],
+      "summary": {
+        "en": "Right-aligns the string in a field.",
+        "de": "Richtet die Zeichenkette in einem Feld rechtsbündig aus."
+      }
+    },
+    "str.zfill": {
+      "signatures": [
+        "(width)"
+      ],
+      "summary": {
+        "en": "Pads the string with zeros on the left.",
+        "de": "Füllt die Zeichenkette links mit Nullen auf."
+      }
+    },
+    "str.partition": {
+      "signatures": [
+        "(sep)"
+      ],
+      "summary": {
+        "en": "Splits at the first separator into three parts.",
+        "de": "Teilt am ersten Trenner in drei Teile."
+      }
+    },
+    "str.rpartition": {
+      "signatures": [
+        "(sep)"
+      ],
+      "summary": {
+        "en": "Splits at the last separator into three parts.",
+        "de": "Teilt am letzten Trenner in drei Teile."
+      }
+    },
+    "str.removeprefix": {
+      "signatures": [
+        "(prefix)"
+      ],
+      "summary": {
+        "en": "Removes a prefix if present.",
+        "de": "Entfernt ein Präfix, falls vorhanden."
+      }
+    },
+    "str.removesuffix": {
+      "signatures": [
+        "(suffix)"
+      ],
+      "summary": {
+        "en": "Removes a suffix if present.",
+        "de": "Entfernt ein Suffix, falls vorhanden."
+      }
+    },
+    "str.expandtabs": {
+      "signatures": [
+        "(tabsize=8)"
+      ],
+      "summary": {
+        "en": "Replaces tabs with spaces.",
+        "de": "Ersetzt Tabulatoren durch Leerzeichen."
+      }
+    },
+    "str.isdigit": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether all characters are digits.",
+        "de": "Prüft, ob alle Zeichen Ziffern sind."
+      }
+    },
+    "str.isalpha": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether all characters are letters.",
+        "de": "Prüft, ob alle Zeichen Buchstaben sind."
+      }
+    },
+    "str.isalnum": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether all characters are letters or digits.",
+        "de": "Prüft, ob alle Zeichen Buchstaben oder Ziffern sind."
+      }
+    },
+    "str.isnumeric": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether all characters are numeric.",
+        "de": "Prüft, ob alle Zeichen numerisch sind."
+      }
+    },
+    "str.isspace": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether all characters are whitespace.",
+        "de": "Prüft, ob alle Zeichen Leerraum sind."
+      }
+    },
+    "str.isupper": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether all cased characters are upper case.",
+        "de": "Prüft, ob alle Buchstaben Großbuchstaben sind."
+      }
+    },
+    "str.islower": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether all cased characters are lower case.",
+        "de": "Prüft, ob alle Buchstaben Kleinbuchstaben sind."
+      }
+    },
+    "str.isidentifier": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether the string is a valid identifier.",
+        "de": "Prüft, ob die Zeichenkette ein gültiger Bezeichner ist."
+      }
+    },
+    "str.maketrans": {
+      "signatures": [
+        "(x, y=None, z=None)"
+      ],
+      "summary": {
+        "en": "Creates a translation table for translate.",
+        "de": "Erzeugt eine Übersetzungstabelle für translate."
+      }
+    },
+    "str.translate": {
+      "signatures": [
+        "(table)"
+      ],
+      "summary": {
+        "en": "Maps characters using a translation table.",
+        "de": "Ersetzt Zeichen mithilfe einer Übersetzungstabelle."
+      }
+    },
+    "bytes.decode": {
+      "signatures": [
+        "(encoding='utf-8', errors='strict')"
+      ],
+      "summary": {
+        "en": "Decodes bytes to a string.",
+        "de": "Dekodiert Bytes in eine Zeichenkette."
+      }
+    },
+    "bytes.hex": {
+      "signatures": [
+        "(sep='', bytes_per_sep=1)"
+      ],
+      "summary": {
+        "en": "Returns the bytes as a hexadecimal string.",
+        "de": "Gibt die Bytes als Hexadezimalzeichenkette zurück."
+      }
+    },
+    "bytes.fromhex": {
+      "signatures": [
+        "(string)"
+      ],
+      "summary": {
+        "en": "Creates bytes from a hexadecimal string.",
+        "de": "Erzeugt Bytes aus einer Hexadezimalzeichenkette."
+      }
+    },
+    "list.append": {
+      "signatures": [
+        "(object)"
+      ],
+      "summary": {
+        "en": "Adds an item to the end of the list.",
+        "de": "Fügt ein Element am Ende der Liste an."
+      }
+    },
+    "list.extend": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Appends all items of an iterable.",
+        "de": "Hängt alle Elemente eines iterierbaren Objekts an."
+      }
+    },
+    "list.insert": {
+      "signatures": [
+        "(index, object)"
+      ],
+      "summary": {
+        "en": "Inserts an item before an index.",
+        "de": "Fügt ein Element vor einem Index ein."
+      }
+    },
+    "list.remove": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Removes the first occurrence of a value.",
+        "de": "Entfernt das erste Vorkommen eines Werts."
+      }
+    },
+    "list.pop": {
+      "signatures": [
+        "(index=-1)"
+      ],
+      "summary": {
+        "en": "Removes and returns the item at an index.",
+        "de": "Entfernt das Element an einem Index und gibt es zurück."
+      }
+    },
+    "list.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all items.",
+        "de": "Entfernt alle Elemente."
+      }
+    },
+    "list.index": {
+      "signatures": [
+        "(value, start=0, stop=sys.maxsize)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first occurrence of a value.",
+        "de": "Gibt den Index des ersten Vorkommens eines Werts zurück."
+      }
+    },
+    "list.count": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Counts the occurrences of a value.",
+        "de": "Zählt die Vorkommen eines Werts."
+      }
+    },
+    "list.sort": {
+      "signatures": [
+        "(*, key=None, reverse=False)"
+      ],
+      "summary": {
+        "en": "Sorts the list in place.",
+        "de": "Sortiert die Liste an Ort und Stelle."
+      }
+    },
+    "list.reverse": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reverses the list in place.",
+        "de": "Kehrt die Liste an Ort und Stelle um."
+      }
+    },
+    "list.copy": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a shallow copy of the list.",
+        "de": "Gibt eine flache Kopie der Liste zurück."
+      }
+    },
+    "dict.get": {
+      "signatures": [
+        "(key, default=None)"
+      ],
+      "summary": {
+        "en": "Returns the value of a key or a default.",
+        "de": "Gibt den Wert eines Schlüssels oder einen Standardwert zurück."
+      }
+    },
+    "dict.keys": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a view of the keys.",
+        "de": "Gibt eine Sicht auf die Schlüssel zurück."
+      }
+    },
+    "dict.values": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a view of the values.",
+        "de": "Gibt eine Sicht auf die Werte zurück."
+      }
+    },
+    "dict.items": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a view of the key-value pairs.",
+        "de": "Gibt eine Sicht auf die Schlüssel-Wert-Paare zurück."
+      }
+    },
+    "dict.update": {
+      "signatures": [
+        "(other, **kwargs)"
+      ],
+      "summary": {
+        "en": "Updates the dictionary with another mapping.",
+        "de": "Aktualisiert das Dictionary mit einer anderen Zuordnung."
+      }
+    },
+    "dict.pop": {
+      "signatures": [
+        "(key, default=None)"
+      ],
+      "summary": {
+        "en": "Removes a key and returns its value.",
+        "de": "Entfernt einen Schlüssel und gibt seinen Wert zurück."
+      }
+    },
+    "dict.popitem": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the last inserted pair.",
+        "de": "Entfernt das zuletzt eingefügte Paar und gibt es zurück."
+      }
+    },
+    "dict.setdefault": {
+      "signatures": [
+        "(key, default=None)"
+      ],
+      "summary": {
+        "en": "Returns the value of a key, inserting a default if missing.",
+        "de": "Gibt den Wert eines Schlüssels zurück und fügt bei Fehlen einen Standardwert ein."
+      }
+    },
+    "dict.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all items.",
+        "de": "Entfernt alle Einträge."
+      }
+    },
+    "dict.copy": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a shallow copy of the dictionary.",
+        "de": "Gibt eine flache Kopie des Dictionarys zurück."
+      }
+    },
+    "dict.fromkeys": {
+      "signatures": [
+        "(iterable, value=None)"
+      ],
+      "summary": {
+        "en": "Creates a dictionary from keys with one value.",
+        "de": "Erzeugt ein Dictionary aus Schlüsseln mit einem gemeinsamen Wert."
+      }
+    },
+    "set.add": {
+      "signatures": [
+        "(elem)"
+      ],
+      "summary": {
+        "en": "Adds an element to the set.",
+        "de": "Fügt der Menge ein Element hinzu."
+      }
+    },
+    "set.remove": {
+      "signatures": [
+        "(elem)"
+      ],
+      "summary": {
+        "en": "Removes an element, raising KeyError if missing.",
+        "de": "Entfernt ein Element und löst KeyError aus, wenn es fehlt."
+      }
+    },
+    "set.discard": {
+      "signatures": [
+        "(elem)"
+      ],
+      "summary": {
+        "en": "Removes an element if present.",
+        "de": "Entfernt ein Element, falls vorhanden."
+      }
+    },
+    "set.pop": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns an arbitrary element.",
+        "de": "Entfernt ein beliebiges Element und gibt es zurück."
+      }
+    },
+    "set.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all elements.",
+        "de": "Entfernt alle Elemente."
+      }
+    },
+    "set.copy": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a shallow copy of the set.",
+        "de": "Gibt eine flache Kopie der Menge zurück."
+      }
+    },
+    "set.union": {
+      "signatures": [
+        "(*others)"
+      ],
+      "summary": {
+        "en": "Returns the union with other sets.",
+        "de": "Gibt die Vereinigung mit anderen Mengen zurück."
+      }
+    },
+    "set.intersection": {
+      "signatures": [
+        "(*others)"
+      ],
+      "summary": {
+        "en": "Returns the intersection with other sets.",
+        "de": "Gibt den Schnitt mit anderen Mengen zurück."
+      }
+    },
+    "set.difference": {
+      "signatures": [
+        "(*others)"
+      ],
+      "summary": {
+        "en": "Returns the difference to other sets.",
+        "de": "Gibt die Differenz zu anderen Mengen zurück."
+      }
+    },
+    "set.symmetric_difference": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Returns elements in exactly one of the sets.",
+        "de": "Gibt Elemente zurück, die in genau einer der Mengen vorkommen."
+      }
+    },
+    "set.update": {
+      "signatures": [
+        "(*others)"
+      ],
+      "summary": {
+        "en": "Adds the elements of other sets.",
+        "de": "Fügt die Elemente anderer Mengen hinzu."
+      }
+    },
+    "set.intersection_update": {
+      "signatures": [
+        "(*others)"
+      ],
+      "summary": {
+        "en": "Keeps only elements found in all sets.",
+        "de": "Behält nur Elemente, die in allen Mengen vorkommen."
+      }
+    },
+    "set.difference_update": {
+      "signatures": [
+        "(*others)"
+      ],
+      "summary": {
+        "en": "Removes elements found in other sets.",
+        "de": "Entfernt Elemente, die in anderen Mengen vorkommen."
+      }
+    },
+    "set.issubset": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Checks whether every element is in the other set.",
+        "de": "Prüft, ob jedes Element in der anderen Menge liegt."
+      }
+    },
+    "set.issuperset": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Checks whether the set contains every element of the other.",
+        "de": "Prüft, ob die Menge alle Elemente der anderen enthält."
+      }
+    },
+    "set.isdisjoint": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Checks whether the sets have no element in common.",
+        "de": "Prüft, ob die Mengen keine gemeinsamen Elemente haben."
+      }
+    },
+    "file.read": {
+      "signatures": [
+        "(size=-1)"
+      ],
+      "summary": {
+        "en": "Reads up to size characters or bytes, or everything.",
+        "de": "Liest bis zu size Zeichen oder Bytes bzw. alles."
+      }
+    },
+    "file.readline": {
+      "signatures": [
+        "(size=-1)"
+      ],
+      "summary": {
+        "en": "Reads one line.",
+        "de": "Liest eine Zeile."
+      }
+    },
+    "file.readlines": {
+      "signatures": [
+        "(hint=-1)"
+      ],
+      "summary": {
+        "en": "Reads all lines into a list.",
+        "de": "Liest alle Zeilen in eine Liste."
+      }
+    },
+    "file.write": {
+      "signatures": [
+        "(s)"
+      ],
+      "summary": {
+        "en": "Writes a string or bytes to the file.",
+        "de": "Schreibt eine Zeichenkette oder Bytes in die Datei."
+      }
+    },
+    "file.writelines": {
+      "signatures": [
+        "(lines)"
+      ],
+      "summary": {
+        "en": "Writes a list of lines to the file.",
+        "de": "Schreibt eine Liste von Zeilen in die Datei."
+      }
+    },
+    "file.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the file.",
+        "de": "Schließt die Datei."
+      }
+    },
+    "file.flush": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Flushes the write buffers.",
+        "de": "Leert die Schreibpuffer."
+      }
+    },
+    "file.seek": {
+      "signatures": [
+        "(offset, whence=0)"
+      ],
+      "summary": {
+        "en": "Moves the file position.",
+        "de": "Verschiebt die Dateiposition."
+      }
+    },
+    "file.tell": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current file position.",
+        "de": "Gibt die aktuelle Dateiposition zurück."
+      }
+    },
+    "file.truncate": {
+      "signatures": [
+        "(size=None)"
+      ],
+      "summary": {
+        "en": "Resizes the file.",
+        "de": "Ändert die Größe der Datei."
+      }
+    },
+    "Path.exists": {
+      "signatures": [
+        "(*, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Checks whether the path exists.",
+        "de": "Prüft, ob der Pfad existiert."
+      }
+    },
+    "Path.is_file": {
+      "signatures": [
+        "(*, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Checks whether the path is a regular file.",
+        "de": "Prüft, ob der Pfad eine normale Datei ist."
+      }
+    },
+    "Path.is_dir": {
+      "signatures": [
+        "(*, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Checks whether the path is a directory.",
+        "de": "Prüft, ob der Pfad ein Verzeichnis ist."
+      }
+    },
+    "Path.read_text": {
+      "signatures": [
+        "(encoding=None, errors=None)"
+      ],
+      "summary": {
+        "en": "Returns the file contents as a string.",
+        "de": "Gibt den Dateiinhalt als Zeichenkette zurück."
+      }
+    },
+    "Path.write_text": {
+      "signatures": [
+        "(data, encoding=None, errors=None, newline=None)"
+      ],
+      "summary": {
+        "en": "Writes a string to the file.",
+        "de": "Schreibt eine Zeichenkette in die Datei."
+      }
+    },
+    "Path.read_bytes": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the file contents as bytes.",
+        "de": "Gibt den Dateiinhalt als Bytes zurück."
+      }
+    },
+    "Path.write_bytes": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Writes bytes to the file.",
+        "de": "Schreibt Bytes in die Datei."
+      }
+    },
+    "Path.mkdir": {
+      "signatures": [
+        "(mode=0o777, parents=False, exist_ok=False)"
+      ],
+      "summary": {
+        "en": "Creates the directory.",
+        "de": "Erstellt das Verzeichnis."
+      }
+    },
+    "Path.iterdir": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Iterates over the entries of the directory.",
+        "de": "Iteriert über die Einträge des Verzeichnisses."
+      }
+    },
+    "Path.glob": {
+      "signatures": [
+        "(pattern, *, case_sensitive=None)"
+      ],
+      "summary": {
+        "en": "Yields paths matching a pattern.",
+        "de": "Liefert Pfade, die zu einem Muster passen."
+      }
+    },
+    "Path.rglob": {
+      "signatures": [
+        "(pattern, *, case_sensitive=None)"
+      ],
+      "summary": {
+        "en": "Yields matching paths recursively.",
+        "de": "Liefert passende Pfade rekursiv."
+      }
+    },
+    "Path.open": {
+      "signatures": [
+        "(mode='r', buffering=-1, encoding=None, errors=None, newline=None)"
+      ],
+      "summary": {
+        "en": "Opens the file.",
+        "de": "Öffnet die Datei."
+      }
+    },
+    "Path.unlink": {
+      "signatures": [
+        "(missing_ok=False)"
+      ],
+      "summary": {
+        "en": "Deletes the file.",
+        "de": "Löscht die Datei."
+      }
+    },
+    "Path.rmdir": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Deletes the empty directory.",
+        "de": "Löscht das leere Verzeichnis."
+      }
+    },
+    "Path.rename": {
+      "signatures": [
+        "(target)"
+      ],
+      "summary": {
+        "en": "Renames the file or directory.",
+        "de": "Benennt die Datei oder das Verzeichnis um."
+      }
+    },
+    "Path.replace": {
+      "signatures": [
+        "(target)"
+      ],
+      "summary": {
+        "en": "Renames and overwrites an existing target.",
+        "de": "Benennt um und überschreibt ein vorhandenes Ziel."
+      }
+    },
+    "Path.resolve": {
+      "signatures": [
+        "(strict=False)"
+      ],
+      "summary": {
+        "en": "Returns the absolute path with links resolved.",
+        "de": "Gibt den absoluten Pfad mit aufgelösten Links zurück."
+      }
+    },
+    "Path.absolute": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the absolute path without resolving links.",
+        "de": "Gibt den absoluten Pfad ohne Auflösen von Links zurück."
+      }
+    },
+    "Path.with_suffix": {
+      "signatures": [
+        "(suffix)"
+      ],
+      "summary": {
+        "en": "Returns the path with a changed extension.",
+        "de": "Gibt den Pfad mit geänderter Erweiterung zurück."
+      }
+    },
+    "Path.with_name": {
+      "signatures": [
+        "(name)"
+      ],
+      "summary": {
+        "en": "Returns the path with a changed file name.",
+        "de": "Gibt den Pfad mit geändertem Dateinamen zurück."
+      }
+    },
+    "Path.with_stem": {
+      "signatures": [
+        "(stem)"
+      ],
+      "summary": {
+        "en": "Returns the path with a changed stem.",
+        "de": "Gibt den Pfad mit geändertem Dateinamensstamm zurück."
+      }
+    },
+    "Path.joinpath": {
+      "signatures": [
+        "(*pathsegments)"
+      ],
+      "summary": {
+        "en": "Joins further path segments.",
+        "de": "Hängt weitere Pfadsegmente an."
+      }
+    },
+    "Path.stat": {
+      "signatures": [
+        "(*, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Returns file status information.",
+        "de": "Gibt Statusinformationen zur Datei zurück."
+      }
+    },
+    "Path.touch": {
+      "signatures": [
+        "(mode=0o666, exist_ok=True)"
+      ],
+      "summary": {
+        "en": "Creates the file or updates its time.",
+        "de": "Erstellt die Datei oder aktualisiert ihre Zeit."
+      }
+    },
+    "Path.relative_to": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Returns the path relative to another path.",
+        "de": "Gibt den Pfad relativ zu einem anderen Pfad zurück."
+      }
+    },
+    "Path.is_relative_to": {
+      "signatures": [
+        "(other)"
+      ],
+      "summary": {
+        "en": "Checks whether the path is below another path.",
+        "de": "Prüft, ob der Pfad unterhalb eines anderen liegt."
+      }
+    },
+    "Path.expanduser": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Expands ~ to the home directory.",
+        "de": "Ersetzt ~ durch das Home-Verzeichnis."
+      }
+    },
+    "Path.samefile": {
+      "signatures": [
+        "(other_path)"
+      ],
+      "summary": {
+        "en": "Checks whether both paths refer to the same file.",
+        "de": "Prüft, ob beide Pfade dieselbe Datei bezeichnen."
+      }
+    },
+    "Path.chmod": {
+      "signatures": [
+        "(mode, *, follow_symlinks=True)"
+      ],
+      "summary": {
+        "en": "Changes the file mode.",
+        "de": "Ändert den Dateimodus."
+      }
+    },
+    "Path.symlink_to": {
+      "signatures": [
+        "(target, target_is_directory=False)"
+      ],
+      "summary": {
+        "en": "Creates a symbolic link to a target.",
+        "de": "Erstellt einen symbolischen Link auf ein Ziel."
+      }
+    },
+    "Path.match": {
+      "signatures": [
+        "(pattern)"
+      ],
+      "summary": {
+        "en": "Matches the path against a glob pattern.",
+        "de": "Vergleicht den Pfad mit einem Glob-Muster."
+      }
+    },
+    "Match.group": {
+      "signatures": [
+        "(group=0, *groups)"
+      ],
+      "summary": {
+        "en": "Returns one or more subgroups of the match.",
+        "de": "Gibt eine oder mehrere Untergruppen des Treffers zurück."
+      }
+    },
+    "Match.groups": {
+      "signatures": [
+        "(default=None)"
+      ],
+      "summary": {
+        "en": "Returns all subgroups as a tuple.",
+        "de": "Gibt alle Untergruppen als Tupel zurück."
+      }
+    },
+    "Match.groupdict": {
+      "signatures": [
+        "(default=None)"
+      ],
+      "summary": {
+        "en": "Returns named subgroups as a dictionary.",
+        "de": "Gibt benannte Untergruppen als Dictionary zurück."
+      }
+    },
+    "Match.start": {
+      "signatures": [
+        "(group=0)"
+      ],
+      "summary": {
+        "en": "Returns the start index of a group.",
+        "de": "Gibt den Startindex einer Gruppe zurück."
+      }
+    },
+    "Match.end": {
+      "signatures": [
+        "(group=0)"
+      ],
+      "summary": {
+        "en": "Returns the end index of a group.",
+        "de": "Gibt den Endindex einer Gruppe zurück."
+      }
+    },
+    "Match.span": {
+      "signatures": [
+        "(group=0)"
+      ],
+      "summary": {
+        "en": "Returns the start and end index of a group.",
+        "de": "Gibt Start- und Endindex einer Gruppe zurück."
+      }
+    },
+    "Match.expand": {
+      "signatures": [
+        "(template)"
+      ],
+      "summary": {
+        "en": "Expands a template using the match.",
+        "de": "Expandiert eine Vorlage anhand des Treffers."
+      }
+    },
+    "Pattern.match": {
+      "signatures": [
+        "(string, pos=0, endpos=sys.maxsize)"
+      ],
+      "summary": {
+        "en": "Matches the pattern at the start of a string.",
+        "de": "Prüft das Muster am Anfang einer Zeichenkette."
+      }
+    },
+    "Pattern.search": {
+      "signatures": [
+        "(string, pos=0, endpos=sys.maxsize)"
+      ],
+      "summary": {
+        "en": "Searches a string for the first match.",
+        "de": "Sucht in einer Zeichenkette den ersten Treffer."
+      }
+    },
+    "Pattern.fullmatch": {
+      "signatures": [
+        "(string, pos=0, endpos=sys.maxsize)"
+      ],
+      "summary": {
+        "en": "Matches the pattern against the whole string.",
+        "de": "Prüft das Muster gegen die gesamte Zeichenkette."
+      }
+    },
+    "Pattern.findall": {
+      "signatures": [
+        "(string, pos=0, endpos=sys.maxsize)"
+      ],
+      "summary": {
+        "en": "Returns all matches as a list.",
+        "de": "Gibt alle Treffer als Liste zurück."
+      }
+    },
+    "Pattern.finditer": {
+      "signatures": [
+        "(string, pos=0, endpos=sys.maxsize)"
+      ],
+      "summary": {
+        "en": "Returns an iterator of match objects.",
+        "de": "Gibt einen Iterator über Match-Objekte zurück."
+      }
+    },
+    "Pattern.sub": {
+      "signatures": [
+        "(repl, string, count=0)"
+      ],
+      "summary": {
+        "en": "Replaces matches in a string.",
+        "de": "Ersetzt Treffer in einer Zeichenkette."
+      }
+    },
+    "Pattern.subn": {
+      "signatures": [
+        "(repl, string, count=0)"
+      ],
+      "summary": {
+        "en": "Replaces matches and returns the new string and the count.",
+        "de": "Ersetzt Treffer und gibt die neue Zeichenkette und die Anzahl zurück."
+      }
+    },
+    "Pattern.split": {
+      "signatures": [
+        "(string, maxsplit=0)"
+      ],
+      "summary": {
+        "en": "Splits a string at matches.",
+        "de": "Teilt eine Zeichenkette an den Treffern."
+      }
+    },
+    "datetime.strftime": {
+      "signatures": [
+        "(format)"
+      ],
+      "summary": {
+        "en": "Formats the date or time as a string.",
+        "de": "Formatiert Datum oder Uhrzeit als Zeichenkette."
+      }
+    },
+    "datetime.replace": {
+      "signatures": [
+        "(year=self.year, month=self.month, day=self.day, hour=self.hour, minute=self.minute, second=self.second, microsecond=self.microsecond, tzinfo=self.tzinfo, *, fold=0)"
+      ],
+      "summary": {
+        "en": "Returns a copy with some fields replaced.",
+        "de": "Gibt eine Kopie mit einigen ersetzten Feldern zurück."
+      }
+    },
+    "datetime.isoformat": {
+      "signatures": [
+        "(sep='T', timespec='auto')"
+      ],
+      "summary": {
+        "en": "Returns the value in ISO 8601 format.",
+        "de": "Gibt den Wert im ISO-8601-Format zurück."
+      }
+    },
+    "datetime.timestamp": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the POSIX timestamp.",
+        "de": "Gibt den POSIX-Zeitstempel zurück."
+      }
+    },
+    "datetime.date": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the date part.",
+        "de": "Gibt den Datumsanteil zurück."
+      }
+    },
+    "datetime.time": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the time part.",
+        "de": "Gibt den Zeitanteil zurück."
+      }
+    },
+    "datetime.astimezone": {
+      "signatures": [
+        "(tz=None)"
+      ],
+      "summary": {
+        "en": "Converts to another time zone.",
+        "de": "Rechnet in eine andere Zeitzone um."
+      }
+    },
+    "datetime.weekday": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the weekday, Monday is 0.",
+        "de": "Gibt den Wochentag zurück, Montag ist 0."
+      }
+    },
+    "datetime.isoweekday": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the weekday, Monday is 1.",
+        "de": "Gibt den Wochentag zurück, Montag ist 1."
+      }
+    },
+    "datetime.total_seconds": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the duration in seconds.",
+        "de": "Gibt die Dauer in Sekunden zurück."
+      }
+    },
+    "Logger.debug": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs a DEBUG message.",
+        "de": "Protokolliert eine DEBUG-Meldung."
+      }
+    },
+    "Logger.info": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs an INFO message.",
+        "de": "Protokolliert eine INFO-Meldung."
+      }
+    },
+    "Logger.warning": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs a WARNING message.",
+        "de": "Protokolliert eine WARNING-Meldung."
+      }
+    },
+    "Logger.error": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs an ERROR message.",
+        "de": "Protokolliert eine ERROR-Meldung."
+      }
+    },
+    "Logger.exception": {
+      "signatures": [
+        "(msg, *args, exc_info=True, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs an ERROR message with exception information.",
+        "de": "Protokolliert eine ERROR-Meldung mit Ausnahmeinformationen."
+      }
+    },
+    "Logger.critical": {
+      "signatures": [
+        "(msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs a CRITICAL message.",
+        "de": "Protokolliert eine CRITICAL-Meldung."
+      }
+    },
+    "Logger.log": {
+      "signatures": [
+        "(level, msg, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Logs a message at the given level.",
+        "de": "Protokolliert eine Meldung mit der angegebenen Stufe."
+      }
+    },
+    "Logger.setLevel": {
+      "signatures": [
+        "(level)"
+      ],
+      "summary": {
+        "en": "Sets the logger's level.",
+        "de": "Setzt die Stufe des Loggers."
+      }
+    },
+    "Logger.addHandler": {
+      "signatures": [
+        "(hdlr)"
+      ],
+      "summary": {
+        "en": "Adds a handler to the logger.",
+        "de": "Fügt dem Logger einen Handler hinzu."
+      }
+    },
+    "Logger.removeHandler": {
+      "signatures": [
+        "(hdlr)"
+      ],
+      "summary": {
+        "en": "Removes a handler from the logger.",
+        "de": "Entfernt einen Handler vom Logger."
+      }
+    },
+    "Logger.isEnabledFor": {
+      "signatures": [
+        "(level)"
+      ],
+      "summary": {
+        "en": "Checks whether a level is enabled.",
+        "de": "Prüft, ob eine Stufe aktiv ist."
+      }
+    },
+    "Logger.getChild": {
+      "signatures": [
+        "(suffix)"
+      ],
+      "summary": {
+        "en": "Returns a child logger.",
+        "de": "Gibt einen untergeordneten Logger zurück."
+      }
+    },
+    "Handler.setFormatter": {
+      "signatures": [
+        "(fmt)"
+      ],
+      "summary": {
+        "en": "Sets the formatter of a handler.",
+        "de": "Setzt den Formatierer eines Handlers."
+      }
+    },
+    "Handler.setLevel": {
+      "signatures": [
+        "(level)"
+      ],
+      "summary": {
+        "en": "Sets the level of a handler.",
+        "de": "Setzt die Stufe eines Handlers."
+      }
+    },
+    "ArgumentParser.add_argument": {
+      "signatures": [
+        "(*name_or_flags, action=None, nargs=None, const=None, default=None, type=None, choices=None, required=None, help=None, metavar=None, dest=None)"
+      ],
+      "summary": {
+        "en": "Defines a command-line argument.",
+        "de": "Definiert ein Kommandozeilenargument."
+      }
+    },
+    "ArgumentParser.parse_args": {
+      "signatures": [
+        "(args=None, namespace=None)"
+      ],
+      "summary": {
+        "en": "Parses the command-line arguments.",
+        "de": "Wertet die Kommandozeilenargumente aus."
+      }
+    },
+    "ArgumentParser.parse_known_args": {
+      "signatures": [
+        "(args=None, namespace=None)"
+      ],
+      "summary": {
+        "en": "Parses known arguments and returns the rest.",
+        "de": "Wertet bekannte Argumente aus und gibt den Rest zurück."
+      }
+    },
+    "ArgumentParser.add_subparsers": {
+      "signatures": [
+        "(*, title=None, description=None, prog=None, parser_class=None, action=None, dest=None, required=False, help=None, metavar=None)"
+      ],
+      "summary": {
+        "en": "Adds a group of sub-commands.",
+        "de": "Fügt eine Gruppe von Unterbefehlen hinzu."
+      }
+    },
+    "ArgumentParser.add_mutually_exclusive_group": {
+      "signatures": [
+        "(*, required=False)"
+      ],
+      "summary": {
+        "en": "Creates a group of mutually exclusive arguments.",
+        "de": "Erzeugt eine Gruppe sich gegenseitig ausschließender Argumente."
+      }
+    },
+    "ArgumentParser.add_argument_group": {
+      "signatures": [
+        "(title=None, description=None)"
+      ],
+      "summary": {
+        "en": "Creates a named group of arguments.",
+        "de": "Erzeugt eine benannte Gruppe von Argumenten."
+      }
+    },
+    "ArgumentParser.print_help": {
+      "signatures": [
+        "(file=None)"
+      ],
+      "summary": {
+        "en": "Prints the help text.",
+        "de": "Gibt den Hilfetext aus."
+      }
+    },
+    "ArgumentParser.error": {
+      "signatures": [
+        "(message)"
+      ],
+      "summary": {
+        "en": "Prints an error message and exits.",
+        "de": "Gibt eine Fehlermeldung aus und beendet das Programm."
+      }
+    },
+    "ArgumentParser.set_defaults": {
+      "signatures": [
+        "(**kwargs)"
+      ],
+      "summary": {
+        "en": "Sets default values for parsed arguments.",
+        "de": "Setzt Standardwerte für ausgewertete Argumente."
+      }
+    },
+    "Thread.start": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Starts the thread.",
+        "de": "Startet den Thread."
+      }
+    },
+    "Thread.join": {
+      "signatures": [
+        "(timeout=None)"
+      ],
+      "summary": {
+        "en": "Waits until the thread ends.",
+        "de": "Wartet, bis der Thread beendet ist."
+      }
+    },
+    "Thread.is_alive": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether the thread is running.",
+        "de": "Prüft, ob der Thread läuft."
+      }
+    },
+    "Lock.acquire": {
+      "signatures": [
+        "(blocking=True, timeout=-1)"
+      ],
+      "summary": {
+        "en": "Acquires the lock.",
+        "de": "Erwirbt die Sperre."
+      }
+    },
+    "Lock.release": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Releases the lock.",
+        "de": "Gibt die Sperre frei."
+      }
+    },
+    "Event.set": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Sets the event flag.",
+        "de": "Setzt das Ereignis-Flag."
+      }
+    },
+    "Event.wait": {
+      "signatures": [
+        "(timeout=None)"
+      ],
+      "summary": {
+        "en": "Waits until the flag is set.",
+        "de": "Wartet, bis das Flag gesetzt ist."
+      }
+    },
+    "Event.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Clears the event flag.",
+        "de": "Setzt das Ereignis-Flag zurück."
+      }
+    },
+    "Event.is_set": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether the flag is set.",
+        "de": "Prüft, ob das Flag gesetzt ist."
+      }
+    },
+    "Queue.put": {
+      "signatures": [
+        "(item, block=True, timeout=None)"
+      ],
+      "summary": {
+        "en": "Puts an item into the queue.",
+        "de": "Legt ein Element in die Warteschlange."
+      }
+    },
+    "Queue.get": {
+      "signatures": [
+        "(block=True, timeout=None)"
+      ],
+      "summary": {
+        "en": "Removes and returns an item from the queue.",
+        "de": "Entnimmt ein Element aus der Warteschlange und gibt es zurück."
+      }
+    },
+    "Queue.put_nowait": {
+      "signatures": [
+        "(item)"
+      ],
+      "summary": {
+        "en": "Puts an item without blocking.",
+        "de": "Legt ein Element ohne Blockieren ab."
+      }
+    },
+    "Queue.get_nowait": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Gets an item without blocking.",
+        "de": "Entnimmt ein Element ohne Blockieren."
+      }
+    },
+    "Queue.task_done": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Marks a fetched item as processed.",
+        "de": "Markiert ein entnommenes Element als verarbeitet."
+      }
+    },
+    "Queue.qsize": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the approximate queue size.",
+        "de": "Gibt die ungefähre Größe der Warteschlange zurück."
+      }
+    },
+    "Executor.submit": {
+      "signatures": [
+        "(fn, *args, **kwargs)"
+      ],
+      "summary": {
+        "en": "Schedules a call and returns a future.",
+        "de": "Plant einen Aufruf ein und gibt ein Future zurück."
+      }
+    },
+    "Executor.map": {
+      "signatures": [
+        "(func, *iterables, timeout=None, chunksize=1)"
+      ],
+      "summary": {
+        "en": "Applies a function to items in parallel.",
+        "de": "Wendet eine Funktion parallel auf Elemente an."
+      }
+    },
+    "Executor.shutdown": {
+      "signatures": [
+        "(wait=True, *, cancel_futures=False)"
+      ],
+      "summary": {
+        "en": "Shuts the executor down.",
+        "de": "Fährt den Executor herunter."
+      }
+    },
+    "Future.result": {
+      "signatures": [
+        "(timeout=None)"
+      ],
+      "summary": {
+        "en": "Returns the result of the call.",
+        "de": "Gibt das Ergebnis des Aufrufs zurück."
+      }
+    },
+    "Future.done": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether the call has finished.",
+        "de": "Prüft, ob der Aufruf beendet ist."
+      }
+    },
+    "Future.cancel": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tries to cancel the call.",
+        "de": "Versucht, den Aufruf abzubrechen."
+      }
+    },
+    "Connection.cursor": {
+      "signatures": [
+        "(factory=Cursor)"
+      ],
+      "summary": {
+        "en": "Creates a cursor.",
+        "de": "Erzeugt einen Cursor."
+      }
+    },
+    "Connection.commit": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Commits the current transaction.",
+        "de": "Bestätigt die aktuelle Transaktion."
+      }
+    },
+    "Connection.rollback": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Rolls back the current transaction.",
+        "de": "Macht die aktuelle Transaktion rückgängig."
+      }
+    },
+    "Connection.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the connection.",
+        "de": "Schließt die Verbindung."
+      }
+    },
+    "Connection.execute": {
+      "signatures": [
+        "(sql, parameters=())"
+      ],
+      "summary": {
+        "en": "Executes an SQL statement.",
+        "de": "Führt eine SQL-Anweisung aus."
+      }
+    },
+    "Connection.executemany": {
+      "signatures": [
+        "(sql, parameters)"
+      ],
+      "summary": {
+        "en": "Executes an SQL statement for many parameter sets.",
+        "de": "Führt eine SQL-Anweisung für mehrere Parametersätze aus."
+      }
+    },
+    "Connection.executescript": {
+      "signatures": [
+        "(sql_script)"
+      ],
+      "summary": {
+        "en": "Executes several SQL statements.",
+        "de": "Führt mehrere SQL-Anweisungen aus."
+      }
+    },
+    "Cursor.execute": {
+      "signatures": [
+        "(sql, parameters=())"
+      ],
+      "summary": {
+        "en": "Executes an SQL statement.",
+        "de": "Führt eine SQL-Anweisung aus."
+      }
+    },
+    "Cursor.executemany": {
+      "signatures": [
+        "(sql, parameters)"
+      ],
+      "summary": {
+        "en": "Executes an SQL statement for many parameter sets.",
+        "de": "Führt eine SQL-Anweisung für mehrere Parametersätze aus."
+      }
+    },
+    "Cursor.fetchone": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Fetches the next row.",
+        "de": "Holt die nächste Zeile."
+      }
+    },
+    "Cursor.fetchall": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Fetches all remaining rows.",
+        "de": "Holt alle verbleibenden Zeilen."
+      }
+    },
+    "Cursor.fetchmany": {
+      "signatures": [
+        "(size=cursor.arraysize)"
+      ],
+      "summary": {
+        "en": "Fetches the next rows.",
+        "de": "Holt die nächsten Zeilen."
+      }
+    },
+    "deque.append": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Adds an item on the right.",
+        "de": "Fügt rechts ein Element hinzu."
+      }
+    },
+    "deque.appendleft": {
+      "signatures": [
+        "(x)"
+      ],
+      "summary": {
+        "en": "Adds an item on the left.",
+        "de": "Fügt links ein Element hinzu."
+      }
+    },
+    "deque.pop": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the rightmost item.",
+        "de": "Entfernt das rechte Element und gibt es zurück."
+      }
+    },
+    "deque.popleft": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the leftmost item.",
+        "de": "Entfernt das linke Element und gibt es zurück."
+      }
+    },
+    "deque.extend": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Appends items on the right.",
+        "de": "Hängt Elemente rechts an."
+      }
+    },
+    "deque.extendleft": {
+      "signatures": [
+        "(iterable)"
+      ],
+      "summary": {
+        "en": "Appends items on the left.",
+        "de": "Hängt Elemente links an."
+      }
+    },
+    "deque.rotate": {
+      "signatures": [
+        "(n=1)"
+      ],
+      "summary": {
+        "en": "Rotates the deque n steps to the right.",
+        "de": "Rotiert die Deque um n Schritte nach rechts."
+      }
+    },
+    "Counter.most_common": {
+      "signatures": [
+        "(n=None)"
+      ],
+      "summary": {
+        "en": "Returns the n most common items.",
+        "de": "Gibt die n häufigsten Elemente zurück."
+      }
+    },
+    "Counter.update": {
+      "signatures": [
+        "(iterable_or_mapping)"
+      ],
+      "summary": {
+        "en": "Adds counts from an iterable or mapping.",
+        "de": "Addiert Zählungen aus einem iterierbaren Objekt oder einer Zuordnung."
+      }
+    },
+    "Counter.elements": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator repeating each item by its count.",
+        "de": "Gibt einen Iterator zurück, der jedes Element so oft wiederholt wie gezählt."
+      }
+    },
+    "Counter.subtract": {
+      "signatures": [
+        "(iterable_or_mapping)"
+      ],
+      "summary": {
+        "en": "Subtracts counts.",
+        "de": "Zieht Zählungen ab."
+      }
+    },
+    "Counter.total": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the sum of all counts.",
+        "de": "Gibt die Summe aller Zählungen zurück."
+      }
+    },
+    "ZipFile.extractall": {
+      "signatures": [
+        "(path=None, members=None, pwd=None)"
+      ],
+      "summary": {
+        "en": "Extracts all members of the archive.",
+        "de": "Entpackt alle Einträge des Archivs."
+      }
+    },
+    "ZipFile.extract": {
+      "signatures": [
+        "(member, path=None, pwd=None)"
+      ],
+      "summary": {
+        "en": "Extracts one member of the archive.",
+        "de": "Entpackt einen Eintrag des Archivs."
+      }
+    },
+    "ZipFile.namelist": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the names of all members.",
+        "de": "Gibt die Namen aller Einträge zurück."
+      }
+    },
+    "ZipFile.infolist": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns information on all members.",
+        "de": "Gibt Informationen zu allen Einträgen zurück."
+      }
+    },
+    "ZipFile.write": {
+      "signatures": [
+        "(filename, arcname=None, compress_type=None, compresslevel=None)"
+      ],
+      "summary": {
+        "en": "Adds a file to the archive.",
+        "de": "Fügt dem Archiv eine Datei hinzu."
+      }
+    },
+    "ZipFile.writestr": {
+      "signatures": [
+        "(zinfo_or_arcname, data, compress_type=None, compresslevel=None)"
+      ],
+      "summary": {
+        "en": "Writes data as a member.",
+        "de": "Schreibt Daten als Eintrag."
+      }
+    },
+    "ZipFile.read": {
+      "signatures": [
+        "(name, pwd=None)"
+      ],
+      "summary": {
+        "en": "Returns the bytes of a member.",
+        "de": "Gibt die Bytes eines Eintrags zurück."
+      }
+    },
+    "ZipFile.testzip": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks the archive for corrupt files.",
+        "de": "Prüft das Archiv auf beschädigte Dateien."
+      }
+    },
+    "hash.update": {
+      "signatures": [
+        "(data)"
+      ],
+      "summary": {
+        "en": "Feeds data into the hash.",
+        "de": "Führt Daten dem Hash zu."
+      }
+    },
+    "hash.hexdigest": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the digest as a hexadecimal string.",
+        "de": "Gibt den Hashwert als Hexadezimalzeichenkette zurück."
+      }
+    },
+    "hash.digest": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the digest as bytes.",
+        "de": "Gibt den Hashwert als Bytes zurück."
+      }
+    },
+    "Element.find": {
+      "signatures": [
+        "(path, namespaces=None)"
+      ],
+      "summary": {
+        "en": "Finds the first matching sub-element.",
+        "de": "Findet das erste passende Unterelement."
+      }
+    },
+    "Element.findall": {
+      "signatures": [
+        "(path, namespaces=None)"
+      ],
+      "summary": {
+        "en": "Finds all matching sub-elements.",
+        "de": "Findet alle passenden Unterelemente."
+      }
+    },
+    "Element.findtext": {
+      "signatures": [
+        "(path, default=None, namespaces=None)"
+      ],
+      "summary": {
+        "en": "Returns the text of the first match.",
+        "de": "Gibt den Text des ersten Treffers zurück."
+      }
+    },
+    "Element.iter": {
+      "signatures": [
+        "(tag=None)"
+      ],
+      "summary": {
+        "en": "Iterates over this element and all descendants.",
+        "de": "Iteriert über dieses Element und alle Nachkommen."
+      }
+    },
+    "Element.get": {
+      "signatures": [
+        "(key, default=None)"
+      ],
+      "summary": {
+        "en": "Returns an attribute value.",
+        "de": "Gibt einen Attributwert zurück."
+      }
+    },
+    "Element.set": {
+      "signatures": [
+        "(key, value)"
+      ],
+      "summary": {
+        "en": "Sets an attribute.",
+        "de": "Setzt ein Attribut."
+      }
+    },
+    "Element.append": {
+      "signatures": [
+        "(subelement)"
+      ],
+      "summary": {
+        "en": "Adds a child element.",
+        "de": "Fügt ein Kindelement hinzu."
+      }
+    },
+    "Element.remove": {
+      "signatures": [
+        "(subelement)"
+      ],
+      "summary": {
+        "en": "Removes a child element.",
+        "de": "Entfernt ein Kindelement."
+      }
+    },
+    "ElementTree.write": {
+      "signatures": [
+        "(file_or_filename, encoding=None, xml_declaration=None, default_namespace=None, method='xml', *, short_empty_elements=True)"
+      ],
+      "summary": {
+        "en": "Writes the tree to a file.",
+        "de": "Schreibt den Baum in eine Datei."
+      }
+    },
+    "ElementTree.getroot": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the root element.",
+        "de": "Gibt das Wurzelelement zurück."
+      }
+    },
+    "ConfigParser.read": {
+      "signatures": [
+        "(filenames, encoding=None)"
+      ],
+      "summary": {
+        "en": "Reads one or more INI files.",
+        "de": "Liest eine oder mehrere INI-Dateien."
+      }
+    },
+    "ConfigParser.get": {
+      "signatures": [
+        "(section, option, *, raw=False, vars=None, fallback=None)"
+      ],
+      "summary": {
+        "en": "Returns the value of an option.",
+        "de": "Gibt den Wert einer Option zurück."
+      }
+    },
+    "ConfigParser.getint": {
+      "signatures": [
+        "(section, option, *, raw=False, vars=None, fallback=None)"
+      ],
+      "summary": {
+        "en": "Returns an option as an integer.",
+        "de": "Gibt eine Option als ganze Zahl zurück."
+      }
+    },
+    "ConfigParser.getboolean": {
+      "signatures": [
+        "(section, option, *, raw=False, vars=None, fallback=None)"
+      ],
+      "summary": {
+        "en": "Returns an option as a Boolean.",
+        "de": "Gibt eine Option als Wahrheitswert zurück."
+      }
+    },
+    "ConfigParser.sections": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the section names.",
+        "de": "Gibt die Abschnittsnamen zurück."
+      }
+    },
+    "ConfigParser.has_section": {
+      "signatures": [
+        "(section)"
+      ],
+      "summary": {
+        "en": "Checks whether a section exists.",
+        "de": "Prüft, ob ein Abschnitt existiert."
+      }
+    },
+    "ConfigParser.set": {
+      "signatures": [
+        "(section, option, value)"
+      ],
+      "summary": {
+        "en": "Sets an option value.",
+        "de": "Setzt den Wert einer Option."
+      }
+    },
+    "ConfigParser.write": {
+      "signatures": [
+        "(fileobject, space_around_delimiters=True)"
+      ],
+      "summary": {
+        "en": "Writes the configuration to a file.",
+        "de": "Schreibt die Konfiguration in eine Datei."
+      }
+    },
+    "Popen.communicate": {
+      "signatures": [
+        "(input=None, timeout=None)"
+      ],
+      "summary": {
+        "en": "Sends input and waits for the process to end.",
+        "de": "Sendet Eingaben und wartet auf das Prozessende."
+      }
+    },
+    "Popen.wait": {
+      "signatures": [
+        "(timeout=None)"
+      ],
+      "summary": {
+        "en": "Waits for the process to end.",
+        "de": "Wartet auf das Prozessende."
+      }
+    },
+    "Popen.poll": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether the process has ended.",
+        "de": "Prüft, ob der Prozess beendet ist."
+      }
+    },
+    "Popen.kill": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Kills the process.",
+        "de": "Beendet den Prozess gewaltsam."
+      }
+    },
+    "Popen.terminate": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Asks the process to terminate.",
+        "de": "Fordert den Prozess zum Beenden auf."
+      }
+    },
+    "socket.connect": {
+      "signatures": [
+        "(address)"
+      ],
+      "summary": {
+        "en": "Connects to a remote address.",
+        "de": "Verbindet zu einer entfernten Adresse."
+      }
+    },
+    "socket.bind": {
+      "signatures": [
+        "(address)"
+      ],
+      "summary": {
+        "en": "Binds the socket to an address.",
+        "de": "Bindet den Socket an eine Adresse."
+      }
+    },
+    "socket.listen": {
+      "signatures": [
+        "(backlog)"
+      ],
+      "summary": {
+        "en": "Starts listening for connections.",
+        "de": "Beginnt auf Verbindungen zu warten."
+      }
+    },
+    "socket.accept": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Accepts a connection.",
+        "de": "Akzeptiert eine Verbindung."
+      }
+    },
+    "socket.send": {
+      "signatures": [
+        "(bytes, flags=0)"
+      ],
+      "summary": {
+        "en": "Sends data.",
+        "de": "Sendet Daten."
+      }
+    },
+    "socket.sendall": {
+      "signatures": [
+        "(bytes, flags=0)"
+      ],
+      "summary": {
+        "en": "Sends all data.",
+        "de": "Sendet alle Daten."
+      }
+    },
+    "socket.recv": {
+      "signatures": [
+        "(bufsize, flags=0)"
+      ],
+      "summary": {
+        "en": "Receives data.",
+        "de": "Empfängt Daten."
+      }
+    },
+    "socket.settimeout": {
+      "signatures": [
+        "(value)"
+      ],
+      "summary": {
+        "en": "Sets the timeout in seconds.",
+        "de": "Setzt das Zeitlimit in Sekunden."
+      }
+    },
+    "Decimal.quantize": {
+      "signatures": [
+        "(exp, rounding=None, context=None)"
+      ],
+      "summary": {
+        "en": "Rounds to a fixed exponent.",
+        "de": "Rundet auf einen festen Exponenten."
+      }
+    },
+    "StringIO.getvalue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the whole content.",
+        "de": "Gibt den gesamten Inhalt zurück."
+      }
+    },
+    "HTTPResponse.read": {
+      "signatures": [
+        "(amt=None)"
+      ],
+      "summary": {
+        "en": "Reads the response body.",
+        "de": "Liest den Antworttext."
+      }
+    },
+    "HTTPConnection.request": {
+      "signatures": [
+        "(method, url, body=None, headers={}, *, encode_chunked=False)"
+      ],
+      "summary": {
+        "en": "Sends a request.",
+        "de": "Sendet eine Anfrage."
+      }
+    },
+    "SMTP.sendmail": {
+      "signatures": [
+        "(from_addr, to_addrs, msg, mail_options=(), rcpt_options=())"
+      ],
+      "summary": {
+        "en": "Sends an email.",
+        "de": "Sendet eine E-Mail."
+      }
+    },
+    "SMTP.login": {
+      "signatures": [
+        "(user, password, *, initial_response_ok=True)"
+      ],
+      "summary": {
+        "en": "Logs in to the server.",
+        "de": "Meldet sich am Server an."
+      }
+    },
+    "SMTP.starttls": {
+      "signatures": [
+        "(*, context=None)"
+      ],
+      "summary": {
+        "en": "Switches the connection to TLS.",
+        "de": "Schaltet die Verbindung auf TLS um."
+      }
+    },
+    "SMTP.send_message": {
+      "signatures": [
+        "(msg, from_addr=None, to_addrs=None, mail_options=(), rcpt_options=())"
+      ],
+      "summary": {
+        "en": "Sends an EmailMessage.",
+        "de": "Sendet eine EmailMessage."
+      }
+    },
+    "EmailMessage.set_content": {
+      "signatures": [
+        "(*args, content_manager=None, **kw)"
+      ],
+      "summary": {
+        "en": "Sets the message body.",
+        "de": "Setzt den Nachrichtentext."
+      }
+    },
+    "EmailMessage.add_attachment": {
+      "signatures": [
+        "(*args, content_manager=None, **kw)"
+      ],
+      "summary": {
+        "en": "Adds an attachment.",
+        "de": "Fügt einen Anhang hinzu."
+      }
+    },
+    "Template.substitute": {
+      "signatures": [
+        "(mapping={}, **kwds)"
+      ],
+      "summary": {
+        "en": "Substitutes placeholders, failing if one is missing.",
+        "de": "Ersetzt Platzhalter und schlägt bei fehlenden fehl."
+      }
+    },
+    "Template.safe_substitute": {
+      "signatures": [
+        "(mapping={}, **kwds)"
+      ],
+      "summary": {
+        "en": "Substitutes placeholders, leaving missing ones.",
+        "de": "Ersetzt Platzhalter und lässt fehlende stehen."
+      }
+    },
+    "Task.cancel": {
+      "signatures": [
+        "(msg=None)"
+      ],
+      "summary": {
+        "en": "Cancels the task.",
+        "de": "Bricht den Task ab."
+      }
+    },
+    "Task.result": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the result of the task.",
+        "de": "Gibt das Ergebnis des Tasks zurück."
+      }
+    },
+    "Task.add_done_callback": {
+      "signatures": [
+        "(callback, *, context=None)"
+      ],
+      "summary": {
+        "en": "Adds a callback for when the task finishes.",
+        "de": "Fügt einen Callback hinzu, der nach Abschluss des Tasks läuft."
+      }
+    },
+    "EventLoop.run_until_complete": {
+      "signatures": [
+        "(future)"
+      ],
+      "summary": {
+        "en": "Runs until the future is done.",
+        "de": "Läuft, bis das Future abgeschlossen ist."
+      }
+    },
+    "EventLoop.run_in_executor": {
+      "signatures": [
+        "(executor, func, *args)"
+      ],
+      "summary": {
+        "en": "Runs a function in an executor.",
+        "de": "Führt eine Funktion in einem Executor aus."
+      }
+    }
+  }
+}

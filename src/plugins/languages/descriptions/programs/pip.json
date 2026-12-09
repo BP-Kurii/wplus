@@ -1,0 +1,521 @@
+{
+  "commands": {
+    "pip": {
+      "syntax": "pip <command> [options]",
+      "summary": {
+        "en": "The package installer for Python.",
+        "de": "Der Paketinstaller für Python."
+      },
+      "parameters": {
+        "-V": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "-v": {
+          "en": "More output",
+          "de": "Mehr Ausgabe"
+        },
+        "--verbose": {
+          "en": "More output",
+          "de": "Mehr Ausgabe"
+        },
+        "-q": {
+          "en": "Less output",
+          "de": "Weniger Ausgabe"
+        },
+        "--quiet": {
+          "en": "Less output",
+          "de": "Weniger Ausgabe"
+        },
+        "--proxy": {
+          "en": "Use this proxy",
+          "de": "Diesen Proxy verwenden",
+          "value": {
+            "en": "proxy",
+            "de": "Proxy"
+          }
+        },
+        "--python": {
+          "en": "Run for this Python",
+          "de": "Für dieses Python ausführen",
+          "value": {
+            "en": "path",
+            "de": "Pfad"
+          }
+        }
+      },
+      "subcommands": {
+        "install": {
+          "syntax": "pip install [options] <package>... | -r <file>",
+          "summary": {
+            "en": "Installs packages.",
+            "de": "Installiert Pakete."
+          },
+          "parameters": {
+            "-r": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--requirement": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-U": {
+              "en": "Upgrade to the newest version",
+              "de": "Auf die neueste Version aktualisieren"
+            },
+            "--upgrade": {
+              "en": "Upgrade to the newest version",
+              "de": "Auf die neueste Version aktualisieren"
+            },
+            "--user": {
+              "en": "Install for the current user",
+              "de": "Für den aktuellen Benutzer installieren"
+            },
+            "-e": {
+              "en": "Install a project in editable mode",
+              "de": "Ein Projekt im bearbeitbaren Modus installieren",
+              "value": {
+                "en": "path",
+                "de": "Pfad"
+              }
+            },
+            "--editable": {
+              "en": "Install a project in editable mode",
+              "de": "Ein Projekt im bearbeitbaren Modus installieren",
+              "value": {
+                "en": "path",
+                "de": "Pfad"
+              }
+            },
+            "-t": {
+              "en": "Install into this folder",
+              "de": "In diesen Ordner installieren",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--target": {
+              "en": "Install into this folder",
+              "de": "In diesen Ordner installieren",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-c": {
+              "en": "Version limits from this file",
+              "de": "Versionsgrenzen aus dieser Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--constraint": {
+              "en": "Version limits from this file",
+              "de": "Versionsgrenzen aus dieser Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-i": {
+              "en": "Package index URL",
+              "de": "URL des Paketindex",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "--index-url": {
+              "en": "Package index URL",
+              "de": "URL des Paketindex",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "--extra-index-url": {
+              "en": "Another package index",
+              "de": "Ein weiterer Paketindex",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "--no-deps": {
+              "en": "Without dependencies",
+              "de": "Ohne Abhängigkeiten"
+            },
+            "--pre": {
+              "en": "Allow prerelease versions",
+              "de": "Vorabversionen erlauben"
+            },
+            "--force-reinstall": {
+              "en": "Reinstall even if up to date",
+              "de": "Neu installieren, auch wenn aktuell"
+            },
+            "--no-cache-dir": {
+              "en": "Do not use the cache",
+              "de": "Den Cache nicht verwenden"
+            },
+            "--break-system-packages": {
+              "en": "Allow changes to the system Python",
+              "de": "Änderungen am System-Python erlauben"
+            },
+            "-q": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            },
+            "--quiet": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages, e.g. requests==2.32",
+              "de": "Pakete, z.B. requests==2.32",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "uninstall": {
+          "syntax": "pip uninstall [options] <package>... | -r <file>",
+          "summary": {
+            "en": "Removes packages.",
+            "de": "Entfernt Pakete."
+          },
+          "parameters": {
+            "-r": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--requirement": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-y": {
+              "en": "Do not ask",
+              "de": "Nicht nachfragen"
+            },
+            "--yes": {
+              "en": "Do not ask",
+              "de": "Nicht nachfragen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the packages",
+              "de": "die Pakete",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "list": {
+          "syntax": "pip list [options]",
+          "summary": {
+            "en": "Lists the installed packages.",
+            "de": "Listet die installierten Pakete."
+          },
+          "parameters": {
+            "-o": {
+              "en": "Only outdated packages",
+              "de": "Nur veraltete Pakete"
+            },
+            "--outdated": {
+              "en": "Only outdated packages",
+              "de": "Nur veraltete Pakete"
+            },
+            "-u": {
+              "en": "Only current packages",
+              "de": "Nur aktuelle Pakete"
+            },
+            "--uptodate": {
+              "en": "Only current packages",
+              "de": "Nur aktuelle Pakete"
+            },
+            "--user": {
+              "en": "Only packages of the user",
+              "de": "Nur Pakete des Benutzers"
+            },
+            "--format": {
+              "en": "columns, freeze or json",
+              "de": "columns, freeze oder json",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            }
+          }
+        },
+        "show": {
+          "syntax": "pip show [options] <package>...",
+          "summary": {
+            "en": "Shows details of packages.",
+            "de": "Zeigt Details zu Paketen."
+          },
+          "parameters": {
+            "-f": {
+              "en": "List the installed files",
+              "de": "Die installierten Dateien auflisten"
+            },
+            "--files": {
+              "en": "List the installed files",
+              "de": "Die installierten Dateien auflisten"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the packages",
+              "de": "die Pakete",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "freeze": {
+          "syntax": "pip freeze [options]",
+          "summary": {
+            "en": "Prints the installed packages in requirements format.",
+            "de": "Gibt die installierten Pakete im Requirements-Format aus."
+          },
+          "parameters": {
+            "-r": {
+              "en": "Keep the order of this file",
+              "de": "Die Reihenfolge dieser Datei beibehalten",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--requirement": {
+              "en": "Keep the order of this file",
+              "de": "Die Reihenfolge dieser Datei beibehalten",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--user": {
+              "en": "Only packages of the user",
+              "de": "Nur Pakete des Benutzers"
+            },
+            "--all": {
+              "en": "Also pip, setuptools, wheel",
+              "de": "Auch pip, setuptools, wheel"
+            }
+          }
+        },
+        "download": {
+          "syntax": "pip download [options] <package>...",
+          "summary": {
+            "en": "Downloads packages without installing.",
+            "de": "Lädt Pakete, ohne sie zu installieren."
+          },
+          "parameters": {
+            "-r": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--requirement": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-d": {
+              "en": "Target folder",
+              "de": "Zielordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--dest": {
+              "en": "Target folder",
+              "de": "Zielordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-i": {
+              "en": "Package index URL",
+              "de": "URL des Paketindex",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "--index-url": {
+              "en": "Package index URL",
+              "de": "URL des Paketindex",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "--no-deps": {
+              "en": "Without dependencies",
+              "de": "Ohne Abhängigkeiten"
+            },
+            "--platform": {
+              "en": "Target platform",
+              "de": "Zielplattform",
+              "value": {
+                "en": "platform",
+                "de": "Plattform"
+              }
+            },
+            "--python-version": {
+              "en": "Target Python version",
+              "de": "Python-Zielversion",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--only-binary": {
+              "en": "Only wheels (:all:)",
+              "de": "Nur Wheels (:all:)",
+              "value": {
+                "en": "packages",
+                "de": "Pakete"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the packages",
+              "de": "die Pakete",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "wheel": {
+          "syntax": "pip wheel [options] <package>...",
+          "summary": {
+            "en": "Builds wheels for packages.",
+            "de": "Baut Wheels für Pakete."
+          },
+          "parameters": {
+            "-r": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--requirement": {
+              "en": "Install from this requirements file",
+              "de": "Aus dieser Requirements-Datei installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-w": {
+              "en": "Target folder",
+              "de": "Zielordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--wheel-dir": {
+              "en": "Target folder",
+              "de": "Zielordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-i": {
+              "en": "Package index URL",
+              "de": "URL des Paketindex",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "--index-url": {
+              "en": "Package index URL",
+              "de": "URL des Paketindex",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "--no-deps": {
+              "en": "Without dependencies",
+              "de": "Ohne Abhängigkeiten"
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages or project folders",
+              "de": "Pakete oder Projektordner",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

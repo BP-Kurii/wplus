@@ -1,0 +1,16 @@
+<Project>
+  <!-- Keep build output out of the source tree: everything goes to build/csharp/<project>/. -->
+  <PropertyGroup>
+    <WPlusRepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</WPlusRepoRoot>
+    <BaseOutputPath>$(WPlusRepoRoot)build\csharp\$(MSBuildProjectName)\bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(WPlusRepoRoot)build\csharp\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>0.1.0</Version>
+    <Authors>Patrick Baumgartner</Authors>
+  </PropertyGroup>
+</Project>

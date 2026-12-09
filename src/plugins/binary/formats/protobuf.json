@@ -1,0 +1,34 @@
+{
+  "id": "protobuf",
+  "name": "Protocol Buffers message",
+  "extensions": ["pb", "protobuf", "binpb", "pbf"],
+  "byteOrder": "little",
+  "items": [
+    {
+      "repeat": "toEnd",
+      "section": "Field {fieldNumber} ({wireName})",
+      "category": "data",
+      "items": [
+        {"field": "Key", "type": "uleb128", "id": "key", "show": "hex"},
+        {"let": "fieldNumber", "value": "key >> 3"},
+        {"let": "wireType", "value": "key & 7"},
+        {
+          "let": "wireName",
+          "value": "key & 7",
+          "map": {"0": "varint", "1": "64-bit", "2": "length-delimited", "3": "group start", "4": "group end", "5": "32-bit"},
+          "default": "invalid"
+        },
+        {
+          "switch": "wireType",
+          "cases": {
+            "0": [{"field": "Value", "type": "uleb128"}],
+            "1": [{"field": "Value", "type": "u64"}],
+            "5": [{"field": "Value", "type": "u32"}],
+            "2": [{"field": "Length", "type": "uleb128", "id": "pbLength"}, {"field": "Bytes", "type": "bytes[pbLength]"}],
+            "default": [{"field": "Rest", "type": "bytes[rest]"}]
+          }
+        }
+      ]
+    }
+  ]
+}

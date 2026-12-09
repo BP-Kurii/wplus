@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.converter",
+    "name": "Text Tools",
+    "description": "Encodes and decodes text (Base64, URL, HTML, Quoted-Printable, JSON and C strings, hex), decodes XOR, ROT and Base64 with own alphabets, shows JWTs, generates UUIDs, random text, Lorem ipsum and dates, and converts Unix times, numbers and case styles.",
+    "context": "wplus::ConverterPlugin",
+    "order": 20
+}

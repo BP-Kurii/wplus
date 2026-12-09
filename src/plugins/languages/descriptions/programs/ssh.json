@@ -1,0 +1,152 @@
+{
+  "commands": {
+    "ssh": {
+      "syntax": "ssh [options] [user@]host [command]",
+      "summary": {
+        "en": "Logs in to another computer over a secure connection or runs a command there.",
+        "de": "Meldet sich über eine sichere Verbindung an einem anderen Rechner an oder führt dort einen Befehl aus."
+      },
+      "parameters": {
+        "-p": {
+          "en": "The port (default: 22)",
+          "de": "Der Port (Standard: 22)",
+          "value": {
+            "en": "port",
+            "de": "Port"
+          }
+        },
+        "-l": {
+          "en": "The user name",
+          "de": "Der Benutzername",
+          "value": {
+            "en": "user",
+            "de": "Benutzer"
+          }
+        },
+        "-i": {
+          "en": "Use this private key",
+          "de": "Diesen privaten Schlüssel verwenden",
+          "value": {
+            "en": "key file",
+            "de": "Schlüsseldatei"
+          }
+        },
+        "-F": {
+          "en": "Use this configuration file",
+          "de": "Diese Konfigurationsdatei verwenden",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-o": {
+          "en": "A configuration option (Name=Value)",
+          "de": "Eine Konfigurationsoption (Name=Wert)",
+          "value": {
+            "en": "option",
+            "de": "Option"
+          }
+        },
+        "-J": {
+          "en": "Jump over these hosts",
+          "de": "Über diese Hosts springen",
+          "value": {
+            "en": "host",
+            "de": "Host"
+          }
+        },
+        "-L": {
+          "en": "Forward a local port ([addr:]port:host:hostport)",
+          "de": "Einen lokalen Port weiterleiten ([adr:]port:host:hostport)",
+          "value": {
+            "en": "forwarding",
+            "de": "Weiterleitung"
+          }
+        },
+        "-R": {
+          "en": "Forward a remote port ([addr:]port:host:hostport)",
+          "de": "Einen entfernten Port weiterleiten ([adr:]port:host:hostport)",
+          "value": {
+            "en": "forwarding",
+            "de": "Weiterleitung"
+          }
+        },
+        "-D": {
+          "en": "Dynamic SOCKS proxy on this port",
+          "de": "Dynamischer SOCKS-Proxy auf diesem Port",
+          "value": {
+            "en": "port",
+            "de": "Port"
+          }
+        },
+        "-N": {
+          "en": "Run no command (only forwarding)",
+          "de": "Keinen Befehl ausführen (nur Weiterleitung)"
+        },
+        "-f": {
+          "en": "Go to the background before the command",
+          "de": "Vor dem Befehl in den Hintergrund gehen"
+        },
+        "-T": {
+          "en": "No terminal",
+          "de": "Kein Terminal"
+        },
+        "-t": {
+          "en": "Force a terminal",
+          "de": "Ein Terminal erzwingen"
+        },
+        "-A": {
+          "en": "Forward the agent",
+          "de": "Den Agenten weiterleiten"
+        },
+        "-X": {
+          "en": "Forward X11",
+          "de": "X11 weiterleiten"
+        },
+        "-C": {
+          "en": "Compress",
+          "de": "Komprimieren"
+        },
+        "-v": {
+          "en": "Show details (-vv, -vvv: more)",
+          "de": "Details zeigen (-vv, -vvv: mehr)"
+        },
+        "-q": {
+          "en": "Quiet",
+          "de": "Still"
+        },
+        "-4": {
+          "en": "Only IPv4",
+          "de": "Nur IPv4"
+        },
+        "-6": {
+          "en": "Only IPv6",
+          "de": "Nur IPv6"
+        },
+        "-V": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the computer ([user@]host)",
+          "de": "der Rechner ([benutzer@]host)",
+          "label": {
+            "en": "host",
+            "de": "Host"
+          }
+        },
+        {
+          "en": "a command to run there",
+          "de": "ein dort auszuführender Befehl",
+          "label": {
+            "en": "command",
+            "de": "Befehl"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

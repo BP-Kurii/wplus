@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "greet": {
+      "signatures": ["(name, times)"],
+      "summary": {"en": "Greets someone a number of times.", "de": "Grüßt jemanden mehrmals."}
+    }
+  }
+}

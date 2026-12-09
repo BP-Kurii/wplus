@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.checksums",
+    "name": "Checksums",
+    "description": "Tools → Checksums: CRC32, MD5, SHA-1, SHA-2, SHA-3 and BLAKE2 of the selection, the text or a file, and comparing with an expected value; imphash, Rich header hash, ssdeep and TLSH for analysing programs.",
+    "context": "wplus::ChecksumPlugin",
+    "order": 30
+}

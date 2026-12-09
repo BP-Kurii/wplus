@@ -1,0 +1,5 @@
+{
+    "id": "org.wplus.test.compat",
+    "name": "Compat",
+    "description": "Built against a frozen copy of plugin API 1.21."
+}

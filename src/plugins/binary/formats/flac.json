@@ -1,0 +1,101 @@
+{
+  "id": "flac",
+  "name": "FLAC audio",
+  "extensions": ["flac"],
+  "magic": [{"offset": 0, "hex": "664C6143"}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Signature",
+      "category": "signature",
+      "items": [{"field": "Marker", "type": "char[4]"}]
+    },
+    {
+      "repeat": "toEnd",
+      "until": "lastBlock",
+      "section": "{blockName} block",
+      "categoryBy": {"id": "blockKind", "default": "metadata", "map": {"0": "header", "1": "padding", "3": "index"}},
+      "items": [
+        {"field": "Header", "type": "u8", "id": "blockHeader", "show": "hex"},
+        {"let": "lastBlock", "value": "blockHeader >> 7"},
+        {"let": "blockKind", "value": "blockHeader & 127"},
+        {
+          "let": "blockName",
+          "value": "blockHeader & 127",
+          "map": {
+            "0": "STREAMINFO",
+            "1": "PADDING",
+            "2": "APPLICATION",
+            "3": "SEEKTABLE",
+            "4": "VORBIS_COMMENT",
+            "5": "CUESHEET",
+            "6": "PICTURE"
+          },
+          "default": "reserved"
+        },
+        {"field": "Length", "type": "u24", "id": "blockLength"},
+        {
+          "section": "Data",
+          "size": "blockLength",
+          "rest": "Data",
+          "items": [
+            {
+              "switch": "blockKind",
+              "cases": {
+                "0": [
+                  {"field": "MinBlockSize", "type": "u16"},
+                  {"field": "MaxBlockSize", "type": "u16"},
+                  {"field": "MinFrameSize", "type": "u24"},
+                  {"field": "MaxFrameSize", "type": "u24"},
+                  {"let": "sampleRate", "value": "peek(here, 3) >> 4"},
+                  {"field": "SampleRateChannelsBits", "type": "bytes[8]"},
+                  {"field": "MD5", "type": "bytes[16]"},
+                  {"rename": "STREAMINFO ({sampleRate} Hz)"}
+                ],
+                "4": [
+                  {"field": "VendorLength", "type": "u32le", "id": "vendorLength"},
+                  {"field": "Vendor", "type": "utf8[vendorLength]"},
+                  {"field": "Comments", "type": "u32le", "id": "commentCount"},
+                  {
+                    "repeat": "commentCount",
+                    "section": "{comment}",
+                    "items": [
+                      {"field": "Length", "type": "u32le", "id": "commentLength"},
+                      {"field": "Text", "type": "utf8[commentLength]", "id": "comment"},
+                      {"inspect": [["Comment", "{comment}"]]}
+                    ]
+                  }
+                ],
+                "6": [
+                  {
+                    "field": "PictureType",
+                    "type": "u32",
+                    "enum": {"0": "other", "3": "front cover", "4": "back cover", "6": "media", "8": "artist"}
+                  },
+                  {"field": "MimeLength", "type": "u32", "id": "mimeLength"},
+                  {"field": "Mime", "type": "char[mimeLength]"},
+                  {"field": "DescriptionLength", "type": "u32", "id": "descLength"},
+                  {"field": "Description", "type": "utf8[descLength]"},
+                  {"field": "Width", "type": "u32"},
+                  {"field": "Height", "type": "u32"},
+                  {"field": "Depth", "type": "u32"},
+                  {"field": "Colors", "type": "u32"},
+                  {"field": "DataLength", "type": "u32", "id": "pictureLength"},
+                  {"section": "Picture", "size": "pictureLength", "category": "data", "items": []}
+                ],
+                "2": [{"field": "ApplicationId", "type": "char[4]"}]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Audio frames",
+      "size": "rest",
+      "category": "data",
+      "rest": "Frames",
+      "items": [{"field": "FrameSync", "type": "u16", "show": "hex"}]
+    }
+  ]
+}

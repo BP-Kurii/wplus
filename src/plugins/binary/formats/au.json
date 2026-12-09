@@ -1,0 +1,41 @@
+{
+  "id": "au",
+  "name": "Sun/NeXT audio (AU)",
+  "extensions": ["au", "snd"],
+  "magic": [{"offset": 0, "text": ".snd"}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "char[4]"},
+        {"field": "DataOffset", "type": "u32", "id": "dataOffset"},
+        {"field": "DataSize", "type": "u32"},
+        {
+          "field": "Encoding",
+          "type": "u32",
+          "enum": {
+            "1": "μ-law 8-bit",
+            "2": "linear 8-bit",
+            "3": "linear 16-bit",
+            "4": "linear 24-bit",
+            "5": "linear 32-bit",
+            "6": "float",
+            "7": "double",
+            "27": "A-law 8-bit"
+          }
+        },
+        {"field": "SampleRate", "type": "u32"},
+        {"field": "Channels", "type": "u32"}
+      ]
+    },
+    {
+      "section": "Annotation",
+      "end": "dataOffset",
+      "category": "metadata",
+      "items": [{"field": "Text", "type": "char[rest]"}]
+    },
+    {"section": "Audio data", "size": "rest", "category": "data", "items": []}
+  ]
+}

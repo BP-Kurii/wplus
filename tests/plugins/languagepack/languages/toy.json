@@ -1,0 +1,22 @@
+{
+  "id": "toy",
+  "name": "Toy",
+  "extensions": ["toy"],
+  "syntaxChecks": {"brackets": true, "strings": true, "blocks": true},
+  "lineComments": ["#"],
+  "strings": [{"open": "\"", "close": "\"", "escape": "\\"}],
+  "words": {
+    "keyword": ["begin", "end", "def", "let", "if"],
+    "builtin": ["greet"]
+  },
+  "folding": {
+    "brackets": "(",
+    "blocks": [{"open": "begin", "close": "end"}]
+  },
+  "symbols": {
+    "functions": ["\\bdef\\s+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)"]
+  },
+  "signatures": [
+    {"match": "^\\s*def\\s+(?<name>[A-Za-z_]\\w*)$", "text": "(${caret})\nbegin\nend"}
+  ]
+}

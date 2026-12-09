@@ -1,0 +1,68 @@
+{
+  "id": "dds",
+  "name": "DirectDraw surface (DDS)",
+  "extensions": ["dds"],
+  "magic": [{"offset": 0, "text": "DDS "}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "char[4]"},
+        {"field": "Size", "type": "u32"},
+        {"field": "Flags", "type": "u32", "show": "hex"},
+        {"field": "Height", "type": "u32"},
+        {"field": "Width", "type": "u32"},
+        {"field": "PitchOrLinearSize", "type": "u32"},
+        {"field": "Depth", "type": "u32"},
+        {"field": "MipMapCount", "type": "u32"},
+        {"field": "Reserved", "type": "bytes[44]"},
+        {
+          "section": "Pixel format",
+          "size": 32,
+          "items": [
+            {"field": "Size", "type": "u32"},
+            {"field": "Flags", "type": "u32", "show": "hex"},
+            {
+              "field": "FourCC",
+              "type": "char[4]",
+              "id": "fourCC",
+              "enum": {"DXT1": "BC1", "DXT3": "BC2", "DXT5": "BC3", "ATI1": "BC4", "ATI2": "BC5", "DX10": "DX10 header follows"}
+            },
+            {"field": "RGBBitCount", "type": "u32"},
+            {"field": "RMask", "type": "u32", "show": "hex"},
+            {"field": "GMask", "type": "u32", "show": "hex"},
+            {"field": "BMask", "type": "u32", "show": "hex"},
+            {"field": "AMask", "type": "u32", "show": "hex"}
+          ]
+        },
+        {"field": "Caps", "type": "u32", "show": "hex"},
+        {"field": "Caps2", "type": "u32", "show": "hex"},
+        {"field": "Caps3", "type": "u32"},
+        {"field": "Caps4", "type": "u32"},
+        {"field": "Reserved2", "type": "u32"},
+        {
+          "if": "peek(84, 4) == 0x44583130",
+          "items": [
+            {
+              "section": "DX10 header",
+              "items": [
+                {"field": "DxgiFormat", "type": "u32"},
+                {
+                  "field": "ResourceDimension",
+                  "type": "u32",
+                  "enum": {"2": "1D texture", "3": "2D texture", "4": "3D texture"}
+                },
+                {"field": "MiscFlag", "type": "u32", "show": "hex"},
+                {"field": "ArraySize", "type": "u32"},
+                {"field": "MiscFlags2", "type": "u32"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"section": "Surface data", "size": "rest", "category": "data", "items": []}
+  ]
+}

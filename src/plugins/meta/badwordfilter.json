@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.badwordfilter",
+    "name": "BadWord Filter",
+    "description": "Hides words from your own list in the display, for example swear words or passwords: censored with * or blacked out. The file itself is not changed.",
+    "context": "wplus::BadWordFilterPlugin",
+    "order": 10
+}

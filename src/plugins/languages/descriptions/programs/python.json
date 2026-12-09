@@ -1,0 +1,120 @@
+{
+  "commands": {
+    "python": {
+      "syntax": "python [options] [-c <code> | -m <module> | <script>] [<args>...]",
+      "summary": {
+        "en": "Runs Python code.",
+        "de": "Führt Python-Code aus."
+      },
+      "parameters": {
+        "-c": {
+          "en": "Run this code (the rest are its arguments)",
+          "de": "Diesen Code ausführen (der Rest sind seine Argumente)",
+          "value": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        "-m": {
+          "en": "Run this module as a script (the rest are its arguments)",
+          "de": "Dieses Modul als Skript ausführen (der Rest sind seine Argumente)",
+          "value": {
+            "en": "module",
+            "de": "Modul"
+          }
+        },
+        "-i": {
+          "en": "Stay interactive after the script",
+          "de": "Nach dem Skript interaktiv bleiben"
+        },
+        "-u": {
+          "en": "Unbuffered output",
+          "de": "Ungepufferte Ausgabe"
+        },
+        "-B": {
+          "en": "Do not write .pyc files",
+          "de": "Keine .pyc-Dateien schreiben"
+        },
+        "-O": {
+          "en": "Remove asserts",
+          "de": "asserts entfernen"
+        },
+        "-I": {
+          "en": "Isolated: ignore environment, user site and script folder",
+          "de": "Isoliert: Umgebung, Benutzer-Site und Skriptordner ignorieren"
+        },
+        "-E": {
+          "en": "Ignore PYTHON* environment variables",
+          "de": "PYTHON*-Umgebungsvariablen ignorieren"
+        },
+        "-s": {
+          "en": "Do not add the user site folder",
+          "de": "Den Benutzer-Site-Ordner nicht hinzufügen"
+        },
+        "-S": {
+          "en": "Do not import site",
+          "de": "site nicht importieren"
+        },
+        "-W": {
+          "en": "Warning filter, e.g. error or ignore",
+          "de": "Warnungsfilter, z.B. error oder ignore",
+          "value": {
+            "en": "filter",
+            "de": "Filter"
+          }
+        },
+        "-X": {
+          "en": "Implementation option, e.g. utf8 or dev",
+          "de": "Implementierungsoption, z.B. utf8 oder dev",
+          "value": {
+            "en": "option",
+            "de": "Option"
+          }
+        },
+        "-q": {
+          "en": "No banner in interactive mode",
+          "de": "Kein Banner im interaktiven Modus"
+        },
+        "-V": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "-?": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the script file (- = standard input)",
+          "de": "die Skriptdatei (- = Standardeingabe)",
+          "label": {
+            "en": "script",
+            "de": "Skript"
+          }
+        },
+        {
+          "en": "arguments for the script",
+          "de": "Argumente für das Skript",
+          "label": {
+            "en": "arguments",
+            "de": "Argumente"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

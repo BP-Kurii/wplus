@@ -1,0 +1,96 @@
+{
+  "id": "webp",
+  "name": "WebP image",
+  "extensions": ["webp"],
+  "magic": [{"offset": 0, "hex": "52494646"}, {"offset": 8, "text": "WEBP"}],
+  "byteOrder": "little",
+  "types": {
+    "chunk": {
+      "section": "{chunkId}",
+      "categoryBy": {
+        "id": "chunkId",
+        "default": "other",
+        "map": {
+          "VP8 ": "data",
+          "VP8L": "data",
+          "ALPH": "data",
+          "ANMF": "data",
+          "ICCP": "metadata",
+          "EXIF": "metadata",
+          "XMP ": "metadata",
+          "VP8X": "header",
+          "ANIM": "header",
+          "LIST": "index"
+        }
+      },
+      "items": [
+        {
+          "field": "ChunkId",
+          "type": "char[4]",
+          "id": "chunkId",
+          "enum": {
+            "VP8 ": "VP8 (lossy image)",
+            "VP8L": "VP8L (lossless image)",
+            "VP8X": "VP8X (extended)",
+            "ALPH": "ALPH (alpha)",
+            "ANIM": "ANIM (animation)",
+            "ANMF": "ANMF (frame)",
+            "ICCP": "ICCP (color profile)",
+            "EXIF": "EXIF",
+            "XMP ": "XMP"
+          }
+        },
+        {"field": "Size", "type": "u32", "id": "chunkSize"},
+        {
+          "switch": "chunkId",
+          "cases": {
+            "LIST": [
+              {"field": "ListType", "type": "char[4]", "id": "listType"},
+              {"rename": "LIST {listType}"},
+              {
+                "section": "Chunks",
+                "size": "chunkSize - 4",
+                "items": [{"repeat": "toEnd", "align": 2, "use": "chunk"}]
+              }
+            ],
+            "default": [
+              {
+                "section": "Data",
+                "size": "chunkSize",
+                "rest": "Data",
+                "items": [
+                  {
+                    "switch": "chunkId",
+                    "cases": {
+                      "VP8X": [
+                        {"field": "Flags", "type": "u8", "show": "hex"},
+                        {"field": "Reserved", "type": "u24"},
+                        {"field": "CanvasWidthMinus1", "type": "u24"},
+                        {"field": "CanvasHeightMinus1", "type": "u24"}
+                      ],
+                      "VP8L": [{"field": "Signature", "type": "u8", "show": "hex"}],
+                      "VP8 ": [
+                        {"field": "FrameTag", "type": "u24", "show": "hex"},
+                        {"field": "StartCode", "type": "bytes[3]"},
+                        {"field": "Width", "type": "u16"},
+                        {"field": "Height", "type": "u16"}
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "section": "RIFF header",
+      "category": "header",
+      "items": [{"field": "Id", "type": "char[4]"}, {"field": "Size", "type": "u32"}, {"field": "Form", "type": "char[4]"}]
+    },
+    {"repeat": "toEnd", "align": 2, "use": "chunk"}
+  ]
+}

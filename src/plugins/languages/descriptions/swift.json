@@ -1,0 +1,299 @@
+{
+  "id": "swift",
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "name": "Swift",
+  "extensions": [
+    "swift"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "#\"\"\"",
+      "close": "\"\"\"#",
+      "multiLine": true
+    },
+    {
+      "open": "\"\"\"",
+      "close": "\"\"\"",
+      "escape": "\\",
+      "multiLine": true,
+      "interpolate": true
+    },
+    {
+      "open": "#\"",
+      "close": "\"#"
+    },
+    {
+      "open": "\"",
+      "escape": "\\",
+      "interpolate": true
+    }
+  ],
+  "rules": [
+    {
+      "match": "\\\\\\((?:[^()\"]|\\([^()]*\\))*\\)",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "#[A-Za-z_]\\w*",
+      "kind": "directive"
+    },
+    {
+      "match": "@[A-Za-z_]\\w*",
+      "kind": "directive"
+    },
+    {
+      "match": "\\$[0-9]+",
+      "kind": "variable"
+    },
+    {
+      "match": "\\btype(?=\\(of:)",
+      "kind": "builtin"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "func",
+      "let",
+      "var",
+      "class",
+      "struct",
+      "enum",
+      "protocol",
+      "extension",
+      "actor",
+      "init",
+      "deinit",
+      "subscript",
+      "typealias",
+      "associatedtype",
+      "import",
+      "operator",
+      "precedencegroup",
+      "if",
+      "else",
+      "guard",
+      "switch",
+      "case",
+      "default",
+      "fallthrough",
+      "for",
+      "while",
+      "repeat",
+      "in",
+      "do",
+      "break",
+      "continue",
+      "return",
+      "defer",
+      "where",
+      "is",
+      "as",
+      "throw",
+      "throws",
+      "rethrows",
+      "try",
+      "catch",
+      "async",
+      "await",
+      "some",
+      "any",
+      "inout",
+      "public",
+      "private",
+      "fileprivate",
+      "internal",
+      "open",
+      "package",
+      "static",
+      "final",
+      "override",
+      "mutating",
+      "nonmutating",
+      "lazy",
+      "weak",
+      "unowned",
+      "required",
+      "convenience",
+      "optional",
+      "dynamic",
+      "indirect",
+      "nonisolated",
+      "isolated",
+      "consuming",
+      "borrowing",
+      "willSet",
+      "didSet",
+      "macro"
+    ],
+    "type": [
+      "Int",
+      "Int8",
+      "Int16",
+      "Int32",
+      "Int64",
+      "UInt",
+      "UInt8",
+      "UInt16",
+      "UInt32",
+      "UInt64",
+      "Float",
+      "Double",
+      "Float80",
+      "CGFloat",
+      "Decimal",
+      "Bool",
+      "String",
+      "Substring",
+      "Character",
+      "Array",
+      "Dictionary",
+      "Set",
+      "Optional",
+      "Result",
+      "Range",
+      "ClosedRange",
+      "Never",
+      "Void",
+      "Any",
+      "AnyObject",
+      "AnyHashable",
+      "Error",
+      "Equatable",
+      "Hashable",
+      "Comparable",
+      "Codable",
+      "Encodable",
+      "Decodable",
+      "Identifiable",
+      "CustomStringConvertible",
+      "Sequence",
+      "Collection",
+      "IteratorProtocol",
+      "Sendable",
+      "Task",
+      "MainActor",
+      "Data",
+      "Date",
+      "URL",
+      "UUID",
+      "NSObject",
+      "NSString",
+      "DispatchQueue",
+      "UnsafePointer",
+      "UnsafeMutablePointer",
+      "UnsafeRawPointer",
+      "UnsafeMutableRawPointer",
+      "MemoryLayout"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "nil",
+      "self",
+      "Self",
+      "super"
+    ],
+    "builtin": [
+      "print",
+      "debugPrint",
+      "dump",
+      "fatalError",
+      "precondition",
+      "preconditionFailure",
+      "assert",
+      "assertionFailure",
+      "min",
+      "max",
+      "abs",
+      "zip",
+      "stride",
+      "sequence",
+      "repeatElement",
+      "swap",
+      "readLine",
+      "numericCast",
+      "unsafeBitCast",
+      "unsafeDowncast",
+      "isKnownUniquelyReferenced",
+      "withUnsafePointer",
+      "withUnsafeMutablePointer",
+      "withUnsafeBytes",
+      "withExtendedLifetime",
+      "withCheckedContinuation",
+      "withCheckedThrowingContinuation",
+      "withTaskGroup",
+      "withThrowingTaskGroup"
+    ]
+  },
+  "folding": {
+    "brackets": "{}[](",
+    "blocks": [
+      {
+        "open": "#if",
+        "close": "#endif",
+        "atLineStart": true
+      }
+    ]
+  },
+  "variables": {
+    "definitions": [
+      "\\b(?:let|var)\\s+(?<name>[A-Za-z_]\\w*)",
+      {
+        "match": "\\b(?:let|var)\\s*\\((?<names>[^)]*)\\)",
+        "names": "(?<name>[A-Za-z_]\\w*)"
+      },
+      "\\bfor\\s+(?:case\\s+)?(?:let\\s+|var\\s+)?(?<name>[A-Za-z_]\\w*)\\s+in\\b",
+      {
+        "match": "\\bfor\\s+(?:case\\s+)?\\((?<names>[^)]*)\\)\\s+in\\b",
+        "names": "(?<name>[A-Za-z_]\\w*)"
+      },
+      {
+        "match": "\\b(?:func\\s+[^(]*|init[?!]?\\s*(?:<[^>]*>)?\\s*|subscript\\s*)\\((?<names>[^)]*)",
+        "names": "(?:^|,)\\s*(?:[A-Za-z_]\\w*\\s+)?(?<name>[A-Za-z_]\\w*)\\s*:"
+      },
+      {
+        "match": "\\{\\s*(?:\\[[^\\]]*\\]\\s*)?\\(?(?<names>[A-Za-z_]\\w*(?:\\s*,\\s*[A-Za-z_]\\w*)*)\\)?\\s+in\\b",
+        "names": "(?<name>[A-Za-z_]\\w*)"
+      }
+    ]
+  },
+  "symbols": {
+    "classes": "^\\s*(?:@[A-Za-z_]\\w*(?:\\([^)]*\\))?\\s+)*(?:(?:public|private|fileprivate|internal|open|package|final|indirect)\\s+)*(?:class|struct|enum|protocol|extension|actor)\\s+(?!(?:func|var|let|subscript|init|deinit|override|final|static|public|private|fileprivate|internal|open|package|required|convenience)\\b)(?<name>[A-Za-z_]\\w*)",
+    "functions": [
+      {
+        "match": "\\bfunc\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:<[^>]*>)?\\s*(?<params>\\([^)]*\\)?)",
+        "where": "any"
+      }
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:@[A-Za-z_]\\w*(?:\\([^)]*\\))?\\s+)*(?:(?:public|private|fileprivate|internal|open|package|static|class|final|lazy|weak|unowned|override|nonisolated|dynamic|optional|required|convenience|mutating|nonmutating|indirect)(?:\\([^)]*\\))?\\s+)*(?:let|var)\\s+(?<name>[A-Za-z_]\\w*)",
+        "where": "class"
+      },
+      {
+        "match": "^\\s*(?:indirect\\s+)?case\\s+(?<name>[A-Za-z_]\\w*)",
+        "where": "class"
+      }
+    ],
+    "memberAccess": [
+      "self."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:@[A-Za-z_]\\w*(?:\\([^)]*\\))?\\s+)*(?:(?:public|private|fileprivate|internal|open|package|static|class|final|lazy|weak|unowned|override|nonisolated|dynamic|optional|required|convenience|mutating|nonmutating|indirect)(?:\\([^)]*\\))?\\s+)*func\\s+(?<name>[A-Za-z_]\\w*)(?:<[^>]*>)?$",
+      "text": "(${caret}) {\n\t\n}"
+    }
+  ],
+  "spellIgnore": ["gcc", "clang", "msvc", "printf", "malloc", "stdio", "stdlib", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env", "swift", "swiftui", "xcode", "ios", "macos", "ipados", "watchos", "tvos", "visionos", "uikit", "appkit", "foundation", "combine", "objc", "cocoa", "spm", "init", "deinit", "structs", "enums", "protocol", "protocols", "closure", "closures", "optionals", "nil", "plist", "codable"]
+}

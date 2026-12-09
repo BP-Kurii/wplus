@@ -1,0 +1,243 @@
+{
+  "id": "pcapng",
+  "name": "Packet capture (pcapng)",
+  "extensions": ["pcapng", "ntar"],
+  "magic": [{"offset": 0, "hex": "0A0D0D0A"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Blocks",
+      "bigEndian": "peek(8, 4) == 0x1A2B3C4D",
+      "category": "data",
+      "items": [
+        {
+          "repeat": "toEnd",
+          "section": "{blockType}",
+          "items": [
+            {
+              "field": "BlockType",
+              "type": "u32",
+              "id": "blockType",
+              "enum": {
+                "168627466": "Section header",
+                "1": "Interface description",
+                "2": "Packet (obsolete)",
+                "3": "Simple packet",
+                "4": "Name resolution",
+                "5": "Interface statistics",
+                "6": "Enhanced packet",
+                "10": "Decryption secrets",
+                "2989": "Custom",
+                "1073744813": "Custom"
+              }
+            },
+            {"field": "TotalLength", "type": "u32", "id": "blockLength"},
+            {
+              "section": "Body",
+              "size": "blockLength - 12",
+              "rest": "Options",
+              "items": [
+                {
+                  "switch": "blockType",
+                  "cases": {
+                    "168627466": [
+                      {"field": "ByteOrderMagic", "type": "u32", "show": "hex"},
+                      {"field": "VersionMajor", "type": "u16"},
+                      {"field": "VersionMinor", "type": "u16"},
+                      {"field": "SectionLength", "type": "i64"}
+                    ],
+                    "1": [
+                      {
+                        "field": "LinkType",
+                        "type": "u16",
+                        "id": "linkType",
+                        "enum": {
+                          "0": "loopback",
+                          "1": "Ethernet",
+                          "101": "raw IP",
+                          "105": "IEEE 802.11",
+                          "113": "Linux cooked",
+                          "127": "radiotap",
+                          "228": "IPv4",
+                          "229": "IPv6",
+                          "276": "Linux cooked v2"
+                        }
+                      },
+                      {"field": "Reserved", "type": "u16"},
+                      {"field": "SnapLength", "type": "u32"}
+                    ],
+                    "6": [
+                      {"field": "InterfaceId", "type": "u32"},
+                      {"field": "TimestampHigh", "type": "u32"},
+                      {"field": "TimestampLow", "type": "u32"},
+                      {"field": "CapturedLength", "type": "u32", "id": "capLength"},
+                      {"field": "OriginalLength", "type": "u32"},
+                      {
+                        "section": "Packet data",
+                        "size": "capLength",
+                        "rest": "Payload",
+                        "category": "data",
+                        "items": [
+                          {
+                            "if": "linkType == 1",
+                            "items": [
+                              {
+                                "section": "Ethernet",
+                                "category": "header",
+                                "items": [
+                                  {"field": "Destination", "type": "bytes[6]", "show": "ether"},
+                                  {"field": "Source", "type": "bytes[6]", "show": "ether"},
+                                  {
+                                    "field": "EtherType",
+                                    "type": "u16be",
+                                    "id": "etherType",
+                                    "enum": {"2048": "IPv4", "34525": "IPv6", "2054": "ARP", "33024": "VLAN"}
+                                  }
+                                ]
+                              },
+                              {
+                                "switch": "etherType",
+                                "cases": {
+                                  "2048": [
+                                    {
+                                      "section": "IPv4",
+                                      "category": "header",
+                                      "items": [
+                                        {"field": "VersionAndHeaderLength", "type": "u8", "id": "ipVhl", "show": "hex"},
+                                        {"field": "DSCP", "type": "u8"},
+                                        {"field": "TotalLength", "type": "u16be"},
+                                        {"field": "Identification", "type": "u16be", "show": "hex"},
+                                        {"field": "FlagsAndFragment", "type": "u16be", "show": "hex"},
+                                        {"field": "TTL", "type": "u8"},
+                                        {
+                                          "field": "Protocol",
+                                          "type": "u8",
+                                          "id": "ipProtocol",
+                                          "enum": {"1": "ICMP", "2": "IGMP", "6": "TCP", "17": "UDP", "58": "ICMPv6", "47": "GRE", "50": "ESP"}
+                                        },
+                                        {"field": "Checksum", "type": "u16be", "show": "hex"},
+                                        {"field": "Source", "type": "bytes[4]", "show": "ipv4"},
+                                        {"field": "Destination", "type": "bytes[4]", "show": "ipv4"},
+                                        {
+                                          "if": "(ipVhl & 15) * 4 > 20",
+                                          "items": [{"field": "Options", "type": "bytes[(ipVhl & 15) * 4 - 20]"}]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "switch": "ipProtocol",
+                                      "cases": {
+                                        "6": [
+                                          {
+                                            "section": "TCP",
+                                            "category": "header",
+                                            "items": [
+                                              {"field": "SourcePort", "type": "u16be", "id": "srcPort"},
+                                              {"field": "DestinationPort", "type": "u16be", "id": "dstPort"},
+                                              {"field": "Sequence", "type": "u32be"},
+                                              {"field": "Acknowledgment", "type": "u32be"},
+                                              {"field": "OffsetAndFlags", "type": "u16be", "id": "tcpOffset", "show": "hex"},
+                                              {"field": "Window", "type": "u16be"},
+                                              {"field": "Checksum", "type": "u16be", "show": "hex"},
+                                              {"field": "Urgent", "type": "u16be"},
+                                              {
+                                                "if": "(tcpOffset >> 12) * 4 > 20",
+                                                "items": [{"field": "Options", "type": "bytes[(tcpOffset >> 12) * 4 - 20]"}]
+                                              }
+                                            ]
+                                          },
+                                          {"rename": "Packet {index}: TCP {srcPort} → {dstPort}"}
+                                        ],
+                                        "17": [
+                                          {
+                                            "section": "UDP",
+                                            "category": "header",
+                                            "items": [
+                                              {"field": "SourcePort", "type": "u16be", "id": "srcPort"},
+                                              {"field": "DestinationPort", "type": "u16be", "id": "dstPort"},
+                                              {"field": "Length", "type": "u16be"},
+                                              {"field": "Checksum", "type": "u16be", "show": "hex"}
+                                            ]
+                                          },
+                                          {"rename": "Packet {index}: UDP {srcPort} → {dstPort}"}
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "34525": [
+                                    {
+                                      "section": "IPv6",
+                                      "category": "header",
+                                      "items": [
+                                        {"field": "VersionClassFlow", "type": "u32be", "show": "hex"},
+                                        {"field": "PayloadLength", "type": "u16be"},
+                                        {
+                                          "field": "NextHeader",
+                                          "type": "u8",
+                                          "id": "ipProtocol",
+                                          "enum": {"1": "ICMP", "2": "IGMP", "6": "TCP", "17": "UDP", "58": "ICMPv6", "47": "GRE", "50": "ESP"}
+                                        },
+                                        {"field": "HopLimit", "type": "u8"},
+                                        {"field": "Source", "type": "bytes[16]", "show": "ipv6"},
+                                        {"field": "Destination", "type": "bytes[16]", "show": "ipv6"}
+                                      ]
+                                    },
+                                    {
+                                      "switch": "ipProtocol",
+                                      "cases": {
+                                        "6": [
+                                          {
+                                            "section": "TCP",
+                                            "category": "header",
+                                            "items": [
+                                              {"field": "SourcePort", "type": "u16be", "id": "srcPort"},
+                                              {"field": "DestinationPort", "type": "u16be", "id": "dstPort"},
+                                              {"field": "Sequence", "type": "u32be"},
+                                              {"field": "Acknowledgment", "type": "u32be"},
+                                              {"field": "OffsetAndFlags", "type": "u16be", "id": "tcpOffset", "show": "hex"},
+                                              {"field": "Window", "type": "u16be"},
+                                              {"field": "Checksum", "type": "u16be", "show": "hex"},
+                                              {"field": "Urgent", "type": "u16be"},
+                                              {
+                                                "if": "(tcpOffset >> 12) * 4 > 20",
+                                                "items": [{"field": "Options", "type": "bytes[(tcpOffset >> 12) * 4 - 20]"}]
+                                              }
+                                            ]
+                                          },
+                                          {"rename": "Packet {index}: TCP {srcPort} → {dstPort}"}
+                                        ],
+                                        "17": [
+                                          {
+                                            "section": "UDP",
+                                            "category": "header",
+                                            "items": [
+                                              {"field": "SourcePort", "type": "u16be", "id": "srcPort"},
+                                              {"field": "DestinationPort", "type": "u16be", "id": "dstPort"},
+                                              {"field": "Length", "type": "u16be"},
+                                              {"field": "Checksum", "type": "u16be", "show": "hex"}
+                                            ]
+                                          },
+                                          {"rename": "Packet {index}: UDP {srcPort} → {dstPort}"}
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "3": [{"field": "OriginalLength", "type": "u32"}]
+                  }
+                }
+              ]
+            },
+            {"field": "TotalLengthAgain", "type": "u32"}
+          ]
+        }
+      ]
+    }
+  ]
+}

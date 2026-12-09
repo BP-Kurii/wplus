@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.toml",
+    "name": "TOML",
+    "description": "Highlighting, tables, folding, checks and conversion for TOML files.",
+    "context": "wplus::TomlPlugin",
+    "order": 55
+}

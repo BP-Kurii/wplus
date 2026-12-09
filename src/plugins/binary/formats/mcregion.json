@@ -1,0 +1,50 @@
+{
+  "id": "mcregion",
+  "name": "Minecraft region",
+  "extensions": ["mca", "mcr", "mcc"],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Chunk locations",
+      "size": 4096,
+      "category": "index",
+      "items": [
+        {
+          "repeat": 1024,
+          "items": [
+            {"field": "Location", "type": "u32", "id": "location", "show": "hex"},
+            {
+              "if": "location >> 8",
+              "items": [
+                {
+                  "section": "Chunk {index}",
+                  "offset": "(location >> 8) * 4096",
+                  "size": "(location & 255) * 4096",
+                  "root": true,
+                  "category": "data",
+                  "rest": "Padding",
+                  "return": true,
+                  "items": [
+                    {"field": "Length", "type": "u32", "id": "chunkLength"},
+                    {
+                      "field": "Compression",
+                      "type": "u8",
+                      "enum": {"1": "gzip", "2": "zlib", "3": "none", "4": "LZ4", "127": "custom"}
+                    },
+                    {"field": "Data", "type": "bytes[chunkLength - 1]"}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Timestamps",
+      "size": 4096,
+      "category": "index",
+      "items": [{"field": "Timestamp", "type": "u32", "count": 1024}]
+    }
+  ]
+}

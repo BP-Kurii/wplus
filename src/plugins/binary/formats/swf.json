@@ -1,0 +1,98 @@
+{
+  "id": "swf",
+  "name": "Flash (SWF)",
+  "extensions": ["swf"],
+  "magic": [{"offset": 0, "anyOf": ["465753", "435753", "5A5753"]}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {
+          "field": "Signature",
+          "type": "char[3]",
+          "id": "swfSignature",
+          "enum": {"FWS": "uncompressed", "CWS": "zlib-compressed", "ZWS": "LZMA-compressed"}
+        },
+        {"field": "Version", "type": "u8"},
+        {"field": "FileLength", "type": "u32"}
+      ]
+    },
+    {
+      "if": "peek(0, 1) == 0x46",
+      "items": [
+        {"let": "rectBytes", "value": "(5 + 4 * (peek(8, 1) >> 3) + 7) / 8"},
+        {
+          "section": "Movie header",
+          "category": "header",
+          "items": [
+            {"field": "FrameSize", "type": "bytes[rectBytes]"},
+            {"field": "FrameRate", "type": "u16", "show": "hex"},
+            {"field": "FrameCount", "type": "u16"}
+          ]
+        },
+        {
+          "repeat": "toEnd",
+          "until": "tagCode == 0",
+          "section": "{tagCode}",
+          "category": "data",
+          "items": [
+            {"field": "CodeAndLength", "type": "u16", "id": "tagHeader", "show": "hex"},
+            {"let": "tagCode", "value": "tagHeader >> 6"},
+            {
+              "let": "tagName",
+              "value": "tagHeader >> 6",
+              "map": {
+                "0": "End",
+                "1": "ShowFrame",
+                "2": "DefineShape",
+                "4": "PlaceObject",
+                "5": "RemoveObject",
+                "6": "DefineBits",
+                "9": "SetBackgroundColor",
+                "10": "DefineFont",
+                "11": "DefineText",
+                "12": "DoAction",
+                "14": "DefineSound",
+                "15": "StartSound",
+                "20": "DefineBitsLossless",
+                "21": "DefineBitsJPEG2",
+                "26": "PlaceObject2",
+                "28": "RemoveObject2",
+                "32": "DefineShape3",
+                "35": "DefineBitsJPEG3",
+                "36": "DefineBitsLossless2",
+                "37": "DefineEditText",
+                "39": "DefineSprite",
+                "43": "FrameLabel",
+                "48": "DefineFont2",
+                "56": "ExportAssets",
+                "59": "DoInitAction",
+                "69": "FileAttributes",
+                "70": "PlaceObject3",
+                "75": "DefineFont3",
+                "76": "SymbolClass",
+                "77": "Metadata",
+                "82": "DoABC",
+                "83": "DefineShape4",
+                "86": "DefineSceneAndFrameLabelData",
+                "87": "DefineBinaryData",
+                "88": "DefineFontName"
+              },
+              "default": "unknown tag"
+            },
+            {"rename": "{tagName}"},
+            {"let": "tagLength", "value": "tagHeader & 63"},
+            {
+              "if": "tagLength == 63",
+              "items": [{"field": "Length", "type": "u32", "id": "tagLength"}]
+            },
+            {"section": "Tag data", "size": "tagLength", "items": []}
+          ]
+        }
+      ],
+      "else": [{"section": "Compressed movie", "size": "rest", "category": "data", "items": []}]
+    }
+  ]
+}

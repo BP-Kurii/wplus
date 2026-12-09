@@ -1,0 +1,10 @@
+{
+  "missing comma": 1
+  "next": 2,
+  "missing colon" 3,
+  unquoted: "key",
+  'single': 'quotes',
+  "trailing": [1, 2, 3,],
+  "number": 01,
+  "unterminated": "no end
+}

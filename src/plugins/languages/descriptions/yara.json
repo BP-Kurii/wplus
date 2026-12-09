@@ -1,0 +1,111 @@
+{
+  "id": "yara",
+  "name": "YARA",
+  "extensions": [
+    "yar",
+    "yara"
+  ],
+  "caseSensitive": true,
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    }
+  ],
+  "rules": [
+    {
+      "match": "/(?![/*])(?:[^/\\\\\\n]|\\\\.)+/[is]*",
+      "kind": "string",
+      "afterOperator": true
+    },
+    {
+      "match": "[$#@][A-Za-z0-9_]*\\*?|!(?!=)[A-Za-z0-9_]+",
+      "kind": "variable"
+    },
+    {
+      "match": "\\b(?:meta|strings|condition)(?=\\s*:)",
+      "kind": "label"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "all",
+      "and",
+      "any",
+      "at",
+      "contains",
+      "defined",
+      "endswith",
+      "for",
+      "global",
+      "icontains",
+      "iendswith",
+      "iequals",
+      "in",
+      "istartswith",
+      "matches",
+      "none",
+      "not",
+      "of",
+      "or",
+      "private",
+      "rule",
+      "startswith",
+      "them"
+    ],
+    "directive": [
+      "import",
+      "include"
+    ],
+    "type": [
+      "ascii",
+      "base64",
+      "base64wide",
+      "fullword",
+      "nocase",
+      "wide",
+      "xor"
+    ],
+    "builtin": [
+      "int8",
+      "int16",
+      "int32",
+      "int8be",
+      "int16be",
+      "int32be",
+      "uint8",
+      "uint16",
+      "uint32",
+      "uint8be",
+      "uint16be",
+      "uint32be",
+      "pe",
+      "math",
+      "hash"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "filesize",
+      "entrypoint"
+    ]
+  },
+  "folding": {
+    "brackets": "{("
+  },
+  "symbols": {
+    "functions": [
+      "^\\s*(?:(?:private|global)\\s+)*rule\\s+(?<name>[A-Za-z_]\\w*)"
+    ]
+  },
+  "spellIgnore": ["yara", "nocase", "fullword", "xor", "base64", "filesize", "entrypoint", "pe", "imphash", "sha256", "md5", "sha1", "crc32", "exe", "dll", "elf", "mz", "upx", "malware", "trojan", "ransomware", "dropper", "loader", "shellcode", "payload", "packer", "obfuscated", "url", "http", "https", "ip", "dns", "tlp", "apt", "ioc", "iocs"]
+}

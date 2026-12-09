@@ -1,0 +1,120 @@
+{
+  "id": "vbsp",
+  "name": "Valve map (BSP)",
+  "extensions": ["bsp"],
+  "magic": [{"offset": 0, "text": "VBSP"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Version", "type": "i32"},
+        {
+          "section": "Lump directory",
+          "category": "index",
+          "items": [
+            {
+              "repeat": 64,
+              "section": "Lump {index}: {lumpName}",
+              "size": 16,
+              "items": [
+                {
+                  "let": "lumpName",
+                  "value": "index",
+                  "map": {
+                    "0": "entities",
+                    "1": "planes",
+                    "2": "texture data",
+                    "3": "vertexes",
+                    "4": "visibility",
+                    "5": "nodes",
+                    "6": "texture info",
+                    "7": "faces",
+                    "8": "lighting",
+                    "9": "occlusion",
+                    "10": "leafs",
+                    "11": "face ids",
+                    "12": "edges",
+                    "13": "surface edges",
+                    "14": "models",
+                    "15": "world lights",
+                    "16": "leaf faces",
+                    "17": "leaf brushes",
+                    "18": "brushes",
+                    "19": "brush sides",
+                    "20": "areas",
+                    "21": "area portals",
+                    "22": "props collision",
+                    "23": "props hulls",
+                    "24": "props hull verts",
+                    "25": "props tris",
+                    "26": "displacement info",
+                    "27": "original faces",
+                    "28": "physics displacement",
+                    "29": "physics collision",
+                    "30": "vertex normals",
+                    "31": "vertex normal indices",
+                    "32": "displacement lightmap alphas",
+                    "33": "displacement vertexes",
+                    "34": "displacement lightmap sample positions",
+                    "35": "game lump",
+                    "36": "leaf water data",
+                    "37": "primitives",
+                    "38": "primitive vertexes",
+                    "39": "primitive indices",
+                    "40": "pak file",
+                    "41": "clip portal vertexes",
+                    "42": "cubemaps",
+                    "43": "texture data string data",
+                    "44": "texture data string table",
+                    "45": "overlays",
+                    "46": "leaf min distance to water",
+                    "47": "face macro texture info",
+                    "48": "displacement tris",
+                    "49": "physics collision surface",
+                    "50": "water overlays",
+                    "51": "leaf ambient index HDR",
+                    "52": "leaf ambient index",
+                    "53": "lighting HDR",
+                    "54": "world lights HDR",
+                    "55": "leaf ambient lighting HDR",
+                    "56": "leaf ambient lighting",
+                    "57": "xzip pak file",
+                    "58": "faces HDR",
+                    "59": "map flags",
+                    "60": "overlay fades",
+                    "61": "overlay system levels",
+                    "62": "physics level",
+                    "63": "displacement multiblend"
+                  },
+                  "default": "unknown"
+                },
+                {"field": "Offset", "type": "i32", "id": "lumpOffset"},
+                {"field": "Length", "type": "i32", "id": "lumpLength"},
+                {"field": "Version", "type": "i32"},
+                {"field": "FourCC", "type": "bytes[4]"},
+                {
+                  "if": "lumpLength > 0 && lumpOffset > 0",
+                  "items": [
+                    {
+                      "section": "{lumpName} lump",
+                      "offset": "lumpOffset",
+                      "size": "lumpLength",
+                      "root": true,
+                      "category": "data",
+                      "return": true,
+                      "items": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"field": "MapRevision", "type": "i32"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+/* Sample: tricky but valid CSS.
+   A comment with brackets ( [ { and a quote " that never closes */
+@charset "UTF-8";
+@import url("theme(dark).css") screen;
+
+@font-face {
+  font-family: "Demo Sans";
+  src: url("fonts/demo(sans).woff2") format("woff2"),
+       url('fonts/demo-sans.woff') format("woff");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --gap: 8px;
+  --color-main: #336699;
+  --color-alpha: rgb(51 102 153 / 0.5);
+  --empty:;
+  --json: { "a": [1, 2] };
+  --size: calc((1px + 2px) * 3);
+  --quote: "}";
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 "Demo Sans", system-ui, sans-serif;
+  color: var(--color-main, #000);
+  background: url("a(b).png") no-repeat center / cover;
+}
+
+a[href^="http"]::after {
+  content: " (" attr(href) ")";
+}
+
+a[data-x="]"], a[data-y='['], input[type="text" i] {
+  border: 1px solid currentColor;
+}
+
+.brace::before {
+  content: "{";
+}
+
+.brace::after {
+  content: "}\"";
+}
+
+.quote::before { content: '\''; }
+
+:is(h1, h2, h3):not(.plain, [hidden]) > a:hover {
+  text-decoration: underline wavy red;
+}
+
+ul > li:nth-child(2n + 1):not(:last-child)::marker {
+  color: hsl(120deg 40% 50%);
+}
+
+.box {
+  width: calc(100% - (2 * var(--gap)));
+  height: calc((1px + 2px) * 3);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+  transform: translate(-50%, -50%) rotate(45deg);
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+}
+
+@media (min-width: 600px) and (max-width: 1200px) {
+  .box {
+    padding: 2rem;
+  }
+
+  @supports (display: grid) and (not (display: inline-grid)) {
+    .box {
+      display: grid;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .box { color: white; }
+    }
+  }
+}
+
+@supports not (display: grid) {
+  .box { float: left; }
+}
+
+@keyframes pulse {
+  from { opacity: 0; }
+  50% { opacity: 0.5; transform: scale(1.1); }
+  to { opacity: 1; }
+}
+
+.animated {
+  animation: pulse 2s ease-in-out infinite alternate;
+}
+
+.card {
+  color: red;
+
+  &:hover {
+    color: blue;
+  }
+
+  .title {
+    font-weight: bold;
+  }
+}
+
+@layer base, components;
+
+@layer base {
+  html { color-scheme: light dark; }
+}
+
+.important { color: red !important; }

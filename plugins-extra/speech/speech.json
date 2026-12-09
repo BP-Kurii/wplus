@@ -1,0 +1,11 @@
+{
+    "id": "org.wplus.speech",
+    "name": "Speech",
+    "description": "Voice commands and dictation, recognized on this computer (whisper.cpp or Vosk).",
+    "translations": {
+        "de": {
+            "name": "Spracheingabe",
+            "description": "Sprachbefehle und Diktat, erkannt auf diesem Computer (whisper.cpp oder Vosk)."
+        }
+    }
+}

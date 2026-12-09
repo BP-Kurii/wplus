@@ -1,0 +1,38 @@
+{
+  "id": "xz",
+  "name": "XZ archive",
+  "extensions": ["xz", "txz"],
+  "magic": [{"offset": 0, "hex": "FD377A585A00"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Stream header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "bytes[6]"},
+        {"field": "Flags", "type": "u16be", "enum": {"0": "no check", "1": "CRC32", "4": "CRC64", "10": "SHA-256"}},
+        {"field": "CRC32", "type": "u32", "show": "hex"}
+      ]
+    },
+    {"let": "indexStart", "value": "size - 12 - (peekle(size - 8, 4) + 1) * 4"},
+    {"section": "Blocks", "end": "indexStart", "category": "data", "items": []},
+    {
+      "section": "Index",
+      "end": "size - 12",
+      "category": "index",
+      "rest": "Records",
+      "items": [{"field": "Indicator", "type": "u8"}, {"field": "Records", "type": "uleb128"}]
+    },
+    {
+      "section": "Stream footer",
+      "size": 12,
+      "category": "index",
+      "items": [
+        {"field": "CRC32", "type": "u32", "show": "hex"},
+        {"field": "BackwardSize", "type": "u32"},
+        {"field": "Flags", "type": "u16be"},
+        {"field": "Magic", "type": "char[2]"}
+      ]
+    }
+  ]
+}

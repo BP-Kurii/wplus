@@ -1,0 +1,77 @@
+{
+  "id": "ole",
+  "name": "OLE compound file (DOC, XLS, PPT, MSI, MSG)",
+  "extensions": ["doc", "xls", "ppt", "msi", "msg", "msp", "mst", "vsd", "pub", "thumbs.db"],
+  "magic": [{"offset": 0, "hex": "D0CF11E0A1B11AE1"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "size": "1 << sectorShift",
+      "category": "header",
+      "rest": "Padding",
+      "items": [
+        {"field": "Signature", "type": "bytes[8]"},
+        {"field": "CLSID", "type": "guid"},
+        {"field": "MinorVersion", "type": "u16"},
+        {"field": "MajorVersion", "type": "u16", "enum": {"3": "512-byte sectors", "4": "4096-byte sectors"}},
+        {"field": "ByteOrder", "type": "u16", "show": "hex"},
+        {"field": "SectorShift", "type": "u16", "id": "sectorShift"},
+        {"field": "MiniSectorShift", "type": "u16"},
+        {"field": "Reserved", "type": "bytes[6]"},
+        {"field": "DirectorySectors", "type": "u32"},
+        {"field": "FATSectors", "type": "u32"},
+        {"field": "FirstDirectorySector", "type": "u32", "id": "dirSector"},
+        {"field": "TransactionSignature", "type": "u32"},
+        {"field": "MiniStreamCutoff", "type": "u32"},
+        {"field": "FirstMiniFATSector", "type": "u32", "show": "hex"},
+        {"field": "MiniFATSectors", "type": "u32"},
+        {"field": "FirstDIFATSector", "type": "u32", "show": "hex"},
+        {"field": "DIFATSectors", "type": "u32"},
+        {"field": "DIFAT", "type": "u32", "count": 109}
+      ]
+    },
+    {"let": "sectorSize", "value": "1 << sectorShift"},
+    {
+      "section": "Directory (first sector)",
+      "offset": "(dirSector + 1) * sectorSize",
+      "size": "sectorSize",
+      "category": "index",
+      "return": true,
+      "items": [
+        {
+          "repeat": "sectorSize / 128",
+          "section": "{entryName}",
+          "size": 128,
+          "items": [
+            {"field": "Name", "type": "utf16[32]", "id": "entryName"},
+            {"field": "NameLength", "type": "u16"},
+            {
+              "field": "Type",
+              "type": "u8",
+              "id": "entryType",
+              "enum": {"0": "unused", "1": "storage", "2": "stream", "5": "root"}
+            },
+            {"field": "Color", "type": "u8", "enum": {"0": "red", "1": "black"}},
+            {"field": "LeftSibling", "type": "u32", "show": "hex"},
+            {"field": "RightSibling", "type": "u32", "show": "hex"},
+            {"field": "Child", "type": "u32", "show": "hex"},
+            {"field": "CLSID", "type": "guid"},
+            {"field": "StateBits", "type": "u32", "show": "hex"},
+            {"field": "Created", "type": "u64", "show": "filetime"},
+            {"field": "Modified", "type": "u64", "show": "filetime"},
+            {"field": "StartSector", "type": "u32", "show": "hex"},
+            {"field": "StreamSize", "type": "u64"}
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": "(size - sectorSize) / sectorSize",
+      "section": "Sector {index}",
+      "size": "sectorSize",
+      "category": "data",
+      "items": []
+    }
+  ]
+}

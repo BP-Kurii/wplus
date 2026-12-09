@@ -1,0 +1,270 @@
+{
+  "id": "powershell",
+  "name": "PowerShell",
+  "extensions": [
+    "ps1",
+    "psm1",
+    "psd1"
+  ],
+  "shebang": [
+    "pwsh",
+    "powershell"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    "#"
+  ],
+  "blockComments": [
+    [
+      "<#",
+      "#>"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "@\"",
+      "close": "\"@",
+      "multiLine": true,
+      "interpolate": true
+    },
+    {
+      "open": "@'",
+      "close": "'@",
+      "multiLine": true
+    },
+    {
+      "open": "\"",
+      "escape": "`",
+      "multiLine": true,
+      "interpolate": true
+    },
+    {
+      "open": "'",
+      "multiLine": true
+    }
+  ],
+  "rules": [
+    {
+      "match": "\\$(?:\\{[^}]+\\}|[A-Za-z_][\\w]*(?::[\\w]+)?|\\$|\\?|\\^|_)",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "-(?:eq|ne|gt|ge|lt|le|ieq|ine|ceq|cne|like|notlike|match|notmatch|contains|notcontains|in|notin|replace|split|join|and|or|not|xor|band|bor|bxor|bnot|shl|shr|is|isnot|as|f)\\b",
+      "kind": "operator"
+    },
+    {
+      "match": "\\b(?:Get|Set|New|Remove|Add|Clear|Copy|Move|Rename|Test|Start|Stop|Restart|Invoke|Import|Export|Write|Read|Out|Select|Where|ForEach|Sort|Group|Measure|Format|Convert|ConvertTo|ConvertFrom|Join|Split|Resolve|Push|Pop|Wait|Enable|Disable|Install|Uninstall|Update|Register|Unregister|Find|Save|Send|Receive|Connect|Disconnect|Compare|Expand|Compress|Use|Show|Hide|Enter|Exit|Mount|Dismount|Suspend|Resume|Grant|Revoke|Protect|Unprotect|Lock|Unlock|Debug|Trace|Initialize|Reset|Undo|Redo|Sync|Publish|Unpublish|Request|Approve|Deny|Block|Unblock|Confirm|Assert|Limit|Optimize|Repair|Build|Deploy|Checkpoint|Restore|Backup|Edit|Open|Close|Search|Skip|Step|Switch|Submit|Watch|Complete|Merge|Ping|Tee)-[A-Za-z][A-Za-z0-9]*\\b",
+      "kind": "builtin"
+    },
+    {
+      "match": "(?<![\\w$])-[A-Za-z][\\w]*",
+      "kind": "attribute"
+    },
+    {
+      "match": "\\[[A-Za-z][\\w.]*(?:\\[\\])?\\]",
+      "kind": "type"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "begin",
+      "break",
+      "catch",
+      "class",
+      "continue",
+      "data",
+      "define",
+      "do",
+      "dynamicparam",
+      "else",
+      "elseif",
+      "end",
+      "enum",
+      "exit",
+      "filter",
+      "finally",
+      "for",
+      "foreach",
+      "from",
+      "function",
+      "hidden",
+      "if",
+      "in",
+      "param",
+      "process",
+      "return",
+      "static",
+      "switch",
+      "throw",
+      "trap",
+      "try",
+      "until",
+      "using",
+      "var",
+      "while",
+      "workflow",
+      "configuration"
+    ],
+    "builtin": [
+      "cd",
+      "dir",
+      "ls",
+      "cat",
+      "echo",
+      "cls",
+      "copy",
+      "del",
+      "move",
+      "ren",
+      "rm",
+      "mkdir",
+      "pwd",
+      "sort",
+      "select",
+      "where",
+      "foreach",
+      "gci",
+      "gi",
+      "gp",
+      "iex",
+      "iwr",
+      "irm"
+    ]
+  },
+  "folding": {
+    "brackets": "{}"
+  },
+  "variables": {
+    "use": "\\$\\{?(?:(?:script|global|local|private|using):)?(?<name>[A-Za-z_]\\w*)\\b(?!:)",
+    "definitions": [
+      "\\$(?:(?:script|global|local|private):)?(?<name>[A-Za-z_]\\w*)(?:\\[[^\\]]*\\]|\\.\\w+)*\\s*(?:[+\\-*/%]|\\?\\?)?=(?!=)",
+      "\\[[^\\]]+\\]\\s*\\$(?<name>[A-Za-z_]\\w*)",
+      "\\bforeach\\s*\\(\\s*\\$(?<name>\\w+)\\s+in\\b",
+      {
+        "match": "\\b(?:function|filter)\\s+[\\w:-]+\\s*\\((?<names>[^)]*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      {
+        "match": "\\bparam\\s*\\((?<names>.*)",
+        "names": "\\$(?<name>\\w+)"
+      },
+      "^\\s*(?:\\[[^\\]]*\\]\\s*)*\\$(?<name>\\w+)\\s*(?:=[^,]*)?,?\\s*\\)?\\s*$",
+      "-(?:OutVariable|ErrorVariable|WarningVariable|InformationVariable|PipelineVariable|ov|ev|wv|iv|pv)\\s+[\\'\"]?\\+?(?<name>\\w+)",
+      "\\b(?:Set|New)-Variable\\s+(?:-Name\\s+)?[\\'\"]?(?<name>\\w+)"
+    ],
+    "builtins": [
+      "_",
+      "PSItem",
+      "args",
+      "input",
+      "this",
+      "true",
+      "false",
+      "null",
+      "PSScriptRoot",
+      "PSCommandPath",
+      "MyInvocation",
+      "Host",
+      "Error",
+      "LASTEXITCODE",
+      "Matches",
+      "PWD",
+      "HOME",
+      "PROFILE",
+      "PSVersionTable",
+      "ErrorActionPreference",
+      "VerbosePreference",
+      "DebugPreference",
+      "WarningPreference",
+      "InformationPreference",
+      "ConfirmPreference",
+      "WhatIfPreference",
+      "ProgressPreference",
+      "OFS",
+      "PID",
+      "ExecutionContext",
+      "ShellId",
+      "IsWindows",
+      "IsLinux",
+      "IsMacOS",
+      "IsCoreCLR",
+      "PSBoundParameters",
+      "PSCmdlet",
+      "Event",
+      "EventArgs",
+      "Sender",
+      "StackTrace",
+      "foreach",
+      "switch",
+      "ConsoleFileName",
+      "NestedPromptLevel",
+      "PSCulture",
+      "PSUICulture",
+      "PSHOME",
+      "PSEdition",
+      "PSDefaultParameterValues",
+      "PSEmailServer",
+      "PSSessionOption",
+      "FormatEnumerationLimit",
+      "MaximumHistoryCount",
+      "OutputEncoding",
+      "PSModuleAutoLoadingPreference",
+      "PSNativeCommandArgumentPassing",
+      "EnabledExperimentalFeatures",
+      "PSStyle"
+    ],
+    "check": true,
+    "completion": [
+      {
+        "prefix": "$"
+      }
+    ]
+  },
+  "symbols": {
+    "classes": "^\\s*class\\s+(?<name>\\w+)",
+    "functions": [
+      "^\\s*(?:function|filter|workflow)\\s+(?:(?:global|script|local|private):)?(?<name>[\\w-]+)"
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:\\[[^\\]]+\\]\\s*)*(?:(?:hidden|static)\\s+)*(?:\\[[^\\]]+\\]\\s*)*\\$(?<name>\\w+)",
+        "where": "class"
+      }
+    ],
+    "memberAccess": [
+      "$this."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*function\\s+(?<name>[\\w-]+)$",
+      "text": " {\n\tparam(${caret})\n}"
+    }
+  ],
+  "programs": {
+    "commands": [
+      "(?:^|[;|{(=]|\\b(?:else|elseif)\\b)\\s*&?\\s*(?<name>[A-Za-z]+-[A-Za-z][A-Za-z0-9]*)"
+    ],
+    "pathVariables": [
+      "$PSScriptRoot"
+    ]
+  },
+  "options": [
+    "-"
+  ],
+  "includes": {
+    "rules": [
+      {
+        "match": "^\\s*\\.\\s+(?<name>\"[^\"]+\"|\\'[^\\']+\\'|[^\\s;|]+\\.ps1)",
+        "severity": "hint"
+      },
+      {
+        "match": "\\bImport-Module\\s+(?<name>\"[^\"]+\\.psm?1\"|\\'[^\\']+\\.psm?1\\'|[^\\s;|]+\\.psm?1)\\b",
+        "severity": "hint"
+      }
+    ]
+  },
+  "wordCharacters": "-",
+  "spellIgnore": ["cmd", "pwsh", "powershell", "msiexec", "regsvr32", "robocopy", "icacls", "netsh", "winget", "choco", "git", "npm", "node", "python", "curl", "wsl", "dotnet", "exe", "dll", "ps1", "psm1", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

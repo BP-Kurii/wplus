@@ -1,0 +1,415 @@
+{
+  "commands": {
+    "msbuild": {
+      "syntax": "msbuild [<project>] [/t:<targets>] [/p:<name>=<value>] [/m] [/v:<level>] ...",
+      "summary": {
+        "en": "Builds Visual Studio projects and solutions. Switches start with / or -, the value follows a colon (/p:Configuration=Release).",
+        "de": "Baut Visual-Studio-Projekte und -Projektmappen. Schalter beginnen mit / oder -, der Wert folgt nach einem Doppelpunkt (/p:Configuration=Release)."
+      },
+      "parameters": {
+        "/p": {
+          "en": "Set properties (Name=Value;Name=Value)",
+          "de": "Eigenschaften setzen (Name=Wert;Name=Wert)",
+          "value": {
+            "en": "property",
+            "de": "Eigenschaft"
+          }
+        },
+        "-p": {
+          "en": "Set properties (Name=Value;Name=Value)",
+          "de": "Eigenschaften setzen (Name=Wert;Name=Wert)",
+          "value": {
+            "en": "property",
+            "de": "Eigenschaft"
+          }
+        },
+        "/property": {
+          "en": "Set properties (Name=Value;Name=Value)",
+          "de": "Eigenschaften setzen (Name=Wert;Name=Wert)",
+          "value": {
+            "en": "property",
+            "de": "Eigenschaft"
+          }
+        },
+        "-property": {
+          "en": "Set properties (Name=Value;Name=Value)",
+          "de": "Eigenschaften setzen (Name=Wert;Name=Wert)",
+          "value": {
+            "en": "property",
+            "de": "Eigenschaft"
+          }
+        },
+        "/t": {
+          "en": "Build these targets (Build;Rebuild;Clean)",
+          "de": "Diese Ziele bauen (Build;Rebuild;Clean)",
+          "value": {
+            "en": "target",
+            "de": "Ziel"
+          }
+        },
+        "-t": {
+          "en": "Build these targets (Build;Rebuild;Clean)",
+          "de": "Diese Ziele bauen (Build;Rebuild;Clean)",
+          "value": {
+            "en": "target",
+            "de": "Ziel"
+          }
+        },
+        "/target": {
+          "en": "Build these targets (Build;Rebuild;Clean)",
+          "de": "Diese Ziele bauen (Build;Rebuild;Clean)",
+          "value": {
+            "en": "target",
+            "de": "Ziel"
+          }
+        },
+        "-target": {
+          "en": "Build these targets (Build;Rebuild;Clean)",
+          "de": "Diese Ziele bauen (Build;Rebuild;Clean)",
+          "value": {
+            "en": "target",
+            "de": "Ziel"
+          }
+        },
+        "/m": {
+          "en": "Build in parallel (optionally :number of processes)",
+          "de": "Parallel bauen (optional :Anzahl Prozesse)"
+        },
+        "-m": {
+          "en": "Build in parallel (optionally :number of processes)",
+          "de": "Parallel bauen (optional :Anzahl Prozesse)"
+        },
+        "/maxcpucount": {
+          "en": "Build in parallel (optionally :number of processes)",
+          "de": "Parallel bauen (optional :Anzahl Prozesse)"
+        },
+        "-maxcpucount": {
+          "en": "Build in parallel (optionally :number of processes)",
+          "de": "Parallel bauen (optional :Anzahl Prozesse)"
+        },
+        "/v": {
+          "en": "Output detail: q, m, n, d, diag",
+          "de": "Ausgabedetail: q, m, n, d, diag",
+          "value": {
+            "en": "verbosity",
+            "de": "Ausführlichkeit"
+          }
+        },
+        "-v": {
+          "en": "Output detail: q, m, n, d, diag",
+          "de": "Ausgabedetail: q, m, n, d, diag",
+          "value": {
+            "en": "verbosity",
+            "de": "Ausführlichkeit"
+          }
+        },
+        "/verbosity": {
+          "en": "Output detail: q, m, n, d, diag",
+          "de": "Ausgabedetail: q, m, n, d, diag",
+          "value": {
+            "en": "verbosity",
+            "de": "Ausführlichkeit"
+          }
+        },
+        "-verbosity": {
+          "en": "Output detail: q, m, n, d, diag",
+          "de": "Ausgabedetail: q, m, n, d, diag",
+          "value": {
+            "en": "verbosity",
+            "de": "Ausführlichkeit"
+          }
+        },
+        "/restore": {
+          "en": "Restore packages first",
+          "de": "Vorher die Pakete wiederherstellen"
+        },
+        "-restore": {
+          "en": "Restore packages first",
+          "de": "Vorher die Pakete wiederherstellen"
+        },
+        "/r": {
+          "en": "Restore packages first",
+          "de": "Vorher die Pakete wiederherstellen"
+        },
+        "-r": {
+          "en": "Restore packages first",
+          "de": "Vorher die Pakete wiederherstellen"
+        },
+        "/nologo": {
+          "en": "No banner",
+          "de": "Kein Banner"
+        },
+        "-nologo": {
+          "en": "No banner",
+          "de": "Kein Banner"
+        },
+        "/bl": {
+          "en": "Write a binary log (msbuild.binlog)",
+          "de": "Ein binäres Protokoll schreiben (msbuild.binlog)"
+        },
+        "-bl": {
+          "en": "Write a binary log (msbuild.binlog)",
+          "de": "Ein binäres Protokoll schreiben (msbuild.binlog)"
+        },
+        "/binaryLogger": {
+          "en": "Write a binary log (msbuild.binlog)",
+          "de": "Ein binäres Protokoll schreiben (msbuild.binlog)"
+        },
+        "-binaryLogger": {
+          "en": "Write a binary log (msbuild.binlog)",
+          "de": "Ein binäres Protokoll schreiben (msbuild.binlog)"
+        },
+        "/fl": {
+          "en": "Write the output to msbuild.log",
+          "de": "Die Ausgabe in msbuild.log schreiben"
+        },
+        "-fl": {
+          "en": "Write the output to msbuild.log",
+          "de": "Die Ausgabe in msbuild.log schreiben"
+        },
+        "/fileLogger": {
+          "en": "Write the output to msbuild.log",
+          "de": "Die Ausgabe in msbuild.log schreiben"
+        },
+        "-fileLogger": {
+          "en": "Write the output to msbuild.log",
+          "de": "Die Ausgabe in msbuild.log schreiben"
+        },
+        "/flp": {
+          "en": "Parameters of the file logger",
+          "de": "Parameter des Datei-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "-flp": {
+          "en": "Parameters of the file logger",
+          "de": "Parameter des Datei-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "/fileLoggerParameters": {
+          "en": "Parameters of the file logger",
+          "de": "Parameter des Datei-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "-fileLoggerParameters": {
+          "en": "Parameters of the file logger",
+          "de": "Parameter des Datei-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "/clp": {
+          "en": "Parameters of the console logger",
+          "de": "Parameter des Konsolen-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "-clp": {
+          "en": "Parameters of the console logger",
+          "de": "Parameter des Konsolen-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "/consoleLoggerParameters": {
+          "en": "Parameters of the console logger",
+          "de": "Parameter des Konsolen-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "-consoleLoggerParameters": {
+          "en": "Parameters of the console logger",
+          "de": "Parameter des Konsolen-Loggers",
+          "value": {
+            "en": "parameters",
+            "de": "Parameter"
+          }
+        },
+        "/noconlog": {
+          "en": "No console output",
+          "de": "Keine Konsolenausgabe"
+        },
+        "-noconlog": {
+          "en": "No console output",
+          "de": "Keine Konsolenausgabe"
+        },
+        "/warnaserror": {
+          "en": "Treat warnings as errors",
+          "de": "Warnungen als Fehler behandeln"
+        },
+        "-warnaserror": {
+          "en": "Treat warnings as errors",
+          "de": "Warnungen als Fehler behandeln"
+        },
+        "/nowarn": {
+          "en": "Hide these warnings",
+          "de": "Diese Warnungen ausblenden",
+          "value": {
+            "en": "codes",
+            "de": "Codes"
+          }
+        },
+        "-nowarn": {
+          "en": "Hide these warnings",
+          "de": "Diese Warnungen ausblenden",
+          "value": {
+            "en": "codes",
+            "de": "Codes"
+          }
+        },
+        "/nr": {
+          "en": "Reuse build nodes (true/false)",
+          "de": "Build-Knoten wiederverwenden (true/false)",
+          "value": {
+            "en": "value",
+            "de": "Wert"
+          }
+        },
+        "-nr": {
+          "en": "Reuse build nodes (true/false)",
+          "de": "Build-Knoten wiederverwenden (true/false)",
+          "value": {
+            "en": "value",
+            "de": "Wert"
+          }
+        },
+        "/nodeReuse": {
+          "en": "Reuse build nodes (true/false)",
+          "de": "Build-Knoten wiederverwenden (true/false)",
+          "value": {
+            "en": "value",
+            "de": "Wert"
+          }
+        },
+        "-nodeReuse": {
+          "en": "Reuse build nodes (true/false)",
+          "de": "Build-Knoten wiederverwenden (true/false)",
+          "value": {
+            "en": "value",
+            "de": "Wert"
+          }
+        },
+        "/tv": {
+          "en": "Tools version",
+          "de": "Tools-Version",
+          "value": {
+            "en": "version",
+            "de": "Version"
+          }
+        },
+        "-tv": {
+          "en": "Tools version",
+          "de": "Tools-Version",
+          "value": {
+            "en": "version",
+            "de": "Version"
+          }
+        },
+        "/toolsversion": {
+          "en": "Tools version",
+          "de": "Tools-Version",
+          "value": {
+            "en": "version",
+            "de": "Version"
+          }
+        },
+        "-toolsversion": {
+          "en": "Tools version",
+          "de": "Tools-Version",
+          "value": {
+            "en": "version",
+            "de": "Version"
+          }
+        },
+        "/preprocess": {
+          "en": "Write the combined project file",
+          "de": "Die zusammengesetzte Projektdatei ausgeben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-preprocess": {
+          "en": "Write the combined project file",
+          "de": "Die zusammengesetzte Projektdatei ausgeben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "/pp": {
+          "en": "Write the combined project file",
+          "de": "Die zusammengesetzte Projektdatei ausgeben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-pp": {
+          "en": "Write the combined project file",
+          "de": "Die zusammengesetzte Projektdatei ausgeben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "/graph": {
+          "en": "Build with the project graph",
+          "de": "Mit dem Projektgraphen bauen"
+        },
+        "-graph": {
+          "en": "Build with the project graph",
+          "de": "Mit dem Projektgraphen bauen"
+        },
+        "/version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "/help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "-help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "/?": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "-?": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the project or solution file",
+          "de": "die Projekt- oder Projektmappendatei",
+          "label": {
+            "en": "project",
+            "de": "Projekt"
+          }
+        }
+      ]
+    }
+  }
+}

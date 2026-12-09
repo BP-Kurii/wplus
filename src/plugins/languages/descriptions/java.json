@@ -1,0 +1,170 @@
+{
+  "id": "java",
+  "name": "Java",
+  "extensions": [
+    "java"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"\"\"",
+      "close": "\"\"\"",
+      "multiLine": true
+    },
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "rules": [
+    {
+      "match": "@[A-Za-z_][\\w.]*",
+      "kind": "directive"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "abstract",
+      "assert",
+      "break",
+      "case",
+      "catch",
+      "class",
+      "const",
+      "continue",
+      "default",
+      "do",
+      "else",
+      "enum",
+      "extends",
+      "final",
+      "finally",
+      "for",
+      "goto",
+      "if",
+      "implements",
+      "import",
+      "instanceof",
+      "interface",
+      "native",
+      "new",
+      "package",
+      "private",
+      "protected",
+      "public",
+      "return",
+      "static",
+      "strictfp",
+      "super",
+      "switch",
+      "synchronized",
+      "this",
+      "throw",
+      "throws",
+      "transient",
+      "try",
+      "var",
+      "volatile",
+      "while",
+      "record",
+      "sealed",
+      "permits",
+      "yield"
+    ],
+    "type": [
+      "boolean",
+      "byte",
+      "char",
+      "double",
+      "float",
+      "int",
+      "long",
+      "short",
+      "void",
+      "String",
+      "Object",
+      "Integer",
+      "Long",
+      "Double",
+      "Boolean",
+      "List",
+      "Map",
+      "Set",
+      "Optional"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "null"
+    ],
+    "builtin": [
+      "System",
+      "Math",
+      "Arrays",
+      "Collections"
+    ]
+  },
+  "syntaxChecks": {"brackets": true, "strings": true, "semicolons": ["if", "else", "for", "while", "do", "switch", "case", "default", "try", "catch", "finally", "synchronized", "class", "interface", "enum", "record", "static", "new"]},
+  "folding": {
+    "brackets": "{}"
+  },
+  "symbols": {
+    "classes": "\\b(?:class|interface|enum|record)\\s+(?<name>[A-Za-z_]\\w*)",
+    "functions": [
+      {
+        "match": "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|private|protected|static|final|abstract|synchronized|native|default|strictfp)\\s+)*(?:<[^>]*>\\s+)?(?<type>[A-Za-z_][\\w:.]*(?:<[^;(){}=]*>)?(?:\\[\\s*\\])*[?*&]*)\\s+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      },
+      {
+        "match": "^\\s*(?:(?:public|private|protected|static|final|abstract|synchronized|native|default|strictfp)\\s+)+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+        "where": "class"
+      }
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:(?:public|private|protected|static|final|transient|volatile)\\s+)*(?<type>[A-Za-z_][\\w:.]*(?:<[^;(){}=]*>)?(?:\\[\\s*\\])*[?*&]*)\\s+(?<name>[A-Za-z_]\\w*)\\s*[=;]",
+        "where": "class"
+      }
+    ],
+    "memberAccess": [
+      "this."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|private|protected|static|final|abstract|synchronized|native|default|strictfp)\\s+)*(?:<[^>]*>\\s+)?(?<type>[A-Za-z_][\\w:.]*(?:<[^;(){}=]*>)?(?:\\[\\s*\\])*[?*&]*)\\s+(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret}) {\n\t${return}\n}",
+      "textOwnLine": "(${caret})\n{\n\t${return}\n}",
+      "return": "return ${value};",
+      "values": {
+        "int": "0",
+        "long": "0",
+        "short": "0",
+        "byte": "0",
+        "float": "0",
+        "double": "0",
+        "char": "'\\0'",
+        "boolean": "false",
+        "String": "\"\"",
+        "*": "null"
+      },
+      "noReturn": [
+        "void"
+      ]
+    }
+  ],
+  "spellIgnore": ["java", "javac", "jar", "maven", "mvn", "gradle", "jvm", "junit", "spring", "hibernate", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

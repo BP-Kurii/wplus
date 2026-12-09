@@ -1,0 +1,69 @@
+{
+  "id": "tar",
+  "name": "TAR archive",
+  "extensions": ["tar"],
+  "magic": [{"offset": 257, "anyOf": ["7573746172"]}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "repeat": "toEnd",
+      "align": 512,
+      "section": "Entry: {entryName}",
+      "category": "header",
+      "items": [
+        {
+          "if": "peek(here, 1) == 0",
+          "items": [{"rename": "End of archive"}, {"field": "Zeros", "type": "bytes[512]"}],
+          "else": [
+            {
+              "section": "Header",
+              "size": 512,
+              "items": [
+                {"field": "Name", "type": "char[100]", "id": "entryName"},
+                {"field": "Mode", "type": "octal[8]"},
+                {"field": "UID", "type": "octal[8]"},
+                {"field": "GID", "type": "octal[8]"},
+                {"field": "Size", "type": "octal[12]", "id": "entrySize"},
+                {"field": "Modified", "type": "octal[12]"},
+                {"field": "Checksum", "type": "octal[8]"},
+                {
+                  "field": "Type",
+                  "type": "char[1]",
+                  "id": "entryType",
+                  "enum": {
+                    "0": "file",
+                    "": "file",
+                    "1": "hard link",
+                    "2": "symbolic link",
+                    "3": "character device",
+                    "4": "block device",
+                    "5": "directory",
+                    "6": "FIFO",
+                    "7": "contiguous file",
+                    "x": "pax extended header",
+                    "g": "pax global header",
+                    "L": "GNU long name",
+                    "K": "GNU long link"
+                  }
+                },
+                {"field": "LinkName", "type": "char[100]"},
+                {"field": "Magic", "type": "char[6]"},
+                {"field": "Version", "type": "char[2]"},
+                {"field": "UserName", "type": "char[32]"},
+                {"field": "GroupName", "type": "char[32]"},
+                {"field": "DeviceMajor", "type": "octal[8]"},
+                {"field": "DeviceMinor", "type": "octal[8]"},
+                {"field": "Prefix", "type": "char[155]"},
+                {"field": "Padding", "type": "bytes[12]"}
+              ]
+            },
+            {
+              "if": "entrySize > 0",
+              "items": [{"section": "Data", "size": "entrySize", "category": "data", "items": []}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

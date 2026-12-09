@@ -1,0 +1,39 @@
+{
+  "id": "wav",
+  "name": "WAV (RIFF audio)",
+  "extensions": ["wav", "wave"],
+  "magic": [{"offset": 0, "hex": "52494646"}, {"offset": 8, "hex": "57415645"}],
+  "byteOrder": "little",
+  "items": [
+    {"section": "RIFF header", "category": "signature", "items": [
+      {"field": "ChunkID", "type": "char[4]"},
+      {"field": "ChunkSize", "type": "u32"},
+      {"field": "Format", "type": "char[4]"}
+    ]},
+    {"repeat": "toEnd", "align": 2, "section": "{id} chunk", "category": "other",
+     "categoryBy": {"id": "id", "default": "other", "map": {"fmt ": "header", "data": "data", "LIST": "metadata", "fact": "header"}},
+     "items": [
+      {"field": "ChunkID", "type": "char[4]", "id": "id"},
+      {"field": "ChunkSize", "type": "u32", "id": "chunkSize"},
+      {"section": "Content", "size": "chunkSize", "items": [
+        {"switch": "id", "cases": {
+          "fmt ": [
+            {"field": "AudioFormat", "type": "u16", "enum": {"1": "PCM", "3": "IEEE float", "6": "A-law", "7": "µ-law", "65534": "extensible"}},
+            {"field": "Channels", "type": "u16"},
+            {"field": "SampleRate", "type": "u32"},
+            {"field": "ByteRate", "type": "u32"},
+            {"field": "BlockAlign", "type": "u16"},
+            {"field": "BitsPerSample", "type": "u16"}
+          ],
+          "LIST": [
+            {"field": "ListType", "type": "char[4]"},
+            {"field": "Data", "type": "bytes[rest]"}
+          ],
+          "default": [
+            {"field": "Data", "type": "bytes[rest]"}
+          ]
+        }}
+      ]}
+    ]}
+  ]
+}

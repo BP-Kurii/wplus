@@ -1,0 +1,171 @@
+{
+  "id": "wasm",
+  "name": "WebAssembly module",
+  "extensions": ["wasm"],
+  "magic": [{"offset": 0, "hex": "0061736D"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "signature",
+      "items": [{"field": "Magic", "type": "bytes[4]"}, {"field": "Version", "type": "u32"}]
+    },
+    {
+      "repeat": "toEnd",
+      "section": "{sectionId} section",
+      "categoryBy": {
+        "id": "sectionId",
+        "default": "other",
+        "map": {
+          "0": "metadata",
+          "10": "data",
+          "11": "data",
+          "1": "index",
+          "2": "index",
+          "3": "index",
+          "7": "index",
+          "6": "header",
+          "5": "header"
+        }
+      },
+      "items": [
+        {
+          "field": "Id",
+          "type": "u8",
+          "id": "sectionId",
+          "enum": {
+            "0": "custom",
+            "1": "type",
+            "2": "import",
+            "3": "function",
+            "4": "table",
+            "5": "memory",
+            "6": "global",
+            "7": "export",
+            "8": "start",
+            "9": "element",
+            "10": "code",
+            "11": "data",
+            "12": "data count",
+            "13": "tag"
+          }
+        },
+        {"field": "Size", "type": "uleb128", "id": "sectionSize"},
+        {
+          "section": "Content",
+          "size": "sectionSize",
+          "rest": "Data",
+          "items": [
+            {
+              "switch": "sectionId",
+              "cases": {
+                "0": [
+                  {"field": "NameLength", "type": "uleb128", "id": "customLength"},
+                  {"field": "Name", "type": "utf8[customLength]", "id": "customName"},
+                  {"rename": "Custom section: {customName}"}
+                ],
+                "2": [
+                  {"field": "Count", "type": "uleb128", "id": "importCount"},
+                  {
+                    "repeat": "importCount",
+                    "section": "Import {module}.{importName}",
+                    "items": [
+                      {"field": "ModuleLength", "type": "uleb128", "id": "ml"},
+                      {"field": "Module", "type": "utf8[ml]", "id": "module"},
+                      {"field": "NameLength", "type": "uleb128", "id": "nl"},
+                      {"field": "Name", "type": "utf8[nl]", "id": "importName"},
+                      {
+                        "field": "Kind",
+                        "type": "u8",
+                        "id": "importKind",
+                        "enum": {"0": "function", "1": "table", "2": "memory", "3": "global", "4": "tag"}
+                      },
+                      {
+                        "switch": "importKind",
+                        "cases": {
+                          "0": [{"field": "TypeIndex", "type": "uleb128"}],
+                          "1": [
+                            {"field": "ReferenceType", "type": "u8"},
+                            {"field": "LimitsFlags", "type": "u8", "id": "limFlags"},
+                            {"field": "Minimum", "type": "uleb128"},
+                            {
+                              "if": "limFlags & 1",
+                              "items": [{"field": "Maximum", "type": "uleb128"}]
+                            }
+                          ],
+                          "2": [
+                            {"field": "LimitsFlags", "type": "u8", "id": "limFlags"},
+                            {"field": "Minimum", "type": "uleb128"},
+                            {
+                              "if": "limFlags & 1",
+                              "items": [{"field": "Maximum", "type": "uleb128"}]
+                            }
+                          ],
+                          "3": [{"field": "ValueType", "type": "u8"}, {"field": "Mutable", "type": "u8"}],
+                          "4": [{"field": "Attribute", "type": "u8"}, {"field": "TypeIndex", "type": "uleb128"}]
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "3": [
+                  {"field": "Count", "type": "uleb128", "id": "fnCount"},
+                  {
+                    "repeat": "fnCount",
+                    "items": [{"field": "TypeIndex", "type": "uleb128"}]
+                  }
+                ],
+                "7": [
+                  {"field": "Count", "type": "uleb128", "id": "exportCount"},
+                  {
+                    "repeat": "exportCount",
+                    "section": "Export {exportName}",
+                    "items": [
+                      {"field": "NameLength", "type": "uleb128", "id": "el"},
+                      {"field": "Name", "type": "utf8[el]", "id": "exportName"},
+                      {
+                        "field": "Kind",
+                        "type": "u8",
+                        "enum": {"0": "function", "1": "table", "2": "memory", "3": "global", "4": "tag"}
+                      },
+                      {"field": "Index", "type": "uleb128"}
+                    ]
+                  }
+                ],
+                "8": [{"field": "FunctionIndex", "type": "uleb128"}],
+                "10": [
+                  {"field": "Count", "type": "uleb128", "id": "bodyCount"},
+                  {
+                    "repeat": "bodyCount",
+                    "section": "Function body {index}",
+                    "items": [{"field": "Size", "type": "uleb128", "id": "bodySize"}, {"section": "Code", "size": "bodySize", "items": []}]
+                  }
+                ],
+                "11": [
+                  {"field": "Count", "type": "uleb128", "id": "dataCount"},
+                  {
+                    "repeat": "dataCount",
+                    "section": "Data segment {index}",
+                    "items": [
+                      {"field": "Mode", "type": "uleb128", "id": "dataMode"},
+                      {
+                        "if": "dataMode == 2",
+                        "items": [{"field": "MemoryIndex", "type": "uleb128"}]
+                      },
+                      {
+                        "if": "dataMode != 1",
+                        "items": [{"section": "Offset expression", "end": "find(x'0B', here) + 1", "items": []}]
+                      },
+                      {"field": "Size", "type": "uleb128", "id": "dataSize"},
+                      {"section": "Bytes", "size": "dataSize", "items": []}
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

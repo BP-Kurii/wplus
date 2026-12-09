@@ -1,0 +1,24 @@
+{
+  "id": "gif",
+  "name": "GIF",
+  "extensions": ["gif"],
+  "magic": [{"offset": 0, "hex": "474946"}],
+  "byteOrder": "little",
+  "trailing": "Blocks (images and extensions)",
+  "items": [
+    {"section": "Header", "category": "signature", "items": [
+      {"field": "Signature", "type": "char[3]"},
+      {"field": "Version", "type": "char[3]"}
+    ]},
+    {"section": "Logical screen descriptor", "category": "header", "items": [
+      {"field": "Width", "type": "u16"},
+      {"field": "Height", "type": "u16"},
+      {"field": "Flags", "type": "u8", "id": "flags"},
+      {"field": "BackgroundColorIndex", "type": "u8"},
+      {"field": "PixelAspectRatio", "type": "u8"}
+    ]},
+    {"if": "flags & 128", "items": [
+      {"section": "Global color table", "category": "index", "size": "3 * (2 << (flags & 7))", "rest": "Colors", "items": []}
+    ]}
+  ]
+}

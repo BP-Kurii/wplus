@@ -1,0 +1,1169 @@
+{
+ "hello.elf": {
+  "format": "elf",
+  "sections": [
+   "Identification",
+   "ELF header",
+   "Program header: LOAD",
+   "Section header: .text",
+   "Section .text",
+   "Section .shstrtab"
+  ],
+  "fields": {
+   "Machine": "62 (0x3E) = x86-64",
+   "Class": "2 = 64-bit",
+   "Entry": "0x401000"
+  }
+ },
+ "tool.macho": {
+  "format": "macho",
+  "sections": [
+   "Mach-O header",
+   "Load commands",
+   "Segment __TEXT",
+   "Section __text",
+   "Load command: UUID"
+  ],
+  "fields": {
+   "CpuType": "16777223 (0x1000007) = x86-64",
+   "FileType": "2 = executable"
+  }
+ },
+ "Hello.class": {
+  "format": "javaclass",
+  "sections": [
+   "Header",
+   "Constant pool",
+   "#1 Utf8",
+   "#6 Long",
+   "Class",
+   "Attributes"
+  ],
+  "fields": {
+   "MajorVersion": "65 (0x41) = Java 21",
+   "Text": "Hello"
+  }
+ },
+ "module.wasm": {
+  "format": "wasm",
+  "sections": [
+   "Header",
+   "type section",
+   "export section",
+   "Export run",
+   "Function body 0",
+   "Custom section: name"
+  ],
+  "fields": {
+   "Name": "run"
+  }
+ },
+ "hello.pyc": {
+  "format": "pyc",
+  "sections": [
+   "Header",
+   "Code object (marshal)"
+  ],
+  "fields": {
+   "Flags": "timestamp"
+  }
+ },
+ "classes.dex": {
+  "format": "dex",
+  "sections": [
+   "Header",
+   "String ids",
+   "Data"
+  ],
+  "fields": {
+   "StringIds": "2"
+  }
+ },
+ "Library.dll": {
+  "format": "pe",
+  "sections": [
+   "CLR runtime header (.NET)",
+   "Metadata",
+   "Metadata root",
+   "#~ stream (tables)",
+   "#Strings stream (names)",
+   "#GUID stream (GUIDs)"
+  ],
+  "fields": {
+   "Version": "v4.0.30319",
+   "Flags": "IL only"
+  }
+ },
+ "notes.txt.gz": {
+  "format": "gzip",
+  "sections": [
+   "Header",
+   "Compressed data",
+   "Trailer"
+  ],
+  "fields": {
+   "FileName": "notes.txt",
+   "UncompressedSize": "220"
+  }
+ },
+ "bundle.tar": {
+  "format": "tar",
+  "sections": [
+   "Entry: readme.txt",
+   "Entry: data/values.csv",
+   "End of archive"
+  ],
+  "fields": {
+   "Size": "9 (\""
+  }
+ },
+ "notes.txt.bz2": {
+  "format": "bzip2",
+  "sections": [
+   "Header",
+   "Compressed blocks"
+  ],
+  "fields": {
+   "BlockSize": "9 = 900 KB"
+  }
+ },
+ "notes.txt.xz": {
+  "format": "xz",
+  "sections": [
+   "Stream header",
+   "Blocks",
+   "Index",
+   "Stream footer"
+  ],
+  "fields": {
+   "Flags": "CRC64"
+  }
+ },
+ "archive.7z": {
+  "format": "7z",
+  "sections": [
+   "Signature header",
+   "Packed streams",
+   "Header"
+  ],
+  "fields": {
+   "Kind": "header",
+   "NextHeaderSize": "4"
+  }
+ },
+ "archive5.rar": {
+  "format": "rar5",
+  "sections": [
+   "Signature",
+   "main archive block",
+   "hello.txt",
+   "end of archive block"
+  ],
+  "fields": {
+   "Name": "hello.txt"
+  }
+ },
+ "archive4.rar": {
+  "format": "rar4",
+  "sections": [
+   "marker block",
+   "archive block",
+   "File old.txt",
+   "end of archive block"
+  ],
+  "fields": {
+   "Method": "store"
+  }
+ },
+ "setup.cab": {
+  "format": "cab",
+  "sections": [
+   "Header",
+   "Folder 0",
+   "Data blocks of folder 0",
+   "Files",
+   "hello.txt"
+  ],
+  "fields": {
+   "Compression": "none"
+  }
+ },
+ "notes.txt.zst": {
+  "format": "zstd",
+  "sections": [
+   "Frame",
+   "Frame header",
+   "raw block"
+  ],
+  "fields": {
+   "ContentSize": "10"
+  }
+ },
+ "streamed.zip": {
+  "format": "zip",
+  "sections": [
+   "Local file: first.txt",
+   "Data descriptor",
+   "Local file: second.txt",
+   "Central directory: second.txt",
+   "End of central directory"
+  ],
+  "fields": {}
+ },
+ "app.ico": {
+  "format": "ico",
+  "sections": [
+   "Header",
+   "Directory entry 0",
+   "Image 0 (PNG)",
+   "Image 1 (bitmap)",
+   "BITMAPINFOHEADER"
+  ],
+  "fields": {
+   "Type": "icon"
+  }
+ },
+ "scan.tif": {
+  "format": "tiff",
+  "sections": [
+   "Header",
+   "IFD at 8",
+   "ImageWidth",
+   "Make",
+   "Make value"
+  ],
+  "fields": {
+   "Text": "Canon"
+  }
+ },
+ "image.webp": {
+  "format": "webp",
+  "sections": [
+   "RIFF header",
+   "VP8X (extended)",
+   "VP8L (lossless image)",
+   "EXIF"
+  ],
+  "fields": {
+   "CanvasWidthMinus1": "15"
+  }
+ },
+ "clip.avi": {
+  "format": "avi",
+  "sections": [
+   "RIFF header",
+   "LIST hdrl",
+   "avih (main header)",
+   "LIST strl",
+   "LIST movi"
+  ],
+  "fields": {
+   "Width": "320",
+   "Type": "video"
+  }
+ },
+ "picture.psd": {
+  "format": "psd",
+  "sections": [
+   "Header",
+   "Color mode data",
+   "Image resources",
+   "Resource resolution",
+   "Layer and mask information",
+   "Image data"
+  ],
+  "fields": {
+   "ColorMode": "RGB"
+  }
+ },
+ "movie.mp4": {
+  "format": "isobmff",
+  "sections": [
+   "ftyp (file type) box",
+   "moov (movie) box",
+   "mvhd (movie header) box",
+   "trak (track) box",
+   "mdia (media) box",
+   "hdlr (handler) box",
+   "mdat (media data) box"
+  ],
+  "fields": {
+   "MajorBrand": "isom = ISO media",
+   "HandlerType": "vide = video",
+   "Timescale": "1000"
+  }
+ },
+ "song.flac": {
+  "format": "flac",
+  "sections": [
+   "Signature",
+   "STREAMINFO (44100 Hz)",
+   "VORBIS_COMMENT block",
+   "TITLE=Song",
+   "Audio frames"
+  ],
+  "fields": {}
+ },
+ "voice.opus": {
+  "format": "ogg",
+  "sections": [
+   "Page 0: Opus header",
+   "Page 1: Opus tags",
+   "Packet data"
+  ],
+  "fields": {
+   "PageSequence": "1"
+  }
+ },
+ "video.webm": {
+  "format": "matroska",
+  "sections": [
+   "EBML",
+   "DocType = webm",
+   "Segment",
+   "Info",
+   "TimestampScale = 1000000",
+   "Tracks",
+   "TrackEntry",
+   "CodecID = V_VP9",
+   "Cluster",
+   "SimpleBlock"
+  ],
+  "fields": {}
+ },
+ "tune.mid": {
+  "format": "midi",
+  "sections": [
+   "MThd (header) chunk",
+   "MTrk (track) chunk"
+  ],
+  "fields": {
+   "Division": "0x60"
+  }
+ },
+ "document.pdf": {
+  "format": "pdf",
+  "sections": [
+   "Header",
+   "Body",
+   "Object 1",
+   "Object 3",
+   "Stream data",
+   "Cross-reference table",
+   "Trailer",
+   "startxref"
+  ],
+  "fields": {}
+ },
+ "notes.sqlite": {
+  "format": "sqlite",
+  "sections": [
+   "Database header",
+   "Page 1: table leaf (schema)",
+   "Page 2: table leaf"
+  ],
+  "fields": {
+   "PageSize": "1024",
+   "TextEncoding": "UTF-8"
+  }
+ },
+ "legacy.doc": {
+  "format": "ole",
+  "sections": [
+   "Header",
+   "Directory (first sector)",
+   "Root Entry",
+   "Contents",
+   "Sector 0"
+  ],
+  "fields": {
+   "Type": "stream"
+  }
+ },
+ "sample.ttf": {
+  "format": "ttf",
+  "sections": [
+   "Offset table",
+   "Table record head (font header)",
+   "head (font header) table",
+   "name (naming) table",
+   "family: Sample"
+  ],
+  "fields": {
+   "UnitsPerEm": "2048"
+  }
+ },
+ "sample.woff": {
+  "format": "woff",
+  "sections": [
+   "Header",
+   "Table directory",
+   "Table record glyf (glyph data)",
+   "glyf (glyph data) table (compressed)"
+  ],
+  "fields": {
+   "Flavor": "TrueType"
+  }
+ },
+ "traffic.pcap": {
+  "format": "pcap",
+  "sections": [
+   "Global header",
+   "Packets",
+   "Packet 0: UDP 5353 → 53",
+   "Ethernet",
+   "IPv4",
+   "UDP"
+  ],
+  "fields": {
+   "Source": "192.168.1.10",
+   "Destination": "8.8.8.8",
+   "LinkType": "Ethernet"
+  }
+ },
+ "traffic.pcapng": {
+  "format": "pcapng",
+  "sections": [
+   "Blocks",
+   "Section header",
+   "Interface description",
+   "Enhanced packet",
+   "Packet 2: UDP 5353 → 53",
+   "IPv4"
+  ],
+  "fields": {
+   "Destination": "8.8.8.8"
+  }
+ },
+ "server.cer": {
+  "format": "der",
+  "sections": [
+   "SEQUENCE",
+   "OID 1.2.840.113549.1.1.11 (sha256WithRSAEncryption)",
+   "OID 2.5.4.3 (commonName)",
+   "UTCTime"
+  ],
+  "fields": {
+   "OID": "sha256WithRSAEncryption"
+  }
+ },
+ "tool.lnk": {
+  "format": "lnk",
+  "sections": [
+   "Header",
+   "Link target ID list",
+   "Link info: C:\\Tools\\tool.exe",
+   "Arguments: --verbose",
+   "Extra data"
+  ],
+  "fields": {
+   "ShowCommand": "normal"
+  }
+ },
+ "slot1.sav": {
+  "format": "gvas",
+  "sections": [
+   "Header",
+   "Properties",
+   "Coins: IntProperty = 250",
+   "PlayerName: StrProperty = Hero",
+   "Stats: StructProperty",
+   "Level: IntProperty = 3",
+   "None (end of properties)"
+  ],
+  "fields": {
+   "SaveGameClass": "/Script/MyGame.MySaveGame"
+  }
+ },
+ "slot1.dat": {
+  "format": "gvas",
+  "sections": [
+   "Coins: IntProperty = 250"
+  ],
+  "fields": {}
+ },
+ "NTUSER.DAT": {
+  "format": "regf",
+  "sections": [
+   "Base block",
+   "Hive bin at 0",
+   "Key Software",
+   "Value Version",
+   "free cell"
+  ],
+  "fields": {
+   "FileName": "test.dat"
+  }
+ },
+ "System.evtx": {
+  "format": "evtx",
+  "sections": [
+   "File header",
+   "Chunk 1–1",
+   "Chunk header",
+   "Event record 1",
+   "Event (binary XML)"
+  ],
+  "fields": {
+   "ChunkCount": "1"
+  }
+ },
+ "NOTEPAD.EXE-12345678.pf": {
+  "format": "prefetch",
+  "sections": [
+   "Compressed header (Windows 10+)",
+   "Compressed data"
+  ],
+  "fields": {
+   "Algorithm": "Xpress Huffman"
+  }
+ },
+ "crash.dmp": {
+  "format": "minidump",
+  "sections": [
+   "Header",
+   "Stream directory",
+   "Stream system info",
+   "system info stream",
+   "module list stream"
+  ],
+  "fields": {
+   "ProcessorArchitecture": "x64",
+   "BuildNumber": "22631"
+  }
+ },
+ "disc.iso": {
+  "format": "iso9660",
+  "sections": [
+   "System area",
+   "primary volume descriptor: SAMPLE_DISC",
+   "Root directory record",
+   "terminator volume descriptor"
+  ],
+  "fields": {
+   "LogicalBlockSize": "2048"
+  }
+ },
+ "disk.vhd": {
+  "format": "vhd",
+  "sections": [
+   "Disk data",
+   "Footer"
+  ],
+  "fields": {
+   "DiskType": "fixed"
+  }
+ },
+ "disk.vhdx": {
+  "format": "vhdx",
+  "sections": [
+   "File type identifier",
+   "Header 1",
+   "Header 2",
+   "Region table 1"
+  ],
+  "fields": {
+   "Creator": "w+ test"
+  }
+ },
+ "characters.bundle": {
+  "format": "unityfs",
+  "sections": [
+   "Header",
+   "Blocks info and directory (LZ4HC)",
+   "Data blocks"
+  ],
+  "fields": {
+   "UnityVersion": "5.x.x"
+  }
+ },
+ "sharedassets0.assets": {
+  "format": "unityassets",
+  "sections": [
+   "Header",
+   "Metadata (types and objects)",
+   "Object data"
+  ],
+  "fields": {
+   "UnityVersion": "2021.3.5f1",
+   "TargetPlatform": "Windows (64-bit)"
+  }
+ },
+ "Game-Windows.pak": {
+  "format": "unrealpak",
+  "sections": [
+   "File data",
+   "Index",
+   "Footer"
+  ],
+  "fields": {
+   "Version": "8",
+   "CompressionMethod": "Zlib"
+  }
+ },
+ "Hero.uasset": {
+  "format": "uasset",
+  "sections": [
+   "Package summary",
+   "Name table",
+   "/Game/Hero",
+   "BlueprintGeneratedClass"
+  ],
+  "fields": {
+   "FileVersionUE4": "522"
+  }
+ },
+ "game.pck": {
+  "format": "godotpck",
+  "sections": [
+   "Header",
+   "Directory",
+   "res://icon.png",
+   "Data res://icon.png",
+   "Data res://project.binary"
+  ],
+  "fields": {
+   "GodotMajor": "4"
+  }
+ },
+ "pak01_dir.vpk": {
+  "format": "vpk",
+  "sections": [
+   "Header",
+   "Directory tree",
+   "*.txt",
+   "docs",
+   "readme.txt",
+   "wall.vmt",
+   "File data"
+  ],
+  "fields": {}
+ },
+ "map.bsp": {
+  "format": "vbsp",
+  "sections": [
+   "Header",
+   "Lump directory",
+   "Lump 0: entities",
+   "entities lump"
+  ],
+  "fields": {}
+ },
+ "pak0.pak": {
+  "format": "quakepak",
+  "sections": [
+   "Header",
+   "Directory",
+   "maps/start.txt",
+   "Data maps/start.txt"
+  ],
+  "fields": {}
+ },
+ "r.0.0.mca": {
+  "format": "mcregion",
+  "sections": [
+   "Chunk locations",
+   "Timestamps",
+   "Chunk 0"
+  ],
+  "fields": {
+   "Compression": "zlib"
+  }
+ },
+ "level.nbt": {
+  "format": "nbt",
+  "sections": [
+   "Compound Level",
+   "Int Version",
+   "String LevelName",
+   "List Pos",
+   "Compound Player",
+   "Byte OnGround",
+   "End"
+  ],
+  "fields": {
+   "Text": "World"
+  }
+ },
+ "Game.rgss3a": {
+  "format": "rgssad",
+  "sections": [
+   "Header",
+   "Encrypted entries"
+  ],
+  "fields": {
+   "Version": "VX Ace"
+  }
+ },
+ "message.pb": {
+  "format": "protobuf",
+  "sections": [
+   "Field 1 (varint)",
+   "Field 2 (length-delimited)",
+   "Field 3 (32-bit)"
+  ],
+  "fields": {
+   "Value": "150"
+  }
+ },
+ "data.msgpack": {
+  "format": "msgpack",
+  "sections": [
+   "map",
+   "string \"name\"",
+   "string \"w+!\"",
+   "array",
+   "unsigned 200",
+   "unsigned 1000"
+  ],
+  "fields": {}
+ },
+ "data.cbor": {
+  "format": "cbor",
+  "sections": [
+   "map",
+   "text \"name\"",
+   "text \"w+!\"",
+   "array",
+   "unsigned"
+  ],
+  "fields": {}
+ },
+ "dump.bson": {
+  "format": "bson",
+  "sections": [
+   "Document",
+   "name: string",
+   "count: int32",
+   "ids: array",
+   "ok: boolean"
+  ],
+  "fields": {
+   "Value": "42"
+  }
+ },
+ "table.parquet": {
+  "format": "parquet",
+  "sections": [
+   "Magic",
+   "Column chunks (row groups)",
+   "File metadata (Thrift)",
+   "Footer"
+  ],
+  "fields": {
+   "MetadataLength": "15"
+  }
+ },
+ "records.avro": {
+  "format": "avro",
+  "sections": [
+   "Header",
+   "Metadata",
+   "avro.schema",
+   "avro.codec",
+   "Data block (3 objects)"
+  ],
+  "fields": {
+   "Value": "{\"type\":\"long\"}"
+  }
+ },
+ "table.orc": {
+  "format": "orc",
+  "sections": [
+   "Magic",
+   "Stripes, metadata and footer",
+   "Postscript (protobuf)"
+  ],
+  "fields": {}
+ },
+ "measurements.h5": {
+  "format": "hdf5",
+  "sections": [
+   "Superblock",
+   "Objects and data"
+  ],
+  "fields": {
+   "SizeOfOffsets": "8"
+  }
+ },
+ "values.npy": {
+  "format": "npy",
+  "sections": [
+   "Header",
+   "Array data"
+  ],
+  "fields": {
+   "Description": "'descr': '<f8'"
+  }
+ },
+ "state.pkl": {
+  "format": "pickle",
+  "sections": [
+   "Protocol",
+   "Frame (50 bytes)",
+   "Opcodes"
+  ],
+  "fields": {
+   "Version": "5"
+  }
+ },
+ "objects.pack": {
+  "format": "gitpack",
+  "sections": [
+   "Header",
+   "Objects (zlib-compressed), first: blob",
+   "Checksum"
+  ],
+  "fields": {
+   "Objects": "1"
+  }
+ },
+ "index": {
+  "format": "gitindex",
+  "sections": [
+   "Header",
+   "Entries",
+   "src/main.cpp",
+   "Extension TREE (cache tree)",
+   "Checksum"
+  ],
+  "fields": {}
+ },
+ "tone.aiff": {
+  "format": "aiff",
+  "sections": [
+   "FORM AIFF (audio)",
+   "COMM (common)",
+   "NAME",
+   "SSND (sound data)"
+  ],
+  "fields": {
+   "Channels": "2"
+  }
+ },
+ "page.djvu": {
+  "format": "djvu",
+  "sections": [
+   "Signature",
+   "FORM DJVU (single page)",
+   "INFO (page info)",
+   "Sjbz (bitonal image)"
+  ],
+  "fields": {
+   "Dpi": "300"
+  }
+ },
+ "beep.au": {
+  "format": "au",
+  "sections": [
+   "Header",
+   "Annotation",
+   "Audio data"
+  ],
+  "fields": {
+   "Encoding": "linear 16-bit",
+   "SampleRate": "8000"
+  }
+ },
+ "movie.swf": {
+  "format": "swf",
+  "sections": [
+   "Header",
+   "Movie header",
+   "SetBackgroundColor",
+   "ShowFrame",
+   "End"
+  ],
+  "fields": {
+   "Signature": "uncompressed"
+  }
+ },
+ "clip.flv": {
+  "format": "flv",
+  "sections": [
+   "Header",
+   "script data tag",
+   "video tag"
+  ],
+  "fields": {
+   "Flags": "audio and video"
+  }
+ },
+ "stream.ts": {
+  "format": "mpegts",
+  "sections": [
+   "Packet PID 0 (PAT)",
+   "Packet PID 4096",
+   "Packet PID 8191 (null)"
+  ],
+  "fields": {}
+ },
+ "sRGB.icc": {
+  "format": "icc",
+  "sections": [
+   "Header",
+   "Tag table",
+   "Tag desc (description)",
+   "desc (description)"
+  ],
+  "fields": {
+   "DeviceClass": "display"
+  }
+ },
+ "help.chm": {
+  "format": "chm",
+  "sections": [
+   "Header",
+   "Header section 0",
+   "Directory (ITSP)",
+   "Content"
+  ],
+  "fields": {}
+ },
+ "photo.jp2": {
+  "format": "jp2",
+  "sections": [
+   "jP   (signature) box",
+   "ftyp (file type) box",
+   "jp2h (header) box",
+   "ihdr (image header) box",
+   "jp2c (codestream) box"
+  ],
+  "fields": {
+   "Width": "48"
+  }
+ },
+ "render.exr": {
+  "format": "exr",
+  "sections": [
+   "Magic and version",
+   "Header",
+   "compression (compression)",
+   "dataWindow (box2i)",
+   "owner (string)"
+  ],
+  "fields": {
+   "Value": "ZIP"
+  }
+ },
+ "texture.dds": {
+  "format": "dds",
+  "sections": [
+   "Header",
+   "Pixel format",
+   "Surface data"
+  ],
+  "fields": {
+   "FourCC": "DXT5 = BC3"
+  }
+ },
+ "texture.ktx2": {
+  "format": "ktx",
+  "sections": [
+   "Header (KTX 2)",
+   "Level index",
+   "Level 0"
+  ],
+  "fields": {
+   "Supercompression": "Zstandard"
+  }
+ },
+ "scene.blend": {
+  "format": "blend",
+  "sections": [
+   "Header",
+   "REND (render) block",
+   "GLOB (global) block",
+   "DNA1 (structure DNA) block",
+   "ENDB (end) block"
+  ],
+  "fields": {
+   "PointerSize": "8 bytes",
+   "Version": "300"
+  }
+ },
+ "profile.sav": {
+  "format": "gvas",
+  "sections": [
+   "Header",
+   "Scores: MapProperty",
+   "Entry 0",
+   "Unlocked: SetProperty",
+   "Title: TextProperty = The Hero",
+   "Levels: ArrayProperty",
+   "Value: Vector",
+   "None (end of properties)"
+  ],
+  "fields": {
+   "Key": "alice",
+   "Element": "Shield",
+   "Z": "3"
+  }
+ },
+ "broken-length.sav": {
+  "format": "gvas",
+  "sections": [
+   "Greeting: StrProperty = Hello",
+   "Count: IntProperty = 5",
+   "None (end of properties)"
+  ],
+  "fields": {}
+ },
+ "package.deb": {
+  "format": "ar",
+  "sections": [
+   "Signature",
+   "Member debian-binary",
+   "Member control.tar.gz",
+   "Member data.tar.xz",
+   "Header",
+   "Content"
+  ],
+  "fields": {
+   "Name": "control.tar.gz",
+   "Size": "5"
+  }
+ },
+ "initrd.cpio": {
+  "format": "cpio",
+  "sections": [
+   "Entry hello.txt",
+   "Entry bin",
+   "Entry TRAILER!!!",
+   "Header",
+   "Content",
+   "Padding"
+  ],
+  "fields": {
+   "Name": "hello.txt",
+   "FileSize": "0000000D"
+  }
+ },
+ "hello.rpm": {
+  "format": "rpm",
+  "sections": [
+   "Lead",
+   "Signature",
+   "Header",
+   "Name = hello",
+   "Version = 1.0",
+   "Summary = A friendly greeting",
+   "Size = 42",
+   "Payload (compressed cpio archive)"
+  ],
+  "fields": {
+   "Name": "hello-1.0-1",
+   "Tag": "Summary"
+  }
+ },
+ "notes.txt.lz4": {
+  "format": "lz4",
+  "sections": [
+   "Frame header",
+   "Block 0 (stored)",
+   "Block 1 (compressed)",
+   "End mark",
+   "Content checksum"
+  ],
+  "fields": {
+   "Size": "5"
+  }
+ },
+ "script.luac": {
+  "format": "luac",
+  "sections": [
+   "Header",
+   "Main function"
+  ],
+  "fields": {
+   "Version": "Lua 5.4",
+   "IntegerSize": "8"
+  }
+ },
+ "level.wad": {
+  "format": "wad",
+  "sections": [
+   "Header",
+   "Directory",
+   "Entry THINGS",
+   "Lump THINGS",
+   "Thing 1",
+   "Lump VERTEXES",
+   "Vertex 1"
+  ],
+  "fields": {
+   "Kind": "PWAD",
+   "Type": "3004"
+  }
+ },
+ "model.glb": {
+  "format": "glb",
+  "sections": [
+   "Header",
+   "Chunks",
+   "JSON (scene) chunk",
+   "BIN (buffer) chunk"
+  ],
+  "fields": {
+   "JSON": "\"version\":\"2.0\"",
+   "Version": "2"
+  }
+ },
+ "disk.qcow2": {
+  "format": "qcow2",
+  "sections": [
+   "Header",
+   "Header extensions",
+   "Extension backing file format",
+   "Backing file name",
+   "L1 table",
+   "Refcount table"
+  ],
+  "fields": {
+   "Format": "qcow2",
+   "Name": "base.img",
+   "ClusterBits": "16"
+  }
+ },
+ "disk.vmdk": {
+  "format": "vmdk",
+  "sections": [
+   "Header",
+   "Descriptor",
+   "Grain directory"
+  ],
+  "fields": {
+   "Text": "monolithicSparse",
+   "GrainSize": "128"
+  }
+ },
+ "app.icns": {
+  "format": "icns",
+  "sections": [
+   "Header",
+   "Icons",
+   "TOC (table of contents)",
+   "ic07 (128x128)",
+   "Image (PNG)",
+   "is32 (16x16 RGB)"
+  ],
+  "fields": {
+   "Type": "ic07"
+  }
+ },
+ "AndroidManifest.bin": {
+  "format": "androidres",
+  "sections": [
+   "XML document",
+   "String pool",
+   "Resource map",
+   "Start element",
+   "Attribute 0",
+   "End element"
+  ],
+  "fields": {
+   "Flags": "UTF-8",
+   "DataType": "decimal"
+  }
+ }
+}

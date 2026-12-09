@@ -1,0 +1,18 @@
+{
+  "$schema": "./kunde.schema.json",
+  "kundennummer": "K-04711",
+  "name": "Praxis Dr. Sommer",
+  "email": "rechnung@praxis-sommer.de",
+  "status": "aktiv",
+  "rabatt": 10,
+  "adresse": {
+    "strasse": "Hauptstraße 12",
+    "plz": "50667",
+    "ort": "Köln"
+  },
+  "ansprechpartner": [
+    { "name": "Anna Sommer", "rolle": "Geschäftsführung" },
+    { "name": "Ben Krause", "telefon": "+49 221 555123", "rolle": "IT" }
+  ],
+  "schlagworte": ["Praxis", "Köln"]
+}

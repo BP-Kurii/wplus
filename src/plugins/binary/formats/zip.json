@@ -1,0 +1,90 @@
+{
+  "id": "zip",
+  "name": "ZIP archive",
+  "extensions": ["zip", "jar", "war", "apk", "aab", "docx", "xlsx", "pptx", "odt", "ods", "odp", "epub", "nupkg", "vsix", "whl", "xpi", "kmz", "3mf"],
+  "magic": [{"offset": 0, "hex": "504B"}],
+  "byteOrder": "little",
+  "items": [
+    {"repeat": "toEnd", "section": "Record",
+     "categoryBy": {"id": "signature", "default": "other", "map": {
+       "67324752": "header", "33639248": "index", "101010256": "index", "134695760": "header",
+       "101075792": "index", "117853008": "index"}},
+     "items": [
+      {"field": "Signature", "type": "u32", "id": "signature", "enum": {
+        "0x04034B50": "local file header", "0x02014B50": "central directory entry", "0x06054B50": "end of central directory",
+        "0x08074B50": "data descriptor", "0x06064B50": "ZIP64 end of central directory", "0x07064B50": "ZIP64 locator"}},
+      {"switch": "signature", "cases": {
+        "67324752": [
+          {"rename": "Local file: {fileName}"},
+          {"field": "VersionNeeded", "type": "u16"},
+          {"field": "Flags", "type": "u16", "id": "flags"},
+          {"field": "Compression", "type": "u16", "enum": {"0": "stored", "8": "deflate", "9": "deflate64", "12": "bzip2", "14": "LZMA", "93": "Zstandard", "95": "XZ", "99": "AES encrypted"}},
+          {"field": "ModTime", "type": "u16"},
+          {"field": "ModDate", "type": "u16"},
+          {"field": "CRC32", "type": "u32"},
+          {"field": "CompressedSize", "type": "u32", "id": "compressedSize"},
+          {"field": "UncompressedSize", "type": "u32"},
+          {"field": "FileNameLength", "type": "u16", "id": "nameLength"},
+          {"field": "ExtraFieldLength", "type": "u16", "id": "extraLength"},
+          {"field": "FileName", "type": "char[nameLength]", "id": "fileName"},
+          {"field": "ExtraField", "type": "bytes[extraLength]"},
+          {"section": "File data", "category": "data", "size": "(flags & 8) && compressedSize == 0 ? max(0, find(x'504B0708', here)) - here : compressedSize", "items": []}
+        ],
+        "33639248": [
+          {"rename": "Central directory: {fileName}"},
+          {"field": "VersionMadeBy", "type": "u16"},
+          {"field": "VersionNeeded", "type": "u16"},
+          {"field": "Flags", "type": "u16"},
+          {"field": "Compression", "type": "u16", "enum": {"0": "stored", "8": "deflate", "9": "deflate64", "12": "bzip2", "14": "LZMA", "93": "Zstandard", "95": "XZ", "99": "AES encrypted"}},
+          {"field": "ModTime", "type": "u16"},
+          {"field": "ModDate", "type": "u16"},
+          {"field": "CRC32", "type": "u32"},
+          {"field": "CompressedSize", "type": "u32"},
+          {"field": "UncompressedSize", "type": "u32"},
+          {"field": "FileNameLength", "type": "u16", "id": "nameLength"},
+          {"field": "ExtraFieldLength", "type": "u16", "id": "extraLength"},
+          {"field": "FileCommentLength", "type": "u16", "id": "commentLength"},
+          {"field": "DiskNumberStart", "type": "u16"},
+          {"field": "InternalAttributes", "type": "u16"},
+          {"field": "ExternalAttributes", "type": "u32"},
+          {"field": "LocalHeaderOffset", "type": "u32"},
+          {"field": "FileName", "type": "char[nameLength]", "id": "fileName"},
+          {"field": "ExtraField", "type": "bytes[extraLength]"},
+          {"field": "FileComment", "type": "char[commentLength]"}
+        ],
+        "101010256": [
+          {"rename": "End of central directory"},
+          {"field": "DiskNumber", "type": "u16"},
+          {"field": "CentralDirectoryDisk", "type": "u16"},
+          {"field": "EntriesOnThisDisk", "type": "u16"},
+          {"field": "Entries", "type": "u16"},
+          {"field": "CentralDirectorySize", "type": "u32"},
+          {"field": "CentralDirectoryOffset", "type": "u32"},
+          {"field": "CommentLength", "type": "u16", "id": "archiveCommentLength"},
+          {"field": "Comment", "type": "char[archiveCommentLength]"}
+        ],
+        "134695760": [
+          {"rename": "Data descriptor"},
+          {"field": "CRC32", "type": "u32"},
+          {"field": "CompressedSize", "type": "u32"},
+          {"field": "UncompressedSize", "type": "u32"}
+        ],
+        "101075792": [
+          {"rename": "ZIP64 end of central directory"},
+          {"field": "RecordSize", "type": "u64", "id": "zip64Size"},
+          {"field": "Data", "type": "bytes[zip64Size]"}
+        ],
+        "117853008": [
+          {"rename": "ZIP64 locator"},
+          {"field": "Disk", "type": "u32"},
+          {"field": "EndOfCentralDirectoryOffset", "type": "u64"},
+          {"field": "Disks", "type": "u32"}
+        ],
+        "default": [
+          {"rename": "Unknown data (e.g. the data of an entry whose size follows it)"},
+          {"field": "Data", "type": "bytes[rest]"}
+        ]
+      }}
+    ]}
+  ]
+}

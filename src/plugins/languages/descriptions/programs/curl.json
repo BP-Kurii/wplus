@@ -1,0 +1,716 @@
+{
+  "commands": {
+    "curl": {
+      "syntax": "curl [options] <URL>...",
+      "summary": {
+        "en": "Transfers data from or to a server (HTTP, HTTPS, FTP ...).",
+        "de": "Überträgt Daten von oder zu einem Server (HTTP, HTTPS, FTP ...)."
+      },
+      "parameters": {
+        "-o": {
+          "en": "Write the answer to this file",
+          "de": "Die Antwort in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--output": {
+          "en": "Write the answer to this file",
+          "de": "Die Antwort in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-O": {
+          "en": "Write the answer to a file named like the URL",
+          "de": "Die Antwort in eine Datei mit dem Namen aus der URL schreiben"
+        },
+        "--remote-name": {
+          "en": "Write the answer to a file named like the URL",
+          "de": "Die Antwort in eine Datei mit dem Namen aus der URL schreiben"
+        },
+        "-J": {
+          "en": "With -O: take the file name from Content-Disposition",
+          "de": "Mit -O: den Dateinamen aus Content-Disposition nehmen"
+        },
+        "--remote-header-name": {
+          "en": "With -O: take the file name from Content-Disposition",
+          "de": "Mit -O: den Dateinamen aus Content-Disposition nehmen"
+        },
+        "--output-dir": {
+          "en": "Folder for -o and -O",
+          "de": "Ordner für -o und -O",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--create-dirs": {
+          "en": "Create missing folders of -o",
+          "de": "Fehlende Ordner von -o anlegen"
+        },
+        "-L": {
+          "en": "Follow redirects",
+          "de": "Weiterleitungen folgen"
+        },
+        "--location": {
+          "en": "Follow redirects",
+          "de": "Weiterleitungen folgen"
+        },
+        "--max-redirs": {
+          "en": "At most this many redirects",
+          "de": "Höchstens so viele Weiterleitungen",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "-s": {
+          "en": "Silent: no progress, no errors",
+          "de": "Still: kein Fortschritt, keine Fehler"
+        },
+        "--silent": {
+          "en": "Silent: no progress, no errors",
+          "de": "Still: kein Fortschritt, keine Fehler"
+        },
+        "-S": {
+          "en": "With -s: show errors anyway",
+          "de": "Mit -s: Fehler trotzdem zeigen"
+        },
+        "--show-error": {
+          "en": "With -s: show errors anyway",
+          "de": "Mit -s: Fehler trotzdem zeigen"
+        },
+        "-f": {
+          "en": "Fail on HTTP errors (exit code 22)",
+          "de": "Bei HTTP-Fehlern fehlschlagen (Exit-Code 22)"
+        },
+        "--fail": {
+          "en": "Fail on HTTP errors (exit code 22)",
+          "de": "Bei HTTP-Fehlern fehlschlagen (Exit-Code 22)"
+        },
+        "--fail-with-body": {
+          "en": "Fail on HTTP errors but still write the answer",
+          "de": "Bei HTTP-Fehlern fehlschlagen, die Antwort aber trotzdem schreiben"
+        },
+        "-X": {
+          "en": "The request method (GET, POST, PUT ...)",
+          "de": "Die Methode (GET, POST, PUT ...)",
+          "value": {
+            "en": "method",
+            "de": "Methode"
+          }
+        },
+        "--request": {
+          "en": "The request method (GET, POST, PUT ...)",
+          "de": "Die Methode (GET, POST, PUT ...)",
+          "value": {
+            "en": "method",
+            "de": "Methode"
+          }
+        },
+        "-H": {
+          "en": "An extra header (\"Name: value\"); @file reads them from a file",
+          "de": "Ein zusätzlicher Header (\"Name: Wert\"); @datei liest sie aus einer Datei",
+          "value": {
+            "en": "header",
+            "de": "Header"
+          }
+        },
+        "--header": {
+          "en": "An extra header (\"Name: value\"); @file reads them from a file",
+          "de": "Ein zusätzlicher Header (\"Name: Wert\"); @datei liest sie aus einer Datei",
+          "value": {
+            "en": "header",
+            "de": "Header"
+          }
+        },
+        "-d": {
+          "en": "Data to send (POST); @file reads a file",
+          "de": "Zu sendende Daten (POST); @datei liest eine Datei",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "--data": {
+          "en": "Data to send (POST); @file reads a file",
+          "de": "Zu sendende Daten (POST); @datei liest eine Datei",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "--data-raw": {
+          "en": "Data to send, @ has no special meaning",
+          "de": "Zu sendende Daten, @ hat keine besondere Bedeutung",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "--data-binary": {
+          "en": "Data to send unchanged (keeps line breaks); @file reads a file",
+          "de": "Zu sendende Daten unverändert (behält Zeilenumbrüche); @datei liest eine Datei",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "--data-urlencode": {
+          "en": "Data to send, URL-encoded",
+          "de": "Zu sendende Daten, URL-kodiert",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "--json": {
+          "en": "Send JSON data (sets Content-Type and Accept)",
+          "de": "JSON-Daten senden (setzt Content-Type und Accept)",
+          "value": {
+            "en": "data",
+            "de": "Daten"
+          }
+        },
+        "-F": {
+          "en": "A multipart form field (name=value, name=@file)",
+          "de": "Ein Multipart-Formularfeld (name=wert, name=@datei)",
+          "value": {
+            "en": "field",
+            "de": "Feld"
+          }
+        },
+        "--form": {
+          "en": "A multipart form field (name=value, name=@file)",
+          "de": "Ein Multipart-Formularfeld (name=wert, name=@datei)",
+          "value": {
+            "en": "field",
+            "de": "Feld"
+          }
+        },
+        "--form-string": {
+          "en": "A form field taken literally",
+          "de": "Ein wörtlich genommenes Formularfeld",
+          "value": {
+            "en": "field",
+            "de": "Feld"
+          }
+        },
+        "-G": {
+          "en": "Send the -d data as query in a GET request",
+          "de": "Die -d-Daten als Query in einem GET senden"
+        },
+        "--get": {
+          "en": "Send the -d data as query in a GET request",
+          "de": "Die -d-Daten als Query in einem GET senden"
+        },
+        "-T": {
+          "en": "Upload this file (PUT)",
+          "de": "Diese Datei hochladen (PUT)",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--upload-file": {
+          "en": "Upload this file (PUT)",
+          "de": "Diese Datei hochladen (PUT)",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-u": {
+          "en": "User and password (user:password)",
+          "de": "Benutzer und Passwort (benutzer:passwort)",
+          "value": {
+            "en": "user",
+            "de": "Benutzer"
+          }
+        },
+        "--user": {
+          "en": "User and password (user:password)",
+          "de": "Benutzer und Passwort (benutzer:passwort)",
+          "value": {
+            "en": "user",
+            "de": "Benutzer"
+          }
+        },
+        "--basic": {
+          "en": "Use Basic authentication",
+          "de": "Basic-Authentifizierung verwenden"
+        },
+        "--digest": {
+          "en": "Use Digest authentication",
+          "de": "Digest-Authentifizierung verwenden"
+        },
+        "--ntlm": {
+          "en": "Use NTLM authentication",
+          "de": "NTLM-Authentifizierung verwenden"
+        },
+        "--negotiate": {
+          "en": "Use Negotiate (Kerberos/SPNEGO)",
+          "de": "Negotiate verwenden (Kerberos/SPNEGO)"
+        },
+        "--oauth2-bearer": {
+          "en": "Send this bearer token",
+          "de": "Dieses Bearer-Token senden",
+          "value": {
+            "en": "token",
+            "de": "Token"
+          }
+        },
+        "-k": {
+          "en": "Do not check the certificate",
+          "de": "Das Zertifikat nicht prüfen"
+        },
+        "--insecure": {
+          "en": "Do not check the certificate",
+          "de": "Das Zertifikat nicht prüfen"
+        },
+        "--cacert": {
+          "en": "Trust the CA certificates in this file",
+          "de": "Den CA-Zertifikaten in dieser Datei vertrauen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--capath": {
+          "en": "Trust the CA certificates in this folder",
+          "de": "Den CA-Zertifikaten in diesem Ordner vertrauen",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-E": {
+          "en": "Client certificate (file[:password])",
+          "de": "Client-Zertifikat (datei[:passwort])",
+          "value": {
+            "en": "certificate",
+            "de": "Zertifikat"
+          }
+        },
+        "--cert": {
+          "en": "Client certificate (file[:password])",
+          "de": "Client-Zertifikat (datei[:passwort])",
+          "value": {
+            "en": "certificate",
+            "de": "Zertifikat"
+          }
+        },
+        "--key": {
+          "en": "Private key of the client certificate",
+          "de": "Privater Schlüssel des Client-Zertifikats",
+          "value": {
+            "en": "key file",
+            "de": "Schlüsseldatei"
+          }
+        },
+        "--cert-type": {
+          "en": "Type of the certificate: PEM, DER, P12",
+          "de": "Art des Zertifikats: PEM, DER, P12",
+          "value": {
+            "en": "type",
+            "de": "Typ"
+          }
+        },
+        "-I": {
+          "en": "Only fetch the headers (HEAD)",
+          "de": "Nur die Header holen (HEAD)"
+        },
+        "--head": {
+          "en": "Only fetch the headers (HEAD)",
+          "de": "Nur die Header holen (HEAD)"
+        },
+        "-i": {
+          "en": "Also write the response headers",
+          "de": "Auch die Antwort-Header ausgeben"
+        },
+        "--include": {
+          "en": "Also write the response headers",
+          "de": "Auch die Antwort-Header ausgeben"
+        },
+        "-D": {
+          "en": "Write the response headers to this file",
+          "de": "Die Antwort-Header in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--dump-header": {
+          "en": "Write the response headers to this file",
+          "de": "Die Antwort-Header in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-v": {
+          "en": "Show details of the connection",
+          "de": "Details der Verbindung anzeigen"
+        },
+        "--verbose": {
+          "en": "Show details of the connection",
+          "de": "Details der Verbindung anzeigen"
+        },
+        "--trace": {
+          "en": "Write a full trace to this file",
+          "de": "Ein vollständiges Protokoll in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--trace-ascii": {
+          "en": "Write a readable trace to this file",
+          "de": "Ein lesbares Protokoll in diese Datei schreiben",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-A": {
+          "en": "The User-Agent header",
+          "de": "Der User-Agent-Header",
+          "value": {
+            "en": "user agent",
+            "de": "User-Agent"
+          }
+        },
+        "--user-agent": {
+          "en": "The User-Agent header",
+          "de": "Der User-Agent-Header",
+          "value": {
+            "en": "user agent",
+            "de": "User-Agent"
+          }
+        },
+        "-e": {
+          "en": "The Referer header",
+          "de": "Der Referer-Header",
+          "value": {
+            "en": "URL",
+            "de": "URL"
+          }
+        },
+        "--referer": {
+          "en": "The Referer header",
+          "de": "Der Referer-Header",
+          "value": {
+            "en": "URL",
+            "de": "URL"
+          }
+        },
+        "-b": {
+          "en": "Send cookies (name=value or a cookie file)",
+          "de": "Cookies senden (name=wert oder eine Cookie-Datei)",
+          "value": {
+            "en": "cookie",
+            "de": "Cookie"
+          }
+        },
+        "--cookie": {
+          "en": "Send cookies (name=value or a cookie file)",
+          "de": "Cookies senden (name=wert oder eine Cookie-Datei)",
+          "value": {
+            "en": "cookie",
+            "de": "Cookie"
+          }
+        },
+        "-c": {
+          "en": "Save the cookies to this file",
+          "de": "Die Cookies in dieser Datei speichern",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--cookie-jar": {
+          "en": "Save the cookies to this file",
+          "de": "Die Cookies in dieser Datei speichern",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--compressed": {
+          "en": "Ask for a compressed answer and unpack it",
+          "de": "Eine komprimierte Antwort anfordern und entpacken"
+        },
+        "--retry": {
+          "en": "Try again this many times",
+          "de": "So oft erneut versuchen",
+          "value": {
+            "en": "number",
+            "de": "Anzahl"
+          }
+        },
+        "--retry-delay": {
+          "en": "Seconds between retries",
+          "de": "Sekunden zwischen den Versuchen",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "--retry-all-errors": {
+          "en": "Retry on every error",
+          "de": "Bei jedem Fehler erneut versuchen"
+        },
+        "-m": {
+          "en": "Give up after this many seconds",
+          "de": "Nach so vielen Sekunden aufgeben",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "--max-time": {
+          "en": "Give up after this many seconds",
+          "de": "Nach so vielen Sekunden aufgeben",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "--connect-timeout": {
+          "en": "Seconds to wait for the connection",
+          "de": "Sekunden für den Verbindungsaufbau",
+          "value": {
+            "en": "seconds",
+            "de": "Sekunden"
+          }
+        },
+        "-x": {
+          "en": "Use this proxy ([protocol://]host[:port])",
+          "de": "Diesen Proxy verwenden ([protokoll://]host[:port])",
+          "value": {
+            "en": "proxy",
+            "de": "Proxy"
+          }
+        },
+        "--proxy": {
+          "en": "Use this proxy ([protocol://]host[:port])",
+          "de": "Diesen Proxy verwenden ([protokoll://]host[:port])",
+          "value": {
+            "en": "proxy",
+            "de": "Proxy"
+          }
+        },
+        "-U": {
+          "en": "User and password for the proxy",
+          "de": "Benutzer und Passwort für den Proxy",
+          "value": {
+            "en": "user",
+            "de": "Benutzer"
+          }
+        },
+        "--proxy-user": {
+          "en": "User and password for the proxy",
+          "de": "Benutzer und Passwort für den Proxy",
+          "value": {
+            "en": "user",
+            "de": "Benutzer"
+          }
+        },
+        "--noproxy": {
+          "en": "Hosts reached without proxy",
+          "de": "Ohne Proxy erreichte Hosts",
+          "value": {
+            "en": "hosts",
+            "de": "Hosts"
+          }
+        },
+        "-w": {
+          "en": "Write out information afterwards, e.g. %{http_code}",
+          "de": "Danach Informationen ausgeben, z.B. %{http_code}",
+          "value": {
+            "en": "format",
+            "de": "Format"
+          }
+        },
+        "--write-out": {
+          "en": "Write out information afterwards, e.g. %{http_code}",
+          "de": "Danach Informationen ausgeben, z.B. %{http_code}",
+          "value": {
+            "en": "format",
+            "de": "Format"
+          }
+        },
+        "--url": {
+          "en": "The URL (instead of a positional argument)",
+          "de": "Die URL (statt als Argument)",
+          "value": {
+            "en": "URL",
+            "de": "URL"
+          }
+        },
+        "-C": {
+          "en": "Resume at this offset (- = automatically)",
+          "de": "Ab dieser Position fortsetzen (- = automatisch)",
+          "value": {
+            "en": "offset",
+            "de": "Position"
+          }
+        },
+        "--continue-at": {
+          "en": "Resume at this offset (- = automatically)",
+          "de": "Ab dieser Position fortsetzen (- = automatisch)",
+          "value": {
+            "en": "offset",
+            "de": "Position"
+          }
+        },
+        "-r": {
+          "en": "Only fetch this byte range",
+          "de": "Nur diesen Byte-Bereich holen",
+          "value": {
+            "en": "range",
+            "de": "Bereich"
+          }
+        },
+        "--range": {
+          "en": "Only fetch this byte range",
+          "de": "Nur diesen Byte-Bereich holen",
+          "value": {
+            "en": "range",
+            "de": "Bereich"
+          }
+        },
+        "-z": {
+          "en": "Only if changed after this date or the file's date",
+          "de": "Nur wenn nach diesem Datum oder dem der Datei geändert",
+          "value": {
+            "en": "date",
+            "de": "Datum"
+          }
+        },
+        "--time-cond": {
+          "en": "Only if changed after this date or the file's date",
+          "de": "Nur wenn nach diesem Datum oder dem der Datei geändert",
+          "value": {
+            "en": "date",
+            "de": "Datum"
+          }
+        },
+        "--limit-rate": {
+          "en": "Limit the speed, e.g. 100K",
+          "de": "Die Geschwindigkeit begrenzen, z.B. 100K",
+          "value": {
+            "en": "rate",
+            "de": "Rate"
+          }
+        },
+        "--resolve": {
+          "en": "Use this address for host:port (host:port:address)",
+          "de": "Diese Adresse für host:port verwenden (host:port:adresse)",
+          "value": {
+            "en": "mapping",
+            "de": "Zuordnung"
+          }
+        },
+        "-4": {
+          "en": "Only IPv4",
+          "de": "Nur IPv4"
+        },
+        "--ipv4": {
+          "en": "Only IPv4",
+          "de": "Nur IPv4"
+        },
+        "-6": {
+          "en": "Only IPv6",
+          "de": "Nur IPv6"
+        },
+        "--ipv6": {
+          "en": "Only IPv6",
+          "de": "Nur IPv6"
+        },
+        "--http1.1": {
+          "en": "Use HTTP/1.1",
+          "de": "HTTP/1.1 verwenden"
+        },
+        "--http2": {
+          "en": "Use HTTP/2",
+          "de": "HTTP/2 verwenden"
+        },
+        "--tlsv1.2": {
+          "en": "At least TLS 1.2",
+          "de": "Mindestens TLS 1.2"
+        },
+        "-#": {
+          "en": "Show a simple progress bar",
+          "de": "Einen einfachen Fortschrittsbalken zeigen"
+        },
+        "--progress-bar": {
+          "en": "Show a simple progress bar",
+          "de": "Einen einfachen Fortschrittsbalken zeigen"
+        },
+        "-K": {
+          "en": "Read options from this file",
+          "de": "Optionen aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "--config": {
+          "en": "Read options from this file",
+          "de": "Optionen aus dieser Datei lesen",
+          "value": {
+            "en": "file",
+            "de": "Datei"
+          }
+        },
+        "-n": {
+          "en": "Read user and password from .netrc",
+          "de": "Benutzer und Passwort aus .netrc lesen"
+        },
+        "--netrc": {
+          "en": "Read user and password from .netrc",
+          "de": "Benutzer und Passwort aus .netrc lesen"
+        },
+        "-Z": {
+          "en": "Transfer several URLs at the same time",
+          "de": "Mehrere URLs gleichzeitig übertragen"
+        },
+        "--parallel": {
+          "en": "Transfer several URLs at the same time",
+          "de": "Mehrere URLs gleichzeitig übertragen"
+        },
+        "-V": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "arguments": [
+        {
+          "en": "the address",
+          "de": "die Adresse",
+          "label": {
+            "en": "URL",
+            "de": "URL"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

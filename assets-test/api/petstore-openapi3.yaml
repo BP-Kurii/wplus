@@ -1,0 +1,158 @@
+# After the Swagger Petstore (OpenAPI 3), shortened; for tst_apiimport.
+openapi: 3.0.3
+info:
+  title: Swagger Petstore
+  description: |
+    A sample pet store.
+    Two lines of description.
+  version: 1.0.11
+servers:
+  - url: https://petstore3.swagger.io/api/v3
+    description: Production
+  - url: "{scheme}://staging.example.org/api/v3/"
+    description: Staging
+    variables:
+      scheme:
+        default: https
+        enum: [https, http]
+tags:
+  - name: pet
+    description: Everything about your Pets
+  - name: store
+security:
+  - api_key: []
+paths:
+  /pet:
+    post:
+      tags: [pet]
+      summary: Add a new pet to the store
+      operationId: addPet
+      requestBody:
+        $ref: '#/components/requestBodies/Pet'
+  /pet/findByStatus:
+    get:
+      tags:
+        - pet
+      summary: Finds Pets by status
+      operationId: findPetsByStatus
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            default: available
+            enum:
+              - available
+              - pending
+              - sold
+  /pet/{petId}:
+    parameters:
+      - $ref: '#/components/parameters/PetId'
+    get:
+      tags: [pet]
+      summary: Find pet by ID
+      parameters:
+        - name: X-Trace
+          in: header
+          schema: { type: string, pattern: '^[a-z]+$' }
+    delete:
+      tags: [pet]
+      operationId: deletePet
+      security: []
+  /pet/{petId}/uploadImage:
+    post:
+      tags: [pet]
+      summary: uploads an image
+      security:
+        - petstore_auth: [write:pets, read:pets]
+      parameters:
+        - $ref: '#/components/parameters/PetId'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                additionalMetadata: { type: string }
+                file:
+                  type: string
+                  format: binary
+  /store/inventory:
+    get:
+      tags: [store]
+      summary: Returns pet inventories by status
+  /store/order:
+    post:
+      tags: [store]
+      summary: Place an order for a pet
+      requestBody:
+        content:
+          application/json:
+            example:
+              id: 10
+              petId: 198772
+              quantity: 7
+  /ping:
+    options:
+      summary: Not supported in w+
+    get:
+      summary: Health check
+components:
+  parameters:
+    PetId:
+      name: petId
+      in: path
+      description: ID of pet
+      required: true
+      schema:
+        type: integer
+        format: int64
+  requestBodies:
+    Pet:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Pet'
+        application/xml:
+          schema:
+            $ref: '#/components/schemas/Pet'
+  schemas:
+    Category: &category
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: Dogs }
+    Pet:
+      type: object
+      required: [name, photoUrls]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          example: doggie
+        category:
+          $ref: '#/components/schemas/Category'
+        photoUrls:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [available, pending, sold]
+  securitySchemes:
+    petstore_auth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://petstore3.swagger.io/oauth/token
+          scopes:
+            write:pets: modify pets in your account
+            read:pets: read your pets
+    api_key:
+      type: apiKey
+      name: api_key
+      in: header

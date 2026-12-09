@@ -1,0 +1,225 @@
+{
+  "id": "sql",
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "name": "SQL",
+  "extensions": [
+    "sql",
+    "ddl",
+    "dml"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    "--",
+    "#"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "'",
+      "multiLine": true
+    },
+    {
+      "open": "\""
+    },
+    {
+      "open": "`"
+    }
+  ],
+  "rules": [
+    {
+      "match": "@@?[A-Za-z_]\\w*",
+      "kind": "variable"
+    },
+    {
+      "match": ":[A-Za-z_]\\w*",
+      "kind": "variable"
+    },
+    {
+      "match": "\\[[^\\]\\s]+\\]",
+      "kind": "key"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "add",
+      "all",
+      "alter",
+      "and",
+      "any",
+      "as",
+      "asc",
+      "begin",
+      "between",
+      "by",
+      "case",
+      "check",
+      "column",
+      "commit",
+      "constraint",
+      "create",
+      "cross",
+      "database",
+      "default",
+      "delete",
+      "desc",
+      "distinct",
+      "drop",
+      "else",
+      "end",
+      "exec",
+      "execute",
+      "exists",
+      "foreign",
+      "from",
+      "full",
+      "go",
+      "grant",
+      "group",
+      "having",
+      "if",
+      "in",
+      "index",
+      "inner",
+      "insert",
+      "into",
+      "is",
+      "join",
+      "key",
+      "left",
+      "like",
+      "limit",
+      "merge",
+      "not",
+      "null",
+      "offset",
+      "on",
+      "or",
+      "order",
+      "outer",
+      "primary",
+      "procedure",
+      "references",
+      "return",
+      "right",
+      "rollback",
+      "select",
+      "set",
+      "table",
+      "then",
+      "top",
+      "transaction",
+      "trigger",
+      "truncate",
+      "union",
+      "unique",
+      "update",
+      "use",
+      "values",
+      "view",
+      "when",
+      "where",
+      "while",
+      "with",
+      "function",
+      "returns",
+      "declare",
+      "cursor",
+      "fetch",
+      "open",
+      "close",
+      "over",
+      "partition",
+      "row_number"
+    ],
+    "type": [
+      "int",
+      "integer",
+      "bigint",
+      "smallint",
+      "tinyint",
+      "bit",
+      "decimal",
+      "numeric",
+      "float",
+      "real",
+      "money",
+      "char",
+      "varchar",
+      "nchar",
+      "nvarchar",
+      "text",
+      "ntext",
+      "date",
+      "datetime",
+      "datetime2",
+      "time",
+      "timestamp",
+      "boolean",
+      "blob",
+      "clob",
+      "uniqueidentifier",
+      "xml",
+      "json",
+      "serial"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "null"
+    ],
+    "builtin": [
+      "count",
+      "sum",
+      "avg",
+      "min",
+      "max",
+      "coalesce",
+      "isnull",
+      "ifnull",
+      "nullif",
+      "cast",
+      "convert",
+      "getdate",
+      "now",
+      "current_timestamp",
+      "len",
+      "length",
+      "substring",
+      "upper",
+      "lower",
+      "trim",
+      "ltrim",
+      "rtrim",
+      "replace",
+      "concat",
+      "round",
+      "abs",
+      "dateadd",
+      "datediff"
+    ]
+  },
+  "folding": {
+    "brackets": "(",
+    "blocks": [
+      {
+        "open": "begin",
+        "close": "end"
+      },
+      {
+        "open": "case",
+        "close": "end"
+      }
+    ]
+  },
+  "symbols": {
+    "functions": [
+      "\\bcreate\\s+(?:or\\s+replace\\s+)?(?:function|procedure)\\s+(?<name>[\\w.]+)\\s*(?<params>\\([^)]*\\)?)"
+    ]
+  },
+  "spellIgnore": ["mysql", "mariadb", "postgres", "postgresql", "sqlite", "mssql", "varchar", "nvarchar", "datetime", "pk", "fk", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

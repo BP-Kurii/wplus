@@ -1,0 +1,39 @@
+{
+  "id": "bzip2",
+  "name": "BZIP2 archive",
+  "extensions": ["bz2", "tbz", "tbz2"],
+  "magic": [{"offset": 0, "hex": "425A68"}],
+  "when": "peek(3, 1) >= 0x31 && peek(3, 1) <= 0x39",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[2]"},
+        {"field": "Version", "type": "char[1]"},
+        {
+          "field": "BlockSize",
+          "type": "char[1]",
+          "enum": {
+            "1": "100 KB",
+            "2": "200 KB",
+            "3": "300 KB",
+            "4": "400 KB",
+            "5": "500 KB",
+            "6": "600 KB",
+            "7": "700 KB",
+            "8": "800 KB",
+            "9": "900 KB"
+          }
+        }
+      ]
+    },
+    {
+      "section": "Compressed blocks",
+      "size": "rest",
+      "category": "data",
+      "rest": "Blocks (bit-aligned) and stream end",
+      "items": [{"field": "BlockMagic", "type": "bytes[6]"}]
+    }
+  ]
+}

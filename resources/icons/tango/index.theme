@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=Tango
+Comment=Tango Icon Theme 0.8.90, Public Domain
+Directories=16x16/actions,32x32/actions
+
+[16x16/actions]
+Size=16
+Type=Fixed
+
+[32x32/actions]
+Size=32
+Type=Fixed

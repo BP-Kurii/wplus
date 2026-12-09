@@ -1,0 +1,10 @@
+{
+    "commands": [
+        {"say": ["Feierabend", "Schluss für heute"], "do": ["Alles speichern", "Alle schließen"]},
+        {"say": "Sichern", "command": "save"},
+        {"say": "Signatur", "insert": "Viele Grüße\nIhr Name", "dictation": true},
+        {"say": "Ticket {nummer}", "insert": "JIRA-{nummer}", "dictation": true},
+        {"say": "Suche Ticket {nummer}", "do": "Suche nach JIRA-{nummer}"},
+        {"say": "Show the log", "command": "logFilter", "language": "en"}
+    ]
+}

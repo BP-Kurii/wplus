@@ -1,0 +1,60 @@
+{
+  "id": "ogg",
+  "name": "Ogg (Vorbis, Opus, FLAC, Theora)",
+  "extensions": ["ogg", "oga", "ogv", "opus", "spx", "ogx"],
+  "magic": [{"offset": 0, "hex": "4F676753"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "repeat": "toEnd",
+      "section": "Page {pageSequence}",
+      "category": "data",
+      "items": [
+        {
+          "section": "Page header",
+          "category": "header",
+          "items": [
+            {"field": "CapturePattern", "type": "char[4]"},
+            {"field": "Version", "type": "u8"},
+            {
+              "field": "HeaderType",
+              "type": "u8",
+              "id": "pageFlags",
+              "enum": {
+                "0": "continuing",
+                "1": "continued packet",
+                "2": "first page",
+                "4": "last page",
+                "5": "last page, continued packet"
+              }
+            },
+            {"field": "GranulePosition", "type": "i64"},
+            {"field": "SerialNumber", "type": "u32", "show": "hex"},
+            {"field": "PageSequence", "type": "u32", "id": "pageSequence"},
+            {"field": "Checksum", "type": "u32", "show": "hex"},
+            {"field": "Segments", "type": "u8", "id": "segmentCount"},
+            {"let": "lacing", "value": "here"},
+            {"field": "SegmentTable", "type": "u8", "count": "segmentCount"}
+          ]
+        },
+        {
+          "if": "peek(here, 7) == 0x01766F72626973",
+          "items": [{"rename": "Page {pageSequence}: Vorbis identification"}]
+        },
+        {
+          "if": "peek(here, 8) == 0x4F70757348656164",
+          "items": [{"rename": "Page {pageSequence}: Opus header"}]
+        },
+        {
+          "if": "peek(here, 8) == 0x4F70757354616773",
+          "items": [{"rename": "Page {pageSequence}: Opus tags"}]
+        },
+        {
+          "if": "peek(here, 5) == 0x7F464C4143",
+          "items": [{"rename": "Page {pageSequence}: FLAC header"}]
+        },
+        {"section": "Packet data", "size": "sum(lacing, segmentCount)", "items": []}
+      ]
+    }
+  ]
+}

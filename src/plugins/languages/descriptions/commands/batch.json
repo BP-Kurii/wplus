@@ -1,0 +1,920 @@
+{
+  "commands": {
+    "choice": {
+      "syntax": "CHOICE [/C keys] [/N] [/CS] [/T seconds /D key] [/M \"text\"]",
+      "summary": {
+        "en": "Lets the user pick one of several keys; ERRORLEVEL is the position of the key (1, 2, ...).",
+        "de": "Lässt den Benutzer eine von mehreren Tasten wählen; ERRORLEVEL ist die Position der Taste (1, 2, ...)."
+      },
+      "parameters": {
+        "/C": {
+          "en": "The keys to choose from (default: YN)",
+          "de": "Die wählbaren Tasten (Standard: JN)"
+        },
+        "/N": {
+          "en": "Do not show the keys after the text",
+          "de": "Die Tasten nicht hinter dem Text anzeigen"
+        },
+        "/CS": {
+          "en": "Upper and lower case keys differ",
+          "de": "Groß- und Kleinbuchstaben unterscheiden"
+        },
+        "/T": {
+          "en": "Seconds until /D is chosen (0-9999)",
+          "de": "Sekunden, bis /D gewählt wird (0-9999)"
+        },
+        "/D": {
+          "en": "The key chosen after /T seconds",
+          "de": "Die Taste, die nach /T Sekunden gewählt wird"
+        },
+        "/M": {
+          "en": "The text shown before the keys",
+          "de": "Der Text vor den Tasten"
+        }
+      }
+    },
+    "curl": {
+      "syntax": "curl [options] URL",
+      "summary": {
+        "en": "Transfers data from or to a server (HTTP, HTTPS, FTP ...).",
+        "de": "Überträgt Daten von oder zu einem Server (HTTP, HTTPS, FTP ...)."
+      },
+      "parameters": {
+        "-o": {
+          "en": "Write the answer to this file",
+          "de": "Die Antwort in diese Datei schreiben"
+        },
+        "-O": {
+          "en": "Write the answer to a file named like the URL",
+          "de": "Die Antwort in eine Datei mit dem Namen aus der URL schreiben"
+        },
+        "-L": {
+          "en": "Follow redirects",
+          "de": "Weiterleitungen folgen"
+        },
+        "-s": {
+          "en": "Silent: no progress, no errors",
+          "de": "Still: kein Fortschritt, keine Fehler"
+        },
+        "-S": {
+          "en": "With -s: show errors anyway",
+          "de": "Mit -s: Fehler trotzdem zeigen"
+        },
+        "-f": {
+          "en": "Fail on HTTP errors (exit code 22)",
+          "de": "Bei HTTP-Fehlern fehlschlagen (Exit-Code 22)"
+        },
+        "-X": {
+          "en": "The request method (GET, POST, PUT ...)",
+          "de": "Die Methode (GET, POST, PUT ...)"
+        },
+        "-H": {
+          "en": "An extra header (\"Name: value\")",
+          "de": "Ein zusätzlicher Header (\"Name: Wert\")"
+        },
+        "-d": {
+          "en": "Data to send (POST); @file reads a file",
+          "de": "Zu sendende Daten (POST); @datei liest eine Datei"
+        },
+        "-u": {
+          "en": "User and password (user:password)",
+          "de": "Benutzer und Passwort (benutzer:passwort)"
+        },
+        "-k": {
+          "en": "Do not check the certificate",
+          "de": "Das Zertifikat nicht prüfen"
+        },
+        "-v": {
+          "en": "Show details of the connection",
+          "de": "Details der Verbindung anzeigen"
+        },
+        "--retry": {
+          "en": "Try again this many times",
+          "de": "So oft erneut versuchen"
+        },
+        "-w": {
+          "en": "Write out information afterwards, e.g. %{http_code}",
+          "de": "Danach Informationen ausgeben, z.B. %{http_code}"
+        }
+      }
+    },
+    "robocopy": {
+      "syntax": "ROBOCOPY source destination [files] [options]",
+      "summary": {
+        "en": "Copies folders robustly; exit codes below 8 mean success.",
+        "de": "Kopiert Ordner robust; Exit-Codes unter 8 bedeuten Erfolg."
+      },
+      "parameters": {
+        "/E": {
+          "en": "With subfolders, also empty ones",
+          "de": "Mit Unterordnern, auch leeren"
+        },
+        "/S": {
+          "en": "With subfolders, without empty ones",
+          "de": "Mit Unterordnern, ohne leere"
+        },
+        "/MIR": {
+          "en": "Mirror: also deletes files missing in the source",
+          "de": "Spiegeln: löscht auch Dateien, die in der Quelle fehlen"
+        },
+        "/MOV": {
+          "en": "Move files (delete them in the source)",
+          "de": "Dateien verschieben (in der Quelle löschen)"
+        },
+        "/XF": {
+          "en": "Leave out these files",
+          "de": "Diese Dateien auslassen"
+        },
+        "/XD": {
+          "en": "Leave out these folders",
+          "de": "Diese Ordner auslassen"
+        },
+        "/R": {
+          "en": "Retries on failure (default 1 million)",
+          "de": "Wiederholungen bei Fehlern (Standard 1 Million)"
+        },
+        "/W": {
+          "en": "Seconds between retries (default 30)",
+          "de": "Sekunden zwischen Wiederholungen (Standard 30)"
+        },
+        "/MT": {
+          "en": "Copy with several threads (default 8)",
+          "de": "Mit mehreren Threads kopieren (Standard 8)"
+        },
+        "/LOG": {
+          "en": "Write the log to a file",
+          "de": "Das Protokoll in eine Datei schreiben"
+        },
+        "/NP": {
+          "en": "No percentages in the log",
+          "de": "Keine Prozentangaben im Protokoll"
+        },
+        "/Z": {
+          "en": "Restartable mode",
+          "de": "Neustartbarer Modus"
+        }
+      }
+    },
+    "xcopy": {
+      "syntax": "XCOPY source [destination] [options]",
+      "summary": {
+        "en": "Copies files and folders.",
+        "de": "Kopiert Dateien und Ordner."
+      },
+      "parameters": {
+        "/S": {
+          "en": "With subfolders, without empty ones",
+          "de": "Mit Unterordnern, ohne leere"
+        },
+        "/E": {
+          "en": "With subfolders, also empty ones",
+          "de": "Mit Unterordnern, auch leeren"
+        },
+        "/Y": {
+          "en": "Overwrite without asking",
+          "de": "Ohne Rückfrage überschreiben"
+        },
+        "/I": {
+          "en": "The destination is a folder",
+          "de": "Das Ziel ist ein Ordner"
+        },
+        "/D": {
+          "en": "Only newer files",
+          "de": "Nur neuere Dateien"
+        },
+        "/H": {
+          "en": "Also hidden and system files",
+          "de": "Auch versteckte und Systemdateien"
+        },
+        "/Q": {
+          "en": "Do not list the files",
+          "de": "Die Dateien nicht auflisten"
+        }
+      }
+    },
+    "copy": {
+      "syntax": "COPY [/Y | /-Y] [/B] source [+ source ...] [destination]",
+      "summary": {
+        "en": "Copies files.",
+        "de": "Kopiert Dateien."
+      },
+      "parameters": {
+        "/Y": {
+          "en": "Overwrite without asking",
+          "de": "Ohne Rückfrage überschreiben"
+        },
+        "/-Y": {
+          "en": "Ask before overwriting",
+          "de": "Vor dem Überschreiben fragen"
+        },
+        "/B": {
+          "en": "Binary copy",
+          "de": "Binär kopieren"
+        }
+      }
+    },
+    "move": {
+      "syntax": "MOVE [/Y | /-Y] source destination",
+      "summary": {
+        "en": "Moves or renames files and folders.",
+        "de": "Verschiebt oder benennt Dateien und Ordner um."
+      },
+      "parameters": {
+        "/Y": {
+          "en": "Overwrite without asking",
+          "de": "Ohne Rückfrage überschreiben"
+        }
+      }
+    },
+    "del": {
+      "syntax": "DEL [/P] [/F] [/S] [/Q] [/A[:attributes]] files",
+      "summary": {
+        "en": "Deletes files.",
+        "de": "Löscht Dateien."
+      },
+      "parameters": {
+        "/F": {
+          "en": "Also read-only files",
+          "de": "Auch schreibgeschützte Dateien"
+        },
+        "/S": {
+          "en": "Also in subfolders",
+          "de": "Auch in Unterordnern"
+        },
+        "/Q": {
+          "en": "Do not ask for wildcards",
+          "de": "Bei Platzhaltern nicht fragen"
+        },
+        "/P": {
+          "en": "Ask for every file",
+          "de": "Bei jeder Datei fragen"
+        }
+      }
+    },
+    "rmdir": {
+      "syntax": "RMDIR [/S] [/Q] folder",
+      "summary": {
+        "en": "Deletes a folder.",
+        "de": "Löscht einen Ordner."
+      },
+      "parameters": {
+        "/S": {
+          "en": "With everything in it",
+          "de": "Mit allem Inhalt"
+        },
+        "/Q": {
+          "en": "Do not ask",
+          "de": "Nicht nachfragen"
+        }
+      }
+    },
+    "mkdir": {
+      "syntax": "MKDIR folder",
+      "summary": {
+        "en": "Creates a folder, with the folders above it.",
+        "de": "Legt einen Ordner an, samt der Ordner darüber."
+      }
+    },
+    "findstr": {
+      "syntax": "FINDSTR [options] \"text\" [files]",
+      "summary": {
+        "en": "Searches for text in files; ERRORLEVEL 0 if found.",
+        "de": "Sucht Text in Dateien; ERRORLEVEL 0, wenn gefunden."
+      },
+      "parameters": {
+        "/I": {
+          "en": "Ignore upper and lower case",
+          "de": "Groß-/Kleinschreibung ignorieren"
+        },
+        "/R": {
+          "en": "Regular expressions (limited)",
+          "de": "Reguläre Ausdrücke (eingeschränkt)"
+        },
+        "/L": {
+          "en": "Literal text",
+          "de": "Text wörtlich"
+        },
+        "/C:": {
+          "en": "This text with spaces as one string",
+          "de": "Diesen Text mit Leerzeichen als ein Suchtext"
+        },
+        "/S": {
+          "en": "Also in subfolders",
+          "de": "Auch in Unterordnern"
+        },
+        "/N": {
+          "en": "Show line numbers",
+          "de": "Zeilennummern anzeigen"
+        },
+        "/V": {
+          "en": "Lines without the text",
+          "de": "Zeilen ohne den Text"
+        },
+        "/M": {
+          "en": "Only the names of the files",
+          "de": "Nur die Dateinamen"
+        },
+        "/X": {
+          "en": "Whole lines only",
+          "de": "Nur ganze Zeilen"
+        }
+      }
+    },
+    "find": {
+      "syntax": "FIND [/V] [/C] [/N] [/I] \"text\" [files]",
+      "summary": {
+        "en": "Searches for text in files or input.",
+        "de": "Sucht Text in Dateien oder in der Eingabe."
+      },
+      "parameters": {
+        "/V": {
+          "en": "Lines without the text",
+          "de": "Zeilen ohne den Text"
+        },
+        "/C": {
+          "en": "Only count the lines",
+          "de": "Nur die Zeilen zählen"
+        },
+        "/N": {
+          "en": "Show line numbers",
+          "de": "Zeilennummern anzeigen"
+        },
+        "/I": {
+          "en": "Ignore upper and lower case",
+          "de": "Groß-/Kleinschreibung ignorieren"
+        }
+      }
+    },
+    "for": {
+      "syntax": "FOR %%v IN (set) DO command    FOR /F \"options\" %%v IN (file | \"text\" | 'command') DO command",
+      "summary": {
+        "en": "Repeats a command for files, numbers (/L), lines or output (/F). In a script the variable is written %%v.",
+        "de": "Wiederholt einen Befehl für Dateien, Zahlen (/L), Zeilen oder Ausgaben (/F). Im Skript wird die Variable %%v geschrieben."
+      },
+      "parameters": {
+        "/D": {
+          "en": "Folders instead of files",
+          "de": "Ordner statt Dateien"
+        },
+        "/R": {
+          "en": "Also in subfolders",
+          "de": "Auch in Unterordnern"
+        },
+        "/L": {
+          "en": "(start,step,end): numbers",
+          "de": "(Start,Schritt,Ende): Zahlen"
+        },
+        "/F": {
+          "en": "Lines of a file, a text or a command; options \"tokens=1,2 delims=, skip=1 usebackq\"",
+          "de": "Zeilen einer Datei, eines Texts oder Befehls; Optionen \"tokens=1,2 delims=, skip=1 usebackq\""
+        }
+      }
+    },
+    "if": {
+      "syntax": "IF [NOT] ERRORLEVEL n command | IF [/I] a==b command | IF [NOT] EXIST file command | IF DEFINED var command",
+      "summary": {
+        "en": "Runs a command on a condition. ERRORLEVEL n means \"at least n\". Compare numbers with EQU NEQ LSS LEQ GTR GEQ.",
+        "de": "Führt einen Befehl unter einer Bedingung aus. ERRORLEVEL n heißt \"mindestens n\". Zahlen mit EQU NEQ LSS LEQ GTR GEQ vergleichen."
+      },
+      "parameters": {
+        "/I": {
+          "en": "Ignore upper and lower case",
+          "de": "Groß-/Kleinschreibung ignorieren"
+        }
+      }
+    },
+    "set": {
+      "syntax": "SET name=value | SET /A name=expression | SET /P name=prompt",
+      "summary": {
+        "en": "Sets an environment variable.",
+        "de": "Setzt eine Umgebungsvariable."
+      },
+      "parameters": {
+        "/A": {
+          "en": "Calculate (integers): + - * / % ( ) and more",
+          "de": "Rechnen (Ganzzahlen): + - * / % ( ) und mehr"
+        },
+        "/P": {
+          "en": "Ask the user for the value",
+          "de": "Den Wert vom Benutzer erfragen"
+        }
+      }
+    },
+    "setlocal": {
+      "syntax": "SETLOCAL [EnableDelayedExpansion] [EnableExtensions]",
+      "summary": {
+        "en": "Changes to variables stay local until ENDLOCAL. EnableDelayedExpansion makes !var! read the current value inside blocks.",
+        "de": "Änderungen an Variablen bleiben bis ENDLOCAL lokal. EnableDelayedExpansion lässt !var! in Blöcken den aktuellen Wert lesen."
+      }
+    },
+    "call": {
+      "syntax": "CALL file.bat [arguments] | CALL :label [arguments]",
+      "summary": {
+        "en": "Runs another script or a part of this one and comes back.",
+        "de": "Führt ein anderes Skript oder einen Teil dieses Skripts aus und kehrt zurück."
+      }
+    },
+    "goto": {
+      "syntax": "GOTO label | GOTO :EOF",
+      "summary": {
+        "en": "Continues at a label; :EOF ends the script or the CALLed part.",
+        "de": "Macht bei einer Marke weiter; :EOF beendet das Skript oder den mit CALL aufgerufenen Teil."
+      }
+    },
+    "start": {
+      "syntax": "START [\"title\"] [/D folder] [/WAIT] [/MIN | /MAX] [/B] program [arguments]",
+      "summary": {
+        "en": "Starts a program in its own window. The first quoted argument is the title.",
+        "de": "Startet ein Programm in einem eigenen Fenster. Das erste Argument in Anführungszeichen ist der Titel."
+      },
+      "parameters": {
+        "/WAIT": {
+          "en": "Wait until the program ends",
+          "de": "Warten, bis das Programm endet"
+        },
+        "/D": {
+          "en": "The working folder",
+          "de": "Der Arbeitsordner"
+        },
+        "/MIN": {
+          "en": "Minimized",
+          "de": "Minimiert"
+        },
+        "/MAX": {
+          "en": "Maximized",
+          "de": "Maximiert"
+        },
+        "/B": {
+          "en": "Without a new window",
+          "de": "Ohne neues Fenster"
+        }
+      }
+    },
+    "timeout": {
+      "syntax": "TIMEOUT /T seconds [/NOBREAK]",
+      "summary": {
+        "en": "Waits; -1 waits for a key.",
+        "de": "Wartet; -1 wartet auf eine Taste."
+      },
+      "parameters": {
+        "/T": {
+          "en": "Seconds (-1 to 99999)",
+          "de": "Sekunden (-1 bis 99999)"
+        },
+        "/NOBREAK": {
+          "en": "Keys do not end the wait",
+          "de": "Tasten beenden das Warten nicht"
+        }
+      }
+    },
+    "where": {
+      "syntax": "WHERE [/R folder] [/Q] pattern",
+      "summary": {
+        "en": "Shows where a program or file is (PATH or a folder).",
+        "de": "Zeigt, wo ein Programm oder eine Datei liegt (PATH oder ein Ordner)."
+      },
+      "parameters": {
+        "/R": {
+          "en": "Search this folder and below",
+          "de": "In diesem Ordner und darunter suchen"
+        },
+        "/Q": {
+          "en": "Only the exit code",
+          "de": "Nur der Exit-Code"
+        }
+      }
+    },
+    "tasklist": {
+      "syntax": "TASKLIST [/FI \"filter\"] [/FO TABLE|LIST|CSV] [/NH]",
+      "summary": {
+        "en": "Lists running processes.",
+        "de": "Listet laufende Prozesse."
+      },
+      "parameters": {
+        "/FI": {
+          "en": "Filter, e.g. \"IMAGENAME eq app.exe\"",
+          "de": "Filter, z.B. \"IMAGENAME eq app.exe\""
+        },
+        "/FO": {
+          "en": "Output format",
+          "de": "Ausgabeformat"
+        },
+        "/NH": {
+          "en": "No header line",
+          "de": "Ohne Kopfzeile"
+        }
+      }
+    },
+    "taskkill": {
+      "syntax": "TASKKILL [/F] [/T] (/IM name | /PID number)",
+      "summary": {
+        "en": "Ends processes.",
+        "de": "Beendet Prozesse."
+      },
+      "parameters": {
+        "/F": {
+          "en": "Force",
+          "de": "Erzwingen"
+        },
+        "/T": {
+          "en": "With child processes",
+          "de": "Mit Kindprozessen"
+        },
+        "/IM": {
+          "en": "By program name",
+          "de": "Nach Programmname"
+        },
+        "/PID": {
+          "en": "By process id",
+          "de": "Nach Prozess-ID"
+        }
+      }
+    },
+    "ping": {
+      "syntax": "PING [-n count] [-w ms] host",
+      "summary": {
+        "en": "Checks whether a computer answers.",
+        "de": "Prüft, ob ein Rechner antwortet."
+      },
+      "parameters": {
+        "-n": {
+          "en": "Number of requests (default 4)",
+          "de": "Anzahl Anfragen (Standard 4)"
+        },
+        "-w": {
+          "en": "Timeout in milliseconds",
+          "de": "Zeitlimit in Millisekunden"
+        },
+        "-t": {
+          "en": "Until stopped",
+          "de": "Bis zum Abbruch"
+        }
+      }
+    },
+    "reg": {
+      "syntax": "REG QUERY | ADD | DELETE | EXPORT | IMPORT key [/v name] [/t type] [/d data] [/f]",
+      "summary": {
+        "en": "Reads and changes the registry.",
+        "de": "Liest und ändert die Registry."
+      },
+      "parameters": {
+        "/v": {
+          "en": "The value name",
+          "de": "Der Name des Werts"
+        },
+        "/ve": {
+          "en": "The default value",
+          "de": "Der Standardwert"
+        },
+        "/t": {
+          "en": "Type: REG_SZ, REG_DWORD ...",
+          "de": "Typ: REG_SZ, REG_DWORD ..."
+        },
+        "/d": {
+          "en": "The data",
+          "de": "Die Daten"
+        },
+        "/f": {
+          "en": "Without asking",
+          "de": "Ohne Rückfrage"
+        },
+        "/s": {
+          "en": "With all subkeys (QUERY)",
+          "de": "Mit allen Unterschlüsseln (QUERY)"
+        }
+      }
+    },
+    "sc": {
+      "syntax": "SC [\\\\computer] query | start | stop | config | create | delete service [options]",
+      "summary": {
+        "en": "Controls Windows services.",
+        "de": "Steuert Windows-Dienste."
+      }
+    },
+    "icacls": {
+      "syntax": "ICACLS file /grant user:(rights) [/T] [/C] | /reset | /save | /restore",
+      "summary": {
+        "en": "Shows and changes access rights.",
+        "de": "Zeigt und ändert Zugriffsrechte."
+      },
+      "parameters": {
+        "/grant": {
+          "en": "Give rights, e.g. Users:(OI)(CI)F",
+          "de": "Rechte geben, z.B. Benutzer:(OI)(CI)F"
+        },
+        "/remove": {
+          "en": "Take rights away",
+          "de": "Rechte entfernen"
+        },
+        "/T": {
+          "en": "Also in subfolders",
+          "de": "Auch in Unterordnern"
+        },
+        "/C": {
+          "en": "Go on after errors",
+          "de": "Nach Fehlern weitermachen"
+        },
+        "/reset": {
+          "en": "Inherited rights again",
+          "de": "Wieder geerbte Rechte"
+        }
+      }
+    },
+    "exit": {
+      "syntax": "EXIT [/B] [code]",
+      "summary": {
+        "en": "Ends cmd or (with /B) the script, with an exit code.",
+        "de": "Beendet cmd oder (mit /B) das Skript, mit einem Exit-Code."
+      },
+      "parameters": {
+        "/B": {
+          "en": "Only the script, not cmd",
+          "de": "Nur das Skript, nicht cmd"
+        }
+      }
+    },
+    "shift": {
+      "syntax": "SHIFT [/n]",
+      "summary": {
+        "en": "Shifts the arguments: %2 becomes %1.",
+        "de": "Verschiebt die Argumente: %2 wird zu %1."
+      }
+    },
+    "pushd": {
+      "syntax": "PUSHD folder",
+      "summary": {
+        "en": "Changes to a folder and remembers the old one (POPD goes back).",
+        "de": "Wechselt in einen Ordner und merkt sich den alten (POPD geht zurück)."
+      }
+    },
+    "type": {
+      "syntax": "TYPE file",
+      "summary": {
+        "en": "Shows the content of a text file.",
+        "de": "Zeigt den Inhalt einer Textdatei."
+      }
+    },
+    "attrib": {
+      "syntax": "ATTRIB [+R|-R] [+H|-H] [+S|-S] [+A|-A] files [/S] [/D]",
+      "summary": {
+        "en": "Shows or changes file attributes.",
+        "de": "Zeigt oder ändert Dateiattribute."
+      }
+    },
+    "tar": {
+      "syntax": "TAR -c|-x|-t [-z] -f archive [files] [-C folder]",
+      "summary": {
+        "en": "Creates or unpacks archives (tar, tgz, zip).",
+        "de": "Erstellt oder entpackt Archive (tar, tgz, zip)."
+      },
+      "parameters": {
+        "-c": {
+          "en": "Create",
+          "de": "Erstellen"
+        },
+        "-x": {
+          "en": "Unpack",
+          "de": "Entpacken"
+        },
+        "-t": {
+          "en": "List",
+          "de": "Auflisten"
+        },
+        "-f": {
+          "en": "The archive file",
+          "de": "Die Archivdatei"
+        },
+        "-z": {
+          "en": "gzip",
+          "de": "gzip"
+        },
+        "-C": {
+          "en": "Change to this folder first",
+          "de": "Vorher in diesen Ordner wechseln"
+        }
+      }
+    },
+    "certutil": {
+      "syntax": "CERTUTIL -hashfile file [SHA256] | -encode | -decode | -urlcache -f URL file",
+      "summary": {
+        "en": "Certificates, checksums and Base64.",
+        "de": "Zertifikate, Prüfsummen und Base64."
+      }
+    },
+    "schtasks": {
+      "syntax": "SCHTASKS /Create | /Run | /End | /Delete | /Query [/TN name] [/TR command] [/SC schedule]",
+      "summary": {
+        "en": "Manages scheduled tasks.",
+        "de": "Verwaltet geplante Aufgaben."
+      },
+      "parameters": {
+        "/TN": {
+          "en": "The task name",
+          "de": "Der Name der Aufgabe"
+        },
+        "/TR": {
+          "en": "The command to run",
+          "de": "Der auszuführende Befehl"
+        },
+        "/SC": {
+          "en": "MINUTE, HOURLY, DAILY, WEEKLY, ONSTART, ONLOGON ...",
+          "de": "MINUTE, HOURLY, DAILY, WEEKLY, ONSTART, ONLOGON ..."
+        },
+        "/ST": {
+          "en": "Start time HH:MM",
+          "de": "Startzeit HH:MM"
+        },
+        "/RU": {
+          "en": "Run as this user",
+          "de": "Als dieser Benutzer ausführen"
+        },
+        "/F": {
+          "en": "Without asking",
+          "de": "Ohne Rückfrage"
+        }
+      }
+    },
+    "powershell": {
+      "syntax": "powershell [-NoProfile] [-ExecutionPolicy Bypass] (-Command \"...\" | -File script.ps1)",
+      "summary": {
+        "en": "Runs PowerShell.",
+        "de": "Führt PowerShell aus."
+      },
+      "parameters": {
+        "-NoProfile": {
+          "en": "Without the profile scripts",
+          "de": "Ohne Profilskripte"
+        },
+        "-ExecutionPolicy": {
+          "en": "E.g. Bypass",
+          "de": "Z.B. Bypass"
+        },
+        "-Command": {
+          "en": "Run these commands",
+          "de": "Diese Befehle ausführen"
+        },
+        "-File": {
+          "en": "Run this script",
+          "de": "Dieses Skript ausführen"
+        },
+        "-NonInteractive": {
+          "en": "Never ask",
+          "de": "Nie nachfragen"
+        }
+      }
+    },
+    "echo": {
+      "syntax": "ECHO text | ECHO ON | ECHO OFF | ECHO.",
+      "summary": {
+        "en": "Shows a text; ECHO. shows an empty line.",
+        "de": "Zeigt einen Text; ECHO. zeigt eine Leerzeile."
+      }
+    }
+  },
+  "variables": {
+    "ERRORLEVEL": {
+      "en": "The exit code of the last command or program (0: success)",
+      "de": "Der Exit-Code des letzten Befehls oder Programms (0: Erfolg)"
+    },
+    "CD": {
+      "en": "The current folder",
+      "de": "Der aktuelle Ordner"
+    },
+    "DATE": {
+      "en": "Today's date, as the system formats it",
+      "de": "Das heutige Datum, wie das System es formatiert"
+    },
+    "TIME": {
+      "en": "The current time, as the system formats it",
+      "de": "Die aktuelle Uhrzeit, wie das System sie formatiert"
+    },
+    "RANDOM": {
+      "en": "A random number from 0 to 32767",
+      "de": "Eine Zufallszahl von 0 bis 32767"
+    },
+    "CMDCMDLINE": {
+      "en": "The command line that started cmd.exe",
+      "de": "Die Befehlszeile, mit der cmd.exe gestartet wurde"
+    },
+    "CMDEXTVERSION": {
+      "en": "The version of the command extensions",
+      "de": "Die Version der Befehlserweiterungen"
+    },
+    "COMPUTERNAME": {
+      "en": "The name of the computer",
+      "de": "Der Name des Computers"
+    },
+    "USERNAME": {
+      "en": "The name of the user",
+      "de": "Der Name des Benutzers"
+    },
+    "USERPROFILE": {
+      "en": "The user's folder (C:\\Users\\name)",
+      "de": "Der Ordner des Benutzers (C:\\Users\\name)"
+    },
+    "USERDOMAIN": {
+      "en": "The domain (or computer) of the user",
+      "de": "Die Domäne (oder der Computer) des Benutzers"
+    },
+    "TEMP": {
+      "en": "The folder for temporary files",
+      "de": "Der Ordner für temporäre Dateien"
+    },
+    "TMP": {
+      "en": "The folder for temporary files",
+      "de": "Der Ordner für temporäre Dateien"
+    },
+    "APPDATA": {
+      "en": "The user's roaming application data (AppData\\Roaming)",
+      "de": "Die servergespeicherten Anwendungsdaten des Benutzers (AppData\\Roaming)"
+    },
+    "LOCALAPPDATA": {
+      "en": "The user's local application data (AppData\\Local)",
+      "de": "Die lokalen Anwendungsdaten des Benutzers (AppData\\Local)"
+    },
+    "ProgramFiles": {
+      "en": "The folder for programs (64-bit on 64-bit Windows)",
+      "de": "Der Ordner für Programme (64 Bit auf 64-Bit-Windows)"
+    },
+    "ProgramFiles(x86)": {
+      "en": "The folder for 32-bit programs",
+      "de": "Der Ordner für 32-Bit-Programme"
+    },
+    "ProgramData": {
+      "en": "Application data for all users",
+      "de": "Anwendungsdaten für alle Benutzer"
+    },
+    "SystemRoot": {
+      "en": "The Windows folder",
+      "de": "Der Windows-Ordner"
+    },
+    "windir": {
+      "en": "The Windows folder",
+      "de": "Der Windows-Ordner"
+    },
+    "SystemDrive": {
+      "en": "The drive Windows is on (C:)",
+      "de": "Das Laufwerk, auf dem Windows liegt (C:)"
+    },
+    "PATH": {
+      "en": "The folders searched for programs, separated by ;",
+      "de": "Die Ordner, in denen Programme gesucht werden, durch ; getrennt"
+    },
+    "PATHEXT": {
+      "en": "The extensions that count as programs (.COM;.EXE;.BAT ...)",
+      "de": "Die Endungen, die als Programme gelten (.COM;.EXE;.BAT ...)"
+    },
+    "PROCESSOR_ARCHITECTURE": {
+      "en": "AMD64, x86 or ARM64",
+      "de": "AMD64, x86 oder ARM64"
+    },
+    "NUMBER_OF_PROCESSORS": {
+      "en": "The number of logical processors",
+      "de": "Die Anzahl der logischen Prozessoren"
+    },
+    "OS": {
+      "en": "Windows_NT",
+      "de": "Windows_NT"
+    },
+    "ComSpec": {
+      "en": "The path of cmd.exe",
+      "de": "Der Pfad von cmd.exe"
+    },
+    "HOMEDRIVE": {
+      "en": "The drive of the home folder",
+      "de": "Das Laufwerk des Basisordners"
+    },
+    "HOMEPATH": {
+      "en": "The home folder without the drive",
+      "de": "Der Basisordner ohne Laufwerk"
+    },
+    "PUBLIC": {
+      "en": "The folder shared by all users (C:\\Users\\Public)",
+      "de": "Der von allen Benutzern geteilte Ordner (C:\\Users\\Public)"
+    },
+    "ALLUSERSPROFILE": {
+      "en": "Application data for all users (C:\\ProgramData)",
+      "de": "Anwendungsdaten für alle Benutzer (C:\\ProgramData)"
+    },
+    "__CD__": {
+      "en": "The current folder, with a backslash at the end",
+      "de": "Der aktuelle Ordner, mit Backslash am Ende"
+    },
+    "__APPDIR__": {
+      "en": "The folder of the running program (cmd.exe)",
+      "de": "Der Ordner des laufenden Programms (cmd.exe)"
+    },
+    "%~dp0": {
+      "en": "The folder of the script, with a backslash at the end",
+      "de": "Der Ordner des Skripts, mit Backslash am Ende"
+    },
+    "%0": {
+      "en": "The script as it was called",
+      "de": "Das Skript, wie es aufgerufen wurde"
+    },
+    "%*": {
+      "en": "All arguments of the script",
+      "de": "Alle Argumente des Skripts"
+    }
+  }
+}

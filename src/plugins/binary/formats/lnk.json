@@ -1,0 +1,201 @@
+{
+  "id": "lnk",
+  "name": "Windows shortcut",
+  "extensions": ["lnk"],
+  "magic": [{"offset": 0, "hex": "4C0000000114020000000000C000000000000046"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "size": 76,
+      "category": "header",
+      "items": [
+        {"field": "HeaderSize", "type": "u32"},
+        {"field": "LinkCLSID", "type": "guid"},
+        {"field": "LinkFlags", "type": "u32", "id": "linkFlags", "show": "hex"},
+        {"field": "FileAttributes", "type": "u32", "show": "hex"},
+        {"field": "Created", "type": "u64", "show": "filetime"},
+        {"field": "Accessed", "type": "u64", "show": "filetime"},
+        {"field": "Modified", "type": "u64", "show": "filetime"},
+        {"field": "FileSize", "type": "u32"},
+        {"field": "IconIndex", "type": "i32"},
+        {"field": "ShowCommand", "type": "u32", "enum": {"1": "normal", "3": "maximized", "7": "minimized"}},
+        {"field": "HotKey", "type": "u16", "show": "hex"},
+        {"field": "Reserved", "type": "bytes[10]"}
+      ]
+    },
+    {
+      "if": "linkFlags & 1",
+      "items": [
+        {
+          "section": "Link target ID list",
+          "category": "index",
+          "items": [
+            {"field": "Size", "type": "u16", "id": "idListSize"},
+            {
+              "section": "Items",
+              "size": "idListSize",
+              "items": [
+                {
+                  "repeat": "while",
+                  "while": "peekle(here, 2) != 0",
+                  "section": "Item ID",
+                  "items": [{"field": "Size", "type": "u16", "id": "itemSize"}, {"field": "Data", "type": "bytes[itemSize - 2]"}]
+                },
+                {"field": "Terminator", "type": "u16"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "linkFlags & 2",
+      "items": [
+        {
+          "section": "Link info: {basePath}",
+          "size": "linkInfoSize",
+          "rest": "Data",
+          "category": "metadata",
+          "items": [
+            {"let": "linkInfo", "value": "here"},
+            {"field": "Size", "type": "u32", "id": "linkInfoSize"},
+            {"field": "HeaderSize", "type": "u32"},
+            {"field": "Flags", "type": "u32", "show": "hex"},
+            {"field": "VolumeIdOffset", "type": "u32"},
+            {"field": "LocalBasePathOffset", "type": "u32", "id": "basePathOffset"},
+            {"field": "NetworkRelativeLinkOffset", "type": "u32"},
+            {"field": "CommonPathSuffixOffset", "type": "u32"},
+            {"read": "basePath", "type": "cstring", "at": "linkInfo + basePathOffset"}
+          ]
+        }
+      ]
+    },
+    {
+      "if": "linkFlags & 4",
+      "items": [
+        {
+          "section": "Name",
+          "category": "text",
+          "items": [
+            {"field": "Characters", "type": "u16", "id": "charCount"},
+            {
+              "if": "linkFlags & 0x80",
+              "items": [{"field": "Text", "type": "utf16[charCount]", "id": "stringText"}],
+              "else": [{"field": "Text", "type": "char[charCount]", "id": "stringText"}]
+            },
+            {"rename": "Name: {stringText}"}
+          ]
+        }
+      ]
+    },
+    {
+      "if": "linkFlags & 8",
+      "items": [
+        {
+          "section": "Relative path",
+          "category": "text",
+          "items": [
+            {"field": "Characters", "type": "u16", "id": "charCount"},
+            {
+              "if": "linkFlags & 0x80",
+              "items": [{"field": "Text", "type": "utf16[charCount]", "id": "stringText"}],
+              "else": [{"field": "Text", "type": "char[charCount]", "id": "stringText"}]
+            },
+            {"rename": "Relative path: {stringText}"}
+          ]
+        }
+      ]
+    },
+    {
+      "if": "linkFlags & 16",
+      "items": [
+        {
+          "section": "Working directory",
+          "category": "text",
+          "items": [
+            {"field": "Characters", "type": "u16", "id": "charCount"},
+            {
+              "if": "linkFlags & 0x80",
+              "items": [{"field": "Text", "type": "utf16[charCount]", "id": "stringText"}],
+              "else": [{"field": "Text", "type": "char[charCount]", "id": "stringText"}]
+            },
+            {"rename": "Working directory: {stringText}"}
+          ]
+        }
+      ]
+    },
+    {
+      "if": "linkFlags & 32",
+      "items": [
+        {
+          "section": "Arguments",
+          "category": "text",
+          "items": [
+            {"field": "Characters", "type": "u16", "id": "charCount"},
+            {
+              "if": "linkFlags & 0x80",
+              "items": [{"field": "Text", "type": "utf16[charCount]", "id": "stringText"}],
+              "else": [{"field": "Text", "type": "char[charCount]", "id": "stringText"}]
+            },
+            {"rename": "Arguments: {stringText}"}
+          ]
+        }
+      ]
+    },
+    {
+      "if": "linkFlags & 64",
+      "items": [
+        {
+          "section": "Icon location",
+          "category": "text",
+          "items": [
+            {"field": "Characters", "type": "u16", "id": "charCount"},
+            {
+              "if": "linkFlags & 0x80",
+              "items": [{"field": "Text", "type": "utf16[charCount]", "id": "stringText"}],
+              "else": [{"field": "Text", "type": "char[charCount]", "id": "stringText"}]
+            },
+            {"rename": "Icon location: {stringText}"}
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Extra data",
+      "size": "rest",
+      "category": "metadata",
+      "items": [
+        {
+          "repeat": "while",
+          "while": "peekle(here, 4) >= 8",
+          "section": "{extraSignature}",
+          "items": [
+            {"field": "Size", "type": "u32", "id": "extraSize"},
+            {
+              "field": "Signature",
+              "type": "u32",
+              "id": "extraSignature",
+              "show": "hex",
+              "enum": {
+                "2684354561": "environment variables",
+                "2684354562": "console",
+                "2684354563": "tracker",
+                "2684354564": "console code page",
+                "2684354565": "special folder",
+                "2684354566": "Darwin",
+                "2684354567": "icon environment",
+                "2684354568": "shim",
+                "2684354569": "property store",
+                "2684354571": "known folder",
+                "2684354572": "vista ID list"
+              }
+            },
+            {"field": "Data", "type": "bytes[extraSize - 8]"}
+          ]
+        },
+        {"field": "Terminator", "type": "u32"}
+      ]
+    }
+  ]
+}

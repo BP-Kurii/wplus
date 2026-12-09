@@ -1,0 +1,47 @@
+{
+  "id": "unityassets",
+  "name": "Unity serialized file (assets)",
+  "extensions": ["assets", "resource", "ress", "sharedassets"],
+  "when": "peek(8, 4) >= 9 && peek(8, 4) <= 40 && peek(17, 3) == 0 && (peek(8, 4) >= 22 ? (peek(48, 1) >= 0x31 && peek(48, 1) <= 0x39) : (peek(20, 1) >= 0x31 && peek(20, 1) <= 0x39))",
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "MetadataSize", "type": "u32"},
+        {"field": "FileSize", "type": "u32"},
+        {"field": "Version", "type": "u32", "id": "serializedVersion"},
+        {"field": "DataOffset", "type": "u32", "id": "dataOffset"},
+        {"field": "BigEndian", "type": "u8", "id": "assetsBig"},
+        {"field": "Reserved", "type": "bytes[3]"},
+        {
+          "if": "serializedVersion >= 22",
+          "items": [
+            {"field": "MetadataSize", "type": "u32"},
+            {"field": "FileSize", "type": "u64"},
+            {"field": "DataOffset", "type": "u64", "id": "dataOffset"},
+            {"field": "Unknown", "type": "u64"}
+          ]
+        },
+        {"field": "UnityVersion", "type": "cstring", "id": "unityVersion"},
+        {
+          "field": "TargetPlatform",
+          "type": "u32le",
+          "enum": {
+            "5": "Windows (32-bit)",
+            "19": "Windows (64-bit)",
+            "13": "Android",
+            "9": "iOS",
+            "2": "macOS",
+            "24": "Linux",
+            "20": "WebGL",
+            "38": "Switch"
+          }
+        }
+      ]
+    },
+    {"section": "Metadata (types and objects)", "end": "dataOffset", "category": "index", "items": []},
+    {"section": "Object data", "size": "rest", "category": "data", "items": []}
+  ]
+}

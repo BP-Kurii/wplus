@@ -1,0 +1,11 @@
+HL7 FHIR R4 (4.0.1) schemas
+
+fhir/fhir-r4.schema.json: the FHIR JSON Schema, https://hl7.org/fhir/R4/fhir.schema.json.zip
+xsd/fhir/*.xsd: the FHIR XML schemas, https://hl7.org/fhir/R4/fhir-all-xsd.zip
+
+The FHIR specification is copyright (c) 2011+ HL7 and licensed under Creative Commons
+"No Rights Reserved" (CC0): https://hl7.org/fhir/R4/license.html
+The XML schemas keep their own notice (a BSD-style license by HL7, Inc.) at the top of each file.
+
+HL7(R), HEALTH LEVEL SEVEN(R), FHIR(R) and the FHIR(R) logo are trademarks owned by Health Level
+Seven International. w+ uses the schemas unchanged; this does not mean that HL7 endorses w+.

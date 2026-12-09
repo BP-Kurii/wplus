@@ -1,0 +1,47 @@
+{
+  "id": "gzip",
+  "name": "GZIP archive",
+  "extensions": ["gz", "tgz", "svgz", "emz"],
+  "magic": [{"offset": 0, "hex": "1F8B"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Id", "type": "bytes[2]"},
+        {"field": "Method", "type": "u8", "enum": {"8": "deflate"}},
+        {"field": "Flags", "type": "u8", "id": "gzFlags", "show": "hex"},
+        {"field": "Modified", "type": "u32", "show": "unix"},
+        {"field": "ExtraFlags", "type": "u8", "enum": {"2": "best compression", "4": "fastest"}},
+        {
+          "field": "OS",
+          "type": "u8",
+          "enum": {"0": "FAT", "3": "Unix", "7": "Macintosh", "10": "TOPS-20", "11": "NTFS", "255": "unknown"}
+        },
+        {
+          "if": "gzFlags & 4",
+          "items": [{"field": "ExtraLength", "type": "u16", "id": "xlen"}, {"field": "Extra", "type": "bytes[xlen]"}]
+        },
+        {
+          "if": "gzFlags & 8",
+          "items": [{"field": "FileName", "type": "cstring"}]
+        },
+        {
+          "if": "gzFlags & 16",
+          "items": [{"field": "Comment", "type": "cstring"}]
+        },
+        {
+          "if": "gzFlags & 2",
+          "items": [{"field": "HeaderCRC16", "type": "u16", "show": "hex"}]
+        }
+      ]
+    },
+    {"section": "Compressed data", "end": "size - 8", "category": "data", "items": []},
+    {
+      "section": "Trailer",
+      "category": "index",
+      "items": [{"field": "CRC32", "type": "u32", "show": "hex"}, {"field": "UncompressedSize", "type": "u32"}]
+    }
+  ]
+}

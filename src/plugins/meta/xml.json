@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.xml",
+    "name": "XML and HTML",
+    "description": "Highlighting, error markers, structure and completion for XML and HTML files.",
+    "context": "wplus::XmlPlugin",
+    "order": 80
+}

@@ -1,0 +1,70 @@
+{
+  "id": "androidres",
+  "name": "Android binary XML / resources",
+  "extensions": ["arsc"],
+  "magic": [{"offset": 0, "anyOf": ["03000800", "02000C00"]}],
+  "byteOrder": "little",
+  "types": {
+    "chunk": {
+      "section": "{chunkType}",
+      "size": "peekle(here + 4, 4)",
+      "local": ["chunkType", "headerSize", "chunkSize"],
+      "categoryBy": {"id": "chunkType", "map": {"1": "text", "384": "index", "514": "index", "2": "header", "3": "header", "512": "header"}, "default": "data"},
+      "items": [
+        {"field": "Type", "type": "u16", "id": "chunkType", "show": "hex", "enum": {
+          "0": "Null", "1": "String pool", "2": "Resource table", "3": "XML document", "256": "Start namespace",
+          "257": "End namespace", "258": "Start element", "259": "End element", "260": "CDATA", "384": "Resource map",
+          "512": "Package", "513": "Type", "514": "Type spec", "515": "Library", "516": "Overlayable",
+          "517": "Overlayable policy", "518": "Staged alias"}},
+        {"field": "HeaderSize", "type": "u16", "id": "headerSize"},
+        {"field": "Size", "type": "u32", "id": "chunkSize"},
+        {"section": "Header fields", "size": "headerSize - 8", "rest": "Header", "items": [
+          {"switch": "chunkType", "cases": {
+            "1": [
+              {"field": "StringCount", "type": "u32"}, {"field": "StyleCount", "type": "u32"},
+              {"field": "Flags", "type": "u32", "show": "hex", "enum": {"0": "UTF-16", "1": "sorted, UTF-16", "256": "UTF-8", "257": "sorted, UTF-8"}},
+              {"field": "StringsStart", "type": "u32"}, {"field": "StylesStart", "type": "u32"}
+            ],
+            "2": [{"field": "Packages", "type": "u32"}],
+            "512": [{"field": "Id", "type": "u32", "show": "hex"}, {"field": "Name", "type": "utf16[128]"}],
+            "513": [{"field": "Id", "type": "u8"}, {"field": "Flags", "type": "u8"}, {"field": "Reserved", "type": "u16"},
+                    {"field": "Entries", "type": "u32"}, {"field": "EntriesStart", "type": "u32"}],
+            "514": [{"field": "Id", "type": "u8"}, {"field": "Reserved", "type": "bytes[3]"}, {"field": "Entries", "type": "u32"}],
+            "256": [{"field": "LineNumber", "type": "u32"}, {"field": "Comment", "type": "i32"}],
+            "257": [{"field": "LineNumber", "type": "u32"}, {"field": "Comment", "type": "i32"}],
+            "258": [{"field": "LineNumber", "type": "u32"}, {"field": "Comment", "type": "i32"}],
+            "259": [{"field": "LineNumber", "type": "u32"}, {"field": "Comment", "type": "i32"}],
+            "260": [{"field": "LineNumber", "type": "u32"}, {"field": "Comment", "type": "i32"}]
+          }}
+        ]},
+        {"switch": "chunkType", "cases": {
+          "2": [{"repeat": "toEnd", "use": "chunk"}],
+          "3": [{"repeat": "toEnd", "use": "chunk"}],
+          "512": [{"repeat": "toEnd", "use": "chunk"}],
+          "256": [{"field": "Prefix", "type": "i32"}, {"field": "Uri", "type": "i32"}],
+          "257": [{"field": "Prefix", "type": "i32"}, {"field": "Uri", "type": "i32"}],
+          "258": [
+            {"field": "Namespace", "type": "i32"}, {"field": "Name", "type": "i32"},
+            {"field": "AttributeStart", "type": "u16"}, {"field": "AttributeSize", "type": "u16", "id": "attributeSize"},
+            {"field": "Attributes", "type": "u16", "id": "attributes"}, {"field": "IdIndex", "type": "u16"},
+            {"field": "ClassIndex", "type": "u16"}, {"field": "StyleIndex", "type": "u16"},
+            {"repeat": "attributes", "section": "Attribute {index}", "local": ["dataType"], "items": [
+              {"field": "Namespace", "type": "i32"}, {"field": "Name", "type": "i32"}, {"field": "RawValue", "type": "i32"},
+              {"field": "ValueSize", "type": "u16"}, {"field": "Reserved", "type": "u8"},
+              {"field": "DataType", "type": "u8", "id": "dataType", "show": "hex", "enum": {
+                "0": "null", "1": "reference", "2": "attribute", "3": "string", "4": "float", "5": "dimension",
+                "6": "fraction", "16": "decimal", "17": "hex", "18": "boolean", "28": "color ARGB8", "29": "color RGB8",
+                "30": "color ARGB4", "31": "color RGB4"}},
+              {"field": "Data", "type": "u32", "show": "hex"}
+            ]}
+          ],
+          "259": [{"field": "Namespace", "type": "i32"}, {"field": "Name", "type": "i32"}],
+          "384": [{"field": "ResourceIds", "type": "u32", "count": "rest / 4", "show": "hex"}],
+          "default": [{"field": "Data", "type": "bytes[rest]"}]
+        }}
+      ],
+      "rest": "Data"
+    }
+  },
+  "items": [{"use": "chunk"}]
+}

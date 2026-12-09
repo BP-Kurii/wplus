@@ -1,0 +1,233 @@
+{
+  "id": "macho",
+  "name": "Mach-O (macOS/iOS program)",
+  "extensions": ["dylib", "bundle", "macho"],
+  "magic": [{"offset": 0, "anyOf": ["CEFAEDFE", "CFFAEDFE", "FEEDFACE", "FEEDFACF"]}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Mach-O header",
+      "category": "header",
+      "bigEndian": "peek(0, 4) == 0xFEEDFACE || peek(0, 4) == 0xFEEDFACF",
+      "items": [
+        {
+          "field": "Magic",
+          "type": "u32",
+          "id": "machMagic",
+          "show": "hex",
+          "enum": {"4277009102": "32-bit", "4277009103": "64-bit"}
+        },
+        {
+          "field": "CpuType",
+          "type": "u32",
+          "enum": {
+            "7": "x86",
+            "16777223": "x86-64",
+            "12": "ARM",
+            "16777228": "ARM64",
+            "33554444": "ARM64_32",
+            "18": "PowerPC",
+            "16777234": "PowerPC 64"
+          }
+        },
+        {"field": "CpuSubtype", "type": "u32", "show": "hex"},
+        {
+          "field": "FileType",
+          "type": "u32",
+          "enum": {
+            "1": "object",
+            "2": "executable",
+            "3": "fixed VM library",
+            "4": "core",
+            "5": "preloaded",
+            "6": "dynamic library",
+            "7": "dynamic linker",
+            "8": "bundle",
+            "9": "library stub",
+            "10": "debug symbols (dSYM)",
+            "11": "kext bundle"
+          }
+        },
+        {"field": "LoadCommands", "type": "u32", "id": "ncmds"},
+        {"field": "SizeOfLoadCommands", "type": "u32"},
+        {"field": "Flags", "type": "u32", "show": "hex"},
+        {
+          "if": "machMagic == 0xFEEDFACF",
+          "items": [{"field": "Reserved", "type": "u32"}]
+        }
+      ]
+    },
+    {
+      "section": "Load commands",
+      "category": "index",
+      "bigEndian": "peek(0, 4) == 0xFEEDFACE || peek(0, 4) == 0xFEEDFACF",
+      "items": [
+        {
+          "repeat": "ncmds",
+          "section": "Load command: {cmd}",
+          "size": "cmdsize",
+          "items": [
+            {
+              "field": "Command",
+              "type": "u32",
+              "id": "cmd",
+              "enum": {
+                "1": "SEGMENT",
+                "2": "SYMTAB",
+                "11": "DYSYMTAB",
+                "12": "LOAD_DYLIB",
+                "13": "ID_DYLIB",
+                "14": "LOAD_DYLINKER",
+                "15": "ID_DYLINKER",
+                "25": "SEGMENT_64",
+                "27": "UUID",
+                "29": "CODE_SIGNATURE",
+                "30": "SEGMENT_SPLIT_INFO",
+                "36": "VERSION_MIN_MACOSX",
+                "37": "VERSION_MIN_IPHONEOS",
+                "38": "FUNCTION_STARTS",
+                "41": "DATA_IN_CODE",
+                "42": "SOURCE_VERSION",
+                "44": "ENCRYPTION_INFO_64",
+                "50": "BUILD_VERSION",
+                "2147483672": "LOAD_WEAK_DYLIB",
+                "2147483676": "RPATH",
+                "2147483682": "DYLD_INFO_ONLY",
+                "2147483688": "MAIN",
+                "2147483679": "REEXPORT_DYLIB",
+                "2147483699": "DYLD_EXPORTS_TRIE",
+                "2147483700": "DYLD_CHAINED_FIXUPS"
+              }
+            },
+            {"field": "CommandSize", "type": "u32", "id": "cmdsize"},
+            {
+              "switch": "cmd",
+              "cases": {
+                "25": [
+                  {"field": "SegmentName", "type": "char[16]", "id": "segName"},
+                  {"rename": "Segment {segName}"},
+                  {"field": "VMAddress", "type": "u64", "show": "hex"},
+                  {"field": "VMSize", "type": "u64"},
+                  {"field": "FileOffset", "type": "u64", "id": "segOff"},
+                  {"field": "FileSize", "type": "u64", "id": "segSize"},
+                  {"field": "MaxProtection", "type": "u32"},
+                  {"field": "InitProtection", "type": "u32"},
+                  {"field": "Sections", "type": "u32", "id": "nsects"},
+                  {"field": "Flags", "type": "u32", "show": "hex"},
+                  {
+                    "repeat": "nsects",
+                    "section": "Section {sectName}",
+                    "size": 80,
+                    "items": [
+                      {"field": "SectionName", "type": "char[16]", "id": "sectName"},
+                      {"field": "SegmentName", "type": "char[16]"},
+                      {"field": "Address", "type": "u64", "show": "hex"},
+                      {"field": "Size", "type": "u64"},
+                      {"field": "Offset", "type": "u32"},
+                      {"field": "Align", "type": "u32"},
+                      {"field": "RelocationOffset", "type": "u32"},
+                      {"field": "Relocations", "type": "u32"},
+                      {"field": "Flags", "type": "u32", "show": "hex"},
+                      {"field": "Reserved1", "type": "u32"},
+                      {"field": "Reserved2", "type": "u32"},
+                      {"field": "Reserved3", "type": "u32"}
+                    ]
+                  },
+                  {
+                    "if": "segSize > 0",
+                    "items": [
+                      {
+                        "section": "Segment data {segName}",
+                        "offset": "segOff",
+                        "size": "segSize",
+                        "root": true,
+                        "category": "data",
+                        "return": true,
+                        "items": []
+                      }
+                    ]
+                  }
+                ],
+                "1": [
+                  {"field": "SegmentName", "type": "char[16]", "id": "segName"},
+                  {"rename": "Segment {segName}"},
+                  {"field": "VMAddress", "type": "u32", "show": "hex"},
+                  {"field": "VMSize", "type": "u32"},
+                  {"field": "FileOffset", "type": "u32", "id": "segOff"},
+                  {"field": "FileSize", "type": "u32", "id": "segSize"},
+                  {"field": "MaxProtection", "type": "u32"},
+                  {"field": "InitProtection", "type": "u32"},
+                  {"field": "Sections", "type": "u32", "id": "nsects"},
+                  {"field": "Flags", "type": "u32", "show": "hex"},
+                  {
+                    "repeat": "nsects",
+                    "section": "Section {sectName}",
+                    "size": 68,
+                    "items": [
+                      {"field": "SectionName", "type": "char[16]", "id": "sectName"},
+                      {"field": "SegmentName", "type": "char[16]"},
+                      {"field": "Address", "type": "u32", "show": "hex"},
+                      {"field": "Size", "type": "u32"},
+                      {"field": "Offset", "type": "u32"},
+                      {"field": "Align", "type": "u32"},
+                      {"field": "RelocationOffset", "type": "u32"},
+                      {"field": "Relocations", "type": "u32"},
+                      {"field": "Flags", "type": "u32", "show": "hex"},
+                      {"field": "Reserved1", "type": "u32"},
+                      {"field": "Reserved2", "type": "u32"}
+                    ]
+                  }
+                ],
+                "27": [{"field": "UUID", "type": "bytes[16]"}],
+                "12": [
+                  {"field": "NameOffset", "type": "u32"},
+                  {"field": "Timestamp", "type": "u32", "show": "unix"},
+                  {"field": "CurrentVersion", "type": "u32", "show": "hex"},
+                  {"field": "CompatibilityVersion", "type": "u32", "show": "hex"},
+                  {"field": "Name", "type": "cstring", "id": "dylib"},
+                  {"rename": "Load library {dylib}"}
+                ],
+                "2147483672": [
+                  {"field": "NameOffset", "type": "u32"},
+                  {"field": "Timestamp", "type": "u32", "show": "unix"},
+                  {"field": "CurrentVersion", "type": "u32", "show": "hex"},
+                  {"field": "CompatibilityVersion", "type": "u32", "show": "hex"},
+                  {"field": "Name", "type": "cstring", "id": "dylib"},
+                  {"rename": "Load weak library {dylib}"}
+                ],
+                "14": [{"field": "NameOffset", "type": "u32"}, {"field": "Name", "type": "cstring"}],
+                "2147483688": [{"field": "EntryOffset", "type": "u64"}, {"field": "StackSize", "type": "u64"}],
+                "2": [
+                  {"field": "SymbolOffset", "type": "u32"},
+                  {"field": "Symbols", "type": "u32"},
+                  {"field": "StringOffset", "type": "u32"},
+                  {"field": "StringSize", "type": "u32"}
+                ],
+                "50": [
+                  {
+                    "field": "Platform",
+                    "type": "u32",
+                    "enum": {
+                      "1": "macOS",
+                      "2": "iOS",
+                      "3": "tvOS",
+                      "4": "watchOS",
+                      "6": "Mac Catalyst",
+                      "7": "iOS Simulator",
+                      "11": "visionOS"
+                    }
+                  },
+                  {"field": "MinOS", "type": "u32", "show": "hex"},
+                  {"field": "SDK", "type": "u32", "show": "hex"},
+                  {"field": "Tools", "type": "u32"}
+                ],
+                "42": [{"field": "Version", "type": "u64", "show": "hex"}]
+              }
+            }
+          ],
+          "rest": "Data"
+        }
+      ]
+    }
+  ]
+}

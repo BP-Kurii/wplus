@@ -1,0 +1,92 @@
+{
+  "commands": {
+    "npx": {
+      "syntax": "npx [options] <command>[@version] [<args>...]",
+      "summary": {
+        "en": "Runs a command from a local or remote npm package.",
+        "de": "Führt einen Befehl aus einem lokalen oder entfernten npm-Paket aus."
+      },
+      "parameters": {
+        "-p": {
+          "en": "The package that provides the command",
+          "de": "Das Paket, das den Befehl liefert",
+          "value": {
+            "en": "package",
+            "de": "Paket"
+          }
+        },
+        "--package": {
+          "en": "The package that provides the command",
+          "de": "Das Paket, das den Befehl liefert",
+          "value": {
+            "en": "package",
+            "de": "Paket"
+          }
+        },
+        "-c": {
+          "en": "A command line to run",
+          "de": "Eine auszuführende Befehlszeile",
+          "value": {
+            "en": "command",
+            "de": "Befehl"
+          }
+        },
+        "--call": {
+          "en": "A command line to run",
+          "de": "Eine auszuführende Befehlszeile",
+          "value": {
+            "en": "command",
+            "de": "Befehl"
+          }
+        },
+        "-y": {
+          "en": "Install without asking",
+          "de": "Ohne Nachfrage installieren"
+        },
+        "--yes": {
+          "en": "Install without asking",
+          "de": "Ohne Nachfrage installieren"
+        },
+        "--no": {
+          "en": "Do not install missing packages",
+          "de": "Fehlende Pakete nicht installieren"
+        },
+        "-w": {
+          "en": "Run in this workspace",
+          "de": "In diesem Workspace ausführen",
+          "value": {
+            "en": "workspace",
+            "de": "Workspace"
+          }
+        },
+        "--workspace": {
+          "en": "Run in this workspace",
+          "de": "In diesem Workspace ausführen",
+          "value": {
+            "en": "workspace",
+            "de": "Workspace"
+          }
+        }
+      },
+      "arguments": [
+        {
+          "en": "the command or package",
+          "de": "der Befehl oder das Paket",
+          "label": {
+            "en": "command",
+            "de": "Befehl"
+          }
+        },
+        {
+          "en": "its arguments",
+          "de": "seine Argumente",
+          "label": {
+            "en": "arguments",
+            "de": "Argumente"
+          },
+          "rest": true
+        }
+      ]
+    }
+  }
+}

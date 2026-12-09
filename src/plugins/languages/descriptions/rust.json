@@ -1,0 +1,140 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "extensions": [
+    "rs"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "r#\"",
+      "close": "\"#",
+      "multiLine": true
+    },
+    {
+      "open": "\"",
+      "escape": "\\",
+      "multiLine": true
+    }
+  ],
+  "rules": [
+    {
+      "match": "'(?:\\\\.|[^'\\\\])'",
+      "kind": "string"
+    },
+    {
+      "match": "'[a-z_]\\w*",
+      "kind": "label"
+    },
+    {
+      "match": "#!?\\[[^\\]]*\\]",
+      "kind": "directive"
+    },
+    {
+      "match": "[a-z_][a-z0-9_]*!",
+      "kind": "builtin"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "as",
+      "async",
+      "await",
+      "break",
+      "const",
+      "continue",
+      "crate",
+      "dyn",
+      "else",
+      "enum",
+      "extern",
+      "fn",
+      "for",
+      "if",
+      "impl",
+      "in",
+      "let",
+      "loop",
+      "match",
+      "mod",
+      "move",
+      "mut",
+      "pub",
+      "ref",
+      "return",
+      "self",
+      "Self",
+      "static",
+      "struct",
+      "super",
+      "trait",
+      "type",
+      "unsafe",
+      "use",
+      "where",
+      "while"
+    ],
+    "type": [
+      "bool",
+      "char",
+      "str",
+      "String",
+      "i8",
+      "i16",
+      "i32",
+      "i64",
+      "i128",
+      "isize",
+      "u8",
+      "u16",
+      "u32",
+      "u64",
+      "u128",
+      "usize",
+      "f32",
+      "f64",
+      "Vec",
+      "Option",
+      "Result",
+      "Box",
+      "Rc",
+      "Arc",
+      "HashMap"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "None",
+      "Some",
+      "Ok",
+      "Err"
+    ]
+  },
+  "folding": {
+    "brackets": "{}"
+  },
+  "symbols": {
+    "classes": "\\b(?:struct|enum|trait|impl(?:\\s*<[^>]*>)?)\\s+(?:[\\w:<>]+\\s+for\\s+)?(?<name>[A-Za-z_]\\w*)",
+    "functions": [
+      "\\bfn\\s+(?<name>[A-Za-z_]\\w*)\\s*(?:<[^>]*>)?\\s*(?<params>\\([^)]*\\)?)"
+    ],
+    "memberAccess": [
+      "self."
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:pub(?:\\([^)]*\\))?\\s+)?(?:(?:async|const|unsafe)\\s+|extern\\s+\"[^\"]*\"\\s+)*fn\\s+(?<name>[A-Za-z_]\\w*)$",
+      "text": "(${caret}) {\n}"
+    }
+  ],
+  "spellIgnore": ["cargo", "rustc", "crate", "crates", "clippy", "rustup", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

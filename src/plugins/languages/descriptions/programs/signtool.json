@@ -1,0 +1,343 @@
+{
+  "commands": {
+    "signtool": {
+      "syntax": "signtool sign|verify|timestamp [options] <file>...",
+      "summary": {
+        "en": "Signs files with Authenticode and checks signatures (Windows SDK).",
+        "de": "Signiert Dateien mit Authenticode und prüft Signaturen (Windows SDK)."
+      },
+      "parameters": {
+        "/?": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "subcommands": {
+        "sign": {
+          "syntax": "signtool sign [options] <file>...",
+          "summary": {
+            "en": "Signs files.",
+            "de": "Signiert Dateien."
+          },
+          "parameters": {
+            "/f": {
+              "en": "The certificate file (.pfx)",
+              "de": "Die Zertifikatsdatei (.pfx)",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "/p": {
+              "en": "Password of the .pfx file",
+              "de": "Passwort der .pfx-Datei",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "/sha1": {
+              "en": "Certificate by its SHA-1 thumbprint",
+              "de": "Zertifikat über seinen SHA-1-Fingerabdruck",
+              "value": {
+                "en": "thumbprint",
+                "de": "Fingerabdruck"
+              }
+            },
+            "/n": {
+              "en": "Certificate by subject name",
+              "de": "Zertifikat über den Antragstellernamen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "/i": {
+              "en": "Certificate by issuer name",
+              "de": "Zertifikat über den Ausstellernamen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "/a": {
+              "en": "Choose the best certificate automatically",
+              "de": "Das beste Zertifikat automatisch wählen"
+            },
+            "/s": {
+              "en": "The certificate store (default: My)",
+              "de": "Der Zertifikatspeicher (Standard: My)",
+              "value": {
+                "en": "store",
+                "de": "Speicher"
+              }
+            },
+            "/sm": {
+              "en": "Use the machine store",
+              "de": "Den Computerspeicher verwenden"
+            },
+            "/csp": {
+              "en": "Cryptographic service provider",
+              "de": "Kryptografiedienstanbieter",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "/kc": {
+              "en": "Name of the key container",
+              "de": "Name des Schlüsselcontainers",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "/fd": {
+              "en": "File digest algorithm (sha256)",
+              "de": "Hash-Algorithmus der Datei (sha256)",
+              "value": {
+                "en": "algorithm",
+                "de": "Algorithmus"
+              }
+            },
+            "/tr": {
+              "en": "RFC 3161 time stamp server",
+              "de": "RFC-3161-Zeitstempelserver",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "/td": {
+              "en": "Hash of the time stamp (sha256)",
+              "de": "Hash des Zeitstempels (sha256)",
+              "value": {
+                "en": "algorithm",
+                "de": "Algorithmus"
+              }
+            },
+            "/t": {
+              "en": "Old (Authenticode) time stamp server",
+              "de": "Alter (Authenticode-)Zeitstempelserver",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "/d": {
+              "en": "Description of the content",
+              "de": "Beschreibung des Inhalts",
+              "value": {
+                "en": "text",
+                "de": "Text"
+              }
+            },
+            "/du": {
+              "en": "URL with more information",
+              "de": "URL mit weiteren Informationen",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "/as": {
+              "en": "Append the signature",
+              "de": "Die Signatur anhängen"
+            },
+            "/ac": {
+              "en": "Additional certificate file",
+              "de": "Zusätzliche Zertifikatsdatei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "/ph": {
+              "en": "Generate page hashes",
+              "de": "Seiten-Hashes erzeugen"
+            },
+            "/dlib": {
+              "en": "Digest library for external signing",
+              "de": "Digest-Bibliothek für externes Signieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "/dmdf": {
+              "en": "Data file for /dlib",
+              "de": "Datendatei für /dlib",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "/v": {
+              "en": "Detailed output",
+              "de": "Ausführliche Ausgabe"
+            },
+            "/debug": {
+              "en": "Show debug information",
+              "de": "Debug-Informationen zeigen"
+            },
+            "/q": {
+              "en": "No output on success",
+              "de": "Keine Ausgabe bei Erfolg"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the files",
+              "de": "die Dateien",
+              "label": {
+                "en": "file",
+                "de": "Datei"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "verify": {
+          "syntax": "signtool verify [options] <file>...",
+          "summary": {
+            "en": "Checks the signatures of files.",
+            "de": "Prüft die Signaturen von Dateien."
+          },
+          "parameters": {
+            "/pa": {
+              "en": "Use the default Authenticode policy",
+              "de": "Die Standard-Authenticode-Richtlinie verwenden"
+            },
+            "/a": {
+              "en": "Try all methods",
+              "de": "Alle Methoden versuchen"
+            },
+            "/all": {
+              "en": "Check all signatures",
+              "de": "Alle Signaturen prüfen"
+            },
+            "/ds": {
+              "en": "Check the signature at this index",
+              "de": "Die Signatur an diesem Index prüfen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "/kp": {
+              "en": "Kernel-mode driver policy",
+              "de": "Richtlinie für Kernel-Treiber"
+            },
+            "/c": {
+              "en": "Check against this catalog",
+              "de": "Gegen diesen Katalog prüfen",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "/tw": {
+              "en": "Warn if there is no time stamp",
+              "de": "Warnen, wenn kein Zeitstempel da ist"
+            },
+            "/r": {
+              "en": "Root certificate must have this subject",
+              "de": "Das Stammzertifikat muss diesen Namen haben",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "/v": {
+              "en": "Detailed output",
+              "de": "Ausführliche Ausgabe"
+            },
+            "/debug": {
+              "en": "Show debug information",
+              "de": "Debug-Informationen zeigen"
+            },
+            "/q": {
+              "en": "No output on success",
+              "de": "Keine Ausgabe bei Erfolg"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the files",
+              "de": "die Dateien",
+              "label": {
+                "en": "file",
+                "de": "Datei"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "timestamp": {
+          "syntax": "signtool timestamp [options] <file>...",
+          "summary": {
+            "en": "Adds a time stamp to signed files.",
+            "de": "Fügt signierten Dateien einen Zeitstempel hinzu."
+          },
+          "parameters": {
+            "/tr": {
+              "en": "RFC 3161 time stamp server",
+              "de": "RFC-3161-Zeitstempelserver",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "/td": {
+              "en": "Hash of the time stamp (sha256)",
+              "de": "Hash des Zeitstempels (sha256)",
+              "value": {
+                "en": "algorithm",
+                "de": "Algorithmus"
+              }
+            },
+            "/t": {
+              "en": "Old (Authenticode) time stamp server",
+              "de": "Alter (Authenticode-)Zeitstempelserver",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "/tp": {
+              "en": "Time stamp the signature at this index",
+              "de": "Die Signatur an diesem Index stempeln",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "/v": {
+              "en": "Detailed output",
+              "de": "Ausführliche Ausgabe"
+            },
+            "/debug": {
+              "en": "Show debug information",
+              "de": "Debug-Informationen zeigen"
+            },
+            "/q": {
+              "en": "No output on success",
+              "de": "Keine Ausgabe bei Erfolg"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the files",
+              "de": "die Dateien",
+              "label": {
+                "en": "file",
+                "de": "Datei"
+              },
+              "rest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

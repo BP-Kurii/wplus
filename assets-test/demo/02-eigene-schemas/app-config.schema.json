@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "App-Konfiguration",
+  "type": "object",
+  "required": ["server", "datenbank"],
+  "properties": {
+    "server": {
+      "type": "object",
+      "required": ["port"],
+      "properties": {
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535, "description": "TCP-Port des Servers." },
+        "host": { "type": "string", "default": "0.0.0.0" },
+        "tls": { "type": "boolean", "default": false, "description": "Nur mit Zertifikat einschalten." }
+      }
+    },
+    "datenbank": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^(postgres|mysql)://", "description": "Verbindung, z. B. postgres://app@db/app" },
+        "pool": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10 }
+      }
+    },
+    "protokoll": {
+      "type": "object",
+      "properties": {
+        "level": { "enum": ["debug", "info", "warn", "error"], "default": "info" },
+        "datei": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,893 @@
+{
+  "commands": {
+    "winget": {
+      "syntax": "winget <command> [options]",
+      "summary": {
+        "en": "The Windows package manager.",
+        "de": "Der Windows-Paketmanager."
+      },
+      "parameters": {
+        "-v": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--info": {
+          "en": "Show information about winget",
+          "de": "Informationen über winget anzeigen"
+        },
+        "-?": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--disable-interactivity": {
+          "en": "Never ask",
+          "de": "Nie nachfragen"
+        }
+      },
+      "subcommands": {
+        "install": {
+          "syntax": "winget install [<query>] [options]",
+          "summary": {
+            "en": "Installs a package.",
+            "de": "Installiert ein Paket."
+          },
+          "parameters": {
+            "--id": {
+              "en": "Select by package ID",
+              "de": "Nach Paket-ID wählen",
+              "value": {
+                "en": "ID",
+                "de": "ID"
+              }
+            },
+            "--name": {
+              "en": "Select by name",
+              "de": "Nach Name wählen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-e": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "--exact": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "-s": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "-v": {
+              "en": "Install this version",
+              "de": "Diese Version installieren",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--version": {
+              "en": "Install this version",
+              "de": "Diese Version installieren",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--scope": {
+              "en": "user or machine",
+              "de": "user oder machine",
+              "value": {
+                "en": "scope",
+                "de": "Bereich"
+              }
+            },
+            "-h": {
+              "en": "No installer interface",
+              "de": "Keine Oberfläche des Installers"
+            },
+            "--silent": {
+              "en": "No installer interface",
+              "de": "Keine Oberfläche des Installers"
+            },
+            "-i": {
+              "en": "Interactive installer",
+              "de": "Interaktiver Installer"
+            },
+            "--interactive": {
+              "en": "Interactive installer",
+              "de": "Interaktiver Installer"
+            },
+            "-l": {
+              "en": "Install folder",
+              "de": "Installationsordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--location": {
+              "en": "Install folder",
+              "de": "Installationsordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-a": {
+              "en": "Architecture (x64, arm64 ...)",
+              "de": "Architektur (x64, arm64 ...)",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--architecture": {
+              "en": "Architecture (x64, arm64 ...)",
+              "de": "Architektur (x64, arm64 ...)",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--override": {
+              "en": "Pass these arguments to the installer",
+              "de": "Diese Argumente an den Installer übergeben",
+              "value": {
+                "en": "arguments",
+                "de": "Argumente"
+              }
+            },
+            "--force": {
+              "en": "Ignore some checks",
+              "de": "Manche Prüfungen ignorieren"
+            },
+            "--log": {
+              "en": "Write a log file",
+              "de": "Eine Protokolldatei schreiben",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--accept-package-agreements": {
+              "en": "Accept the license agreements",
+              "de": "Die Lizenzvereinbarungen akzeptieren"
+            },
+            "--accept-source-agreements": {
+              "en": "Accept the source agreements",
+              "de": "Die Quellvereinbarungen akzeptieren"
+            },
+            "-m": {
+              "en": "Install from this manifest",
+              "de": "Aus diesem Manifest installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--manifest": {
+              "en": "Install from this manifest",
+              "de": "Aus diesem Manifest installieren",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the package (name, ID or moniker)",
+              "de": "das Paket (Name, ID oder Moniker)",
+              "label": {
+                "en": "query",
+                "de": "Suche"
+              }
+            }
+          ]
+        },
+        "uninstall": {
+          "syntax": "winget uninstall [<query>] [options]",
+          "summary": {
+            "en": "Uninstalls a package.",
+            "de": "Deinstalliert ein Paket."
+          },
+          "parameters": {
+            "--id": {
+              "en": "Select by package ID",
+              "de": "Nach Paket-ID wählen",
+              "value": {
+                "en": "ID",
+                "de": "ID"
+              }
+            },
+            "--name": {
+              "en": "Select by name",
+              "de": "Nach Name wählen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-e": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "--exact": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "-s": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "-v": {
+              "en": "This version",
+              "de": "Diese Version",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--version": {
+              "en": "This version",
+              "de": "Diese Version",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--scope": {
+              "en": "user or machine",
+              "de": "user oder machine",
+              "value": {
+                "en": "scope",
+                "de": "Bereich"
+              }
+            },
+            "-h": {
+              "en": "No interface",
+              "de": "Keine Oberfläche"
+            },
+            "--silent": {
+              "en": "No interface",
+              "de": "Keine Oberfläche"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--purge": {
+              "en": "Also remove the package's data",
+              "de": "Auch die Daten des Pakets entfernen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the package (name, ID or moniker)",
+              "de": "das Paket (Name, ID oder Moniker)",
+              "label": {
+                "en": "query",
+                "de": "Suche"
+              }
+            }
+          ]
+        },
+        "upgrade": {
+          "syntax": "winget upgrade [<query>] [options]",
+          "summary": {
+            "en": "Upgrades packages (without query: lists the upgrades).",
+            "de": "Aktualisiert Pakete (ohne Suche: listet die Updates)."
+          },
+          "parameters": {
+            "--id": {
+              "en": "Select by package ID",
+              "de": "Nach Paket-ID wählen",
+              "value": {
+                "en": "ID",
+                "de": "ID"
+              }
+            },
+            "--name": {
+              "en": "Select by name",
+              "de": "Nach Name wählen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-e": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "--exact": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "-s": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "-v": {
+              "en": "Install this version",
+              "de": "Diese Version installieren",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--version": {
+              "en": "Install this version",
+              "de": "Diese Version installieren",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--scope": {
+              "en": "user or machine",
+              "de": "user oder machine",
+              "value": {
+                "en": "scope",
+                "de": "Bereich"
+              }
+            },
+            "-h": {
+              "en": "No installer interface",
+              "de": "Keine Oberfläche des Installers"
+            },
+            "--silent": {
+              "en": "No installer interface",
+              "de": "Keine Oberfläche des Installers"
+            },
+            "-i": {
+              "en": "Interactive installer",
+              "de": "Interaktiver Installer"
+            },
+            "--interactive": {
+              "en": "Interactive installer",
+              "de": "Interaktiver Installer"
+            },
+            "-l": {
+              "en": "Install folder",
+              "de": "Installationsordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--location": {
+              "en": "Install folder",
+              "de": "Installationsordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-a": {
+              "en": "Architecture (x64, arm64 ...)",
+              "de": "Architektur (x64, arm64 ...)",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--architecture": {
+              "en": "Architecture (x64, arm64 ...)",
+              "de": "Architektur (x64, arm64 ...)",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--override": {
+              "en": "Pass these arguments to the installer",
+              "de": "Diese Argumente an den Installer übergeben",
+              "value": {
+                "en": "arguments",
+                "de": "Argumente"
+              }
+            },
+            "--force": {
+              "en": "Ignore some checks",
+              "de": "Manche Prüfungen ignorieren"
+            },
+            "--log": {
+              "en": "Write a log file",
+              "de": "Eine Protokolldatei schreiben",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--accept-package-agreements": {
+              "en": "Accept the license agreements",
+              "de": "Die Lizenzvereinbarungen akzeptieren"
+            },
+            "--accept-source-agreements": {
+              "en": "Accept the source agreements",
+              "de": "Die Quellvereinbarungen akzeptieren"
+            },
+            "-r": {
+              "en": "Upgrade all packages",
+              "de": "Alle Pakete aktualisieren"
+            },
+            "--all": {
+              "en": "Upgrade all packages",
+              "de": "Alle Pakete aktualisieren"
+            },
+            "--recurse": {
+              "en": "Upgrade all packages",
+              "de": "Alle Pakete aktualisieren"
+            },
+            "-u": {
+              "en": "Also packages with unknown version",
+              "de": "Auch Pakete mit unbekannter Version"
+            },
+            "--include-unknown": {
+              "en": "Also packages with unknown version",
+              "de": "Auch Pakete mit unbekannter Version"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the package (name, ID or moniker)",
+              "de": "das Paket (Name, ID oder Moniker)",
+              "label": {
+                "en": "query",
+                "de": "Suche"
+              }
+            }
+          ]
+        },
+        "search": {
+          "syntax": "winget search [<query>] [options]",
+          "summary": {
+            "en": "Searches packages.",
+            "de": "Sucht Pakete."
+          },
+          "parameters": {
+            "--id": {
+              "en": "Select by package ID",
+              "de": "Nach Paket-ID wählen",
+              "value": {
+                "en": "ID",
+                "de": "ID"
+              }
+            },
+            "--name": {
+              "en": "Select by name",
+              "de": "Nach Name wählen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-e": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "--exact": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "-s": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--tag": {
+              "en": "By tag",
+              "de": "Nach Tag",
+              "value": {
+                "en": "tag",
+                "de": "Tag"
+              }
+            },
+            "--count": {
+              "en": "At most this many results",
+              "de": "Höchstens so viele Ergebnisse",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the package (name, ID or moniker)",
+              "de": "das Paket (Name, ID oder Moniker)",
+              "label": {
+                "en": "query",
+                "de": "Suche"
+              }
+            }
+          ]
+        },
+        "list": {
+          "syntax": "winget list [<query>] [options]",
+          "summary": {
+            "en": "Lists installed packages.",
+            "de": "Listet installierte Pakete."
+          },
+          "parameters": {
+            "--id": {
+              "en": "Select by package ID",
+              "de": "Nach Paket-ID wählen",
+              "value": {
+                "en": "ID",
+                "de": "ID"
+              }
+            },
+            "--name": {
+              "en": "Select by name",
+              "de": "Nach Name wählen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-e": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "--exact": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "-s": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--upgrade-available": {
+              "en": "Only with updates",
+              "de": "Nur mit Updates"
+            },
+            "--count": {
+              "en": "At most this many results",
+              "de": "Höchstens so viele Ergebnisse",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the package (name, ID or moniker)",
+              "de": "das Paket (Name, ID oder Moniker)",
+              "label": {
+                "en": "query",
+                "de": "Suche"
+              }
+            }
+          ]
+        },
+        "show": {
+          "syntax": "winget show [<query>] [options]",
+          "summary": {
+            "en": "Shows details of a package.",
+            "de": "Zeigt Details zu einem Paket."
+          },
+          "parameters": {
+            "--id": {
+              "en": "Select by package ID",
+              "de": "Nach Paket-ID wählen",
+              "value": {
+                "en": "ID",
+                "de": "ID"
+              }
+            },
+            "--name": {
+              "en": "Select by name",
+              "de": "Nach Name wählen",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-e": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "--exact": {
+              "en": "Match exactly (case-sensitive)",
+              "de": "Genau passend (mit Groß-/Kleinschreibung)"
+            },
+            "-s": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Only from this source (winget, msstore)",
+              "de": "Nur aus dieser Quelle (winget, msstore)",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "-v": {
+              "en": "This version",
+              "de": "Diese Version",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--version": {
+              "en": "This version",
+              "de": "Diese Version",
+              "value": {
+                "en": "version",
+                "de": "Version"
+              }
+            },
+            "--versions": {
+              "en": "List the available versions",
+              "de": "Die verfügbaren Versionen auflisten"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the package (name, ID or moniker)",
+              "de": "das Paket (Name, ID oder Moniker)",
+              "label": {
+                "en": "query",
+                "de": "Suche"
+              }
+            }
+          ]
+        },
+        "source": {
+          "syntax": "winget source add|list|update|remove|reset ...",
+          "summary": {
+            "en": "Manages the package sources.",
+            "de": "Verwaltet die Paketquellen."
+          },
+          "subcommands": {
+            "add": {
+              "syntax": "winget source add <name> <url>",
+              "summary": {
+                "en": "Adds a source.",
+                "de": "Fügt eine Quelle hinzu."
+              },
+              "arguments": [
+                {
+                  "en": "the name",
+                  "de": "der Name",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                },
+                {
+                  "en": "the URL",
+                  "de": "die URL",
+                  "label": {
+                    "en": "URL",
+                    "de": "URL"
+                  }
+                }
+              ]
+            },
+            "list": {
+              "syntax": "winget source list",
+              "summary": {
+                "en": "Lists the sources.",
+                "de": "Listet die Quellen."
+              }
+            },
+            "update": {
+              "syntax": "winget source update",
+              "summary": {
+                "en": "Updates the sources.",
+                "de": "Aktualisiert die Quellen."
+              }
+            },
+            "remove": {
+              "syntax": "winget source remove <name>",
+              "summary": {
+                "en": "Removes a source.",
+                "de": "Entfernt eine Quelle."
+              },
+              "arguments": [
+                {
+                  "en": "the name",
+                  "de": "der Name",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            },
+            "reset": {
+              "syntax": "winget source reset --force",
+              "summary": {
+                "en": "Resets the sources.",
+                "de": "Setzt die Quellen zurück."
+              },
+              "parameters": {
+                "--force": {
+                  "en": "Really reset",
+                  "de": "Wirklich zurücksetzen"
+                }
+              }
+            }
+          }
+        },
+        "export": {
+          "syntax": "winget export -o <file> [options]",
+          "summary": {
+            "en": "Writes the installed packages to a JSON file.",
+            "de": "Schreibt die installierten Pakete in eine JSON-Datei."
+          },
+          "parameters": {
+            "-o": {
+              "en": "The JSON file",
+              "de": "Die JSON-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--output": {
+              "en": "The JSON file",
+              "de": "Die JSON-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-s": {
+              "en": "Only from this source",
+              "de": "Nur aus dieser Quelle",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Only from this source",
+              "de": "Nur aus dieser Quelle",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--include-versions": {
+              "en": "Include the versions",
+              "de": "Die Versionen einschließen"
+            },
+            "--accept-package-agreements": {
+              "en": "Accept the license agreements",
+              "de": "Die Lizenzvereinbarungen akzeptieren"
+            },
+            "--accept-source-agreements": {
+              "en": "Accept the source agreements",
+              "de": "Die Quellvereinbarungen akzeptieren"
+            }
+          }
+        },
+        "import": {
+          "syntax": "winget import -i <file> [options]",
+          "summary": {
+            "en": "Installs the packages of a JSON file.",
+            "de": "Installiert die Pakete aus einer JSON-Datei."
+          },
+          "parameters": {
+            "-i": {
+              "en": "The JSON file",
+              "de": "Die JSON-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--import-file": {
+              "en": "The JSON file",
+              "de": "Die JSON-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--ignore-unavailable": {
+              "en": "Skip missing packages",
+              "de": "Fehlende Pakete überspringen"
+            },
+            "--ignore-versions": {
+              "en": "Install the newest versions",
+              "de": "Die neuesten Versionen installieren"
+            },
+            "--no-upgrade": {
+              "en": "Skip packages already installed",
+              "de": "Bereits installierte Pakete überspringen"
+            },
+            "--accept-package-agreements": {
+              "en": "Accept the license agreements",
+              "de": "Die Lizenzvereinbarungen akzeptieren"
+            },
+            "--accept-source-agreements": {
+              "en": "Accept the source agreements",
+              "de": "Die Quellvereinbarungen akzeptieren"
+            }
+          }
+        }
+      }
+    }
+  }
+}

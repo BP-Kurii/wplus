@@ -1,0 +1,30 @@
+{
+  "id": "7z",
+  "name": "7-Zip archive",
+  "extensions": ["7z"],
+  "magic": [{"offset": 0, "hex": "377ABCAF271C"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Signature header",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "bytes[6]"},
+        {"field": "VersionMajor", "type": "u8"},
+        {"field": "VersionMinor", "type": "u8"},
+        {"field": "StartHeaderCRC", "type": "u32", "show": "hex"},
+        {"field": "NextHeaderOffset", "type": "u64", "id": "nextOffset"},
+        {"field": "NextHeaderSize", "type": "u64", "id": "nextSize"},
+        {"field": "NextHeaderCRC", "type": "u32", "show": "hex"}
+      ]
+    },
+    {"section": "Packed streams", "end": "32 + nextOffset", "category": "data", "items": []},
+    {
+      "section": "Header",
+      "size": "nextSize",
+      "category": "index",
+      "rest": "Data",
+      "items": [{"field": "Kind", "type": "u8", "enum": {"1": "header", "23": "encoded (compressed) header"}}]
+    }
+  ]
+}

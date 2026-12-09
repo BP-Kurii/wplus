@@ -1,0 +1,227 @@
+{
+  "id": "woff",
+  "name": "WOFF web font",
+  "extensions": [
+    "woff"
+  ],
+  "magic": [
+    {
+      "offset": 0,
+      "text": "wOFF"
+    }
+  ],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {
+          "field": "Signature",
+          "type": "char[4]"
+        },
+        {
+          "field": "Flavor",
+          "type": "u32",
+          "show": "hex",
+          "enum": {
+            "65536": "TrueType",
+            "1330926671": "OpenType (CFF)"
+          }
+        },
+        {
+          "field": "Length",
+          "type": "u32"
+        },
+        {
+          "field": "NumTables",
+          "type": "u16",
+          "id": "numTables"
+        },
+        {
+          "field": "Reserved",
+          "type": "u16"
+        },
+        {
+          "field": "TotalSfntSize",
+          "type": "u32"
+        },
+        {
+          "field": "MajorVersion",
+          "type": "u16"
+        },
+        {
+          "field": "MinorVersion",
+          "type": "u16"
+        },
+        {
+          "field": "MetadataOffset",
+          "type": "u32",
+          "id": "metaOffset"
+        },
+        {
+          "field": "MetadataLength",
+          "type": "u32",
+          "id": "metaLength"
+        },
+        {
+          "field": "MetadataOriginalLength",
+          "type": "u32"
+        },
+        {
+          "field": "PrivateOffset",
+          "type": "u32",
+          "id": "privOffset"
+        },
+        {
+          "field": "PrivateLength",
+          "type": "u32",
+          "id": "privLength"
+        }
+      ]
+    },
+    {
+      "section": "Table directory",
+      "category": "index",
+      "items": [
+        {
+          "repeat": "numTables",
+          "section": "Table record {tableTag}",
+          "items": [
+            {
+              "field": "Tag",
+              "type": "char[4]",
+              "id": "tableTag",
+              "enum": {
+                "cmap": "character to glyph map",
+                "head": "font header",
+                "hhea": "horizontal header",
+                "hmtx": "horizontal metrics",
+                "maxp": "maximum profile",
+                "name": "naming",
+                "OS/2": "OS/2 and Windows metrics",
+                "post": "PostScript",
+                "glyf": "glyph data",
+                "loca": "glyph locations",
+                "kern": "kerning",
+                "CFF ": "PostScript outlines",
+                "CFF2": "PostScript outlines 2",
+                "GPOS": "glyph positioning",
+                "GSUB": "glyph substitution",
+                "GDEF": "glyph definitions",
+                "fpgm": "font program",
+                "prep": "control value program",
+                "cvt ": "control values",
+                "gasp": "grid-fitting",
+                "DSIG": "digital signature",
+                "vhea": "vertical header",
+                "vmtx": "vertical metrics",
+                "COLR": "color layers",
+                "CPAL": "color palettes",
+                "SVG ": "SVG glyphs",
+                "fvar": "font variations",
+                "gvar": "glyph variations",
+                "avar": "axis variations",
+                "STAT": "style attributes",
+                "HVAR": "horizontal metrics variations",
+                "MVAR": "metrics variations",
+                "meta": "metadata",
+                "BASE": "baselines",
+                "sbix": "bitmap glyphs",
+                "CBDT": "color bitmap data",
+                "CBLC": "color bitmap locations",
+                "EBDT": "bitmap data",
+                "EBLC": "bitmap locations",
+                "hdmx": "device metrics",
+                "LTSH": "linear threshold",
+                "VDMX": "vertical device metrics"
+              }
+            },
+            {
+              "field": "Offset",
+              "type": "u32",
+              "id": "tableOffset"
+            },
+            {
+              "field": "CompressedLength",
+              "type": "u32",
+              "id": "compLength"
+            },
+            {
+              "field": "OriginalLength",
+              "type": "u32"
+            },
+            {
+              "field": "OriginalChecksum",
+              "type": "u32",
+              "show": "hex"
+            },
+            {
+              "section": "{tableTag} table (compressed)",
+              "offset": "tableOffset",
+              "size": "compLength",
+              "root": true,
+              "categoryBy": {
+                "id": "tableTag",
+                "default": "other",
+                "map": {
+                  "glyf": "data",
+                  "CFF ": "data",
+                  "CFF2": "data",
+                  "CBDT": "data",
+                  "EBDT": "data",
+                  "sbix": "data",
+                  "SVG ": "data",
+                  "cmap": "index",
+                  "loca": "index",
+                  "hmtx": "index",
+                  "vmtx": "index",
+                  "EBLC": "index",
+                  "CBLC": "index",
+                  "name": "metadata",
+                  "post": "metadata",
+                  "meta": "metadata",
+                  "DSIG": "metadata",
+                  "head": "header",
+                  "hhea": "header",
+                  "maxp": "header",
+                  "OS/2": "header",
+                  "vhea": "header"
+                }
+              },
+              "return": true,
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "if": "metaOffset > 0",
+      "items": [
+        {
+          "section": "Metadata (zlib-compressed XML)",
+          "offset": "metaOffset",
+          "size": "metaLength",
+          "category": "metadata",
+          "return": true,
+          "items": []
+        }
+      ]
+    },
+    {
+      "if": "privOffset > 0",
+      "items": [
+        {
+          "section": "Private data",
+          "offset": "privOffset",
+          "size": "privLength",
+          "category": "other",
+          "return": true,
+          "items": []
+        }
+      ]
+    }
+  ],
+  "when": "peek(12, 2) >= 1 && peek(12, 2) < 200"
+}

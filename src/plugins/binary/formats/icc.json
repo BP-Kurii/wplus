@@ -1,0 +1,108 @@
+{
+  "id": "icc",
+  "name": "ICC color profile",
+  "extensions": ["icc", "icm"],
+  "magic": [{"offset": 36, "text": "acsp"}],
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Header",
+      "size": 128,
+      "category": "header",
+      "items": [
+        {"field": "Size", "type": "u32"},
+        {"field": "CMM", "type": "char[4]"},
+        {"field": "Version", "type": "u32", "show": "hex"},
+        {
+          "field": "DeviceClass",
+          "type": "char[4]",
+          "enum": {
+            "scnr": "input",
+            "mntr": "display",
+            "prtr": "output",
+            "link": "device link",
+            "spac": "color space",
+            "abst": "abstract",
+            "nmcl": "named color"
+          }
+        },
+        {"field": "ColorSpace", "type": "char[4]"},
+        {"field": "ConnectionSpace", "type": "char[4]"},
+        {"field": "Created", "type": "bytes[12]"},
+        {"field": "Signature", "type": "char[4]"},
+        {
+          "field": "Platform",
+          "type": "char[4]",
+          "enum": {"APPL": "Apple", "MSFT": "Microsoft", "SGI ": "SGI", "SUNW": "Sun"}
+        },
+        {"field": "Flags", "type": "u32", "show": "hex"},
+        {"field": "Manufacturer", "type": "char[4]"},
+        {"field": "Model", "type": "u32"},
+        {"field": "Attributes", "type": "u64", "show": "hex"},
+        {
+          "field": "Intent",
+          "type": "u32",
+          "enum": {"0": "perceptual", "1": "relative colorimetric", "2": "saturation", "3": "absolute colorimetric"}
+        },
+        {"field": "Illuminant", "type": "bytes[12]"},
+        {"field": "Creator", "type": "char[4]"},
+        {"field": "ProfileId", "type": "bytes[16]"},
+        {"field": "Reserved", "type": "bytes[28]"}
+      ]
+    },
+    {
+      "section": "Tag table",
+      "category": "index",
+      "items": [
+        {"field": "Count", "type": "u32", "id": "tagCount"},
+        {
+          "repeat": "tagCount",
+          "section": "Tag {iccTag}",
+          "size": 12,
+          "items": [
+            {
+              "field": "Signature",
+              "type": "char[4]",
+              "id": "iccTag",
+              "enum": {
+                "desc": "description",
+                "cprt": "copyright",
+                "wtpt": "white point",
+                "bkpt": "black point",
+                "rXYZ": "red colorant",
+                "gXYZ": "green colorant",
+                "bXYZ": "blue colorant",
+                "rTRC": "red tone curve",
+                "gTRC": "green tone curve",
+                "bTRC": "blue tone curve",
+                "chad": "chromatic adaptation",
+                "lumi": "luminance",
+                "meas": "measurement",
+                "tech": "technology",
+                "view": "viewing conditions",
+                "dmnd": "manufacturer",
+                "dmdd": "model",
+                "A2B0": "device to PCS",
+                "B2A0": "PCS to device",
+                "kTRC": "gray tone curve",
+                "cicp": "CICP"
+              }
+            },
+            {"field": "Offset", "type": "u32", "id": "tagOffset"},
+            {"field": "Size", "type": "u32", "id": "tagSize"},
+            {
+              "section": "{iccTag}",
+              "offset": "tagOffset",
+              "size": "tagSize",
+              "root": true,
+              "category": "data",
+              "rest": "Data",
+              "return": true,
+              "items": [{"field": "Type", "type": "char[4]"}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

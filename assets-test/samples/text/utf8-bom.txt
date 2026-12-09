@@ -1,0 +1,2 @@
+﻿Grüße aus Köln: Äpfel, Öfen, Übermut, Straße.
+Zweite Zeile mit € und „Anführungszeichen“.

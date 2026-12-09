@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=./app-config.schema.json
+server:
+  port: 99999
+  tls: ja
+datenbank:
+  pool: 0
+protokoll:
+  level: laut

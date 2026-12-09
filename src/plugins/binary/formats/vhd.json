@@ -1,0 +1,105 @@
+{
+  "id": "vhd",
+  "name": "Virtual hard disk (VHD)",
+  "extensions": ["vhd"],
+  "byteOrder": "big",
+  "items": [
+    {
+      "if": "peek(0, 8) == 0x636F6E6563746978",
+      "items": [
+        {
+          "section": "Footer copy",
+          "size": 512,
+          "rest": "Reserved",
+          "category": "header",
+          "items": [
+            {"field": "Cookie", "type": "char[8]"},
+            {"field": "Features", "type": "u32", "show": "hex"},
+            {"field": "FormatVersion", "type": "u32", "show": "hex"},
+            {"field": "DataOffset", "type": "u64", "id": "dynamicOffset", "show": "hex"},
+            {"field": "Timestamp", "type": "u32"},
+            {"field": "CreatorApplication", "type": "char[4]"},
+            {"field": "CreatorVersion", "type": "u32", "show": "hex"},
+            {"field": "CreatorOS", "type": "char[4]"},
+            {"field": "OriginalSize", "type": "u64"},
+            {"field": "CurrentSize", "type": "u64"},
+            {"field": "Geometry", "type": "u32", "show": "hex"},
+            {
+              "field": "DiskType",
+              "type": "u32",
+              "id": "diskType",
+              "enum": {"2": "fixed", "3": "dynamic", "4": "differencing"}
+            },
+            {"field": "Checksum", "type": "u32", "show": "hex"},
+            {"field": "UniqueId", "type": "guidbe"},
+            {"field": "SavedState", "type": "u8"}
+          ]
+        },
+        {
+          "if": "dynamicOffset < size",
+          "items": [
+            {
+              "section": "Dynamic disk header",
+              "offset": "dynamicOffset",
+              "size": 1024,
+              "rest": "Parent locators",
+              "category": "header",
+              "return": true,
+              "items": [
+                {"field": "Cookie", "type": "char[8]"},
+                {"field": "DataOffset", "type": "u64", "show": "hex"},
+                {"field": "TableOffset", "type": "u64", "id": "batOffset"},
+                {"field": "HeaderVersion", "type": "u32", "show": "hex"},
+                {"field": "MaxTableEntries", "type": "u32", "id": "batEntries"},
+                {"field": "BlockSize", "type": "u32"},
+                {"field": "Checksum", "type": "u32", "show": "hex"},
+                {"field": "ParentUniqueId", "type": "guidbe"},
+                {"field": "ParentTimestamp", "type": "u32"},
+                {"field": "Reserved", "type": "u32"},
+                {"field": "ParentName", "type": "utf16be[256]"}
+              ]
+            },
+            {
+              "section": "Block allocation table",
+              "offset": "batOffset",
+              "size": "batEntries * 4",
+              "category": "index",
+              "return": true,
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {"section": "Disk data", "end": "size - 512", "category": "data", "items": []},
+    {
+      "section": "Footer",
+      "offset": "size - 512",
+      "size": 512,
+      "rest": "Reserved",
+      "category": "header",
+      "items": [
+        {"field": "Cookie", "type": "char[8]"},
+        {"field": "Features", "type": "u32", "show": "hex"},
+        {"field": "FormatVersion", "type": "u32", "show": "hex"},
+        {"field": "DataOffset", "type": "u64", "id": "dynamicOffset", "show": "hex"},
+        {"field": "Timestamp", "type": "u32"},
+        {"field": "CreatorApplication", "type": "char[4]"},
+        {"field": "CreatorVersion", "type": "u32", "show": "hex"},
+        {"field": "CreatorOS", "type": "char[4]"},
+        {"field": "OriginalSize", "type": "u64"},
+        {"field": "CurrentSize", "type": "u64"},
+        {"field": "Geometry", "type": "u32", "show": "hex"},
+        {
+          "field": "DiskType",
+          "type": "u32",
+          "id": "diskType",
+          "enum": {"2": "fixed", "3": "dynamic", "4": "differencing"}
+        },
+        {"field": "Checksum", "type": "u32", "show": "hex"},
+        {"field": "UniqueId", "type": "guidbe"},
+        {"field": "SavedState", "type": "u8"}
+      ]
+    }
+  ]
+}

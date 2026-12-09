@@ -1,0 +1,23 @@
+{
+  "id": "parquet",
+  "name": "Apache Parquet",
+  "extensions": ["parquet", "pqt"],
+  "magic": [{"offset": 0, "text": "PAR1"}],
+  "byteOrder": "little",
+  "items": [
+    {"let": "footerLength", "value": "peekle(size - 8, 4)"},
+    {
+      "section": "Magic",
+      "category": "signature",
+      "items": [{"field": "Magic", "type": "char[4]"}]
+    },
+    {"section": "Column chunks (row groups)", "end": "size - 8 - footerLength", "category": "data", "items": []},
+    {"section": "File metadata (Thrift)", "size": "footerLength", "category": "index", "items": []},
+    {
+      "section": "Footer",
+      "size": 8,
+      "category": "signature",
+      "items": [{"field": "MetadataLength", "type": "u32"}, {"field": "Magic", "type": "char[4]"}]
+    }
+  ]
+}

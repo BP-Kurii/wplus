@@ -1,0 +1,88 @@
+{
+  "id": "jp2",
+  "name": "JPEG 2000",
+  "extensions": ["jp2", "jpx", "jpf", "jph", "j2c", "j2k", "jpc"],
+  "magic": [{"offset": 0, "anyOf": ["0000000C6A5020200D0A870A", "FF4FFF51"]}],
+  "byteOrder": "big",
+  "types": {
+    "box": {
+      "section": "{boxType} box",
+      "categoryBy": {"id": "boxType", "default": "header", "map": {"jp2c": "data", "xml ": "metadata", "uuid": "metadata"}},
+      "items": [
+        {"let": "boxStart", "value": "here"},
+        {"field": "Length", "type": "u32", "id": "boxLength"},
+        {
+          "field": "Type",
+          "type": "char[4]",
+          "id": "boxType",
+          "enum": {
+            "jP  ": "signature",
+            "ftyp": "file type",
+            "jp2h": "header",
+            "ihdr": "image header",
+            "colr": "color",
+            "res ": "resolution",
+            "jp2c": "codestream",
+            "xml ": "XML",
+            "uuid": "extension",
+            "pclr": "palette"
+          }
+        },
+        {
+          "if": "boxLength == 1",
+          "items": [{"field": "ExtendedLength", "type": "u64", "id": "boxLength"}]
+        },
+        {
+          "section": "Content",
+          "size": "boxLength == 0 ? end - here : boxStart + boxLength - here",
+          "rest": "Data",
+          "items": [
+            {
+              "switch": "boxType",
+              "cases": {
+                "jp2h": [{"repeat": "toEnd", "use": "box"}],
+                "res ": [{"repeat": "toEnd", "use": "box"}],
+                "ihdr": [
+                  {"field": "Height", "type": "u32"},
+                  {"field": "Width", "type": "u32"},
+                  {"field": "Components", "type": "u16"},
+                  {"field": "BitsPerComponent", "type": "u8"},
+                  {"field": "Compression", "type": "u8"},
+                  {"field": "UnknownColorspace", "type": "u8"},
+                  {"field": "IPR", "type": "u8"}
+                ],
+                "ftyp": [
+                  {"field": "Brand", "type": "char[4]"},
+                  {"field": "MinorVersion", "type": "u32"},
+                  {
+                    "repeat": "toEnd",
+                    "items": [{"field": "Compatible", "type": "char[4]"}]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "if": "peek(0, 4) == 0xFF4FFF51",
+      "items": [
+        {
+          "section": "Codestream",
+          "size": "rest",
+          "category": "data",
+          "rest": "Data",
+          "items": [
+            {"field": "SOC", "type": "u16", "show": "hex"},
+            {"field": "SIZ", "type": "u16", "show": "hex"},
+            {"field": "Length", "type": "u16"}
+          ]
+        }
+      ],
+      "else": [{"repeat": "toEnd", "use": "box"}]
+    }
+  ]
+}

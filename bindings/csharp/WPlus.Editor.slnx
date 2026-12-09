@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WPlus.Editor/WPlus.Editor.csproj" />
+  <Project Path="WPlus.Editor.Demo/WPlus.Editor.Demo.csproj" />
+  <Project Path="WPlus.Editor.Tests/WPlus.Editor.Tests.csproj" />
+</Solution>

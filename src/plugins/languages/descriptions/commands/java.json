@@ -1,0 +1,6606 @@
+{
+  "preferredTypes": [
+    "String",
+    "List",
+    "Map",
+    "Set",
+    "Optional",
+    "Stream"
+  ],
+  "functions": {
+    "System.out.println": {
+      "signatures": [
+        "()",
+        "(String x)",
+        "(Object x)"
+      ],
+      "summary": {
+        "en": "Prints a value and a line break to standard output.",
+        "de": "Gibt einen Wert und einen Zeilenumbruch auf der Standardausgabe aus."
+      }
+    },
+    "System.out.print": {
+      "signatures": [
+        "(String s)",
+        "(Object obj)"
+      ],
+      "summary": {
+        "en": "Prints a value to standard output without a line break.",
+        "de": "Gibt einen Wert ohne Zeilenumbruch auf der Standardausgabe aus."
+      }
+    },
+    "System.out.printf": {
+      "signatures": [
+        "(String format, Object... args)",
+        "(Locale l, String format, Object... args)"
+      ],
+      "summary": {
+        "en": "Prints formatted text to standard output.",
+        "de": "Gibt formatierten Text auf der Standardausgabe aus."
+      }
+    },
+    "System.err.println": {
+      "signatures": [
+        "()",
+        "(String x)",
+        "(Object x)"
+      ],
+      "summary": {
+        "en": "Prints a value and a line break to standard error.",
+        "de": "Gibt einen Wert und einen Zeilenumbruch auf der Standardfehlerausgabe aus."
+      }
+    },
+    "System.err.print": {
+      "signatures": [
+        "(String s)",
+        "(Object obj)"
+      ],
+      "summary": {
+        "en": "Prints a value to standard error without a line break.",
+        "de": "Gibt einen Wert ohne Zeilenumbruch auf der Standardfehlerausgabe aus."
+      }
+    },
+    "System.err.printf": {
+      "signatures": [
+        "(String format, Object... args)"
+      ],
+      "summary": {
+        "en": "Prints formatted text to standard error.",
+        "de": "Gibt formatierten Text auf der Standardfehlerausgabe aus."
+      }
+    },
+    "System.currentTimeMillis": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current time in milliseconds since 1970-01-01 UTC.",
+        "de": "Liefert die aktuelle Zeit in Millisekunden seit 1970-01-01 UTC."
+      }
+    },
+    "System.nanoTime": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value of the high-resolution time source in nanoseconds.",
+        "de": "Liefert den Wert der hochauflösenden Zeitquelle in Nanosekunden."
+      }
+    },
+    "System.exit": {
+      "signatures": [
+        "(int status)"
+      ],
+      "summary": {
+        "en": "Terminates the running Java virtual machine.",
+        "de": "Beendet die laufende Java Virtual Machine."
+      }
+    },
+    "System.getProperty": {
+      "signatures": [
+        "(String key)",
+        "(String key, String def)"
+      ],
+      "summary": {
+        "en": "Returns the system property with the given key.",
+        "de": "Liefert die Systemeigenschaft mit dem angegebenen Schlüssel."
+      }
+    },
+    "System.getenv": {
+      "signatures": [
+        "()",
+        "(String name)"
+      ],
+      "summary": {
+        "en": "Returns an environment variable or all of them.",
+        "de": "Liefert eine Umgebungsvariable oder alle Umgebungsvariablen."
+      }
+    },
+    "System.arraycopy": {
+      "signatures": [
+        "(Object src, int srcPos, Object dest, int destPos, int length)"
+      ],
+      "summary": {
+        "en": "Copies a range of an array into another array.",
+        "de": "Kopiert einen Bereich eines Arrays in ein anderes Array."
+      }
+    },
+    "System.lineSeparator": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the system-dependent line separator string.",
+        "de": "Liefert die systemabhängige Zeilentrennung."
+      }
+    },
+    "System.identityHashCode": {
+      "signatures": [
+        "(Object x)"
+      ],
+      "summary": {
+        "en": "Returns the default hash code of an object, ignoring overridden hashCode.",
+        "de": "Liefert den Standard-Hashcode eines Objekts, unabhängig von einer überschriebenen hashCode-Methode."
+      }
+    },
+    "System.setProperty": {
+      "signatures": [
+        "(String key, String value)"
+      ],
+      "summary": {
+        "en": "Sets a system property.",
+        "de": "Setzt eine Systemeigenschaft."
+      }
+    },
+    "System.gc": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Suggests that the garbage collector runs.",
+        "de": "Regt an, dass der Garbage Collector läuft."
+      }
+    },
+    "Math.max": {
+      "signatures": [
+        "(int a, int b)",
+        "(long a, long b)",
+        "(double a, double b)"
+      ],
+      "summary": {
+        "en": "Returns the greater of two values.",
+        "de": "Liefert den größeren von zwei Werten."
+      }
+    },
+    "Math.min": {
+      "signatures": [
+        "(int a, int b)",
+        "(long a, long b)",
+        "(double a, double b)"
+      ],
+      "summary": {
+        "en": "Returns the smaller of two values.",
+        "de": "Liefert den kleineren von zwei Werten."
+      }
+    },
+    "Math.abs": {
+      "signatures": [
+        "(int a)",
+        "(long a)",
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value.",
+        "de": "Liefert den Absolutbetrag."
+      }
+    },
+    "Math.pow": {
+      "signatures": [
+        "(double a, double b)"
+      ],
+      "summary": {
+        "en": "Returns a raised to the power of b.",
+        "de": "Liefert a hoch b."
+      }
+    },
+    "Math.sqrt": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the square root.",
+        "de": "Liefert die Quadratwurzel."
+      }
+    },
+    "Math.cbrt": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the cube root.",
+        "de": "Liefert die Kubikwurzel."
+      }
+    },
+    "Math.floor": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Rounds down to the nearest integer value.",
+        "de": "Rundet auf die nächste ganze Zahl ab."
+      }
+    },
+    "Math.ceil": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Rounds up to the nearest integer value.",
+        "de": "Rundet auf die nächste ganze Zahl auf."
+      }
+    },
+    "Math.round": {
+      "signatures": [
+        "(float a)",
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Rounds to the nearest integer.",
+        "de": "Rundet auf die nächste ganze Zahl."
+      }
+    },
+    "Math.rint": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the nearest integer value, rounding ties to even.",
+        "de": "Liefert die nächste ganze Zahl, bei Gleichstand die gerade."
+      }
+    },
+    "Math.random": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a random double from 0.0 up to but excluding 1.0.",
+        "de": "Liefert eine Zufallszahl von 0,0 (einschließlich) bis 1,0 (ausschließlich)."
+      }
+    },
+    "Math.sin": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the sine of an angle in radians.",
+        "de": "Liefert den Sinus eines Winkels im Bogenmaß."
+      }
+    },
+    "Math.cos": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the cosine of an angle in radians.",
+        "de": "Liefert den Kosinus eines Winkels im Bogenmaß."
+      }
+    },
+    "Math.tan": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the tangent of an angle in radians.",
+        "de": "Liefert den Tangens eines Winkels im Bogenmaß."
+      }
+    },
+    "Math.asin": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the arc sine.",
+        "de": "Liefert den Arkussinus."
+      }
+    },
+    "Math.acos": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the arc cosine.",
+        "de": "Liefert den Arkuskosinus."
+      }
+    },
+    "Math.atan": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the arc tangent.",
+        "de": "Liefert den Arkustangens."
+      }
+    },
+    "Math.atan2": {
+      "signatures": [
+        "(double y, double x)"
+      ],
+      "summary": {
+        "en": "Returns the angle of the point (x, y) in polar coordinates.",
+        "de": "Liefert den Winkel des Punkts (x, y) in Polarkoordinaten."
+      }
+    },
+    "Math.exp": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns e raised to the power of a.",
+        "de": "Liefert e hoch a."
+      }
+    },
+    "Math.log": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the natural logarithm.",
+        "de": "Liefert den natürlichen Logarithmus."
+      }
+    },
+    "Math.log10": {
+      "signatures": [
+        "(double a)"
+      ],
+      "summary": {
+        "en": "Returns the base 10 logarithm.",
+        "de": "Liefert den Logarithmus zur Basis 10."
+      }
+    },
+    "Math.hypot": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Returns sqrt(x² + y²) without overflow.",
+        "de": "Liefert sqrt(x² + y²) ohne Überlauf."
+      }
+    },
+    "Math.signum": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the sign of the argument (-1, 0 or 1).",
+        "de": "Liefert das Vorzeichen des Arguments (-1, 0 oder 1)."
+      }
+    },
+    "Math.toRadians": {
+      "signatures": [
+        "(double angdeg)"
+      ],
+      "summary": {
+        "en": "Converts degrees to radians.",
+        "de": "Wandelt Grad in Bogenmaß um."
+      }
+    },
+    "Math.toDegrees": {
+      "signatures": [
+        "(double angrad)"
+      ],
+      "summary": {
+        "en": "Converts radians to degrees.",
+        "de": "Wandelt Bogenmaß in Grad um."
+      }
+    },
+    "Math.floorDiv": {
+      "signatures": [
+        "(int x, int y)",
+        "(long x, long y)"
+      ],
+      "summary": {
+        "en": "Divides and rounds the result down.",
+        "de": "Dividiert und rundet das Ergebnis ab."
+      }
+    },
+    "Math.floorMod": {
+      "signatures": [
+        "(int x, int y)",
+        "(long x, long y)"
+      ],
+      "summary": {
+        "en": "Returns the floor modulus, with the sign of the divisor.",
+        "de": "Liefert den Modulo-Wert mit dem Vorzeichen des Divisors."
+      }
+    },
+    "Math.addExact": {
+      "signatures": [
+        "(int x, int y)",
+        "(long x, long y)"
+      ],
+      "summary": {
+        "en": "Adds and throws ArithmeticException on overflow.",
+        "de": "Addiert und wirft bei Überlauf eine ArithmeticException."
+      }
+    },
+    "Math.subtractExact": {
+      "signatures": [
+        "(int x, int y)",
+        "(long x, long y)"
+      ],
+      "summary": {
+        "en": "Subtracts and throws ArithmeticException on overflow.",
+        "de": "Subtrahiert und wirft bei Überlauf eine ArithmeticException."
+      }
+    },
+    "Math.multiplyExact": {
+      "signatures": [
+        "(int x, int y)",
+        "(long x, long y)"
+      ],
+      "summary": {
+        "en": "Multiplies and throws ArithmeticException on overflow.",
+        "de": "Multipliziert und wirft bei Überlauf eine ArithmeticException."
+      }
+    },
+    "Math.toIntExact": {
+      "signatures": [
+        "(long value)"
+      ],
+      "summary": {
+        "en": "Converts a long to an int, throwing on overflow.",
+        "de": "Wandelt long in int um und wirft bei Überlauf eine Ausnahme."
+      }
+    },
+    "Math.clamp": {
+      "signatures": [
+        "(long value, int min, int max)",
+        "(double value, double min, double max)"
+      ],
+      "summary": {
+        "en": "Limits a value to a range.",
+        "de": "Begrenzt einen Wert auf einen Bereich."
+      }
+    },
+    "String.valueOf": {
+      "signatures": [
+        "(Object obj)",
+        "(int i)",
+        "(char c)",
+        "(char[] data)"
+      ],
+      "summary": {
+        "en": "Returns the string representation of the argument.",
+        "de": "Liefert die Zeichenkettendarstellung des Arguments."
+      }
+    },
+    "String.format": {
+      "signatures": [
+        "(String format, Object... args)",
+        "(Locale l, String format, Object... args)"
+      ],
+      "summary": {
+        "en": "Returns a formatted string.",
+        "de": "Liefert eine formatierte Zeichenkette."
+      }
+    },
+    "String.join": {
+      "signatures": [
+        "(CharSequence delimiter, CharSequence... elements)",
+        "(CharSequence delimiter, Iterable<? extends CharSequence> elements)"
+      ],
+      "summary": {
+        "en": "Joins elements with a delimiter.",
+        "de": "Verbindet Elemente mit einem Trennzeichen."
+      }
+    },
+    "String.copyValueOf": {
+      "signatures": [
+        "(char[] data)"
+      ],
+      "summary": {
+        "en": "Returns a string with the characters of the array.",
+        "de": "Liefert eine Zeichenkette aus den Zeichen des Arrays."
+      }
+    },
+    "Integer.parseInt": {
+      "signatures": [
+        "(String s)",
+        "(String s, int radix)"
+      ],
+      "summary": {
+        "en": "Parses a string as a signed int.",
+        "de": "Wandelt eine Zeichenkette in einen int um."
+      }
+    },
+    "Integer.valueOf": {
+      "signatures": [
+        "(int i)",
+        "(String s)",
+        "(String s, int radix)"
+      ],
+      "summary": {
+        "en": "Returns an Integer for the value.",
+        "de": "Liefert ein Integer-Objekt für den Wert."
+      }
+    },
+    "Integer.toString": {
+      "signatures": [
+        "(int i)",
+        "(int i, int radix)"
+      ],
+      "summary": {
+        "en": "Returns the string representation of an int.",
+        "de": "Liefert die Zeichenkettendarstellung eines int."
+      }
+    },
+    "Integer.compare": {
+      "signatures": [
+        "(int x, int y)"
+      ],
+      "summary": {
+        "en": "Compares two int values.",
+        "de": "Vergleicht zwei int-Werte."
+      }
+    },
+    "Integer.max": {
+      "signatures": [
+        "(int a, int b)"
+      ],
+      "summary": {
+        "en": "Returns the greater of two ints.",
+        "de": "Liefert den größeren von zwei int-Werten."
+      }
+    },
+    "Integer.min": {
+      "signatures": [
+        "(int a, int b)"
+      ],
+      "summary": {
+        "en": "Returns the smaller of two ints.",
+        "de": "Liefert den kleineren von zwei int-Werten."
+      }
+    },
+    "Integer.sum": {
+      "signatures": [
+        "(int a, int b)"
+      ],
+      "summary": {
+        "en": "Adds two ints.",
+        "de": "Addiert zwei int-Werte."
+      }
+    },
+    "Integer.toBinaryString": {
+      "signatures": [
+        "(int i)"
+      ],
+      "summary": {
+        "en": "Returns the binary representation as a string.",
+        "de": "Liefert die Binärdarstellung als Zeichenkette."
+      }
+    },
+    "Integer.toHexString": {
+      "signatures": [
+        "(int i)"
+      ],
+      "summary": {
+        "en": "Returns the hexadecimal representation as a string.",
+        "de": "Liefert die Hexadezimaldarstellung als Zeichenkette."
+      }
+    },
+    "Integer.toOctalString": {
+      "signatures": [
+        "(int i)"
+      ],
+      "summary": {
+        "en": "Returns the octal representation as a string.",
+        "de": "Liefert die Oktaldarstellung als Zeichenkette."
+      }
+    },
+    "Integer.bitCount": {
+      "signatures": [
+        "(int i)"
+      ],
+      "summary": {
+        "en": "Returns the number of one bits.",
+        "de": "Liefert die Anzahl der gesetzten Bits."
+      }
+    },
+    "Integer.signum": {
+      "signatures": [
+        "(int i)"
+      ],
+      "summary": {
+        "en": "Returns the sign of an int (-1, 0 or 1).",
+        "de": "Liefert das Vorzeichen eines int (-1, 0 oder 1)."
+      }
+    },
+    "Integer.hashCode": {
+      "signatures": [
+        "(int value)"
+      ],
+      "summary": {
+        "en": "Returns the hash code of an int value.",
+        "de": "Liefert den Hashcode eines int-Werts."
+      }
+    },
+    "Integer.parseUnsignedInt": {
+      "signatures": [
+        "(String s)",
+        "(String s, int radix)"
+      ],
+      "summary": {
+        "en": "Parses a string as an unsigned int.",
+        "de": "Wandelt eine Zeichenkette in einen vorzeichenlosen int um."
+      }
+    },
+    "Long.parseLong": {
+      "signatures": [
+        "(String s)",
+        "(String s, int radix)"
+      ],
+      "summary": {
+        "en": "Parses a string as a signed long.",
+        "de": "Wandelt eine Zeichenkette in einen long um."
+      }
+    },
+    "Long.valueOf": {
+      "signatures": [
+        "(long l)",
+        "(String s)",
+        "(String s, int radix)"
+      ],
+      "summary": {
+        "en": "Returns a Long for the value.",
+        "de": "Liefert ein Long-Objekt für den Wert."
+      }
+    },
+    "Long.toString": {
+      "signatures": [
+        "(long i)",
+        "(long i, int radix)"
+      ],
+      "summary": {
+        "en": "Returns the string representation of a long.",
+        "de": "Liefert die Zeichenkettendarstellung eines long."
+      }
+    },
+    "Long.compare": {
+      "signatures": [
+        "(long x, long y)"
+      ],
+      "summary": {
+        "en": "Compares two long values.",
+        "de": "Vergleicht zwei long-Werte."
+      }
+    },
+    "Long.max": {
+      "signatures": [
+        "(long a, long b)"
+      ],
+      "summary": {
+        "en": "Returns the greater of two longs.",
+        "de": "Liefert den größeren von zwei long-Werten."
+      }
+    },
+    "Long.min": {
+      "signatures": [
+        "(long a, long b)"
+      ],
+      "summary": {
+        "en": "Returns the smaller of two longs.",
+        "de": "Liefert den kleineren von zwei long-Werten."
+      }
+    },
+    "Long.sum": {
+      "signatures": [
+        "(long a, long b)"
+      ],
+      "summary": {
+        "en": "Adds two longs.",
+        "de": "Addiert zwei long-Werte."
+      }
+    },
+    "Long.toBinaryString": {
+      "signatures": [
+        "(long i)"
+      ],
+      "summary": {
+        "en": "Returns the binary representation as a string.",
+        "de": "Liefert die Binärdarstellung als Zeichenkette."
+      }
+    },
+    "Long.toHexString": {
+      "signatures": [
+        "(long i)"
+      ],
+      "summary": {
+        "en": "Returns the hexadecimal representation as a string.",
+        "de": "Liefert die Hexadezimaldarstellung als Zeichenkette."
+      }
+    },
+    "Long.bitCount": {
+      "signatures": [
+        "(long i)"
+      ],
+      "summary": {
+        "en": "Returns the number of one bits.",
+        "de": "Liefert die Anzahl der gesetzten Bits."
+      }
+    },
+    "Double.parseDouble": {
+      "signatures": [
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Parses a string as a double.",
+        "de": "Wandelt eine Zeichenkette in einen double um."
+      }
+    },
+    "Double.valueOf": {
+      "signatures": [
+        "(double d)",
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Returns a Double for the value.",
+        "de": "Liefert ein Double-Objekt für den Wert."
+      }
+    },
+    "Double.toString": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Returns the string representation of a double.",
+        "de": "Liefert die Zeichenkettendarstellung eines double."
+      }
+    },
+    "Double.compare": {
+      "signatures": [
+        "(double d1, double d2)"
+      ],
+      "summary": {
+        "en": "Compares two double values.",
+        "de": "Vergleicht zwei double-Werte."
+      }
+    },
+    "Double.isNaN": {
+      "signatures": [
+        "(double v)"
+      ],
+      "summary": {
+        "en": "Tests whether the value is not a number.",
+        "de": "Prüft, ob der Wert keine Zahl (NaN) ist."
+      }
+    },
+    "Double.isInfinite": {
+      "signatures": [
+        "(double v)"
+      ],
+      "summary": {
+        "en": "Tests whether the value is infinite.",
+        "de": "Prüft, ob der Wert unendlich ist."
+      }
+    },
+    "Double.isFinite": {
+      "signatures": [
+        "(double d)"
+      ],
+      "summary": {
+        "en": "Tests whether the value is finite.",
+        "de": "Prüft, ob der Wert endlich ist."
+      }
+    },
+    "Double.max": {
+      "signatures": [
+        "(double a, double b)"
+      ],
+      "summary": {
+        "en": "Returns the greater of two doubles.",
+        "de": "Liefert den größeren von zwei double-Werten."
+      }
+    },
+    "Double.min": {
+      "signatures": [
+        "(double a, double b)"
+      ],
+      "summary": {
+        "en": "Returns the smaller of two doubles.",
+        "de": "Liefert den kleineren von zwei double-Werten."
+      }
+    },
+    "Double.sum": {
+      "signatures": [
+        "(double a, double b)"
+      ],
+      "summary": {
+        "en": "Adds two doubles.",
+        "de": "Addiert zwei double-Werte."
+      }
+    },
+    "Float.parseFloat": {
+      "signatures": [
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Parses a string as a float.",
+        "de": "Wandelt eine Zeichenkette in einen float um."
+      }
+    },
+    "Float.valueOf": {
+      "signatures": [
+        "(float f)",
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Returns a Float for the value.",
+        "de": "Liefert ein Float-Objekt für den Wert."
+      }
+    },
+    "Float.compare": {
+      "signatures": [
+        "(float f1, float f2)"
+      ],
+      "summary": {
+        "en": "Compares two float values.",
+        "de": "Vergleicht zwei float-Werte."
+      }
+    },
+    "Boolean.parseBoolean": {
+      "signatures": [
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Parses a string as a boolean (true ignoring case).",
+        "de": "Wandelt eine Zeichenkette in einen boolean um (true ohne Beachtung der Groß-/Kleinschreibung)."
+      }
+    },
+    "Boolean.valueOf": {
+      "signatures": [
+        "(boolean b)",
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Returns a Boolean for the value.",
+        "de": "Liefert ein Boolean-Objekt für den Wert."
+      }
+    },
+    "Boolean.toString": {
+      "signatures": [
+        "(boolean b)"
+      ],
+      "summary": {
+        "en": "Returns \"true\" or \"false\".",
+        "de": "Liefert \"true\" oder \"false\"."
+      }
+    },
+    "Boolean.compare": {
+      "signatures": [
+        "(boolean x, boolean y)"
+      ],
+      "summary": {
+        "en": "Compares two boolean values.",
+        "de": "Vergleicht zwei boolean-Werte."
+      }
+    },
+    "Boolean.logicalAnd": {
+      "signatures": [
+        "(boolean a, boolean b)"
+      ],
+      "summary": {
+        "en": "Returns the logical AND of two booleans.",
+        "de": "Liefert das logische UND zweier boolean-Werte."
+      }
+    },
+    "Boolean.logicalOr": {
+      "signatures": [
+        "(boolean a, boolean b)"
+      ],
+      "summary": {
+        "en": "Returns the logical OR of two booleans.",
+        "de": "Liefert das logische ODER zweier boolean-Werte."
+      }
+    },
+    "Boolean.logicalXor": {
+      "signatures": [
+        "(boolean a, boolean b)"
+      ],
+      "summary": {
+        "en": "Returns the logical XOR of two booleans.",
+        "de": "Liefert das logische XOR zweier boolean-Werte."
+      }
+    },
+    "Short.parseShort": {
+      "signatures": [
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Parses a string as a short.",
+        "de": "Wandelt eine Zeichenkette in einen short um."
+      }
+    },
+    "Byte.parseByte": {
+      "signatures": [
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Parses a string as a byte.",
+        "de": "Wandelt eine Zeichenkette in einen byte um."
+      }
+    },
+    "Character.isDigit": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Tests whether the character is a digit.",
+        "de": "Prüft, ob das Zeichen eine Ziffer ist."
+      }
+    },
+    "Character.isLetter": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Tests whether the character is a letter.",
+        "de": "Prüft, ob das Zeichen ein Buchstabe ist."
+      }
+    },
+    "Character.isLetterOrDigit": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Tests whether the character is a letter or digit.",
+        "de": "Prüft, ob das Zeichen ein Buchstabe oder eine Ziffer ist."
+      }
+    },
+    "Character.isAlphabetic": {
+      "signatures": [
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Tests whether the code point is alphabetic.",
+        "de": "Prüft, ob der Codepoint alphabetisch ist."
+      }
+    },
+    "Character.isWhitespace": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Tests whether the character is white space.",
+        "de": "Prüft, ob das Zeichen ein Leerraumzeichen ist."
+      }
+    },
+    "Character.isUpperCase": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Tests whether the character is upper case.",
+        "de": "Prüft, ob das Zeichen ein Großbuchstabe ist."
+      }
+    },
+    "Character.isLowerCase": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Tests whether the character is lower case.",
+        "de": "Prüft, ob das Zeichen ein Kleinbuchstabe ist."
+      }
+    },
+    "Character.toUpperCase": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Converts the character to upper case.",
+        "de": "Wandelt das Zeichen in einen Großbuchstaben um."
+      }
+    },
+    "Character.toLowerCase": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Converts the character to lower case.",
+        "de": "Wandelt das Zeichen in einen Kleinbuchstaben um."
+      }
+    },
+    "Character.getNumericValue": {
+      "signatures": [
+        "(char ch)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Returns the numeric value of the character.",
+        "de": "Liefert den numerischen Wert des Zeichens."
+      }
+    },
+    "Character.digit": {
+      "signatures": [
+        "(char ch, int radix)"
+      ],
+      "summary": {
+        "en": "Returns the numeric value of a digit in the given radix.",
+        "de": "Liefert den Zahlenwert einer Ziffer in der angegebenen Basis."
+      }
+    },
+    "Character.forDigit": {
+      "signatures": [
+        "(int digit, int radix)"
+      ],
+      "summary": {
+        "en": "Returns the character for a digit in the given radix.",
+        "de": "Liefert das Zeichen für eine Ziffer in der angegebenen Basis."
+      }
+    },
+    "Character.valueOf": {
+      "signatures": [
+        "(char c)"
+      ],
+      "summary": {
+        "en": "Returns a Character for the value.",
+        "de": "Liefert ein Character-Objekt für den Wert."
+      }
+    },
+    "Character.toString": {
+      "signatures": [
+        "(char c)",
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Returns a string of the character.",
+        "de": "Liefert eine Zeichenkette aus dem Zeichen."
+      }
+    },
+    "Character.toChars": {
+      "signatures": [
+        "(int codePoint)"
+      ],
+      "summary": {
+        "en": "Converts a code point to a char array.",
+        "de": "Wandelt einen Codepoint in ein char-Array um."
+      }
+    },
+    "Character.compare": {
+      "signatures": [
+        "(char x, char y)"
+      ],
+      "summary": {
+        "en": "Compares two char values.",
+        "de": "Vergleicht zwei char-Werte."
+      }
+    },
+    "Arrays.toString": {
+      "signatures": [
+        "(int[] a)",
+        "(Object[] a)"
+      ],
+      "summary": {
+        "en": "Returns a string representation of an array.",
+        "de": "Liefert eine Zeichenkettendarstellung eines Arrays."
+      }
+    },
+    "Arrays.deepToString": {
+      "signatures": [
+        "(Object[] a)"
+      ],
+      "summary": {
+        "en": "Returns a string representation of nested arrays.",
+        "de": "Liefert eine Zeichenkettendarstellung verschachtelter Arrays."
+      }
+    },
+    "Arrays.sort": {
+      "signatures": [
+        "(int[] a)",
+        "(T[] a, Comparator<? super T> c)",
+        "(int[] a, int fromIndex, int toIndex)"
+      ],
+      "summary": {
+        "en": "Sorts an array.",
+        "de": "Sortiert ein Array."
+      }
+    },
+    "Arrays.parallelSort": {
+      "signatures": [
+        "(int[] a)",
+        "(T[] a, Comparator<? super T> cmp)"
+      ],
+      "summary": {
+        "en": "Sorts an array using multiple threads.",
+        "de": "Sortiert ein Array mit mehreren Threads."
+      }
+    },
+    "Arrays.fill": {
+      "signatures": [
+        "(int[] a, int val)",
+        "(int[] a, int fromIndex, int toIndex, int val)"
+      ],
+      "summary": {
+        "en": "Fills an array or a range with a value.",
+        "de": "Füllt ein Array oder einen Bereich mit einem Wert."
+      }
+    },
+    "Arrays.asList": {
+      "signatures": [
+        "(T... a)"
+      ],
+      "summary": {
+        "en": "Returns a fixed-size list backed by the array.",
+        "de": "Liefert eine Liste fester Größe, die vom Array gestützt wird."
+      }
+    },
+    "Arrays.copyOf": {
+      "signatures": [
+        "(int[] original, int newLength)",
+        "(T[] original, int newLength)"
+      ],
+      "summary": {
+        "en": "Copies an array to a new length.",
+        "de": "Kopiert ein Array auf eine neue Länge."
+      }
+    },
+    "Arrays.copyOfRange": {
+      "signatures": [
+        "(int[] original, int from, int to)",
+        "(T[] original, int from, int to)"
+      ],
+      "summary": {
+        "en": "Copies a range of an array.",
+        "de": "Kopiert einen Bereich eines Arrays."
+      }
+    },
+    "Arrays.equals": {
+      "signatures": [
+        "(int[] a, int[] a2)",
+        "(Object[] a, Object[] a2)"
+      ],
+      "summary": {
+        "en": "Tests whether two arrays are equal.",
+        "de": "Prüft, ob zwei Arrays gleich sind."
+      }
+    },
+    "Arrays.deepEquals": {
+      "signatures": [
+        "(Object[] a1, Object[] a2)"
+      ],
+      "summary": {
+        "en": "Tests whether two nested arrays are deeply equal.",
+        "de": "Prüft, ob zwei verschachtelte Arrays tief gleich sind."
+      }
+    },
+    "Arrays.hashCode": {
+      "signatures": [
+        "(int[] a)",
+        "(Object[] a)"
+      ],
+      "summary": {
+        "en": "Returns a hash code based on the array contents.",
+        "de": "Liefert einen Hashcode aus dem Inhalt des Arrays."
+      }
+    },
+    "Arrays.binarySearch": {
+      "signatures": [
+        "(int[] a, int key)",
+        "(T[] a, T key, Comparator<? super T> c)"
+      ],
+      "summary": {
+        "en": "Searches a sorted array using binary search.",
+        "de": "Sucht in einem sortierten Array per binärer Suche."
+      }
+    },
+    "Arrays.stream": {
+      "signatures": [
+        "(int[] array)",
+        "(T[] array)",
+        "(int[] array, int startInclusive, int endExclusive)"
+      ],
+      "summary": {
+        "en": "Returns a stream over the array.",
+        "de": "Liefert einen Stream über das Array."
+      }
+    },
+    "Arrays.setAll": {
+      "signatures": [
+        "(int[] array, IntUnaryOperator generator)"
+      ],
+      "summary": {
+        "en": "Sets every element by computing it from its index.",
+        "de": "Setzt jedes Element aus seinem Index berechnet."
+      }
+    },
+    "Arrays.mismatch": {
+      "signatures": [
+        "(int[] a, int[] b)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first differing element or -1.",
+        "de": "Liefert den Index des ersten abweichenden Elements oder -1."
+      }
+    },
+    "Collections.sort": {
+      "signatures": [
+        "(List<T> list)",
+        "(List<T> list, Comparator<? super T> c)"
+      ],
+      "summary": {
+        "en": "Sorts a list.",
+        "de": "Sortiert eine Liste."
+      }
+    },
+    "Collections.reverse": {
+      "signatures": [
+        "(List<?> list)"
+      ],
+      "summary": {
+        "en": "Reverses the order of a list.",
+        "de": "Kehrt die Reihenfolge einer Liste um."
+      }
+    },
+    "Collections.shuffle": {
+      "signatures": [
+        "(List<?> list)",
+        "(List<?> list, Random rnd)"
+      ],
+      "summary": {
+        "en": "Randomly permutes a list.",
+        "de": "Mischt eine Liste zufällig."
+      }
+    },
+    "Collections.max": {
+      "signatures": [
+        "(Collection<? extends T> coll)",
+        "(Collection<? extends T> coll, Comparator<? super T> comp)"
+      ],
+      "summary": {
+        "en": "Returns the maximum element.",
+        "de": "Liefert das größte Element."
+      }
+    },
+    "Collections.min": {
+      "signatures": [
+        "(Collection<? extends T> coll)",
+        "(Collection<? extends T> coll, Comparator<? super T> comp)"
+      ],
+      "summary": {
+        "en": "Returns the minimum element.",
+        "de": "Liefert das kleinste Element."
+      }
+    },
+    "Collections.unmodifiableList": {
+      "signatures": [
+        "(List<? extends T> list)"
+      ],
+      "summary": {
+        "en": "Returns an unmodifiable view of a list.",
+        "de": "Liefert eine unveränderliche Sicht auf eine Liste."
+      }
+    },
+    "Collections.unmodifiableSet": {
+      "signatures": [
+        "(Set<? extends T> s)"
+      ],
+      "summary": {
+        "en": "Returns an unmodifiable view of a set.",
+        "de": "Liefert eine unveränderliche Sicht auf eine Menge."
+      }
+    },
+    "Collections.unmodifiableMap": {
+      "signatures": [
+        "(Map<? extends K, ? extends V> m)"
+      ],
+      "summary": {
+        "en": "Returns an unmodifiable view of a map.",
+        "de": "Liefert eine unveränderliche Sicht auf eine Map."
+      }
+    },
+    "Collections.unmodifiableCollection": {
+      "signatures": [
+        "(Collection<? extends T> c)"
+      ],
+      "summary": {
+        "en": "Returns an unmodifiable view of a collection.",
+        "de": "Liefert eine unveränderliche Sicht auf eine Collection."
+      }
+    },
+    "Collections.synchronizedList": {
+      "signatures": [
+        "(List<T> list)"
+      ],
+      "summary": {
+        "en": "Returns a thread-safe list backed by the given list.",
+        "de": "Liefert eine threadsichere Liste, die von der angegebenen Liste gestützt wird."
+      }
+    },
+    "Collections.synchronizedMap": {
+      "signatures": [
+        "(Map<K, V> m)"
+      ],
+      "summary": {
+        "en": "Returns a thread-safe map backed by the given map.",
+        "de": "Liefert eine threadsichere Map, die von der angegebenen Map gestützt wird."
+      }
+    },
+    "Collections.emptyList": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an immutable empty list.",
+        "de": "Liefert eine unveränderliche leere Liste."
+      }
+    },
+    "Collections.emptySet": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an immutable empty set.",
+        "de": "Liefert eine unveränderliche leere Menge."
+      }
+    },
+    "Collections.emptyMap": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an immutable empty map.",
+        "de": "Liefert eine unveränderliche leere Map."
+      }
+    },
+    "Collections.singletonList": {
+      "signatures": [
+        "(T o)"
+      ],
+      "summary": {
+        "en": "Returns an immutable list with one element.",
+        "de": "Liefert eine unveränderliche Liste mit einem Element."
+      }
+    },
+    "Collections.singleton": {
+      "signatures": [
+        "(T o)"
+      ],
+      "summary": {
+        "en": "Returns an immutable set with one element.",
+        "de": "Liefert eine unveränderliche Menge mit einem Element."
+      }
+    },
+    "Collections.singletonMap": {
+      "signatures": [
+        "(K key, V value)"
+      ],
+      "summary": {
+        "en": "Returns an immutable map with one entry.",
+        "de": "Liefert eine unveränderliche Map mit einem Eintrag."
+      }
+    },
+    "Collections.nCopies": {
+      "signatures": [
+        "(int n, T o)"
+      ],
+      "summary": {
+        "en": "Returns an immutable list of n copies.",
+        "de": "Liefert eine unveränderliche Liste mit n Kopien."
+      }
+    },
+    "Collections.swap": {
+      "signatures": [
+        "(List<?> list, int i, int j)"
+      ],
+      "summary": {
+        "en": "Swaps two elements of a list.",
+        "de": "Vertauscht zwei Elemente einer Liste."
+      }
+    },
+    "Collections.frequency": {
+      "signatures": [
+        "(Collection<?> c, Object o)"
+      ],
+      "summary": {
+        "en": "Counts the occurrences of an element.",
+        "de": "Zählt das Vorkommen eines Elements."
+      }
+    },
+    "Collections.addAll": {
+      "signatures": [
+        "(Collection<? super T> c, T... elements)"
+      ],
+      "summary": {
+        "en": "Adds elements to a collection.",
+        "de": "Fügt einer Collection Elemente hinzu."
+      }
+    },
+    "Collections.binarySearch": {
+      "signatures": [
+        "(List<? extends T> list, T key)"
+      ],
+      "summary": {
+        "en": "Searches a sorted list using binary search.",
+        "de": "Sucht in einer sortierten Liste per binärer Suche."
+      }
+    },
+    "Collections.reverseOrder": {
+      "signatures": [
+        "()",
+        "(Comparator<T> cmp)"
+      ],
+      "summary": {
+        "en": "Returns a comparator with reversed order.",
+        "de": "Liefert einen Comparator mit umgekehrter Reihenfolge."
+      }
+    },
+    "Collections.disjoint": {
+      "signatures": [
+        "(Collection<?> c1, Collection<?> c2)"
+      ],
+      "summary": {
+        "en": "Tests whether two collections have no elements in common.",
+        "de": "Prüft, ob zwei Collections keine gemeinsamen Elemente haben."
+      }
+    },
+    "Collections.fill": {
+      "signatures": [
+        "(List<? super T> list, T obj)"
+      ],
+      "summary": {
+        "en": "Replaces all elements with the given value.",
+        "de": "Ersetzt alle Elemente durch den angegebenen Wert."
+      }
+    },
+    "Collections.rotate": {
+      "signatures": [
+        "(List<?> list, int distance)"
+      ],
+      "summary": {
+        "en": "Rotates the elements by the given distance.",
+        "de": "Rotiert die Elemente um den angegebenen Abstand."
+      }
+    },
+    "List.of": {
+      "signatures": [
+        "()",
+        "(E e1)",
+        "(E... elements)"
+      ],
+      "summary": {
+        "en": "Returns an immutable list of the elements.",
+        "de": "Liefert eine unveränderliche Liste der Elemente."
+      }
+    },
+    "List.copyOf": {
+      "signatures": [
+        "(Collection<? extends E> coll)"
+      ],
+      "summary": {
+        "en": "Returns an immutable list with the elements of a collection.",
+        "de": "Liefert eine unveränderliche Liste mit den Elementen einer Collection."
+      }
+    },
+    "Set.of": {
+      "signatures": [
+        "()",
+        "(E e1)",
+        "(E... elements)"
+      ],
+      "summary": {
+        "en": "Returns an immutable set of the elements.",
+        "de": "Liefert eine unveränderliche Menge der Elemente."
+      }
+    },
+    "Set.copyOf": {
+      "signatures": [
+        "(Collection<? extends E> coll)"
+      ],
+      "summary": {
+        "en": "Returns an immutable set with the elements of a collection.",
+        "de": "Liefert eine unveränderliche Menge mit den Elementen einer Collection."
+      }
+    },
+    "Map.of": {
+      "signatures": [
+        "()",
+        "(K k1, V v1)",
+        "(K k1, V v1, K k2, V v2)"
+      ],
+      "summary": {
+        "en": "Returns an immutable map of the key-value pairs.",
+        "de": "Liefert eine unveränderliche Map der Schlüssel-Wert-Paare."
+      }
+    },
+    "Map.entry": {
+      "signatures": [
+        "(K k, V v)"
+      ],
+      "summary": {
+        "en": "Returns an immutable map entry.",
+        "de": "Liefert einen unveränderlichen Map-Eintrag."
+      }
+    },
+    "Map.ofEntries": {
+      "signatures": [
+        "(Map.Entry<? extends K, ? extends V>... entries)"
+      ],
+      "summary": {
+        "en": "Returns an immutable map of the entries.",
+        "de": "Liefert eine unveränderliche Map aus den Einträgen."
+      }
+    },
+    "Map.copyOf": {
+      "signatures": [
+        "(Map<? extends K, ? extends V> map)"
+      ],
+      "summary": {
+        "en": "Returns an immutable map with the entries of a map.",
+        "de": "Liefert eine unveränderliche Map mit den Einträgen einer Map."
+      }
+    },
+    "Objects.equals": {
+      "signatures": [
+        "(Object a, Object b)"
+      ],
+      "summary": {
+        "en": "Null-safe equality test.",
+        "de": "Nullsicherer Gleichheitstest."
+      }
+    },
+    "Objects.hash": {
+      "signatures": [
+        "(Object... values)"
+      ],
+      "summary": {
+        "en": "Computes a hash code for several values.",
+        "de": "Berechnet einen Hashcode für mehrere Werte."
+      }
+    },
+    "Objects.hashCode": {
+      "signatures": [
+        "(Object o)"
+      ],
+      "summary": {
+        "en": "Returns the hash code of an object or 0 for null.",
+        "de": "Liefert den Hashcode eines Objekts oder 0 bei null."
+      }
+    },
+    "Objects.toString": {
+      "signatures": [
+        "(Object o)",
+        "(Object o, String nullDefault)"
+      ],
+      "summary": {
+        "en": "Returns the string of an object, null-safe.",
+        "de": "Liefert die Zeichenkette eines Objekts, nullsicher."
+      }
+    },
+    "Objects.isNull": {
+      "signatures": [
+        "(Object obj)"
+      ],
+      "summary": {
+        "en": "Tests whether the object is null.",
+        "de": "Prüft, ob das Objekt null ist."
+      }
+    },
+    "Objects.nonNull": {
+      "signatures": [
+        "(Object obj)"
+      ],
+      "summary": {
+        "en": "Tests whether the object is not null.",
+        "de": "Prüft, ob das Objekt nicht null ist."
+      }
+    },
+    "Objects.requireNonNull": {
+      "signatures": [
+        "(T obj)",
+        "(T obj, String message)"
+      ],
+      "summary": {
+        "en": "Throws NullPointerException if the object is null.",
+        "de": "Wirft eine NullPointerException, wenn das Objekt null ist."
+      }
+    },
+    "Objects.requireNonNullElse": {
+      "signatures": [
+        "(T obj, T defaultObj)"
+      ],
+      "summary": {
+        "en": "Returns the object or the default if it is null.",
+        "de": "Liefert das Objekt oder den Standardwert, wenn es null ist."
+      }
+    },
+    "Objects.compare": {
+      "signatures": [
+        "(T a, T b, Comparator<? super T> c)"
+      ],
+      "summary": {
+        "en": "Compares two objects with a comparator.",
+        "de": "Vergleicht zwei Objekte mit einem Comparator."
+      }
+    },
+    "Objects.checkIndex": {
+      "signatures": [
+        "(int index, int length)"
+      ],
+      "summary": {
+        "en": "Throws if the index is outside 0 to length-1.",
+        "de": "Wirft eine Ausnahme, wenn der Index außerhalb von 0 bis length-1 liegt."
+      }
+    },
+    "Optional.of": {
+      "signatures": [
+        "(T value)"
+      ],
+      "summary": {
+        "en": "Returns an Optional with a non-null value.",
+        "de": "Liefert ein Optional mit einem Wert ungleich null."
+      }
+    },
+    "Optional.ofNullable": {
+      "signatures": [
+        "(T value)"
+      ],
+      "summary": {
+        "en": "Returns an Optional with the value or an empty one.",
+        "de": "Liefert ein Optional mit dem Wert oder ein leeres."
+      }
+    },
+    "Optional.empty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an empty Optional.",
+        "de": "Liefert ein leeres Optional."
+      }
+    },
+    "Files.readString": {
+      "signatures": [
+        "(Path path)",
+        "(Path path, Charset cs)"
+      ],
+      "summary": {
+        "en": "Reads a whole file as a string.",
+        "de": "Liest eine ganze Datei als Zeichenkette."
+      }
+    },
+    "Files.writeString": {
+      "signatures": [
+        "(Path path, CharSequence csq, OpenOption... options)"
+      ],
+      "summary": {
+        "en": "Writes text to a file.",
+        "de": "Schreibt Text in eine Datei."
+      }
+    },
+    "Files.readAllLines": {
+      "signatures": [
+        "(Path path)",
+        "(Path path, Charset cs)"
+      ],
+      "summary": {
+        "en": "Reads all lines of a file.",
+        "de": "Liest alle Zeilen einer Datei."
+      }
+    },
+    "Files.readAllBytes": {
+      "signatures": [
+        "(Path path)"
+      ],
+      "summary": {
+        "en": "Reads all bytes of a file.",
+        "de": "Liest alle Bytes einer Datei."
+      }
+    },
+    "Files.write": {
+      "signatures": [
+        "(Path path, byte[] bytes, OpenOption... options)",
+        "(Path path, Iterable<? extends CharSequence> lines, OpenOption... options)"
+      ],
+      "summary": {
+        "en": "Writes bytes or lines to a file.",
+        "de": "Schreibt Bytes oder Zeilen in eine Datei."
+      }
+    },
+    "Files.lines": {
+      "signatures": [
+        "(Path path)",
+        "(Path path, Charset cs)"
+      ],
+      "summary": {
+        "en": "Returns the lines of a file as a stream.",
+        "de": "Liefert die Zeilen einer Datei als Stream."
+      }
+    },
+    "Files.exists": {
+      "signatures": [
+        "(Path path, LinkOption... options)"
+      ],
+      "summary": {
+        "en": "Tests whether a file exists.",
+        "de": "Prüft, ob eine Datei existiert."
+      }
+    },
+    "Files.notExists": {
+      "signatures": [
+        "(Path path, LinkOption... options)"
+      ],
+      "summary": {
+        "en": "Tests whether a file does not exist.",
+        "de": "Prüft, ob eine Datei nicht existiert."
+      }
+    },
+    "Files.isDirectory": {
+      "signatures": [
+        "(Path path, LinkOption... options)"
+      ],
+      "summary": {
+        "en": "Tests whether a path is a directory.",
+        "de": "Prüft, ob ein Pfad ein Verzeichnis ist."
+      }
+    },
+    "Files.isRegularFile": {
+      "signatures": [
+        "(Path path, LinkOption... options)"
+      ],
+      "summary": {
+        "en": "Tests whether a path is a regular file.",
+        "de": "Prüft, ob ein Pfad eine normale Datei ist."
+      }
+    },
+    "Files.isReadable": {
+      "signatures": [
+        "(Path path)"
+      ],
+      "summary": {
+        "en": "Tests whether a file is readable.",
+        "de": "Prüft, ob eine Datei lesbar ist."
+      }
+    },
+    "Files.isWritable": {
+      "signatures": [
+        "(Path path)"
+      ],
+      "summary": {
+        "en": "Tests whether a file is writable.",
+        "de": "Prüft, ob eine Datei beschreibbar ist."
+      }
+    },
+    "Files.createFile": {
+      "signatures": [
+        "(Path path, FileAttribute<?>... attrs)"
+      ],
+      "summary": {
+        "en": "Creates a new empty file.",
+        "de": "Erstellt eine neue leere Datei."
+      }
+    },
+    "Files.createDirectory": {
+      "signatures": [
+        "(Path dir, FileAttribute<?>... attrs)"
+      ],
+      "summary": {
+        "en": "Creates a directory.",
+        "de": "Erstellt ein Verzeichnis."
+      }
+    },
+    "Files.createDirectories": {
+      "signatures": [
+        "(Path dir, FileAttribute<?>... attrs)"
+      ],
+      "summary": {
+        "en": "Creates a directory and missing parents.",
+        "de": "Erstellt ein Verzeichnis samt fehlender übergeordneter Verzeichnisse."
+      }
+    },
+    "Files.createTempFile": {
+      "signatures": [
+        "(String prefix, String suffix, FileAttribute<?>... attrs)"
+      ],
+      "summary": {
+        "en": "Creates a temporary file.",
+        "de": "Erstellt eine temporäre Datei."
+      }
+    },
+    "Files.createTempDirectory": {
+      "signatures": [
+        "(String prefix, FileAttribute<?>... attrs)"
+      ],
+      "summary": {
+        "en": "Creates a temporary directory.",
+        "de": "Erstellt ein temporäres Verzeichnis."
+      }
+    },
+    "Files.delete": {
+      "signatures": [
+        "(Path path)"
+      ],
+      "summary": {
+        "en": "Deletes a file or empty directory, throwing if missing.",
+        "de": "Löscht eine Datei oder ein leeres Verzeichnis und wirft eine Ausnahme, wenn es fehlt."
+      }
+    },
+    "Files.deleteIfExists": {
+      "signatures": [
+        "(Path path)"
+      ],
+      "summary": {
+        "en": "Deletes a file if it exists.",
+        "de": "Löscht eine Datei, falls sie existiert."
+      }
+    },
+    "Files.copy": {
+      "signatures": [
+        "(Path source, Path target, CopyOption... options)"
+      ],
+      "summary": {
+        "en": "Copies a file.",
+        "de": "Kopiert eine Datei."
+      }
+    },
+    "Files.move": {
+      "signatures": [
+        "(Path source, Path target, CopyOption... options)"
+      ],
+      "summary": {
+        "en": "Moves or renames a file.",
+        "de": "Verschiebt oder benennt eine Datei um."
+      }
+    },
+    "Files.list": {
+      "signatures": [
+        "(Path dir)"
+      ],
+      "summary": {
+        "en": "Returns the entries of a directory as a stream.",
+        "de": "Liefert die Einträge eines Verzeichnisses als Stream."
+      }
+    },
+    "Files.walk": {
+      "signatures": [
+        "(Path start, FileVisitOption... options)",
+        "(Path start, int maxDepth, FileVisitOption... options)"
+      ],
+      "summary": {
+        "en": "Walks a file tree as a stream.",
+        "de": "Durchläuft einen Dateibaum als Stream."
+      }
+    },
+    "Files.find": {
+      "signatures": [
+        "(Path start, int maxDepth, BiPredicate<Path, BasicFileAttributes> matcher, FileVisitOption... options)"
+      ],
+      "summary": {
+        "en": "Searches a file tree using a predicate.",
+        "de": "Durchsucht einen Dateibaum mit einem Prädikat."
+      }
+    },
+    "Files.size": {
+      "signatures": [
+        "(Path path)"
+      ],
+      "summary": {
+        "en": "Returns the size of a file in bytes.",
+        "de": "Liefert die Größe einer Datei in Bytes."
+      }
+    },
+    "Files.getLastModifiedTime": {
+      "signatures": [
+        "(Path path, LinkOption... options)"
+      ],
+      "summary": {
+        "en": "Returns the last modification time.",
+        "de": "Liefert den Zeitpunkt der letzten Änderung."
+      }
+    },
+    "Files.newBufferedReader": {
+      "signatures": [
+        "(Path path)",
+        "(Path path, Charset cs)"
+      ],
+      "summary": {
+        "en": "Opens a file for reading text.",
+        "de": "Öffnet eine Datei zum Lesen von Text."
+      }
+    },
+    "Files.newBufferedWriter": {
+      "signatures": [
+        "(Path path, OpenOption... options)",
+        "(Path path, Charset cs, OpenOption... options)"
+      ],
+      "summary": {
+        "en": "Opens a file for writing text.",
+        "de": "Öffnet eine Datei zum Schreiben von Text."
+      }
+    },
+    "Files.newInputStream": {
+      "signatures": [
+        "(Path path, OpenOption... options)"
+      ],
+      "summary": {
+        "en": "Opens a file for reading bytes.",
+        "de": "Öffnet eine Datei zum Lesen von Bytes."
+      }
+    },
+    "Files.newOutputStream": {
+      "signatures": [
+        "(Path path, OpenOption... options)"
+      ],
+      "summary": {
+        "en": "Opens a file for writing bytes.",
+        "de": "Öffnet eine Datei zum Schreiben von Bytes."
+      }
+    },
+    "Files.isSameFile": {
+      "signatures": [
+        "(Path path, Path path2)"
+      ],
+      "summary": {
+        "en": "Tests whether two paths locate the same file.",
+        "de": "Prüft, ob zwei Pfade dieselbe Datei bezeichnen."
+      }
+    },
+    "Files.mismatch": {
+      "signatures": [
+        "(Path path, Path path2)"
+      ],
+      "summary": {
+        "en": "Returns the position of the first mismatch of two files or -1.",
+        "de": "Liefert die Position der ersten Abweichung zweier Dateien oder -1."
+      }
+    },
+    "Path.of": {
+      "signatures": [
+        "(String first, String... more)",
+        "(URI uri)"
+      ],
+      "summary": {
+        "en": "Creates a Path from path strings.",
+        "de": "Erstellt einen Path aus Pfadangaben."
+      }
+    },
+    "Paths.get": {
+      "signatures": [
+        "(String first, String... more)",
+        "(URI uri)"
+      ],
+      "summary": {
+        "en": "Creates a Path from path strings.",
+        "de": "Erstellt einen Path aus Pfadangaben."
+      }
+    },
+    "Stream.of": {
+      "signatures": [
+        "(T t)",
+        "(T... values)"
+      ],
+      "summary": {
+        "en": "Returns a stream of the given elements.",
+        "de": "Liefert einen Stream der angegebenen Elemente."
+      }
+    },
+    "Stream.iterate": {
+      "signatures": [
+        "(T seed, UnaryOperator<T> f)",
+        "(T seed, Predicate<? super T> hasNext, UnaryOperator<T> next)"
+      ],
+      "summary": {
+        "en": "Returns a stream built by repeatedly applying a function.",
+        "de": "Liefert einen Stream, der durch wiederholtes Anwenden einer Funktion entsteht."
+      }
+    },
+    "Stream.generate": {
+      "signatures": [
+        "(Supplier<? extends T> s)"
+      ],
+      "summary": {
+        "en": "Returns an infinite stream from a supplier.",
+        "de": "Liefert einen unendlichen Stream aus einem Supplier."
+      }
+    },
+    "Stream.concat": {
+      "signatures": [
+        "(Stream<? extends T> a, Stream<? extends T> b)"
+      ],
+      "summary": {
+        "en": "Concatenates two streams.",
+        "de": "Verkettet zwei Streams."
+      }
+    },
+    "Stream.empty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an empty stream.",
+        "de": "Liefert einen leeren Stream."
+      }
+    },
+    "Stream.ofNullable": {
+      "signatures": [
+        "(T t)"
+      ],
+      "summary": {
+        "en": "Returns a stream of one element or an empty one for null.",
+        "de": "Liefert einen Stream mit einem Element oder einen leeren bei null."
+      }
+    },
+    "IntStream.range": {
+      "signatures": [
+        "(int startInclusive, int endExclusive)"
+      ],
+      "summary": {
+        "en": "Returns the ints from start up to but excluding end.",
+        "de": "Liefert die int-Werte von start bis ausschließlich end."
+      }
+    },
+    "IntStream.rangeClosed": {
+      "signatures": [
+        "(int startInclusive, int endInclusive)"
+      ],
+      "summary": {
+        "en": "Returns the ints from start up to and including end.",
+        "de": "Liefert die int-Werte von start bis einschließlich end."
+      }
+    },
+    "IntStream.of": {
+      "signatures": [
+        "(int... values)"
+      ],
+      "summary": {
+        "en": "Returns a stream of the given ints.",
+        "de": "Liefert einen Stream der angegebenen int-Werte."
+      }
+    },
+    "IntStream.iterate": {
+      "signatures": [
+        "(int seed, IntUnaryOperator f)"
+      ],
+      "summary": {
+        "en": "Returns an int stream built by repeatedly applying a function.",
+        "de": "Liefert einen int-Stream durch wiederholtes Anwenden einer Funktion."
+      }
+    },
+    "IntStream.generate": {
+      "signatures": [
+        "(IntSupplier s)"
+      ],
+      "summary": {
+        "en": "Returns an infinite int stream from a supplier.",
+        "de": "Liefert einen unendlichen int-Stream aus einem Supplier."
+      }
+    },
+    "LongStream.range": {
+      "signatures": [
+        "(long startInclusive, long endExclusive)"
+      ],
+      "summary": {
+        "en": "Returns the longs from start up to but excluding end.",
+        "de": "Liefert die long-Werte von start bis ausschließlich end."
+      }
+    },
+    "LongStream.rangeClosed": {
+      "signatures": [
+        "(long startInclusive, long endInclusive)"
+      ],
+      "summary": {
+        "en": "Returns the longs from start up to and including end.",
+        "de": "Liefert die long-Werte von start bis einschließlich end."
+      }
+    },
+    "Collectors.toList": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Collects elements into a List.",
+        "de": "Sammelt Elemente in einer Liste."
+      }
+    },
+    "Collectors.toSet": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Collects elements into a Set.",
+        "de": "Sammelt Elemente in einer Menge."
+      }
+    },
+    "Collectors.toMap": {
+      "signatures": [
+        "(Function<? super T, ? extends K> keyMapper, Function<? super T, ? extends U> valueMapper)",
+        "(Function<? super T, ? extends K> keyMapper, Function<? super T, ? extends U> valueMapper, BinaryOperator<U> mergeFunction)"
+      ],
+      "summary": {
+        "en": "Collects elements into a Map.",
+        "de": "Sammelt Elemente in einer Map."
+      }
+    },
+    "Collectors.toCollection": {
+      "signatures": [
+        "(Supplier<C> collectionFactory)"
+      ],
+      "summary": {
+        "en": "Collects elements into a collection made by a supplier.",
+        "de": "Sammelt Elemente in einer von einem Supplier erzeugten Collection."
+      }
+    },
+    "Collectors.joining": {
+      "signatures": [
+        "()",
+        "(CharSequence delimiter)",
+        "(CharSequence delimiter, CharSequence prefix, CharSequence suffix)"
+      ],
+      "summary": {
+        "en": "Concatenates elements into a string.",
+        "de": "Verkettet Elemente zu einer Zeichenkette."
+      }
+    },
+    "Collectors.groupingBy": {
+      "signatures": [
+        "(Function<? super T, ? extends K> classifier)",
+        "(Function<? super T, ? extends K> classifier, Collector<? super T, A, D> downstream)"
+      ],
+      "summary": {
+        "en": "Groups elements by a classifier into a Map.",
+        "de": "Gruppiert Elemente nach einem Klassifizierer in einer Map."
+      }
+    },
+    "Collectors.partitioningBy": {
+      "signatures": [
+        "(Predicate<? super T> predicate)",
+        "(Predicate<? super T> predicate, Collector<? super T, A, D> downstream)"
+      ],
+      "summary": {
+        "en": "Splits elements into true and false groups.",
+        "de": "Teilt Elemente in Gruppen für true und false."
+      }
+    },
+    "Collectors.counting": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Counts the elements.",
+        "de": "Zählt die Elemente."
+      }
+    },
+    "Collectors.summingInt": {
+      "signatures": [
+        "(ToIntFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Sums an int property of the elements.",
+        "de": "Summiert eine int-Eigenschaft der Elemente."
+      }
+    },
+    "Collectors.summingLong": {
+      "signatures": [
+        "(ToLongFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Sums a long property of the elements.",
+        "de": "Summiert eine long-Eigenschaft der Elemente."
+      }
+    },
+    "Collectors.summingDouble": {
+      "signatures": [
+        "(ToDoubleFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Sums a double property of the elements.",
+        "de": "Summiert eine double-Eigenschaft der Elemente."
+      }
+    },
+    "Collectors.averagingInt": {
+      "signatures": [
+        "(ToIntFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Averages an int property of the elements.",
+        "de": "Bildet den Durchschnitt einer int-Eigenschaft der Elemente."
+      }
+    },
+    "Collectors.averagingDouble": {
+      "signatures": [
+        "(ToDoubleFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Averages a double property of the elements.",
+        "de": "Bildet den Durchschnitt einer double-Eigenschaft der Elemente."
+      }
+    },
+    "Collectors.mapping": {
+      "signatures": [
+        "(Function<? super T, ? extends U> mapper, Collector<? super U, A, R> downstream)"
+      ],
+      "summary": {
+        "en": "Maps elements before collecting them.",
+        "de": "Bildet Elemente ab, bevor sie gesammelt werden."
+      }
+    },
+    "Collectors.filtering": {
+      "signatures": [
+        "(Predicate<? super T> predicate, Collector<? super T, A, R> downstream)"
+      ],
+      "summary": {
+        "en": "Filters elements before collecting them.",
+        "de": "Filtert Elemente, bevor sie gesammelt werden."
+      }
+    },
+    "Collectors.minBy": {
+      "signatures": [
+        "(Comparator<? super T> comparator)"
+      ],
+      "summary": {
+        "en": "Collects the minimum element.",
+        "de": "Sammelt das kleinste Element."
+      }
+    },
+    "Collectors.maxBy": {
+      "signatures": [
+        "(Comparator<? super T> comparator)"
+      ],
+      "summary": {
+        "en": "Collects the maximum element.",
+        "de": "Sammelt das größte Element."
+      }
+    },
+    "Collectors.reducing": {
+      "signatures": [
+        "(T identity, BinaryOperator<T> op)"
+      ],
+      "summary": {
+        "en": "Reduces the elements with an operator.",
+        "de": "Reduziert die Elemente mit einem Operator."
+      }
+    },
+    "Collectors.summarizingInt": {
+      "signatures": [
+        "(ToIntFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Collects statistics of an int property.",
+        "de": "Sammelt Statistiken einer int-Eigenschaft."
+      }
+    },
+    "Collectors.collectingAndThen": {
+      "signatures": [
+        "(Collector<T, A, R> downstream, Function<R, RR> finisher)"
+      ],
+      "summary": {
+        "en": "Collects and then transforms the result.",
+        "de": "Sammelt und wandelt anschließend das Ergebnis um."
+      }
+    },
+    "Collectors.toUnmodifiableList": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Collects elements into an unmodifiable List.",
+        "de": "Sammelt Elemente in einer unveränderlichen Liste."
+      }
+    },
+    "Collectors.toUnmodifiableSet": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Collects elements into an unmodifiable Set.",
+        "de": "Sammelt Elemente in einer unveränderlichen Menge."
+      }
+    },
+    "LocalDate.now": {
+      "signatures": [
+        "()",
+        "(ZoneId zone)"
+      ],
+      "summary": {
+        "en": "Returns the current date.",
+        "de": "Liefert das aktuelle Datum."
+      }
+    },
+    "LocalDate.of": {
+      "signatures": [
+        "(int year, int month, int dayOfMonth)"
+      ],
+      "summary": {
+        "en": "Creates a date from year, month and day.",
+        "de": "Erstellt ein Datum aus Jahr, Monat und Tag."
+      }
+    },
+    "LocalDate.parse": {
+      "signatures": [
+        "(CharSequence text)",
+        "(CharSequence text, DateTimeFormatter formatter)"
+      ],
+      "summary": {
+        "en": "Parses a date from text.",
+        "de": "Liest ein Datum aus Text."
+      }
+    },
+    "LocalDate.ofEpochDay": {
+      "signatures": [
+        "(long epochDay)"
+      ],
+      "summary": {
+        "en": "Creates a date from the day count since 1970-01-01.",
+        "de": "Erstellt ein Datum aus der Tageszahl seit 1970-01-01."
+      }
+    },
+    "LocalDateTime.now": {
+      "signatures": [
+        "()",
+        "(ZoneId zone)"
+      ],
+      "summary": {
+        "en": "Returns the current date and time.",
+        "de": "Liefert das aktuelle Datum und die aktuelle Uhrzeit."
+      }
+    },
+    "LocalDateTime.of": {
+      "signatures": [
+        "(int year, int month, int dayOfMonth, int hour, int minute)",
+        "(int year, int month, int dayOfMonth, int hour, int minute, int second)"
+      ],
+      "summary": {
+        "en": "Creates a date-time from its parts.",
+        "de": "Erstellt ein Datum mit Uhrzeit aus seinen Teilen."
+      }
+    },
+    "LocalDateTime.parse": {
+      "signatures": [
+        "(CharSequence text)",
+        "(CharSequence text, DateTimeFormatter formatter)"
+      ],
+      "summary": {
+        "en": "Parses a date-time from text.",
+        "de": "Liest ein Datum mit Uhrzeit aus Text."
+      }
+    },
+    "LocalTime.now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current time.",
+        "de": "Liefert die aktuelle Uhrzeit."
+      }
+    },
+    "LocalTime.of": {
+      "signatures": [
+        "(int hour, int minute)",
+        "(int hour, int minute, int second)"
+      ],
+      "summary": {
+        "en": "Creates a time from hour and minute.",
+        "de": "Erstellt eine Uhrzeit aus Stunde und Minute."
+      }
+    },
+    "LocalTime.parse": {
+      "signatures": [
+        "(CharSequence text)"
+      ],
+      "summary": {
+        "en": "Parses a time from text.",
+        "de": "Liest eine Uhrzeit aus Text."
+      }
+    },
+    "Instant.now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current instant.",
+        "de": "Liefert den aktuellen Zeitpunkt."
+      }
+    },
+    "Instant.ofEpochMilli": {
+      "signatures": [
+        "(long epochMilli)"
+      ],
+      "summary": {
+        "en": "Creates an instant from epoch milliseconds.",
+        "de": "Erstellt einen Zeitpunkt aus Millisekunden seit der Epoche."
+      }
+    },
+    "Instant.ofEpochSecond": {
+      "signatures": [
+        "(long epochSecond)"
+      ],
+      "summary": {
+        "en": "Creates an instant from epoch seconds.",
+        "de": "Erstellt einen Zeitpunkt aus Sekunden seit der Epoche."
+      }
+    },
+    "Instant.parse": {
+      "signatures": [
+        "(CharSequence text)"
+      ],
+      "summary": {
+        "en": "Parses an instant from text such as 2007-12-03T10:15:30.00Z.",
+        "de": "Liest einen Zeitpunkt aus Text wie 2007-12-03T10:15:30.00Z."
+      }
+    },
+    "ZonedDateTime.now": {
+      "signatures": [
+        "()",
+        "(ZoneId zone)"
+      ],
+      "summary": {
+        "en": "Returns the current date-time with a time zone.",
+        "de": "Liefert Datum und Uhrzeit mit Zeitzone."
+      }
+    },
+    "ZoneId.of": {
+      "signatures": [
+        "(String zoneId)"
+      ],
+      "summary": {
+        "en": "Creates a time zone ID from a string.",
+        "de": "Erstellt eine Zeitzonen-ID aus einer Zeichenkette."
+      }
+    },
+    "ZoneId.systemDefault": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the system's default time zone.",
+        "de": "Liefert die Standardzeitzone des Systems."
+      }
+    },
+    "Duration.ofSeconds": {
+      "signatures": [
+        "(long seconds)"
+      ],
+      "summary": {
+        "en": "Creates a duration from seconds.",
+        "de": "Erstellt eine Dauer aus Sekunden."
+      }
+    },
+    "Duration.ofMillis": {
+      "signatures": [
+        "(long millis)"
+      ],
+      "summary": {
+        "en": "Creates a duration from milliseconds.",
+        "de": "Erstellt eine Dauer aus Millisekunden."
+      }
+    },
+    "Duration.ofMinutes": {
+      "signatures": [
+        "(long minutes)"
+      ],
+      "summary": {
+        "en": "Creates a duration from minutes.",
+        "de": "Erstellt eine Dauer aus Minuten."
+      }
+    },
+    "Duration.ofHours": {
+      "signatures": [
+        "(long hours)"
+      ],
+      "summary": {
+        "en": "Creates a duration from hours.",
+        "de": "Erstellt eine Dauer aus Stunden."
+      }
+    },
+    "Duration.ofDays": {
+      "signatures": [
+        "(long days)"
+      ],
+      "summary": {
+        "en": "Creates a duration from days.",
+        "de": "Erstellt eine Dauer aus Tagen."
+      }
+    },
+    "Duration.between": {
+      "signatures": [
+        "(Temporal startInclusive, Temporal endExclusive)"
+      ],
+      "summary": {
+        "en": "Returns the duration between two points in time.",
+        "de": "Liefert die Dauer zwischen zwei Zeitpunkten."
+      }
+    },
+    "Period.between": {
+      "signatures": [
+        "(LocalDate startDateInclusive, LocalDate endDateExclusive)"
+      ],
+      "summary": {
+        "en": "Returns the period between two dates.",
+        "de": "Liefert den Zeitraum zwischen zwei Daten."
+      }
+    },
+    "Period.ofDays": {
+      "signatures": [
+        "(int days)"
+      ],
+      "summary": {
+        "en": "Creates a period from days.",
+        "de": "Erstellt einen Zeitraum aus Tagen."
+      }
+    },
+    "ChronoUnit.between": {
+      "signatures": [
+        "(Temporal temporal1Inclusive, Temporal temporal2Exclusive)"
+      ],
+      "summary": {
+        "en": "Returns the amount of the unit between two points in time.",
+        "de": "Liefert die Anzahl der Einheiten zwischen zwei Zeitpunkten."
+      }
+    },
+    "DateTimeFormatter.ofPattern": {
+      "signatures": [
+        "(String pattern)",
+        "(String pattern, Locale locale)"
+      ],
+      "summary": {
+        "en": "Creates a formatter from a pattern.",
+        "de": "Erstellt einen Formatierer aus einem Muster."
+      }
+    },
+    "UUID.randomUUID": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a random (version 4) UUID.",
+        "de": "Erstellt eine zufällige UUID (Version 4)."
+      }
+    },
+    "UUID.fromString": {
+      "signatures": [
+        "(String name)"
+      ],
+      "summary": {
+        "en": "Creates a UUID from its string form.",
+        "de": "Erstellt eine UUID aus ihrer Zeichenkettenform."
+      }
+    },
+    "UUID.nameUUIDFromBytes": {
+      "signatures": [
+        "(byte[] name)"
+      ],
+      "summary": {
+        "en": "Creates a name-based (version 3) UUID.",
+        "de": "Erstellt eine namensbasierte UUID (Version 3)."
+      }
+    },
+    "Pattern.compile": {
+      "signatures": [
+        "(String regex)",
+        "(String regex, int flags)"
+      ],
+      "summary": {
+        "en": "Compiles a regular expression.",
+        "de": "Kompiliert einen regulären Ausdruck."
+      }
+    },
+    "Pattern.matches": {
+      "signatures": [
+        "(String regex, CharSequence input)"
+      ],
+      "summary": {
+        "en": "Tests whether the whole input matches a regular expression.",
+        "de": "Prüft, ob die gesamte Eingabe auf einen regulären Ausdruck passt."
+      }
+    },
+    "Pattern.quote": {
+      "signatures": [
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Returns a literal pattern string for the text.",
+        "de": "Liefert eine wörtliche Musterzeichenkette für den Text."
+      }
+    },
+    "Matcher.quoteReplacement": {
+      "signatures": [
+        "(String s)"
+      ],
+      "summary": {
+        "en": "Returns a literal replacement string.",
+        "de": "Liefert eine wörtliche Ersetzungszeichenkette."
+      }
+    },
+    "Thread.sleep": {
+      "signatures": [
+        "(long millis)",
+        "(Duration duration)"
+      ],
+      "summary": {
+        "en": "Pauses the current thread.",
+        "de": "Hält den aktuellen Thread an."
+      }
+    },
+    "Thread.currentThread": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the currently running thread.",
+        "de": "Liefert den aktuell laufenden Thread."
+      }
+    },
+    "Thread.ofVirtual": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a builder for virtual threads.",
+        "de": "Liefert einen Builder für virtuelle Threads."
+      }
+    },
+    "Thread.startVirtualThread": {
+      "signatures": [
+        "(Runnable task)"
+      ],
+      "summary": {
+        "en": "Creates and starts a virtual thread.",
+        "de": "Erstellt und startet einen virtuellen Thread."
+      }
+    },
+    "Thread.yield": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Hints that the current thread may give up the processor.",
+        "de": "Gibt den Hinweis, dass der aktuelle Thread den Prozessor abgeben kann."
+      }
+    },
+    "Thread.interrupted": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests and clears the interrupt flag of the current thread.",
+        "de": "Prüft und löscht das Unterbrechungsflag des aktuellen Threads."
+      }
+    },
+    "Executors.newFixedThreadPool": {
+      "signatures": [
+        "(int nThreads)"
+      ],
+      "summary": {
+        "en": "Creates a thread pool with a fixed number of threads.",
+        "de": "Erstellt einen Thread-Pool mit fester Threadzahl."
+      }
+    },
+    "Executors.newCachedThreadPool": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a thread pool that grows as needed.",
+        "de": "Erstellt einen Thread-Pool, der nach Bedarf wächst."
+      }
+    },
+    "Executors.newSingleThreadExecutor": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates an executor with a single worker thread.",
+        "de": "Erstellt einen Executor mit einem einzigen Arbeitsthread."
+      }
+    },
+    "Executors.newScheduledThreadPool": {
+      "signatures": [
+        "(int corePoolSize)"
+      ],
+      "summary": {
+        "en": "Creates a pool that can schedule tasks.",
+        "de": "Erstellt einen Pool, der Aufgaben planen kann."
+      }
+    },
+    "Executors.newVirtualThreadPerTaskExecutor": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates an executor that starts a virtual thread per task.",
+        "de": "Erstellt einen Executor, der pro Aufgabe einen virtuellen Thread startet."
+      }
+    },
+    "Executors.newWorkStealingPool": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a work-stealing thread pool.",
+        "de": "Erstellt einen Work-Stealing-Thread-Pool."
+      }
+    },
+    "CompletableFuture.supplyAsync": {
+      "signatures": [
+        "(Supplier<U> supplier)",
+        "(Supplier<U> supplier, Executor executor)"
+      ],
+      "summary": {
+        "en": "Runs a task asynchronously and returns its result.",
+        "de": "Führt eine Aufgabe asynchron aus und liefert ihr Ergebnis."
+      }
+    },
+    "CompletableFuture.runAsync": {
+      "signatures": [
+        "(Runnable runnable)",
+        "(Runnable runnable, Executor executor)"
+      ],
+      "summary": {
+        "en": "Runs a task asynchronously without a result.",
+        "de": "Führt eine Aufgabe asynchron ohne Ergebnis aus."
+      }
+    },
+    "CompletableFuture.allOf": {
+      "signatures": [
+        "(CompletableFuture<?>... cfs)"
+      ],
+      "summary": {
+        "en": "Completes when all given futures complete.",
+        "de": "Wird abgeschlossen, wenn alle angegebenen Futures abgeschlossen sind."
+      }
+    },
+    "CompletableFuture.anyOf": {
+      "signatures": [
+        "(CompletableFuture<?>... cfs)"
+      ],
+      "summary": {
+        "en": "Completes when any given future completes.",
+        "de": "Wird abgeschlossen, wenn ein angegebenes Future abgeschlossen ist."
+      }
+    },
+    "CompletableFuture.completedFuture": {
+      "signatures": [
+        "(U value)"
+      ],
+      "summary": {
+        "en": "Returns an already completed future.",
+        "de": "Liefert ein bereits abgeschlossenes Future."
+      }
+    },
+    "Logger.getLogger": {
+      "signatures": [
+        "(String name)"
+      ],
+      "summary": {
+        "en": "Returns the logger with the given name.",
+        "de": "Liefert den Logger mit dem angegebenen Namen."
+      }
+    },
+    "ThreadLocalRandom.current": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the random generator of the current thread.",
+        "de": "Liefert den Zufallsgenerator des aktuellen Threads."
+      }
+    },
+    "BigDecimal.valueOf": {
+      "signatures": [
+        "(double val)",
+        "(long val)",
+        "(long unscaledVal, int scale)"
+      ],
+      "summary": {
+        "en": "Creates a BigDecimal from a number.",
+        "de": "Erstellt ein BigDecimal aus einer Zahl."
+      }
+    },
+    "BigInteger.valueOf": {
+      "signatures": [
+        "(long val)"
+      ],
+      "summary": {
+        "en": "Creates a BigInteger from a long.",
+        "de": "Erstellt ein BigInteger aus einem long."
+      }
+    },
+    "Comparator.comparing": {
+      "signatures": [
+        "(Function<? super T, ? extends U> keyExtractor)",
+        "(Function<? super T, ? extends U> keyExtractor, Comparator<? super U> keyComparator)"
+      ],
+      "summary": {
+        "en": "Creates a comparator from a key extractor.",
+        "de": "Erstellt einen Comparator aus einer Schlüsselfunktion."
+      }
+    },
+    "Comparator.comparingInt": {
+      "signatures": [
+        "(ToIntFunction<? super T> keyExtractor)"
+      ],
+      "summary": {
+        "en": "Creates a comparator from an int key.",
+        "de": "Erstellt einen Comparator aus einem int-Schlüssel."
+      }
+    },
+    "Comparator.comparingDouble": {
+      "signatures": [
+        "(ToDoubleFunction<? super T> keyExtractor)"
+      ],
+      "summary": {
+        "en": "Creates a comparator from a double key.",
+        "de": "Erstellt einen Comparator aus einem double-Schlüssel."
+      }
+    },
+    "Comparator.naturalOrder": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a comparator using the natural order.",
+        "de": "Liefert einen Comparator mit natürlicher Ordnung."
+      }
+    },
+    "Comparator.reverseOrder": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a comparator using the reverse natural order.",
+        "de": "Liefert einen Comparator mit umgekehrter natürlicher Ordnung."
+      }
+    },
+    "Comparator.nullsFirst": {
+      "signatures": [
+        "(Comparator<? super T> comparator)"
+      ],
+      "summary": {
+        "en": "Puts null values before all others.",
+        "de": "Sortiert null-Werte vor alle anderen."
+      }
+    },
+    "Comparator.nullsLast": {
+      "signatures": [
+        "(Comparator<? super T> comparator)"
+      ],
+      "summary": {
+        "en": "Puts null values after all others.",
+        "de": "Sortiert null-Werte hinter alle anderen."
+      }
+    },
+    "Pattern.splitAsStream": {
+      "signatures": [
+        "(CharSequence input)"
+      ],
+      "summary": {
+        "en": "Splits input around matches as a stream.",
+        "de": "Teilt die Eingabe an Treffern und liefert einen Stream."
+      }
+    },
+    "Charset.forName": {
+      "signatures": [
+        "(String charsetName)"
+      ],
+      "summary": {
+        "en": "Returns the charset with the given name.",
+        "de": "Liefert den Zeichensatz mit dem angegebenen Namen."
+      }
+    },
+    "Duration.ofNanos": {
+      "signatures": [
+        "(long nanos)"
+      ],
+      "summary": {
+        "en": "Creates a duration from nanoseconds.",
+        "de": "Erstellt eine Dauer aus Nanosekunden."
+      }
+    },
+    "Function.identity": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a function that returns its input.",
+        "de": "Liefert eine Funktion, die ihre Eingabe zurückgibt."
+      }
+    },
+    "Map.Entry.comparingByKey": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a comparator that compares entries by key.",
+        "de": "Liefert einen Comparator, der Einträge nach Schlüssel vergleicht."
+      }
+    },
+    "Map.Entry.comparingByValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a comparator that compares entries by value.",
+        "de": "Liefert einen Comparator, der Einträge nach Wert vergleicht."
+      }
+    },
+    "EnumSet.of": {
+      "signatures": [
+        "(E e1, E... rest)"
+      ],
+      "summary": {
+        "en": "Creates an enum set with the given elements.",
+        "de": "Erstellt eine Enum-Menge mit den angegebenen Elementen."
+      }
+    },
+    "EnumSet.noneOf": {
+      "signatures": [
+        "(Class<E> elementType)"
+      ],
+      "summary": {
+        "en": "Creates an empty enum set.",
+        "de": "Erstellt eine leere Enum-Menge."
+      }
+    },
+    "EnumSet.allOf": {
+      "signatures": [
+        "(Class<E> elementType)"
+      ],
+      "summary": {
+        "en": "Creates an enum set with all constants.",
+        "de": "Erstellt eine Enum-Menge mit allen Konstanten."
+      }
+    },
+    "Executors.newThreadPerTaskExecutor": {
+      "signatures": [
+        "(ThreadFactory threadFactory)"
+      ],
+      "summary": {
+        "en": "Creates an executor that starts a new thread per task.",
+        "de": "Erstellt einen Executor, der pro Aufgabe einen neuen Thread startet."
+      }
+    }
+  },
+  "methods": {
+    "String.length": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of characters.",
+        "de": "Liefert die Anzahl der Zeichen."
+      }
+    },
+    "String.charAt": {
+      "signatures": [
+        "(int index)"
+      ],
+      "summary": {
+        "en": "Returns the char at the index.",
+        "de": "Liefert das Zeichen am Index."
+      }
+    },
+    "String.isEmpty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the string has length 0.",
+        "de": "Prüft, ob die Zeichenkette die Länge 0 hat."
+      }
+    },
+    "String.isBlank": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the string is empty or only white space.",
+        "de": "Prüft, ob die Zeichenkette leer ist oder nur Leerraum enthält."
+      }
+    },
+    "String.substring": {
+      "signatures": [
+        "(int beginIndex)",
+        "(int beginIndex, int endIndex)"
+      ],
+      "summary": {
+        "en": "Returns a part of the string.",
+        "de": "Liefert einen Teil der Zeichenkette."
+      }
+    },
+    "String.indexOf": {
+      "signatures": [
+        "(String str)",
+        "(String str, int fromIndex)",
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first occurrence or -1.",
+        "de": "Liefert den Index des ersten Vorkommens oder -1."
+      }
+    },
+    "String.lastIndexOf": {
+      "signatures": [
+        "(String str)",
+        "(String str, int fromIndex)"
+      ],
+      "summary": {
+        "en": "Returns the index of the last occurrence or -1.",
+        "de": "Liefert den Index des letzten Vorkommens oder -1."
+      }
+    },
+    "String.contains": {
+      "signatures": [
+        "(CharSequence s)"
+      ],
+      "summary": {
+        "en": "Tests whether the string contains the sequence.",
+        "de": "Prüft, ob die Zeichenkette die Sequenz enthält."
+      }
+    },
+    "String.startsWith": {
+      "signatures": [
+        "(String prefix)",
+        "(String prefix, int toffset)"
+      ],
+      "summary": {
+        "en": "Tests whether the string starts with the prefix.",
+        "de": "Prüft, ob die Zeichenkette mit dem Präfix beginnt."
+      }
+    },
+    "String.endsWith": {
+      "signatures": [
+        "(String suffix)"
+      ],
+      "summary": {
+        "en": "Tests whether the string ends with the suffix.",
+        "de": "Prüft, ob die Zeichenkette mit dem Suffix endet."
+      }
+    },
+    "String.equals": {
+      "signatures": [
+        "(Object anObject)"
+      ],
+      "summary": {
+        "en": "Compares the string with another object.",
+        "de": "Vergleicht die Zeichenkette mit einem anderen Objekt."
+      }
+    },
+    "String.equalsIgnoreCase": {
+      "signatures": [
+        "(String anotherString)"
+      ],
+      "summary": {
+        "en": "Compares two strings ignoring case.",
+        "de": "Vergleicht zwei Zeichenketten ohne Beachtung der Groß-/Kleinschreibung."
+      }
+    },
+    "String.compareTo": {
+      "signatures": [
+        "(String anotherString)"
+      ],
+      "summary": {
+        "en": "Compares two strings lexicographically.",
+        "de": "Vergleicht zwei Zeichenketten lexikographisch."
+      }
+    },
+    "String.compareToIgnoreCase": {
+      "signatures": [
+        "(String str)"
+      ],
+      "summary": {
+        "en": "Compares two strings lexicographically, ignoring case.",
+        "de": "Vergleicht zwei Zeichenketten lexikographisch ohne Beachtung der Groß-/Kleinschreibung."
+      }
+    },
+    "String.toUpperCase": {
+      "signatures": [
+        "()",
+        "(Locale locale)"
+      ],
+      "summary": {
+        "en": "Converts to upper case.",
+        "de": "Wandelt in Großbuchstaben um."
+      }
+    },
+    "String.toLowerCase": {
+      "signatures": [
+        "()",
+        "(Locale locale)"
+      ],
+      "summary": {
+        "en": "Converts to lower case.",
+        "de": "Wandelt in Kleinbuchstaben um."
+      }
+    },
+    "String.trim": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes leading and trailing white space.",
+        "de": "Entfernt führenden und nachfolgenden Leerraum."
+      }
+    },
+    "String.strip": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes leading and trailing white space (Unicode aware).",
+        "de": "Entfernt führenden und nachfolgenden Leerraum (Unicode-fähig)."
+      }
+    },
+    "String.stripLeading": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes leading white space.",
+        "de": "Entfernt führenden Leerraum."
+      }
+    },
+    "String.stripTrailing": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes trailing white space.",
+        "de": "Entfernt nachfolgenden Leerraum."
+      }
+    },
+    "String.replace": {
+      "signatures": [
+        "(char oldChar, char newChar)",
+        "(CharSequence target, CharSequence replacement)"
+      ],
+      "summary": {
+        "en": "Replaces all occurrences of a character or sequence.",
+        "de": "Ersetzt alle Vorkommen eines Zeichens oder einer Sequenz."
+      }
+    },
+    "String.replaceAll": {
+      "signatures": [
+        "(String regex, String replacement)"
+      ],
+      "summary": {
+        "en": "Replaces all matches of a regular expression.",
+        "de": "Ersetzt alle Treffer eines regulären Ausdrucks."
+      }
+    },
+    "String.replaceFirst": {
+      "signatures": [
+        "(String regex, String replacement)"
+      ],
+      "summary": {
+        "en": "Replaces the first match of a regular expression.",
+        "de": "Ersetzt den ersten Treffer eines regulären Ausdrucks."
+      }
+    },
+    "String.split": {
+      "signatures": [
+        "(String regex)",
+        "(String regex, int limit)"
+      ],
+      "summary": {
+        "en": "Splits the string around matches of a regular expression.",
+        "de": "Teilt die Zeichenkette an Treffern eines regulären Ausdrucks."
+      }
+    },
+    "String.matches": {
+      "signatures": [
+        "(String regex)"
+      ],
+      "summary": {
+        "en": "Tests whether the whole string matches a regular expression.",
+        "de": "Prüft, ob die gesamte Zeichenkette auf einen regulären Ausdruck passt."
+      }
+    },
+    "String.toCharArray": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Converts the string to a char array.",
+        "de": "Wandelt die Zeichenkette in ein char-Array um."
+      }
+    },
+    "String.getBytes": {
+      "signatures": [
+        "()",
+        "(Charset charset)"
+      ],
+      "summary": {
+        "en": "Encodes the string into bytes.",
+        "de": "Kodiert die Zeichenkette in Bytes."
+      }
+    },
+    "String.chars": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the chars as an IntStream.",
+        "de": "Liefert die Zeichen als IntStream."
+      }
+    },
+    "String.lines": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the lines as a stream.",
+        "de": "Liefert die Zeilen als Stream."
+      }
+    },
+    "String.repeat": {
+      "signatures": [
+        "(int count)"
+      ],
+      "summary": {
+        "en": "Repeats the string count times.",
+        "de": "Wiederholt die Zeichenkette count-mal."
+      }
+    },
+    "String.concat": {
+      "signatures": [
+        "(String str)"
+      ],
+      "summary": {
+        "en": "Appends a string.",
+        "de": "Hängt eine Zeichenkette an."
+      }
+    },
+    "String.intern": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the canonical representation of the string.",
+        "de": "Liefert die kanonische Darstellung der Zeichenkette."
+      }
+    },
+    "String.formatted": {
+      "signatures": [
+        "(Object... args)"
+      ],
+      "summary": {
+        "en": "Formats the string with the given arguments.",
+        "de": "Formatiert die Zeichenkette mit den angegebenen Argumenten."
+      }
+    },
+    "String.indent": {
+      "signatures": [
+        "(int n)"
+      ],
+      "summary": {
+        "en": "Adds or removes indentation on each line.",
+        "de": "Fügt Einrückung zu jeder Zeile hinzu oder entfernt sie."
+      }
+    },
+    "String.stripIndent": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes the common indentation of all lines.",
+        "de": "Entfernt die gemeinsame Einrückung aller Zeilen."
+      }
+    },
+    "String.codePointAt": {
+      "signatures": [
+        "(int index)"
+      ],
+      "summary": {
+        "en": "Returns the Unicode code point at the index.",
+        "de": "Liefert den Unicode-Codepoint am Index."
+      }
+    },
+    "String.hashCode": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the hash code of the string.",
+        "de": "Liefert den Hashcode der Zeichenkette."
+      }
+    },
+    "String.contentEquals": {
+      "signatures": [
+        "(CharSequence cs)"
+      ],
+      "summary": {
+        "en": "Compares the string with a character sequence.",
+        "de": "Vergleicht die Zeichenkette mit einer Zeichensequenz."
+      }
+    },
+    "String.regionMatches": {
+      "signatures": [
+        "(int toffset, String other, int ooffset, int len)"
+      ],
+      "summary": {
+        "en": "Tests whether two string regions are equal.",
+        "de": "Prüft, ob zwei Teilbereiche von Zeichenketten gleich sind."
+      }
+    },
+    "StringBuilder.append": {
+      "signatures": [
+        "(String str)",
+        "(char c)",
+        "(Object obj)",
+        "(int i)"
+      ],
+      "summary": {
+        "en": "Appends a value to the end.",
+        "de": "Hängt einen Wert am Ende an."
+      }
+    },
+    "StringBuilder.insert": {
+      "signatures": [
+        "(int offset, String str)",
+        "(int offset, char c)",
+        "(int offset, Object obj)"
+      ],
+      "summary": {
+        "en": "Inserts a value at the offset.",
+        "de": "Fügt einen Wert an der Position ein."
+      }
+    },
+    "StringBuilder.delete": {
+      "signatures": [
+        "(int start, int end)"
+      ],
+      "summary": {
+        "en": "Removes the characters from start up to end.",
+        "de": "Entfernt die Zeichen von start bis end."
+      }
+    },
+    "StringBuilder.deleteCharAt": {
+      "signatures": [
+        "(int index)"
+      ],
+      "summary": {
+        "en": "Removes the character at the index.",
+        "de": "Entfernt das Zeichen am Index."
+      }
+    },
+    "StringBuilder.reverse": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reverses the character sequence.",
+        "de": "Kehrt die Zeichenfolge um."
+      }
+    },
+    "StringBuilder.replace": {
+      "signatures": [
+        "(int start, int end, String str)"
+      ],
+      "summary": {
+        "en": "Replaces a range with a string.",
+        "de": "Ersetzt einen Bereich durch eine Zeichenkette."
+      }
+    },
+    "StringBuilder.setLength": {
+      "signatures": [
+        "(int newLength)"
+      ],
+      "summary": {
+        "en": "Sets the length, truncating or padding with NUL.",
+        "de": "Setzt die Länge und kürzt oder füllt mit NUL auf."
+      }
+    },
+    "StringBuilder.setCharAt": {
+      "signatures": [
+        "(int index, char ch)"
+      ],
+      "summary": {
+        "en": "Sets the character at the index.",
+        "de": "Setzt das Zeichen am Index."
+      }
+    },
+    "StringBuilder.length": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of characters.",
+        "de": "Liefert die Anzahl der Zeichen."
+      }
+    },
+    "StringBuilder.toString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the contents as a String.",
+        "de": "Liefert den Inhalt als String."
+      }
+    },
+    "StringBuilder.charAt": {
+      "signatures": [
+        "(int index)"
+      ],
+      "summary": {
+        "en": "Returns the char at the index.",
+        "de": "Liefert das Zeichen am Index."
+      }
+    },
+    "StringBuilder.indexOf": {
+      "signatures": [
+        "(String str)",
+        "(String str, int fromIndex)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first occurrence or -1.",
+        "de": "Liefert den Index des ersten Vorkommens oder -1."
+      }
+    },
+    "StringBuilder.capacity": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current capacity.",
+        "de": "Liefert die aktuelle Kapazität."
+      }
+    },
+    "StringBuilder.isEmpty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the builder is empty.",
+        "de": "Prüft, ob der Builder leer ist."
+      }
+    },
+    "List.add": {
+      "signatures": [
+        "(E e)",
+        "(int index, E element)"
+      ],
+      "summary": {
+        "en": "Adds an element at the end or at an index.",
+        "de": "Fügt ein Element am Ende oder an einem Index ein."
+      }
+    },
+    "List.get": {
+      "signatures": [
+        "(int index)"
+      ],
+      "summary": {
+        "en": "Returns the element at the index.",
+        "de": "Liefert das Element am Index."
+      }
+    },
+    "List.set": {
+      "signatures": [
+        "(int index, E element)"
+      ],
+      "summary": {
+        "en": "Replaces the element at the index.",
+        "de": "Ersetzt das Element am Index."
+      }
+    },
+    "List.remove": {
+      "signatures": [
+        "(int index)",
+        "(Object o)"
+      ],
+      "summary": {
+        "en": "Removes an element by index or value.",
+        "de": "Entfernt ein Element nach Index oder Wert."
+      }
+    },
+    "List.size": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of elements.",
+        "de": "Liefert die Anzahl der Elemente."
+      }
+    },
+    "List.isEmpty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the list is empty.",
+        "de": "Prüft, ob die Liste leer ist."
+      }
+    },
+    "List.contains": {
+      "signatures": [
+        "(Object o)"
+      ],
+      "summary": {
+        "en": "Tests whether the list contains the element.",
+        "de": "Prüft, ob die Liste das Element enthält."
+      }
+    },
+    "List.indexOf": {
+      "signatures": [
+        "(Object o)"
+      ],
+      "summary": {
+        "en": "Returns the index of the first occurrence or -1.",
+        "de": "Liefert den Index des ersten Vorkommens oder -1."
+      }
+    },
+    "List.lastIndexOf": {
+      "signatures": [
+        "(Object o)"
+      ],
+      "summary": {
+        "en": "Returns the index of the last occurrence or -1.",
+        "de": "Liefert den Index des letzten Vorkommens oder -1."
+      }
+    },
+    "List.addAll": {
+      "signatures": [
+        "(Collection<? extends E> c)",
+        "(int index, Collection<? extends E> c)"
+      ],
+      "summary": {
+        "en": "Adds all elements of a collection.",
+        "de": "Fügt alle Elemente einer Collection hinzu."
+      }
+    },
+    "List.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all elements.",
+        "de": "Entfernt alle Elemente."
+      }
+    },
+    "List.sort": {
+      "signatures": [
+        "(Comparator<? super E> c)"
+      ],
+      "summary": {
+        "en": "Sorts the list with a comparator.",
+        "de": "Sortiert die Liste mit einem Comparator."
+      }
+    },
+    "List.forEach": {
+      "signatures": [
+        "(Consumer<? super E> action)"
+      ],
+      "summary": {
+        "en": "Performs an action for each element.",
+        "de": "Führt für jedes Element eine Aktion aus."
+      }
+    },
+    "List.stream": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a stream over the elements.",
+        "de": "Liefert einen Stream über die Elemente."
+      }
+    },
+    "List.subList": {
+      "signatures": [
+        "(int fromIndex, int toIndex)"
+      ],
+      "summary": {
+        "en": "Returns a view of a part of the list.",
+        "de": "Liefert eine Sicht auf einen Teil der Liste."
+      }
+    },
+    "List.toArray": {
+      "signatures": [
+        "()",
+        "(T[] a)"
+      ],
+      "summary": {
+        "en": "Returns the elements as an array.",
+        "de": "Liefert die Elemente als Array."
+      }
+    },
+    "List.removeIf": {
+      "signatures": [
+        "(Predicate<? super E> filter)"
+      ],
+      "summary": {
+        "en": "Removes all elements matching a predicate.",
+        "de": "Entfernt alle Elemente, die einem Prädikat entsprechen."
+      }
+    },
+    "List.replaceAll": {
+      "signatures": [
+        "(UnaryOperator<E> operator)"
+      ],
+      "summary": {
+        "en": "Replaces each element with the operator's result.",
+        "de": "Ersetzt jedes Element durch das Ergebnis des Operators."
+      }
+    },
+    "List.removeAll": {
+      "signatures": [
+        "(Collection<?> c)"
+      ],
+      "summary": {
+        "en": "Removes all elements contained in the collection.",
+        "de": "Entfernt alle Elemente, die in der Collection enthalten sind."
+      }
+    },
+    "List.retainAll": {
+      "signatures": [
+        "(Collection<?> c)"
+      ],
+      "summary": {
+        "en": "Keeps only the elements contained in the collection.",
+        "de": "Behält nur die Elemente, die in der Collection enthalten sind."
+      }
+    },
+    "List.containsAll": {
+      "signatures": [
+        "(Collection<?> c)"
+      ],
+      "summary": {
+        "en": "Tests whether all elements of the collection are contained.",
+        "de": "Prüft, ob alle Elemente der Collection enthalten sind."
+      }
+    },
+    "List.iterator": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an iterator over the elements.",
+        "de": "Liefert einen Iterator über die Elemente."
+      }
+    },
+    "List.addFirst": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Inserts an element at the beginning.",
+        "de": "Fügt ein Element am Anfang ein."
+      }
+    },
+    "List.addLast": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Appends an element at the end.",
+        "de": "Hängt ein Element am Ende an."
+      }
+    },
+    "List.getFirst": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the first element.",
+        "de": "Liefert das erste Element."
+      }
+    },
+    "List.getLast": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the last element.",
+        "de": "Liefert das letzte Element."
+      }
+    },
+    "List.removeFirst": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the first element.",
+        "de": "Entfernt das erste Element und liefert es."
+      }
+    },
+    "List.removeLast": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the last element.",
+        "de": "Entfernt das letzte Element und liefert es."
+      }
+    },
+    "List.reversed": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a reverse-ordered view.",
+        "de": "Liefert eine Sicht in umgekehrter Reihenfolge."
+      }
+    },
+    "Map.put": {
+      "signatures": [
+        "(K key, V value)"
+      ],
+      "summary": {
+        "en": "Associates a value with a key.",
+        "de": "Ordnet einem Schlüssel einen Wert zu."
+      }
+    },
+    "Map.get": {
+      "signatures": [
+        "(Object key)"
+      ],
+      "summary": {
+        "en": "Returns the value for a key or null.",
+        "de": "Liefert den Wert zu einem Schlüssel oder null."
+      }
+    },
+    "Map.getOrDefault": {
+      "signatures": [
+        "(Object key, V defaultValue)"
+      ],
+      "summary": {
+        "en": "Returns the value for a key or a default.",
+        "de": "Liefert den Wert zu einem Schlüssel oder einen Standardwert."
+      }
+    },
+    "Map.containsKey": {
+      "signatures": [
+        "(Object key)"
+      ],
+      "summary": {
+        "en": "Tests whether the map contains the key.",
+        "de": "Prüft, ob die Map den Schlüssel enthält."
+      }
+    },
+    "Map.containsValue": {
+      "signatures": [
+        "(Object value)"
+      ],
+      "summary": {
+        "en": "Tests whether the map contains the value.",
+        "de": "Prüft, ob die Map den Wert enthält."
+      }
+    },
+    "Map.remove": {
+      "signatures": [
+        "(Object key)",
+        "(Object key, Object value)"
+      ],
+      "summary": {
+        "en": "Removes the mapping for a key.",
+        "de": "Entfernt die Zuordnung zu einem Schlüssel."
+      }
+    },
+    "Map.putIfAbsent": {
+      "signatures": [
+        "(K key, V value)"
+      ],
+      "summary": {
+        "en": "Puts the value only if the key has no value.",
+        "de": "Setzt den Wert nur, wenn der Schlüssel keinen Wert hat."
+      }
+    },
+    "Map.putAll": {
+      "signatures": [
+        "(Map<? extends K, ? extends V> m)"
+      ],
+      "summary": {
+        "en": "Copies all mappings from another map.",
+        "de": "Kopiert alle Zuordnungen aus einer anderen Map."
+      }
+    },
+    "Map.computeIfAbsent": {
+      "signatures": [
+        "(K key, Function<? super K, ? extends V> mappingFunction)"
+      ],
+      "summary": {
+        "en": "Computes and stores a value if the key has none.",
+        "de": "Berechnet und speichert einen Wert, wenn der Schlüssel keinen hat."
+      }
+    },
+    "Map.computeIfPresent": {
+      "signatures": [
+        "(K key, BiFunction<? super K, ? super V, ? extends V> remappingFunction)"
+      ],
+      "summary": {
+        "en": "Recomputes the value if the key is present.",
+        "de": "Berechnet den Wert neu, wenn der Schlüssel vorhanden ist."
+      }
+    },
+    "Map.compute": {
+      "signatures": [
+        "(K key, BiFunction<? super K, ? super V, ? extends V> remappingFunction)"
+      ],
+      "summary": {
+        "en": "Computes a new value for a key.",
+        "de": "Berechnet einen neuen Wert für einen Schlüssel."
+      }
+    },
+    "Map.merge": {
+      "signatures": [
+        "(K key, V value, BiFunction<? super V, ? super V, ? extends V> remappingFunction)"
+      ],
+      "summary": {
+        "en": "Merges a value with the existing one.",
+        "de": "Verbindet einen Wert mit dem vorhandenen."
+      }
+    },
+    "Map.entrySet": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a set view of the entries.",
+        "de": "Liefert eine Mengensicht der Einträge."
+      }
+    },
+    "Map.keySet": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a set view of the keys.",
+        "de": "Liefert eine Mengensicht der Schlüssel."
+      }
+    },
+    "Map.values": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a collection view of the values.",
+        "de": "Liefert eine Collection-Sicht der Werte."
+      }
+    },
+    "Map.forEach": {
+      "signatures": [
+        "(BiConsumer<? super K, ? super V> action)"
+      ],
+      "summary": {
+        "en": "Performs an action for each entry.",
+        "de": "Führt für jeden Eintrag eine Aktion aus."
+      }
+    },
+    "Map.size": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of entries.",
+        "de": "Liefert die Anzahl der Einträge."
+      }
+    },
+    "Map.isEmpty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the map is empty.",
+        "de": "Prüft, ob die Map leer ist."
+      }
+    },
+    "Map.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all entries.",
+        "de": "Entfernt alle Einträge."
+      }
+    },
+    "Map.replaceAll": {
+      "signatures": [
+        "(BiFunction<? super K, ? super V, ? extends V> function)"
+      ],
+      "summary": {
+        "en": "Replaces each value with the function's result.",
+        "de": "Ersetzt jeden Wert durch das Ergebnis der Funktion."
+      }
+    },
+    "Map.replace": {
+      "signatures": [
+        "(K key, V value)"
+      ],
+      "summary": {
+        "en": "Replaces the value of an existing key.",
+        "de": "Ersetzt den Wert eines vorhandenen Schlüssels."
+      }
+    },
+    "Set.add": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Adds an element if it is not present.",
+        "de": "Fügt ein Element hinzu, falls es nicht vorhanden ist."
+      }
+    },
+    "Set.remove": {
+      "signatures": [
+        "(Object o)"
+      ],
+      "summary": {
+        "en": "Removes an element.",
+        "de": "Entfernt ein Element."
+      }
+    },
+    "Set.contains": {
+      "signatures": [
+        "(Object o)"
+      ],
+      "summary": {
+        "en": "Tests whether the set contains the element.",
+        "de": "Prüft, ob die Menge das Element enthält."
+      }
+    },
+    "Set.size": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of elements.",
+        "de": "Liefert die Anzahl der Elemente."
+      }
+    },
+    "Set.isEmpty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the set is empty.",
+        "de": "Prüft, ob die Menge leer ist."
+      }
+    },
+    "Set.addAll": {
+      "signatures": [
+        "(Collection<? extends E> c)"
+      ],
+      "summary": {
+        "en": "Adds all elements of a collection.",
+        "de": "Fügt alle Elemente einer Collection hinzu."
+      }
+    },
+    "Set.retainAll": {
+      "signatures": [
+        "(Collection<?> c)"
+      ],
+      "summary": {
+        "en": "Keeps only the elements contained in the collection.",
+        "de": "Behält nur die Elemente, die in der Collection enthalten sind."
+      }
+    },
+    "Set.clear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes all elements.",
+        "de": "Entfernt alle Elemente."
+      }
+    },
+    "Set.stream": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a stream over the elements.",
+        "de": "Liefert einen Stream über die Elemente."
+      }
+    },
+    "Entry.getKey": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the key of the entry.",
+        "de": "Liefert den Schlüssel des Eintrags."
+      }
+    },
+    "Entry.getValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value of the entry.",
+        "de": "Liefert den Wert des Eintrags."
+      }
+    },
+    "Entry.setValue": {
+      "signatures": [
+        "(V value)"
+      ],
+      "summary": {
+        "en": "Replaces the value of the entry.",
+        "de": "Ersetzt den Wert des Eintrags."
+      }
+    },
+    "Optional.isPresent": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether a value is present.",
+        "de": "Prüft, ob ein Wert vorhanden ist."
+      }
+    },
+    "Optional.isEmpty": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether no value is present.",
+        "de": "Prüft, ob kein Wert vorhanden ist."
+      }
+    },
+    "Optional.get": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value or throws NoSuchElementException.",
+        "de": "Liefert den Wert oder wirft eine NoSuchElementException."
+      }
+    },
+    "Optional.orElse": {
+      "signatures": [
+        "(T other)"
+      ],
+      "summary": {
+        "en": "Returns the value or a default.",
+        "de": "Liefert den Wert oder einen Standardwert."
+      }
+    },
+    "Optional.orElseGet": {
+      "signatures": [
+        "(Supplier<? extends T> supplier)"
+      ],
+      "summary": {
+        "en": "Returns the value or one computed by a supplier.",
+        "de": "Liefert den Wert oder einen von einem Supplier berechneten."
+      }
+    },
+    "Optional.orElseThrow": {
+      "signatures": [
+        "()",
+        "(Supplier<? extends X> exceptionSupplier)"
+      ],
+      "summary": {
+        "en": "Returns the value or throws an exception.",
+        "de": "Liefert den Wert oder wirft eine Ausnahme."
+      }
+    },
+    "Optional.ifPresent": {
+      "signatures": [
+        "(Consumer<? super T> action)"
+      ],
+      "summary": {
+        "en": "Performs an action if a value is present.",
+        "de": "Führt eine Aktion aus, wenn ein Wert vorhanden ist."
+      }
+    },
+    "Optional.ifPresentOrElse": {
+      "signatures": [
+        "(Consumer<? super T> action, Runnable emptyAction)"
+      ],
+      "summary": {
+        "en": "Performs an action if a value is present, otherwise another.",
+        "de": "Führt eine Aktion aus, wenn ein Wert vorhanden ist, sonst eine andere."
+      }
+    },
+    "Optional.map": {
+      "signatures": [
+        "(Function<? super T, ? extends U> mapper)"
+      ],
+      "summary": {
+        "en": "Transforms the value if present.",
+        "de": "Wandelt den Wert um, falls vorhanden."
+      }
+    },
+    "Optional.flatMap": {
+      "signatures": [
+        "(Function<? super T, ? extends Optional<? extends U>> mapper)"
+      ],
+      "summary": {
+        "en": "Transforms the value into another Optional.",
+        "de": "Wandelt den Wert in ein anderes Optional um."
+      }
+    },
+    "Optional.filter": {
+      "signatures": [
+        "(Predicate<? super T> predicate)"
+      ],
+      "summary": {
+        "en": "Keeps the value only if it matches the predicate.",
+        "de": "Behält den Wert nur, wenn er dem Prädikat entspricht."
+      }
+    },
+    "Optional.or": {
+      "signatures": [
+        "(Supplier<? extends Optional<? extends T>> supplier)"
+      ],
+      "summary": {
+        "en": "Returns this Optional or one from a supplier.",
+        "de": "Liefert dieses Optional oder eines aus einem Supplier."
+      }
+    },
+    "Stream.map": {
+      "signatures": [
+        "(Function<? super T, ? extends R> mapper)"
+      ],
+      "summary": {
+        "en": "Transforms each element.",
+        "de": "Wandelt jedes Element um."
+      }
+    },
+    "Stream.filter": {
+      "signatures": [
+        "(Predicate<? super T> predicate)"
+      ],
+      "summary": {
+        "en": "Keeps the elements matching a predicate.",
+        "de": "Behält die Elemente, die einem Prädikat entsprechen."
+      }
+    },
+    "Stream.flatMap": {
+      "signatures": [
+        "(Function<? super T, ? extends Stream<? extends R>> mapper)"
+      ],
+      "summary": {
+        "en": "Replaces each element with a stream and flattens them.",
+        "de": "Ersetzt jedes Element durch einen Stream und glättet sie."
+      }
+    },
+    "Stream.collect": {
+      "signatures": [
+        "(Collector<? super T, A, R> collector)"
+      ],
+      "summary": {
+        "en": "Collects the elements with a collector.",
+        "de": "Sammelt die Elemente mit einem Collector."
+      }
+    },
+    "Stream.forEach": {
+      "signatures": [
+        "(Consumer<? super T> action)"
+      ],
+      "summary": {
+        "en": "Performs an action for each element.",
+        "de": "Führt für jedes Element eine Aktion aus."
+      }
+    },
+    "Stream.reduce": {
+      "signatures": [
+        "(T identity, BinaryOperator<T> accumulator)",
+        "(BinaryOperator<T> accumulator)"
+      ],
+      "summary": {
+        "en": "Combines the elements into one value.",
+        "de": "Fasst die Elemente zu einem Wert zusammen."
+      }
+    },
+    "Stream.sorted": {
+      "signatures": [
+        "()",
+        "(Comparator<? super T> comparator)"
+      ],
+      "summary": {
+        "en": "Sorts the elements.",
+        "de": "Sortiert die Elemente."
+      }
+    },
+    "Stream.distinct": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes duplicate elements.",
+        "de": "Entfernt doppelte Elemente."
+      }
+    },
+    "Stream.limit": {
+      "signatures": [
+        "(long maxSize)"
+      ],
+      "summary": {
+        "en": "Truncates the stream to a maximum size.",
+        "de": "Kürzt den Stream auf eine Höchstgröße."
+      }
+    },
+    "Stream.skip": {
+      "signatures": [
+        "(long n)"
+      ],
+      "summary": {
+        "en": "Discards the first n elements.",
+        "de": "Verwirft die ersten n Elemente."
+      }
+    },
+    "Stream.anyMatch": {
+      "signatures": [
+        "(Predicate<? super T> predicate)"
+      ],
+      "summary": {
+        "en": "Tests whether any element matches.",
+        "de": "Prüft, ob irgendein Element passt."
+      }
+    },
+    "Stream.allMatch": {
+      "signatures": [
+        "(Predicate<? super T> predicate)"
+      ],
+      "summary": {
+        "en": "Tests whether all elements match.",
+        "de": "Prüft, ob alle Elemente passen."
+      }
+    },
+    "Stream.noneMatch": {
+      "signatures": [
+        "(Predicate<? super T> predicate)"
+      ],
+      "summary": {
+        "en": "Tests whether no element matches.",
+        "de": "Prüft, ob kein Element passt."
+      }
+    },
+    "Stream.findFirst": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the first element as an Optional.",
+        "de": "Liefert das erste Element als Optional."
+      }
+    },
+    "Stream.findAny": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns any element as an Optional.",
+        "de": "Liefert ein beliebiges Element als Optional."
+      }
+    },
+    "Stream.count": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of elements.",
+        "de": "Liefert die Anzahl der Elemente."
+      }
+    },
+    "Stream.toList": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Collects the elements into an unmodifiable list.",
+        "de": "Sammelt die Elemente in einer unveränderlichen Liste."
+      }
+    },
+    "Stream.toArray": {
+      "signatures": [
+        "()",
+        "(IntFunction<A[]> generator)"
+      ],
+      "summary": {
+        "en": "Returns the elements as an array.",
+        "de": "Liefert die Elemente als Array."
+      }
+    },
+    "Stream.mapToInt": {
+      "signatures": [
+        "(ToIntFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Maps each element to an int.",
+        "de": "Bildet jedes Element auf einen int ab."
+      }
+    },
+    "Stream.mapToLong": {
+      "signatures": [
+        "(ToLongFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Maps each element to a long.",
+        "de": "Bildet jedes Element auf einen long ab."
+      }
+    },
+    "Stream.mapToDouble": {
+      "signatures": [
+        "(ToDoubleFunction<? super T> mapper)"
+      ],
+      "summary": {
+        "en": "Maps each element to a double.",
+        "de": "Bildet jedes Element auf einen double ab."
+      }
+    },
+    "Stream.peek": {
+      "signatures": [
+        "(Consumer<? super T> action)"
+      ],
+      "summary": {
+        "en": "Performs an action on each element as it passes.",
+        "de": "Führt für jedes durchlaufende Element eine Aktion aus."
+      }
+    },
+    "Stream.min": {
+      "signatures": [
+        "(Comparator<? super T> comparator)"
+      ],
+      "summary": {
+        "en": "Returns the smallest element.",
+        "de": "Liefert das kleinste Element."
+      }
+    },
+    "Stream.max": {
+      "signatures": [
+        "(Comparator<? super T> comparator)"
+      ],
+      "summary": {
+        "en": "Returns the largest element.",
+        "de": "Liefert das größte Element."
+      }
+    },
+    "Stream.takeWhile": {
+      "signatures": [
+        "(Predicate<? super T> predicate)"
+      ],
+      "summary": {
+        "en": "Takes elements while the predicate holds.",
+        "de": "Nimmt Elemente, solange das Prädikat gilt."
+      }
+    },
+    "Stream.dropWhile": {
+      "signatures": [
+        "(Predicate<? super T> predicate)"
+      ],
+      "summary": {
+        "en": "Drops elements while the predicate holds.",
+        "de": "Verwirft Elemente, solange das Prädikat gilt."
+      }
+    },
+    "Stream.boxed": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Boxes primitive elements into objects.",
+        "de": "Verpackt primitive Elemente in Objekte."
+      }
+    },
+    "Stream.mapToObj": {
+      "signatures": [
+        "(IntFunction<? extends U> mapper)"
+      ],
+      "summary": {
+        "en": "Maps each primitive element to an object.",
+        "de": "Bildet jedes primitive Element auf ein Objekt ab."
+      }
+    },
+    "Stream.sum": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the sum of the elements.",
+        "de": "Liefert die Summe der Elemente."
+      }
+    },
+    "Stream.average": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the average as an OptionalDouble.",
+        "de": "Liefert den Durchschnitt als OptionalDouble."
+      }
+    },
+    "Stream.parallel": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an equivalent parallel stream.",
+        "de": "Liefert einen gleichwertigen parallelen Stream."
+      }
+    },
+    "Stream.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the stream and runs its close handlers.",
+        "de": "Schließt den Stream und führt seine Close-Handler aus."
+      }
+    },
+    "Scanner.nextLine": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the rest of the current line.",
+        "de": "Liest den Rest der aktuellen Zeile."
+      }
+    },
+    "Scanner.next": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next token.",
+        "de": "Liest das nächste Token."
+      }
+    },
+    "Scanner.nextInt": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next token as an int.",
+        "de": "Liest das nächste Token als int."
+      }
+    },
+    "Scanner.nextLong": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next token as a long.",
+        "de": "Liest das nächste Token als long."
+      }
+    },
+    "Scanner.nextDouble": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next token as a double.",
+        "de": "Liest das nächste Token als double."
+      }
+    },
+    "Scanner.nextBoolean": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next token as a boolean.",
+        "de": "Liest das nächste Token als boolean."
+      }
+    },
+    "Scanner.hasNext": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether another token exists.",
+        "de": "Prüft, ob ein weiteres Token vorhanden ist."
+      }
+    },
+    "Scanner.hasNextLine": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether another line exists.",
+        "de": "Prüft, ob eine weitere Zeile vorhanden ist."
+      }
+    },
+    "Scanner.hasNextInt": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the next token is an int.",
+        "de": "Prüft, ob das nächste Token ein int ist."
+      }
+    },
+    "Scanner.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the scanner.",
+        "de": "Schließt den Scanner."
+      }
+    },
+    "BufferedReader.readLine": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads a line of text or returns null at the end.",
+        "de": "Liest eine Textzeile oder liefert am Ende null."
+      }
+    },
+    "BufferedReader.read": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads a single character.",
+        "de": "Liest ein einzelnes Zeichen."
+      }
+    },
+    "BufferedReader.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the reader.",
+        "de": "Schließt den Reader."
+      }
+    },
+    "BufferedReader.lines": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the lines as a stream.",
+        "de": "Liefert die Zeilen als Stream."
+      }
+    },
+    "BufferedReader.ready": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the reader is ready to be read.",
+        "de": "Prüft, ob der Reader lesebereit ist."
+      }
+    },
+    "BufferedWriter.write": {
+      "signatures": [
+        "(String str)",
+        "(int c)"
+      ],
+      "summary": {
+        "en": "Writes a string or character.",
+        "de": "Schreibt eine Zeichenkette oder ein Zeichen."
+      }
+    },
+    "BufferedWriter.newLine": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Writes a line separator.",
+        "de": "Schreibt eine Zeilentrennung."
+      }
+    },
+    "BufferedWriter.flush": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Flushes the stream.",
+        "de": "Leert den Puffer des Streams."
+      }
+    },
+    "BufferedWriter.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the writer.",
+        "de": "Schließt den Writer."
+      }
+    },
+    "PrintWriter.println": {
+      "signatures": [
+        "(String x)",
+        "(Object x)"
+      ],
+      "summary": {
+        "en": "Prints a value and a line break.",
+        "de": "Gibt einen Wert und einen Zeilenumbruch aus."
+      }
+    },
+    "PrintWriter.printf": {
+      "signatures": [
+        "(String format, Object... args)"
+      ],
+      "summary": {
+        "en": "Prints formatted text.",
+        "de": "Gibt formatierten Text aus."
+      }
+    },
+    "InputStream.read": {
+      "signatures": [
+        "()",
+        "(byte[] b)",
+        "(byte[] b, int off, int len)"
+      ],
+      "summary": {
+        "en": "Reads bytes from the stream.",
+        "de": "Liest Bytes aus dem Stream."
+      }
+    },
+    "InputStream.readAllBytes": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads all remaining bytes.",
+        "de": "Liest alle verbleibenden Bytes."
+      }
+    },
+    "InputStream.transferTo": {
+      "signatures": [
+        "(OutputStream out)"
+      ],
+      "summary": {
+        "en": "Copies all bytes to an output stream.",
+        "de": "Kopiert alle Bytes in einen Output-Stream."
+      }
+    },
+    "OutputStream.write": {
+      "signatures": [
+        "(int b)",
+        "(byte[] b)",
+        "(byte[] b, int off, int len)"
+      ],
+      "summary": {
+        "en": "Writes bytes to the stream.",
+        "de": "Schreibt Bytes in den Stream."
+      }
+    },
+    "OutputStream.flush": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Flushes the stream.",
+        "de": "Leert den Puffer des Streams."
+      }
+    },
+    "File.exists": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the file or directory exists.",
+        "de": "Prüft, ob die Datei oder das Verzeichnis existiert."
+      }
+    },
+    "File.getName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the name of the file or directory.",
+        "de": "Liefert den Namen der Datei oder des Verzeichnisses."
+      }
+    },
+    "File.getPath": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the path string.",
+        "de": "Liefert die Pfadzeichenkette."
+      }
+    },
+    "File.getAbsolutePath": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the absolute path string.",
+        "de": "Liefert die absolute Pfadzeichenkette."
+      }
+    },
+    "File.isDirectory": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether it is a directory.",
+        "de": "Prüft, ob es ein Verzeichnis ist."
+      }
+    },
+    "File.isFile": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether it is a normal file.",
+        "de": "Prüft, ob es eine normale Datei ist."
+      }
+    },
+    "File.length": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the length of the file in bytes.",
+        "de": "Liefert die Länge der Datei in Bytes."
+      }
+    },
+    "File.listFiles": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the files in the directory.",
+        "de": "Liefert die Dateien im Verzeichnis."
+      }
+    },
+    "File.mkdirs": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates the directory and missing parents.",
+        "de": "Erstellt das Verzeichnis samt fehlender übergeordneter Verzeichnisse."
+      }
+    },
+    "File.delete": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Deletes the file or directory.",
+        "de": "Löscht die Datei oder das Verzeichnis."
+      }
+    },
+    "File.toPath": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Converts the file to a Path.",
+        "de": "Wandelt die Datei in einen Path um."
+      }
+    },
+    "Matcher.matches": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the whole input matches the pattern.",
+        "de": "Prüft, ob die gesamte Eingabe auf das Muster passt."
+      }
+    },
+    "Matcher.find": {
+      "signatures": [
+        "()",
+        "(int start)"
+      ],
+      "summary": {
+        "en": "Finds the next match.",
+        "de": "Sucht den nächsten Treffer."
+      }
+    },
+    "Matcher.lookingAt": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the input start matches the pattern.",
+        "de": "Prüft, ob der Anfang der Eingabe auf das Muster passt."
+      }
+    },
+    "Matcher.group": {
+      "signatures": [
+        "()",
+        "(int group)",
+        "(String name)"
+      ],
+      "summary": {
+        "en": "Returns the text of a match or capture group.",
+        "de": "Liefert den Text eines Treffers oder einer Erfassungsgruppe."
+      }
+    },
+    "Matcher.groupCount": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of capture groups.",
+        "de": "Liefert die Anzahl der Erfassungsgruppen."
+      }
+    },
+    "Matcher.start": {
+      "signatures": [
+        "()",
+        "(int group)"
+      ],
+      "summary": {
+        "en": "Returns the start index of the match.",
+        "de": "Liefert den Startindex des Treffers."
+      }
+    },
+    "Matcher.end": {
+      "signatures": [
+        "()",
+        "(int group)"
+      ],
+      "summary": {
+        "en": "Returns the end index of the match.",
+        "de": "Liefert den Endindex des Treffers."
+      }
+    },
+    "Matcher.replaceAll": {
+      "signatures": [
+        "(String replacement)",
+        "(Function<MatchResult, String> replacer)"
+      ],
+      "summary": {
+        "en": "Replaces all matches.",
+        "de": "Ersetzt alle Treffer."
+      }
+    },
+    "Matcher.replaceFirst": {
+      "signatures": [
+        "(String replacement)"
+      ],
+      "summary": {
+        "en": "Replaces the first match.",
+        "de": "Ersetzt den ersten Treffer."
+      }
+    },
+    "Matcher.reset": {
+      "signatures": [
+        "()",
+        "(CharSequence input)"
+      ],
+      "summary": {
+        "en": "Resets the matcher.",
+        "de": "Setzt den Matcher zurück."
+      }
+    },
+    "Matcher.results": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the matches as a stream.",
+        "de": "Liefert die Treffer als Stream."
+      }
+    },
+    "Pattern.matcher": {
+      "signatures": [
+        "(CharSequence input)"
+      ],
+      "summary": {
+        "en": "Creates a matcher for the input.",
+        "de": "Erstellt einen Matcher für die Eingabe."
+      }
+    },
+    "Pattern.split": {
+      "signatures": [
+        "(CharSequence input)",
+        "(CharSequence input, int limit)"
+      ],
+      "summary": {
+        "en": "Splits the input around matches.",
+        "de": "Teilt die Eingabe an Treffern."
+      }
+    },
+    "Pattern.pattern": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the regular expression string.",
+        "de": "Liefert die Zeichenkette des regulären Ausdrucks."
+      }
+    },
+    "Pattern.asPredicate": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a predicate that tests for a match anywhere.",
+        "de": "Liefert ein Prädikat, das auf einen Treffer irgendwo prüft."
+      }
+    },
+    "LocalDate.plusDays": {
+      "signatures": [
+        "(long daysToAdd)"
+      ],
+      "summary": {
+        "en": "Returns the date plus days.",
+        "de": "Liefert das Datum plus Tage."
+      }
+    },
+    "LocalDate.minusDays": {
+      "signatures": [
+        "(long daysToSubtract)"
+      ],
+      "summary": {
+        "en": "Returns the date minus days.",
+        "de": "Liefert das Datum minus Tage."
+      }
+    },
+    "LocalDate.plusWeeks": {
+      "signatures": [
+        "(long weeksToAdd)"
+      ],
+      "summary": {
+        "en": "Returns the date plus weeks.",
+        "de": "Liefert das Datum plus Wochen."
+      }
+    },
+    "LocalDate.plusMonths": {
+      "signatures": [
+        "(long monthsToAdd)"
+      ],
+      "summary": {
+        "en": "Returns the date plus months.",
+        "de": "Liefert das Datum plus Monate."
+      }
+    },
+    "LocalDate.minusMonths": {
+      "signatures": [
+        "(long monthsToSubtract)"
+      ],
+      "summary": {
+        "en": "Returns the date minus months.",
+        "de": "Liefert das Datum minus Monate."
+      }
+    },
+    "LocalDate.plusYears": {
+      "signatures": [
+        "(long yearsToAdd)"
+      ],
+      "summary": {
+        "en": "Returns the date plus years.",
+        "de": "Liefert das Datum plus Jahre."
+      }
+    },
+    "LocalDate.getYear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the year.",
+        "de": "Liefert das Jahr."
+      }
+    },
+    "LocalDate.getMonthValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the month as 1 to 12.",
+        "de": "Liefert den Monat von 1 bis 12."
+      }
+    },
+    "LocalDate.getDayOfMonth": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the day of the month.",
+        "de": "Liefert den Tag des Monats."
+      }
+    },
+    "LocalDate.getDayOfWeek": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the day of the week.",
+        "de": "Liefert den Wochentag."
+      }
+    },
+    "LocalDate.format": {
+      "signatures": [
+        "(DateTimeFormatter formatter)"
+      ],
+      "summary": {
+        "en": "Formats the date with a formatter.",
+        "de": "Formatiert das Datum mit einem Formatierer."
+      }
+    },
+    "LocalDate.isBefore": {
+      "signatures": [
+        "(ChronoLocalDate other)"
+      ],
+      "summary": {
+        "en": "Tests whether the date is before another.",
+        "de": "Prüft, ob das Datum vor einem anderen liegt."
+      }
+    },
+    "LocalDate.isAfter": {
+      "signatures": [
+        "(ChronoLocalDate other)"
+      ],
+      "summary": {
+        "en": "Tests whether the date is after another.",
+        "de": "Prüft, ob das Datum nach einem anderen liegt."
+      }
+    },
+    "LocalDate.isEqual": {
+      "signatures": [
+        "(ChronoLocalDate other)"
+      ],
+      "summary": {
+        "en": "Tests whether the date equals another.",
+        "de": "Prüft, ob das Datum einem anderen entspricht."
+      }
+    },
+    "LocalDate.atStartOfDay": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the date-time at the start of the day.",
+        "de": "Liefert Datum und Uhrzeit zu Tagesbeginn."
+      }
+    },
+    "LocalDate.withDayOfMonth": {
+      "signatures": [
+        "(int dayOfMonth)"
+      ],
+      "summary": {
+        "en": "Returns the date with the day of month changed.",
+        "de": "Liefert das Datum mit geändertem Tag des Monats."
+      }
+    },
+    "LocalDate.isLeapYear": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the year is a leap year.",
+        "de": "Prüft, ob das Jahr ein Schaltjahr ist."
+      }
+    },
+    "LocalDateTime.plusHours": {
+      "signatures": [
+        "(long hours)"
+      ],
+      "summary": {
+        "en": "Returns the date-time plus hours.",
+        "de": "Liefert Datum und Uhrzeit plus Stunden."
+      }
+    },
+    "LocalDateTime.plusMinutes": {
+      "signatures": [
+        "(long minutes)"
+      ],
+      "summary": {
+        "en": "Returns the date-time plus minutes.",
+        "de": "Liefert Datum und Uhrzeit plus Minuten."
+      }
+    },
+    "LocalDateTime.toLocalDate": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the date part.",
+        "de": "Liefert den Datumsanteil."
+      }
+    },
+    "LocalDateTime.format": {
+      "signatures": [
+        "(DateTimeFormatter formatter)"
+      ],
+      "summary": {
+        "en": "Formats the date-time with a formatter.",
+        "de": "Formatiert Datum und Uhrzeit mit einem Formatierer."
+      }
+    },
+    "Duration.toMillis": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the duration in milliseconds.",
+        "de": "Liefert die Dauer in Millisekunden."
+      }
+    },
+    "Duration.toSeconds": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the duration in whole seconds.",
+        "de": "Liefert die Dauer in ganzen Sekunden."
+      }
+    },
+    "Duration.toMinutes": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the duration in whole minutes.",
+        "de": "Liefert die Dauer in ganzen Minuten."
+      }
+    },
+    "Thread.start": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Starts the thread.",
+        "de": "Startet den Thread."
+      }
+    },
+    "Thread.run": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Runs the thread's task in the calling thread.",
+        "de": "Führt die Aufgabe des Threads im aufrufenden Thread aus."
+      }
+    },
+    "Thread.join": {
+      "signatures": [
+        "()",
+        "(long millis)"
+      ],
+      "summary": {
+        "en": "Waits for the thread to finish.",
+        "de": "Wartet auf das Ende des Threads."
+      }
+    },
+    "Thread.interrupt": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Interrupts the thread.",
+        "de": "Unterbricht den Thread."
+      }
+    },
+    "Thread.isInterrupted": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the thread has been interrupted.",
+        "de": "Prüft, ob der Thread unterbrochen wurde."
+      }
+    },
+    "Thread.isAlive": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the thread is alive.",
+        "de": "Prüft, ob der Thread lebt."
+      }
+    },
+    "Thread.getName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the thread's name.",
+        "de": "Liefert den Namen des Threads."
+      }
+    },
+    "Thread.setDaemon": {
+      "signatures": [
+        "(boolean on)"
+      ],
+      "summary": {
+        "en": "Marks the thread as a daemon thread.",
+        "de": "Markiert den Thread als Daemon-Thread."
+      }
+    },
+    "ExecutorService.submit": {
+      "signatures": [
+        "(Callable<T> task)",
+        "(Runnable task)"
+      ],
+      "summary": {
+        "en": "Submits a task and returns a Future.",
+        "de": "Übergibt eine Aufgabe und liefert ein Future."
+      }
+    },
+    "ExecutorService.execute": {
+      "signatures": [
+        "(Runnable command)"
+      ],
+      "summary": {
+        "en": "Runs a task at some time in the future.",
+        "de": "Führt eine Aufgabe zu einem späteren Zeitpunkt aus."
+      }
+    },
+    "ExecutorService.shutdown": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Stops accepting tasks after the running ones finish.",
+        "de": "Nimmt keine neuen Aufgaben mehr an, nachdem die laufenden beendet sind."
+      }
+    },
+    "ExecutorService.shutdownNow": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tries to stop all running tasks.",
+        "de": "Versucht, alle laufenden Aufgaben zu stoppen."
+      }
+    },
+    "ExecutorService.awaitTermination": {
+      "signatures": [
+        "(long timeout, TimeUnit unit)"
+      ],
+      "summary": {
+        "en": "Waits for all tasks to finish or the timeout to pass.",
+        "de": "Wartet, bis alle Aufgaben beendet sind oder die Zeit abläuft."
+      }
+    },
+    "ExecutorService.invokeAll": {
+      "signatures": [
+        "(Collection<? extends Callable<T>> tasks)"
+      ],
+      "summary": {
+        "en": "Runs all tasks and returns their futures.",
+        "de": "Führt alle Aufgaben aus und liefert ihre Futures."
+      }
+    },
+    "ExecutorService.invokeAny": {
+      "signatures": [
+        "(Collection<? extends Callable<T>> tasks)"
+      ],
+      "summary": {
+        "en": "Runs tasks and returns the result of one that succeeded.",
+        "de": "Führt Aufgaben aus und liefert das Ergebnis einer erfolgreichen."
+      }
+    },
+    "ExecutorService.isShutdown": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the executor has been shut down.",
+        "de": "Prüft, ob der Executor heruntergefahren wurde."
+      }
+    },
+    "ExecutorService.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Shuts down and waits for the tasks to finish.",
+        "de": "Fährt herunter und wartet auf das Ende der Aufgaben."
+      }
+    },
+    "CompletableFuture.thenApply": {
+      "signatures": [
+        "(Function<? super T, ? extends U> fn)"
+      ],
+      "summary": {
+        "en": "Transforms the result when it completes.",
+        "de": "Wandelt das Ergebnis nach Abschluss um."
+      }
+    },
+    "CompletableFuture.thenAccept": {
+      "signatures": [
+        "(Consumer<? super T> action)"
+      ],
+      "summary": {
+        "en": "Consumes the result when it completes.",
+        "de": "Verarbeitet das Ergebnis nach Abschluss."
+      }
+    },
+    "CompletableFuture.thenRun": {
+      "signatures": [
+        "(Runnable action)"
+      ],
+      "summary": {
+        "en": "Runs an action when it completes.",
+        "de": "Führt nach Abschluss eine Aktion aus."
+      }
+    },
+    "CompletableFuture.thenCompose": {
+      "signatures": [
+        "(Function<? super T, ? extends CompletionStage<U>> fn)"
+      ],
+      "summary": {
+        "en": "Chains another asynchronous stage.",
+        "de": "Verkettet eine weitere asynchrone Stufe."
+      }
+    },
+    "CompletableFuture.thenCombine": {
+      "signatures": [
+        "(CompletionStage<? extends U> other, BiFunction<? super T, ? super U, ? extends V> fn)"
+      ],
+      "summary": {
+        "en": "Combines the results of two futures.",
+        "de": "Verbindet die Ergebnisse zweier Futures."
+      }
+    },
+    "CompletableFuture.join": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Waits for the result without checked exceptions.",
+        "de": "Wartet auf das Ergebnis ohne geprüfte Ausnahmen."
+      }
+    },
+    "CompletableFuture.get": {
+      "signatures": [
+        "()",
+        "(long timeout, TimeUnit unit)"
+      ],
+      "summary": {
+        "en": "Waits for the result.",
+        "de": "Wartet auf das Ergebnis."
+      }
+    },
+    "CompletableFuture.exceptionally": {
+      "signatures": [
+        "(Function<Throwable, ? extends T> fn)"
+      ],
+      "summary": {
+        "en": "Handles an exception by providing a replacement result.",
+        "de": "Behandelt eine Ausnahme durch ein Ersatzergebnis."
+      }
+    },
+    "CompletableFuture.handle": {
+      "signatures": [
+        "(BiFunction<? super T, Throwable, ? extends U> fn)"
+      ],
+      "summary": {
+        "en": "Handles the result or exception.",
+        "de": "Behandelt Ergebnis oder Ausnahme."
+      }
+    },
+    "CompletableFuture.whenComplete": {
+      "signatures": [
+        "(BiConsumer<? super T, ? super Throwable> action)"
+      ],
+      "summary": {
+        "en": "Runs an action with the result or exception.",
+        "de": "Führt eine Aktion mit Ergebnis oder Ausnahme aus."
+      }
+    },
+    "CompletableFuture.complete": {
+      "signatures": [
+        "(T value)"
+      ],
+      "summary": {
+        "en": "Completes the future with a value.",
+        "de": "Schließt das Future mit einem Wert ab."
+      }
+    },
+    "CompletableFuture.orTimeout": {
+      "signatures": [
+        "(long timeout, TimeUnit unit)"
+      ],
+      "summary": {
+        "en": "Fails the future with a timeout if not done in time.",
+        "de": "Lässt das Future mit einem Timeout scheitern, wenn es nicht rechtzeitig fertig ist."
+      }
+    },
+    "Future.get": {
+      "signatures": [
+        "()",
+        "(long timeout, TimeUnit unit)"
+      ],
+      "summary": {
+        "en": "Waits for the result.",
+        "de": "Wartet auf das Ergebnis."
+      }
+    },
+    "Future.cancel": {
+      "signatures": [
+        "(boolean mayInterruptIfRunning)"
+      ],
+      "summary": {
+        "en": "Attempts to cancel the task.",
+        "de": "Versucht, die Aufgabe abzubrechen."
+      }
+    },
+    "Future.isDone": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the task is complete.",
+        "de": "Prüft, ob die Aufgabe abgeschlossen ist."
+      }
+    },
+    "Future.isCancelled": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the task was cancelled.",
+        "de": "Prüft, ob die Aufgabe abgebrochen wurde."
+      }
+    },
+    "Object.equals": {
+      "signatures": [
+        "(Object obj)"
+      ],
+      "summary": {
+        "en": "Tests whether another object is equal to this one.",
+        "de": "Prüft, ob ein anderes Objekt gleich diesem ist."
+      }
+    },
+    "Object.hashCode": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a hash code for the object.",
+        "de": "Liefert einen Hashcode für das Objekt."
+      }
+    },
+    "Object.toString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a string representation of the object.",
+        "de": "Liefert eine Zeichenkettendarstellung des Objekts."
+      }
+    },
+    "Object.getClass": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the runtime class of the object.",
+        "de": "Liefert die Laufzeitklasse des Objekts."
+      }
+    },
+    "Object.notify": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Wakes one thread waiting on this object.",
+        "de": "Weckt einen auf diesem Objekt wartenden Thread."
+      }
+    },
+    "Object.notifyAll": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Wakes all threads waiting on this object.",
+        "de": "Weckt alle auf diesem Objekt wartenden Threads."
+      }
+    },
+    "Object.wait": {
+      "signatures": [
+        "()",
+        "(long timeoutMillis)"
+      ],
+      "summary": {
+        "en": "Waits until notified.",
+        "de": "Wartet auf eine Benachrichtigung."
+      }
+    },
+    "Iterator.hasNext": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether more elements exist.",
+        "de": "Prüft, ob weitere Elemente vorhanden sind."
+      }
+    },
+    "Iterator.next": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the next element.",
+        "de": "Liefert das nächste Element."
+      }
+    },
+    "Iterator.remove": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes the last returned element.",
+        "de": "Entfernt das zuletzt gelieferte Element."
+      }
+    },
+    "Logger.info": {
+      "signatures": [
+        "(String msg)"
+      ],
+      "summary": {
+        "en": "Logs a message at level INFO.",
+        "de": "Protokolliert eine Meldung auf Stufe INFO."
+      }
+    },
+    "Logger.warning": {
+      "signatures": [
+        "(String msg)"
+      ],
+      "summary": {
+        "en": "Logs a message at level WARNING.",
+        "de": "Protokolliert eine Meldung auf Stufe WARNING."
+      }
+    },
+    "Logger.severe": {
+      "signatures": [
+        "(String msg)"
+      ],
+      "summary": {
+        "en": "Logs a message at level SEVERE.",
+        "de": "Protokolliert eine Meldung auf Stufe SEVERE."
+      }
+    },
+    "Logger.fine": {
+      "signatures": [
+        "(String msg)"
+      ],
+      "summary": {
+        "en": "Logs a message at level FINE.",
+        "de": "Protokolliert eine Meldung auf Stufe FINE."
+      }
+    },
+    "Logger.log": {
+      "signatures": [
+        "(Level level, String msg)",
+        "(Level level, String msg, Throwable thrown)"
+      ],
+      "summary": {
+        "en": "Logs a message at the given level.",
+        "de": "Protokolliert eine Meldung auf der angegebenen Stufe."
+      }
+    },
+    "Logger.setLevel": {
+      "signatures": [
+        "(Level newLevel)"
+      ],
+      "summary": {
+        "en": "Sets the log level of the logger.",
+        "de": "Setzt die Protokollstufe des Loggers."
+      }
+    },
+    "Random.nextInt": {
+      "signatures": [
+        "()",
+        "(int bound)",
+        "(int origin, int bound)"
+      ],
+      "summary": {
+        "en": "Returns a random int.",
+        "de": "Liefert einen zufälligen int."
+      }
+    },
+    "Random.nextDouble": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a random double from 0.0 up to but excluding 1.0.",
+        "de": "Liefert einen zufälligen double von 0,0 (einschließlich) bis 1,0 (ausschließlich)."
+      }
+    },
+    "Random.nextBoolean": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a random boolean.",
+        "de": "Liefert einen zufälligen boolean."
+      }
+    },
+    "Random.nextLong": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a random long.",
+        "de": "Liefert einen zufälligen long."
+      }
+    },
+    "Random.nextGaussian": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a normally distributed random double.",
+        "de": "Liefert einen normalverteilten zufälligen double."
+      }
+    },
+    "Random.ints": {
+      "signatures": [
+        "(long streamSize, int origin, int bound)"
+      ],
+      "summary": {
+        "en": "Returns a stream of random ints.",
+        "de": "Liefert einen Stream zufälliger int-Werte."
+      }
+    },
+    "AtomicInteger.get": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current value.",
+        "de": "Liefert den aktuellen Wert."
+      }
+    },
+    "AtomicInteger.set": {
+      "signatures": [
+        "(int newValue)"
+      ],
+      "summary": {
+        "en": "Sets the value.",
+        "de": "Setzt den Wert."
+      }
+    },
+    "AtomicInteger.incrementAndGet": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Increments and returns the new value.",
+        "de": "Erhöht um 1 und liefert den neuen Wert."
+      }
+    },
+    "AtomicInteger.decrementAndGet": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Decrements and returns the new value.",
+        "de": "Verringert um 1 und liefert den neuen Wert."
+      }
+    },
+    "AtomicInteger.getAndIncrement": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value and then increments it.",
+        "de": "Liefert den Wert und erhöht ihn danach um 1."
+      }
+    },
+    "AtomicInteger.getAndDecrement": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value and then decrements it.",
+        "de": "Liefert den Wert und verringert ihn danach um 1."
+      }
+    },
+    "AtomicInteger.addAndGet": {
+      "signatures": [
+        "(int delta)"
+      ],
+      "summary": {
+        "en": "Adds and returns the new value.",
+        "de": "Addiert und liefert den neuen Wert."
+      }
+    },
+    "AtomicInteger.getAndAdd": {
+      "signatures": [
+        "(int delta)"
+      ],
+      "summary": {
+        "en": "Returns the value and then adds to it.",
+        "de": "Liefert den Wert und addiert danach."
+      }
+    },
+    "AtomicInteger.compareAndSet": {
+      "signatures": [
+        "(int expectedValue, int newValue)"
+      ],
+      "summary": {
+        "en": "Sets the value if it equals the expected one.",
+        "de": "Setzt den Wert, wenn er dem erwarteten entspricht."
+      }
+    },
+    "AtomicInteger.updateAndGet": {
+      "signatures": [
+        "(IntUnaryOperator updateFunction)"
+      ],
+      "summary": {
+        "en": "Applies a function and returns the new value.",
+        "de": "Wendet eine Funktion an und liefert den neuen Wert."
+      }
+    },
+    "AtomicReference.get": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current reference.",
+        "de": "Liefert die aktuelle Referenz."
+      }
+    },
+    "AtomicReference.set": {
+      "signatures": [
+        "(V newValue)"
+      ],
+      "summary": {
+        "en": "Sets the reference.",
+        "de": "Setzt die Referenz."
+      }
+    },
+    "AtomicReference.compareAndSet": {
+      "signatures": [
+        "(V expectedValue, V newValue)"
+      ],
+      "summary": {
+        "en": "Sets the reference if it equals the expected one.",
+        "de": "Setzt die Referenz, wenn sie der erwarteten entspricht."
+      }
+    },
+    "Lock.lock": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Acquires the lock.",
+        "de": "Erwirbt die Sperre."
+      }
+    },
+    "Lock.unlock": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Releases the lock.",
+        "de": "Gibt die Sperre frei."
+      }
+    },
+    "Lock.tryLock": {
+      "signatures": [
+        "()",
+        "(long time, TimeUnit unit)"
+      ],
+      "summary": {
+        "en": "Acquires the lock only if it is free.",
+        "de": "Erwirbt die Sperre nur, wenn sie frei ist."
+      }
+    },
+    "CountDownLatch.countDown": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Decrements the count and releases waiting threads at zero.",
+        "de": "Verringert den Zähler und gibt bei null wartende Threads frei."
+      }
+    },
+    "CountDownLatch.await": {
+      "signatures": [
+        "()",
+        "(long timeout, TimeUnit unit)"
+      ],
+      "summary": {
+        "en": "Waits until the count reaches zero.",
+        "de": "Wartet, bis der Zähler null erreicht."
+      }
+    },
+    "Path.resolve": {
+      "signatures": [
+        "(String other)",
+        "(Path other)"
+      ],
+      "summary": {
+        "en": "Resolves a path against this one.",
+        "de": "Löst einen Pfad relativ zu diesem auf."
+      }
+    },
+    "Path.getFileName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the file name part.",
+        "de": "Liefert den Dateinamen."
+      }
+    },
+    "Path.getParent": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the parent path.",
+        "de": "Liefert den übergeordneten Pfad."
+      }
+    },
+    "Path.toAbsolutePath": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the absolute path.",
+        "de": "Liefert den absoluten Pfad."
+      }
+    },
+    "Path.normalize": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes redundant name elements such as . and ..",
+        "de": "Entfernt überflüssige Namensbestandteile wie . und .."
+      }
+    },
+    "Path.toFile": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Converts the path to a File.",
+        "de": "Wandelt den Pfad in eine File um."
+      }
+    },
+    "Path.startsWith": {
+      "signatures": [
+        "(String other)"
+      ],
+      "summary": {
+        "en": "Tests whether the path starts with the given path.",
+        "de": "Prüft, ob der Pfad mit dem angegebenen Pfad beginnt."
+      }
+    },
+    "Path.relativize": {
+      "signatures": [
+        "(Path other)"
+      ],
+      "summary": {
+        "en": "Builds a relative path to another path.",
+        "de": "Bildet einen relativen Pfad zu einem anderen Pfad."
+      }
+    },
+    "BigDecimal.add": {
+      "signatures": [
+        "(BigDecimal augend)"
+      ],
+      "summary": {
+        "en": "Adds another BigDecimal.",
+        "de": "Addiert ein anderes BigDecimal."
+      }
+    },
+    "BigDecimal.subtract": {
+      "signatures": [
+        "(BigDecimal subtrahend)"
+      ],
+      "summary": {
+        "en": "Subtracts another BigDecimal.",
+        "de": "Subtrahiert ein anderes BigDecimal."
+      }
+    },
+    "BigDecimal.multiply": {
+      "signatures": [
+        "(BigDecimal multiplicand)"
+      ],
+      "summary": {
+        "en": "Multiplies by another BigDecimal.",
+        "de": "Multipliziert mit einem anderen BigDecimal."
+      }
+    },
+    "BigDecimal.divide": {
+      "signatures": [
+        "(BigDecimal divisor)",
+        "(BigDecimal divisor, int scale, RoundingMode roundingMode)"
+      ],
+      "summary": {
+        "en": "Divides by another BigDecimal.",
+        "de": "Dividiert durch ein anderes BigDecimal."
+      }
+    },
+    "BigDecimal.setScale": {
+      "signatures": [
+        "(int newScale, RoundingMode roundingMode)"
+      ],
+      "summary": {
+        "en": "Sets the number of decimal places.",
+        "de": "Setzt die Anzahl der Nachkommastellen."
+      }
+    },
+    "BigInteger.add": {
+      "signatures": [
+        "(BigInteger val)"
+      ],
+      "summary": {
+        "en": "Adds another BigInteger.",
+        "de": "Addiert ein anderes BigInteger."
+      }
+    },
+    "BigInteger.multiply": {
+      "signatures": [
+        "(BigInteger val)"
+      ],
+      "summary": {
+        "en": "Multiplies by another BigInteger.",
+        "de": "Multipliziert mit einem anderen BigInteger."
+      }
+    },
+    "BigInteger.pow": {
+      "signatures": [
+        "(int exponent)"
+      ],
+      "summary": {
+        "en": "Raises to a power.",
+        "de": "Potenziert."
+      }
+    },
+    "BigInteger.mod": {
+      "signatures": [
+        "(BigInteger m)"
+      ],
+      "summary": {
+        "en": "Returns the non-negative modulus.",
+        "de": "Liefert den nichtnegativen Modulo-Wert."
+      }
+    },
+    "Class.getName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the full name of the class.",
+        "de": "Liefert den vollständigen Namen der Klasse."
+      }
+    },
+    "Class.getSimpleName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the simple name of the class.",
+        "de": "Liefert den einfachen Namen der Klasse."
+      }
+    },
+    "Throwable.getMessage": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the detail message.",
+        "de": "Liefert die Detailmeldung."
+      }
+    },
+    "Throwable.printStackTrace": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Prints the stack trace to standard error.",
+        "de": "Gibt den Stack-Trace auf der Standardfehlerausgabe aus."
+      }
+    },
+    "Throwable.getCause": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the cause of the exception.",
+        "de": "Liefert die Ursache der Ausnahme."
+      }
+    },
+    "Throwable.addSuppressed": {
+      "signatures": [
+        "(Throwable exception)"
+      ],
+      "summary": {
+        "en": "Adds a suppressed exception.",
+        "de": "Fügt eine unterdrückte Ausnahme hinzu."
+      }
+    },
+    "Collection.add": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Adds an element.",
+        "de": "Fügt ein Element hinzu."
+      }
+    },
+    "Collection.size": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of elements.",
+        "de": "Liefert die Anzahl der Elemente."
+      }
+    },
+    "Deque.push": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Pushes an element onto the front.",
+        "de": "Legt ein Element vorn ab."
+      }
+    },
+    "Deque.pop": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the first element.",
+        "de": "Entfernt das erste Element und liefert es."
+      }
+    },
+    "Deque.peek": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the first element without removing it, or null.",
+        "de": "Liefert das erste Element ohne es zu entfernen, oder null."
+      }
+    },
+    "Deque.offer": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Adds an element at the end.",
+        "de": "Fügt ein Element am Ende hinzu."
+      }
+    },
+    "Deque.poll": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the first element, or null.",
+        "de": "Entfernt das erste Element und liefert es, oder null."
+      }
+    },
+    "Deque.addFirst": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Inserts an element at the front.",
+        "de": "Fügt ein Element vorn ein."
+      }
+    },
+    "Deque.addLast": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Inserts an element at the end.",
+        "de": "Fügt ein Element am Ende ein."
+      }
+    },
+    "Deque.pollFirst": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the first element, or null.",
+        "de": "Entfernt das erste Element und liefert es, oder null."
+      }
+    },
+    "Deque.pollLast": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the last element, or null.",
+        "de": "Entfernt das letzte Element und liefert es, oder null."
+      }
+    },
+    "Deque.peekFirst": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the first element without removing it, or null.",
+        "de": "Liefert das erste Element ohne es zu entfernen, oder null."
+      }
+    },
+    "Deque.peekLast": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the last element without removing it, or null.",
+        "de": "Liefert das letzte Element ohne es zu entfernen, oder null."
+      }
+    },
+    "Queue.offer": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Adds an element to the queue.",
+        "de": "Fügt der Warteschlange ein Element hinzu."
+      }
+    },
+    "Queue.poll": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes and returns the head, or null.",
+        "de": "Entfernt den Kopf und liefert ihn, oder null."
+      }
+    },
+    "Queue.peek": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the head without removing it, or null.",
+        "de": "Liefert den Kopf ohne ihn zu entfernen, oder null."
+      }
+    },
+    "BlockingQueue.put": {
+      "signatures": [
+        "(E e)"
+      ],
+      "summary": {
+        "en": "Adds an element, waiting for space.",
+        "de": "Fügt ein Element hinzu und wartet auf freien Platz."
+      }
+    },
+    "BlockingQueue.take": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Removes the head, waiting until one is available.",
+        "de": "Entfernt den Kopf und wartet, bis einer verfügbar ist."
+      }
+    },
+    "TreeMap.firstKey": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the lowest key.",
+        "de": "Liefert den kleinsten Schlüssel."
+      }
+    },
+    "TreeMap.lastKey": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the highest key.",
+        "de": "Liefert den größten Schlüssel."
+      }
+    },
+    "TreeMap.floorKey": {
+      "signatures": [
+        "(K key)"
+      ],
+      "summary": {
+        "en": "Returns the greatest key less than or equal to the given key.",
+        "de": "Liefert den größten Schlüssel, der kleiner oder gleich dem angegebenen ist."
+      }
+    },
+    "TreeMap.ceilingKey": {
+      "signatures": [
+        "(K key)"
+      ],
+      "summary": {
+        "en": "Returns the least key greater than or equal to the given key.",
+        "de": "Liefert den kleinsten Schlüssel, der größer oder gleich dem angegebenen ist."
+      }
+    },
+    "TreeMap.headMap": {
+      "signatures": [
+        "(K toKey)"
+      ],
+      "summary": {
+        "en": "Returns the part of the map with keys below toKey.",
+        "de": "Liefert den Teil der Map mit Schlüsseln unterhalb von toKey."
+      }
+    },
+    "TreeMap.tailMap": {
+      "signatures": [
+        "(K fromKey)"
+      ],
+      "summary": {
+        "en": "Returns the part of the map with keys from fromKey.",
+        "de": "Liefert den Teil der Map mit Schlüsseln ab fromKey."
+      }
+    },
+    "Collector.of": {
+      "signatures": [
+        "(Supplier<R> supplier, BiConsumer<R, T> accumulator, BinaryOperator<R> combiner, Characteristics... characteristics)"
+      ],
+      "summary": {
+        "en": "Creates a custom collector.",
+        "de": "Erstellt einen eigenen Collector."
+      }
+    },
+    "Function.apply": {
+      "signatures": [
+        "(T t)"
+      ],
+      "summary": {
+        "en": "Applies the function to the argument.",
+        "de": "Wendet die Funktion auf das Argument an."
+      }
+    },
+    "Function.andThen": {
+      "signatures": [
+        "(Function<? super R, ? extends V> after)"
+      ],
+      "summary": {
+        "en": "Runs another function on the result.",
+        "de": "Wendet eine weitere Funktion auf das Ergebnis an."
+      }
+    },
+    "Predicate.test": {
+      "signatures": [
+        "(T t)"
+      ],
+      "summary": {
+        "en": "Evaluates the predicate on the argument.",
+        "de": "Wertet das Prädikat für das Argument aus."
+      }
+    },
+    "Predicate.negate": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the negated predicate.",
+        "de": "Liefert das negierte Prädikat."
+      }
+    },
+    "Predicate.and": {
+      "signatures": [
+        "(Predicate<? super T> other)"
+      ],
+      "summary": {
+        "en": "Returns the logical AND with another predicate.",
+        "de": "Liefert das logische UND mit einem anderen Prädikat."
+      }
+    },
+    "Predicate.or": {
+      "signatures": [
+        "(Predicate<? super T> other)"
+      ],
+      "summary": {
+        "en": "Returns the logical OR with another predicate.",
+        "de": "Liefert das logische ODER mit einem anderen Prädikat."
+      }
+    },
+    "Consumer.accept": {
+      "signatures": [
+        "(T t)"
+      ],
+      "summary": {
+        "en": "Performs the operation on the argument.",
+        "de": "Führt die Operation für das Argument aus."
+      }
+    },
+    "Supplier.get": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a result.",
+        "de": "Liefert ein Ergebnis."
+      }
+    },
+    "Runnable.run": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Runs the task.",
+        "de": "Führt die Aufgabe aus."
+      }
+    },
+    "Callable.call": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Computes a result or throws an exception.",
+        "de": "Berechnet ein Ergebnis oder wirft eine Ausnahme."
+      }
+    },
+    "Comparator.compare": {
+      "signatures": [
+        "(T o1, T o2)"
+      ],
+      "summary": {
+        "en": "Compares two objects.",
+        "de": "Vergleicht zwei Objekte."
+      }
+    },
+    "Comparator.reversed": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a comparator with reversed order.",
+        "de": "Liefert einen Comparator mit umgekehrter Reihenfolge."
+      }
+    },
+    "Comparator.thenComparing": {
+      "signatures": [
+        "(Comparator<? super T> other)",
+        "(Function<? super T, ? extends U> keyExtractor)"
+      ],
+      "summary": {
+        "en": "Adds a secondary sort criterion.",
+        "de": "Fügt ein zweites Sortierkriterium hinzu."
+      }
+    },
+    "Comparable.compareTo": {
+      "signatures": [
+        "(T o)"
+      ],
+      "summary": {
+        "en": "Compares this object with another.",
+        "de": "Vergleicht dieses Objekt mit einem anderen."
+      }
+    },
+    "Enum.name": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the name of the constant.",
+        "de": "Liefert den Namen der Konstante."
+      }
+    },
+    "Enum.ordinal": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the position of the constant.",
+        "de": "Liefert die Position der Konstante."
+      }
+    },
+    "Integer.intValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value as an int.",
+        "de": "Liefert den Wert als int."
+      }
+    },
+    "Integer.doubleValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value as a double.",
+        "de": "Liefert den Wert als double."
+      }
+    },
+    "Double.intValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value as an int.",
+        "de": "Liefert den Wert als int."
+      }
+    },
+    "Double.doubleValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value as a double.",
+        "de": "Liefert den Wert als double."
+      }
+    },
+    "Double.isNaN": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Tests whether the value is not a number.",
+        "de": "Prüft, ob der Wert keine Zahl (NaN) ist."
+      }
+    },
+    "Character.charValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value as a char.",
+        "de": "Liefert den Wert als char."
+      }
+    },
+    "Instant.toEpochMilli": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the epoch milliseconds.",
+        "de": "Liefert die Millisekunden seit der Epoche."
+      }
+    },
+    "Instant.plusSeconds": {
+      "signatures": [
+        "(long secondsToAdd)"
+      ],
+      "summary": {
+        "en": "Returns the instant plus seconds.",
+        "de": "Liefert den Zeitpunkt plus Sekunden."
+      }
+    },
+    "Instant.isBefore": {
+      "signatures": [
+        "(Instant otherInstant)"
+      ],
+      "summary": {
+        "en": "Tests whether the instant is before another.",
+        "de": "Prüft, ob der Zeitpunkt vor einem anderen liegt."
+      }
+    },
+    "Instant.isAfter": {
+      "signatures": [
+        "(Instant otherInstant)"
+      ],
+      "summary": {
+        "en": "Tests whether the instant is after another.",
+        "de": "Prüft, ob der Zeitpunkt nach einem anderen liegt."
+      }
+    },
+    "ZonedDateTime.toInstant": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Converts to an Instant.",
+        "de": "Wandelt in einen Instant um."
+      }
+    },
+    "ZonedDateTime.format": {
+      "signatures": [
+        "(DateTimeFormatter formatter)"
+      ],
+      "summary": {
+        "en": "Formats the date-time with a formatter.",
+        "de": "Formatiert Datum und Uhrzeit mit einem Formatierer."
+      }
+    },
+    "DateTimeFormatter.format": {
+      "signatures": [
+        "(TemporalAccessor temporal)"
+      ],
+      "summary": {
+        "en": "Formats a date-time object.",
+        "de": "Formatiert ein Datums-/Zeitobjekt."
+      }
+    },
+    "DateTimeFormatter.withLocale": {
+      "signatures": [
+        "(Locale locale)"
+      ],
+      "summary": {
+        "en": "Returns a formatter with the given locale.",
+        "de": "Liefert einen Formatierer mit der angegebenen Locale."
+      }
+    },
+    "HttpClient.send": {
+      "signatures": [
+        "(HttpRequest request, HttpResponse.BodyHandler<T> responseBodyHandler)"
+      ],
+      "summary": {
+        "en": "Sends a request and waits for the response.",
+        "de": "Sendet eine Anfrage und wartet auf die Antwort."
+      }
+    },
+    "HttpClient.sendAsync": {
+      "signatures": [
+        "(HttpRequest request, HttpResponse.BodyHandler<T> responseBodyHandler)"
+      ],
+      "summary": {
+        "en": "Sends a request asynchronously.",
+        "de": "Sendet eine Anfrage asynchron."
+      }
+    },
+    "HttpResponse.body": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the response body.",
+        "de": "Liefert den Antworttext."
+      }
+    },
+    "HttpResponse.statusCode": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the HTTP status code.",
+        "de": "Liefert den HTTP-Statuscode."
+      }
+    },
+    "InputStream.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the stream.",
+        "de": "Schließt den Stream."
+      }
+    },
+    "OutputStream.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the stream.",
+        "de": "Schließt den Stream."
+      }
+    },
+    "Map.Entry.getKey": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the key of the entry.",
+        "de": "Liefert den Schlüssel des Eintrags."
+      }
+    },
+    "Map.Entry.getValue": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value of the entry.",
+        "de": "Liefert den Wert des Eintrags."
+      }
+    },
+    "Socket.getInputStream": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the input stream of the socket.",
+        "de": "Liefert den Eingabestream des Sockets."
+      }
+    },
+    "Socket.getOutputStream": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the output stream of the socket.",
+        "de": "Liefert den Ausgabestream des Sockets."
+      }
+    },
+    "Socket.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the socket.",
+        "de": "Schließt den Socket."
+      }
+    },
+    "URI.create": {
+      "signatures": [
+        "(String str)"
+      ],
+      "summary": {
+        "en": "Creates a URI from a string.",
+        "de": "Erstellt einen URI aus einer Zeichenkette."
+      }
+    }
+  }
+}

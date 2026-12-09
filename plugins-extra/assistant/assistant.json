@@ -1,0 +1,11 @@
+{
+    "id": "org.wplus.assistant",
+    "name": "Assistant",
+    "description": "Chat with Claude, ChatGPT, Gemini or a local model (Ollama) about the document; the project's CLAUDE.md is sent along.",
+    "translations": {
+        "de": {
+            "name": "Assistent",
+            "description": "Chat mit Claude, ChatGPT, Gemini oder einem lokalen Modell (Ollama) über das Dokument; die CLAUDE.md des Projekts wird mitgeschickt."
+        }
+    }
+}

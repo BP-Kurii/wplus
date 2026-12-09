@@ -1,0 +1,4454 @@
+{
+  "preferredTypes": [
+    "PDO",
+    "PDOStatement",
+    "DateTime"
+  ],
+  "functions": {
+    "strlen": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Returns the length of a string in bytes.",
+        "de": "Gibt die Länge eines Strings in Bytes zurück."
+      }
+    },
+    "str_replace": {
+      "signatures": [
+        "(array|string $search, array|string $replace, string|array $subject, int &$count = null)"
+      ],
+      "summary": {
+        "en": "Replaces all occurrences of the search string with the replacement.",
+        "de": "Ersetzt alle Vorkommen des Suchstrings durch den Ersatzstring."
+      }
+    },
+    "str_ireplace": {
+      "signatures": [
+        "(array|string $search, array|string $replace, string|array $subject, int &$count = null)"
+      ],
+      "summary": {
+        "en": "Case-insensitive version of str_replace().",
+        "de": "Groß-/Kleinschreibung ignorierende Variante von str_replace()."
+      }
+    },
+    "str_contains": {
+      "signatures": [
+        "(string $haystack, string $needle)"
+      ],
+      "summary": {
+        "en": "Checks whether a string contains a substring.",
+        "de": "Prüft, ob ein String einen Teilstring enthält."
+      }
+    },
+    "str_starts_with": {
+      "signatures": [
+        "(string $haystack, string $needle)"
+      ],
+      "summary": {
+        "en": "Checks whether a string starts with a given substring.",
+        "de": "Prüft, ob ein String mit einem Teilstring beginnt."
+      }
+    },
+    "str_ends_with": {
+      "signatures": [
+        "(string $haystack, string $needle)"
+      ],
+      "summary": {
+        "en": "Checks whether a string ends with a given substring.",
+        "de": "Prüft, ob ein String mit einem Teilstring endet."
+      }
+    },
+    "substr": {
+      "signatures": [
+        "(string $string, int $offset, ?int $length = null)"
+      ],
+      "summary": {
+        "en": "Returns part of a string.",
+        "de": "Gibt einen Teil eines Strings zurück."
+      }
+    },
+    "substr_count": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0, ?int $length = null)"
+      ],
+      "summary": {
+        "en": "Counts the occurrences of a substring.",
+        "de": "Zählt die Vorkommen eines Teilstrings."
+      }
+    },
+    "substr_replace": {
+      "signatures": [
+        "(array|string $string, array|string $replace, array|int $offset, array|int|null $length = null)"
+      ],
+      "summary": {
+        "en": "Replaces text within a portion of a string.",
+        "de": "Ersetzt Text innerhalb eines Teils eines Strings."
+      }
+    },
+    "strpos": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0)"
+      ],
+      "summary": {
+        "en": "Finds the position of the first occurrence of a substring.",
+        "de": "Sucht die Position des ersten Vorkommens eines Teilstrings."
+      }
+    },
+    "stripos": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0)"
+      ],
+      "summary": {
+        "en": "Case-insensitive version of strpos().",
+        "de": "Groß-/Kleinschreibung ignorierende Variante von strpos()."
+      }
+    },
+    "strrpos": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0)"
+      ],
+      "summary": {
+        "en": "Finds the position of the last occurrence of a substring.",
+        "de": "Sucht die Position des letzten Vorkommens eines Teilstrings."
+      }
+    },
+    "strripos": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0)"
+      ],
+      "summary": {
+        "en": "Case-insensitive version of strrpos().",
+        "de": "Groß-/Kleinschreibung ignorierende Variante von strrpos()."
+      }
+    },
+    "strstr": {
+      "signatures": [
+        "(string $haystack, string $needle, bool $before_needle = false)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a string and returns the rest of the string.",
+        "de": "Sucht das erste Vorkommen eines Strings und gibt den Rest zurück."
+      }
+    },
+    "strrchr": {
+      "signatures": [
+        "(string $haystack, string $needle)"
+      ],
+      "summary": {
+        "en": "Returns the part of a string from the last occurrence of a character.",
+        "de": "Gibt den Teil eines Strings ab dem letzten Vorkommen eines Zeichens zurück."
+      }
+    },
+    "strcmp": {
+      "signatures": [
+        "(string $string1, string $string2)"
+      ],
+      "summary": {
+        "en": "Binary-safe string comparison.",
+        "de": "Binärsicherer Stringvergleich."
+      }
+    },
+    "strcasecmp": {
+      "signatures": [
+        "(string $string1, string $string2)"
+      ],
+      "summary": {
+        "en": "Case-insensitive binary-safe string comparison.",
+        "de": "Binärsicherer Stringvergleich ohne Beachtung der Groß-/Kleinschreibung."
+      }
+    },
+    "strncmp": {
+      "signatures": [
+        "(string $string1, string $string2, int $length)"
+      ],
+      "summary": {
+        "en": "Compares the first n characters of two strings.",
+        "de": "Vergleicht die ersten n Zeichen zweier Strings."
+      }
+    },
+    "strnatcmp": {
+      "signatures": [
+        "(string $string1, string $string2)"
+      ],
+      "summary": {
+        "en": "Compares strings using a natural order algorithm.",
+        "de": "Vergleicht Strings in natürlicher Reihenfolge."
+      }
+    },
+    "strnatcasecmp": {
+      "signatures": [
+        "(string $string1, string $string2)"
+      ],
+      "summary": {
+        "en": "Case-insensitive natural order string comparison.",
+        "de": "Natürlicher Stringvergleich ohne Beachtung der Groß-/Kleinschreibung."
+      }
+    },
+    "trim": {
+      "signatures": [
+        "(string $string, string $characters = \" \\n\\r\\t\\v\\x00\")"
+      ],
+      "summary": {
+        "en": "Strips whitespace or other characters from both ends of a string.",
+        "de": "Entfernt Leerraum oder andere Zeichen am Anfang und Ende eines Strings."
+      }
+    },
+    "ltrim": {
+      "signatures": [
+        "(string $string, string $characters = \" \\n\\r\\t\\v\\x00\")"
+      ],
+      "summary": {
+        "en": "Strips characters from the beginning of a string.",
+        "de": "Entfernt Zeichen am Anfang eines Strings."
+      }
+    },
+    "rtrim": {
+      "signatures": [
+        "(string $string, string $characters = \" \\n\\r\\t\\v\\x00\")"
+      ],
+      "summary": {
+        "en": "Strips characters from the end of a string.",
+        "de": "Entfernt Zeichen am Ende eines Strings."
+      }
+    },
+    "explode": {
+      "signatures": [
+        "(string $separator, string $string, int $limit = PHP_INT_MAX)"
+      ],
+      "summary": {
+        "en": "Splits a string by a separator into an array.",
+        "de": "Teilt einen String an einem Trennzeichen in ein Array."
+      }
+    },
+    "implode": {
+      "signatures": [
+        "(array $array)",
+        "(string $separator, ?array $array)"
+      ],
+      "summary": {
+        "en": "Joins array elements into a string.",
+        "de": "Verbindet Array-Elemente zu einem String."
+      }
+    },
+    "join": {
+      "signatures": [
+        "(string $separator, ?array $array)"
+      ],
+      "summary": {
+        "en": "Alias of implode().",
+        "de": "Alias von implode()."
+      }
+    },
+    "sprintf": {
+      "signatures": [
+        "(string $format, mixed ...$values)"
+      ],
+      "summary": {
+        "en": "Returns a formatted string.",
+        "de": "Gibt einen formatierten String zurück."
+      }
+    },
+    "vsprintf": {
+      "signatures": [
+        "(string $format, array $values)"
+      ],
+      "summary": {
+        "en": "Returns a formatted string from an array of values.",
+        "de": "Gibt einen formatierten String aus einem Array von Werten zurück."
+      }
+    },
+    "printf": {
+      "signatures": [
+        "(string $format, mixed ...$values)"
+      ],
+      "summary": {
+        "en": "Outputs a formatted string.",
+        "de": "Gibt einen formatierten String aus."
+      }
+    },
+    "vprintf": {
+      "signatures": [
+        "(string $format, array $values)"
+      ],
+      "summary": {
+        "en": "Outputs a formatted string from an array of values.",
+        "de": "Gibt einen formatierten String aus einem Array von Werten aus."
+      }
+    },
+    "number_format": {
+      "signatures": [
+        "(float $num, int $decimals = 0, ?string $decimal_separator = \".\", ?string $thousands_separator = \",\")"
+      ],
+      "summary": {
+        "en": "Formats a number with grouped thousands.",
+        "de": "Formatiert eine Zahl mit Tausendertrennzeichen."
+      }
+    },
+    "strtolower": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Converts a string to lowercase.",
+        "de": "Wandelt einen String in Kleinbuchstaben um."
+      }
+    },
+    "strtoupper": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Converts a string to uppercase.",
+        "de": "Wandelt einen String in Großbuchstaben um."
+      }
+    },
+    "ucfirst": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Makes the first character uppercase.",
+        "de": "Wandelt das erste Zeichen in einen Großbuchstaben um."
+      }
+    },
+    "ucwords": {
+      "signatures": [
+        "(string $string, string $separators = \" \\t\\r\\n\\f\\v\")"
+      ],
+      "summary": {
+        "en": "Makes the first character of each word uppercase.",
+        "de": "Wandelt den ersten Buchstaben jedes Wortes in einen Großbuchstaben um."
+      }
+    },
+    "lcfirst": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Makes the first character lowercase.",
+        "de": "Wandelt das erste Zeichen in einen Kleinbuchstaben um."
+      }
+    },
+    "str_pad": {
+      "signatures": [
+        "(string $string, int $length, string $pad_string = \" \", int $pad_type = STR_PAD_RIGHT)"
+      ],
+      "summary": {
+        "en": "Pads a string to a given length.",
+        "de": "Füllt einen String auf eine bestimmte Länge auf."
+      }
+    },
+    "str_repeat": {
+      "signatures": [
+        "(string $string, int $times)"
+      ],
+      "summary": {
+        "en": "Repeats a string.",
+        "de": "Wiederholt einen String."
+      }
+    },
+    "str_split": {
+      "signatures": [
+        "(string $string, int $length = 1)"
+      ],
+      "summary": {
+        "en": "Splits a string into an array of chunks.",
+        "de": "Teilt einen String in ein Array aus Teilstücken."
+      }
+    },
+    "str_word_count": {
+      "signatures": [
+        "(string $string, int $format = 0, ?string $characters = null)"
+      ],
+      "summary": {
+        "en": "Counts or lists the words in a string.",
+        "de": "Zählt die Wörter eines Strings oder listet sie auf."
+      }
+    },
+    "strrev": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Reverses a string.",
+        "de": "Kehrt einen String um."
+      }
+    },
+    "wordwrap": {
+      "signatures": [
+        "(string $string, int $width = 75, string $break = \"\\n\", bool $cut_long_words = false)"
+      ],
+      "summary": {
+        "en": "Wraps a string to a given number of characters.",
+        "de": "Bricht einen String nach einer bestimmten Zeichenzahl um."
+      }
+    },
+    "nl2br": {
+      "signatures": [
+        "(string $string, bool $use_xhtml = true)"
+      ],
+      "summary": {
+        "en": "Inserts HTML line breaks before newlines.",
+        "de": "Fügt vor Zeilenumbrüchen HTML-Umbrüche ein."
+      }
+    },
+    "htmlspecialchars": {
+      "signatures": [
+        "(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ?string $encoding = null, bool $double_encode = true)"
+      ],
+      "summary": {
+        "en": "Converts special characters to HTML entities.",
+        "de": "Wandelt Sonderzeichen in HTML-Entitäten um."
+      }
+    },
+    "htmlspecialchars_decode": {
+      "signatures": [
+        "(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401)"
+      ],
+      "summary": {
+        "en": "Converts special HTML entities back to characters.",
+        "de": "Wandelt spezielle HTML-Entitäten zurück in Zeichen um."
+      }
+    },
+    "htmlentities": {
+      "signatures": [
+        "(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ?string $encoding = null, bool $double_encode = true)"
+      ],
+      "summary": {
+        "en": "Converts all applicable characters to HTML entities.",
+        "de": "Wandelt alle passenden Zeichen in HTML-Entitäten um."
+      }
+    },
+    "html_entity_decode": {
+      "signatures": [
+        "(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Converts HTML entities to characters.",
+        "de": "Wandelt HTML-Entitäten in Zeichen um."
+      }
+    },
+    "strip_tags": {
+      "signatures": [
+        "(string $string, array|string|null $allowed_tags = null)"
+      ],
+      "summary": {
+        "en": "Strips HTML and PHP tags from a string.",
+        "de": "Entfernt HTML- und PHP-Tags aus einem String."
+      }
+    },
+    "addslashes": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Quotes a string with backslashes.",
+        "de": "Maskiert einen String mit Backslashes."
+      }
+    },
+    "stripslashes": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Removes backslashes added by addslashes().",
+        "de": "Entfernt von addslashes() eingefügte Backslashes."
+      }
+    },
+    "quotemeta": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Quotes meta characters.",
+        "de": "Maskiert Metazeichen."
+      }
+    },
+    "chunk_split": {
+      "signatures": [
+        "(string $string, int $length = 76, string $separator = \"\\r\\n\")"
+      ],
+      "summary": {
+        "en": "Splits a string into smaller chunks.",
+        "de": "Teilt einen String in kleinere Stücke."
+      }
+    },
+    "nl_langinfo": {
+      "signatures": [
+        "(int $item)"
+      ],
+      "summary": {
+        "en": "Queries language and locale information.",
+        "de": "Fragt Sprach- und Lokalisierungsinformationen ab."
+      }
+    },
+    "md5": {
+      "signatures": [
+        "(string $string, bool $binary = false)"
+      ],
+      "summary": {
+        "en": "Calculates the MD5 hash of a string.",
+        "de": "Berechnet den MD5-Hash eines Strings."
+      }
+    },
+    "sha1": {
+      "signatures": [
+        "(string $string, bool $binary = false)"
+      ],
+      "summary": {
+        "en": "Calculates the SHA-1 hash of a string.",
+        "de": "Berechnet den SHA-1-Hash eines Strings."
+      }
+    },
+    "crc32": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Calculates the CRC32 checksum of a string.",
+        "de": "Berechnet die CRC32-Prüfsumme eines Strings."
+      }
+    },
+    "md5_file": {
+      "signatures": [
+        "(string $filename, bool $binary = false)"
+      ],
+      "summary": {
+        "en": "Calculates the MD5 hash of a file.",
+        "de": "Berechnet den MD5-Hash einer Datei."
+      }
+    },
+    "sha1_file": {
+      "signatures": [
+        "(string $filename, bool $binary = false)"
+      ],
+      "summary": {
+        "en": "Calculates the SHA-1 hash of a file.",
+        "de": "Berechnet den SHA-1-Hash einer Datei."
+      }
+    },
+    "hash": {
+      "signatures": [
+        "(string $algo, string $data, bool $binary = false, array $options = [])"
+      ],
+      "summary": {
+        "en": "Generates a hash value of a string.",
+        "de": "Erzeugt einen Hashwert für einen String."
+      }
+    },
+    "hash_file": {
+      "signatures": [
+        "(string $algo, string $filename, bool $binary = false, array $options = [])"
+      ],
+      "summary": {
+        "en": "Generates a hash value of a file.",
+        "de": "Erzeugt einen Hashwert für eine Datei."
+      }
+    },
+    "hash_hmac": {
+      "signatures": [
+        "(string $algo, string $data, string $key, bool $binary = false)"
+      ],
+      "summary": {
+        "en": "Generates a keyed hash value using HMAC.",
+        "de": "Erzeugt einen Hashwert mit Schlüssel per HMAC."
+      }
+    },
+    "hash_equals": {
+      "signatures": [
+        "(string $known_string, string $user_string)"
+      ],
+      "summary": {
+        "en": "Compares two strings in constant time.",
+        "de": "Vergleicht zwei Strings in konstanter Zeit."
+      }
+    },
+    "hash_algos": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the list of registered hashing algorithms.",
+        "de": "Gibt die Liste der registrierten Hash-Algorithmen zurück."
+      }
+    },
+    "base64_encode": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Encodes data with MIME base64.",
+        "de": "Kodiert Daten mit MIME-Base64."
+      }
+    },
+    "base64_decode": {
+      "signatures": [
+        "(string $string, bool $strict = false)"
+      ],
+      "summary": {
+        "en": "Decodes data encoded with base64.",
+        "de": "Dekodiert Base64-kodierte Daten."
+      }
+    },
+    "urlencode": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "URL-encodes a string.",
+        "de": "Kodiert einen String für URLs."
+      }
+    },
+    "urldecode": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Decodes a URL-encoded string.",
+        "de": "Dekodiert einen URL-kodierten String."
+      }
+    },
+    "rawurlencode": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "URL-encodes a string according to RFC 3986.",
+        "de": "Kodiert einen String für URLs nach RFC 3986."
+      }
+    },
+    "rawurldecode": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Decodes a string encoded with rawurlencode().",
+        "de": "Dekodiert einen mit rawurlencode() kodierten String."
+      }
+    },
+    "http_build_query": {
+      "signatures": [
+        "(array|object $data, string $numeric_prefix = \"\", ?string $arg_separator = null, int $encoding_type = PHP_QUERY_RFC1738)"
+      ],
+      "summary": {
+        "en": "Generates a URL-encoded query string.",
+        "de": "Erzeugt einen URL-kodierten Query-String."
+      }
+    },
+    "parse_url": {
+      "signatures": [
+        "(string $url, int $component = -1)"
+      ],
+      "summary": {
+        "en": "Parses a URL and returns its components.",
+        "de": "Zerlegt eine URL in ihre Bestandteile."
+      }
+    },
+    "parse_str": {
+      "signatures": [
+        "(string $string, array &$result)"
+      ],
+      "summary": {
+        "en": "Parses a query string into variables.",
+        "de": "Zerlegt einen Query-String in Variablen."
+      }
+    },
+    "bin2hex": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Converts binary data into hexadecimal.",
+        "de": "Wandelt Binärdaten in Hexadezimal um."
+      }
+    },
+    "hex2bin": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Decodes a hexadecimal string into binary data.",
+        "de": "Wandelt einen Hexadezimal-String in Binärdaten um."
+      }
+    },
+    "dechex": {
+      "signatures": [
+        "(int $num)"
+      ],
+      "summary": {
+        "en": "Converts a decimal number to hexadecimal.",
+        "de": "Wandelt eine Dezimalzahl in Hexadezimal um."
+      }
+    },
+    "hexdec": {
+      "signatures": [
+        "(string $hex_string)"
+      ],
+      "summary": {
+        "en": "Converts a hexadecimal string to a decimal number.",
+        "de": "Wandelt einen Hexadezimal-String in eine Dezimalzahl um."
+      }
+    },
+    "decbin": {
+      "signatures": [
+        "(int $num)"
+      ],
+      "summary": {
+        "en": "Converts a decimal number to binary.",
+        "de": "Wandelt eine Dezimalzahl in Binär um."
+      }
+    },
+    "bindec": {
+      "signatures": [
+        "(string $binary_string)"
+      ],
+      "summary": {
+        "en": "Converts a binary string to a decimal number.",
+        "de": "Wandelt einen Binär-String in eine Dezimalzahl um."
+      }
+    },
+    "base_convert": {
+      "signatures": [
+        "(string $num, int $from_base, int $to_base)"
+      ],
+      "summary": {
+        "en": "Converts a number between arbitrary bases.",
+        "de": "Wandelt eine Zahl zwischen beliebigen Zahlensystemen um."
+      }
+    },
+    "ord": {
+      "signatures": [
+        "(string $character)"
+      ],
+      "summary": {
+        "en": "Returns the byte value of the first character.",
+        "de": "Gibt den Bytewert des ersten Zeichens zurück."
+      }
+    },
+    "chr": {
+      "signatures": [
+        "(int $codepoint)"
+      ],
+      "summary": {
+        "en": "Returns a single-byte character from its code.",
+        "de": "Gibt ein einzelnes Zeichen anhand seines Codes zurück."
+      }
+    },
+    "similar_text": {
+      "signatures": [
+        "(string $string1, string $string2, float &$percent = null)"
+      ],
+      "summary": {
+        "en": "Calculates the similarity between two strings.",
+        "de": "Berechnet die Ähnlichkeit zweier Strings."
+      }
+    },
+    "levenshtein": {
+      "signatures": [
+        "(string $string1, string $string2, int $insertion_cost = 1, int $replacement_cost = 1, int $deletion_cost = 1)"
+      ],
+      "summary": {
+        "en": "Calculates the Levenshtein distance between two strings.",
+        "de": "Berechnet die Levenshtein-Distanz zweier Strings."
+      }
+    },
+    "soundex": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Calculates the soundex key of a string.",
+        "de": "Berechnet den Soundex-Schlüssel eines Strings."
+      }
+    },
+    "metaphone": {
+      "signatures": [
+        "(string $string, int $max_phonemes = 0)"
+      ],
+      "summary": {
+        "en": "Calculates the metaphone key of a string.",
+        "de": "Berechnet den Metaphone-Schlüssel eines Strings."
+      }
+    },
+    "uniqid": {
+      "signatures": [
+        "(string $prefix = \"\", bool $more_entropy = false)"
+      ],
+      "summary": {
+        "en": "Generates a unique ID based on the current time.",
+        "de": "Erzeugt eine eindeutige ID auf Basis der aktuellen Zeit."
+      }
+    },
+    "lcg_value": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a pseudo-random float between 0 and 1.",
+        "de": "Gibt eine Pseudo-Zufallszahl zwischen 0 und 1 zurück."
+      }
+    },
+    "sscanf": {
+      "signatures": [
+        "(string $string, string $format, mixed &...$vars)"
+      ],
+      "summary": {
+        "en": "Parses input from a string according to a format.",
+        "de": "Liest Werte aus einem String nach einem Format."
+      }
+    },
+    "mb_strlen": {
+      "signatures": [
+        "(string $string, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Returns the number of characters in a string.",
+        "de": "Gibt die Anzahl der Zeichen eines Strings zurück."
+      }
+    },
+    "mb_substr": {
+      "signatures": [
+        "(string $string, int $start, ?int $length = null, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Returns part of a multibyte string.",
+        "de": "Gibt einen Teil eines Multibyte-Strings zurück."
+      }
+    },
+    "mb_strtolower": {
+      "signatures": [
+        "(string $string, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Converts a multibyte string to lowercase.",
+        "de": "Wandelt einen Multibyte-String in Kleinbuchstaben um."
+      }
+    },
+    "mb_strtoupper": {
+      "signatures": [
+        "(string $string, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Converts a multibyte string to uppercase.",
+        "de": "Wandelt einen Multibyte-String in Großbuchstaben um."
+      }
+    },
+    "mb_strpos": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Finds the position of the first occurrence in a multibyte string.",
+        "de": "Sucht das erste Vorkommen in einem Multibyte-String."
+      }
+    },
+    "mb_stripos": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Case-insensitive version of mb_strpos().",
+        "de": "Groß-/Kleinschreibung ignorierende Variante von mb_strpos()."
+      }
+    },
+    "mb_strrpos": {
+      "signatures": [
+        "(string $haystack, string $needle, int $offset = 0, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Finds the last occurrence in a multibyte string.",
+        "de": "Sucht das letzte Vorkommen in einem Multibyte-String."
+      }
+    },
+    "mb_str_pad": {
+      "signatures": [
+        "(string $string, int $length, string $pad_string = \" \", int $pad_type = STR_PAD_RIGHT, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Pads a multibyte string to a given length (PHP 8.3+).",
+        "de": "Füllt einen Multibyte-String auf eine bestimmte Länge auf (ab PHP 8.3)."
+      }
+    },
+    "mb_str_split": {
+      "signatures": [
+        "(string $string, int $length = 1, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Splits a multibyte string into an array of chunks.",
+        "de": "Teilt einen Multibyte-String in ein Array aus Teilstücken."
+      }
+    },
+    "mb_substr_count": {
+      "signatures": [
+        "(string $haystack, string $needle, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Counts the occurrences of a substring in a multibyte string.",
+        "de": "Zählt die Vorkommen eines Teilstrings in einem Multibyte-String."
+      }
+    },
+    "mb_convert_case": {
+      "signatures": [
+        "(string $string, int $mode, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Performs case folding on a multibyte string.",
+        "de": "Ändert die Groß-/Kleinschreibung eines Multibyte-Strings."
+      }
+    },
+    "mb_convert_encoding": {
+      "signatures": [
+        "(array|string $string, string $to_encoding, array|string|null $from_encoding = null)"
+      ],
+      "summary": {
+        "en": "Converts a string to another character encoding.",
+        "de": "Wandelt einen String in eine andere Zeichenkodierung um."
+      }
+    },
+    "mb_detect_encoding": {
+      "signatures": [
+        "(string $string, array|string|null $encodings = null, bool $strict = false)"
+      ],
+      "summary": {
+        "en": "Detects the character encoding of a string.",
+        "de": "Erkennt die Zeichenkodierung eines Strings."
+      }
+    },
+    "mb_check_encoding": {
+      "signatures": [
+        "(array|string|null $value = null, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Checks whether a string is valid in an encoding.",
+        "de": "Prüft, ob ein String in einer Kodierung gültig ist."
+      }
+    },
+    "mb_internal_encoding": {
+      "signatures": [
+        "(?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Gets or sets the internal character encoding.",
+        "de": "Liest oder setzt die interne Zeichenkodierung."
+      }
+    },
+    "mb_strwidth": {
+      "signatures": [
+        "(string $string, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Returns the display width of a string.",
+        "de": "Gibt die Anzeigebreite eines Strings zurück."
+      }
+    },
+    "mb_strimwidth": {
+      "signatures": [
+        "(string $string, int $start, int $width, string $trim_marker = \"\", ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Truncates a string to a given display width.",
+        "de": "Kürzt einen String auf eine bestimmte Anzeigebreite."
+      }
+    },
+    "mb_ord": {
+      "signatures": [
+        "(string $string, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Returns the Unicode code point of a character.",
+        "de": "Gibt den Unicode-Codepoint eines Zeichens zurück."
+      }
+    },
+    "mb_chr": {
+      "signatures": [
+        "(int $codepoint, ?string $encoding = null)"
+      ],
+      "summary": {
+        "en": "Returns the character for a Unicode code point.",
+        "de": "Gibt das Zeichen zu einem Unicode-Codepoint zurück."
+      }
+    },
+    "iconv": {
+      "signatures": [
+        "(string $from_encoding, string $to_encoding, string $string)"
+      ],
+      "summary": {
+        "en": "Converts a string from one character encoding to another.",
+        "de": "Wandelt einen String von einer Zeichenkodierung in eine andere um."
+      }
+    },
+    "preg_match": {
+      "signatures": [
+        "(string $pattern, string $subject, array &$matches = null, int $flags = 0, int $offset = 0)"
+      ],
+      "summary": {
+        "en": "Performs a regular expression match.",
+        "de": "Führt einen Abgleich mit einem regulären Ausdruck durch."
+      }
+    },
+    "preg_match_all": {
+      "signatures": [
+        "(string $pattern, string $subject, array &$matches = null, int $flags = 0, int $offset = 0)"
+      ],
+      "summary": {
+        "en": "Performs a global regular expression match.",
+        "de": "Führt einen globalen Abgleich mit einem regulären Ausdruck durch."
+      }
+    },
+    "preg_replace": {
+      "signatures": [
+        "(string|array $pattern, string|array $replacement, string|array $subject, int $limit = -1, int &$count = null)"
+      ],
+      "summary": {
+        "en": "Performs a regular expression search and replace.",
+        "de": "Sucht und ersetzt mit einem regulären Ausdruck."
+      }
+    },
+    "preg_replace_callback": {
+      "signatures": [
+        "(string|array $pattern, callable $callback, string|array $subject, int $limit = -1, int &$count = null, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Regular expression search and replace using a callback.",
+        "de": "Sucht mit einem regulären Ausdruck und ersetzt per Callback."
+      }
+    },
+    "preg_replace_callback_array": {
+      "signatures": [
+        "(array $pattern, string|array $subject, int $limit = -1, int &$count = null, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Search and replace with several patterns and callbacks.",
+        "de": "Sucht und ersetzt mit mehreren Mustern und Callbacks."
+      }
+    },
+    "preg_split": {
+      "signatures": [
+        "(string $pattern, string $subject, int $limit = -1, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Splits a string by a regular expression.",
+        "de": "Teilt einen String anhand eines regulären Ausdrucks."
+      }
+    },
+    "preg_quote": {
+      "signatures": [
+        "(string $str, ?string $delimiter = null)"
+      ],
+      "summary": {
+        "en": "Quotes regular expression characters.",
+        "de": "Maskiert Zeichen regulärer Ausdrücke."
+      }
+    },
+    "preg_grep": {
+      "signatures": [
+        "(string $pattern, array $array, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Returns array entries that match a pattern.",
+        "de": "Gibt die Array-Einträge zurück, die auf ein Muster passen."
+      }
+    },
+    "preg_last_error": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the error code of the last PCRE operation.",
+        "de": "Gibt den Fehlercode der letzten PCRE-Operation zurück."
+      }
+    },
+    "preg_last_error_msg": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the error message of the last PCRE operation.",
+        "de": "Gibt die Fehlermeldung der letzten PCRE-Operation zurück."
+      }
+    },
+    "count": {
+      "signatures": [
+        "(Countable|array $value, int $mode = COUNT_NORMAL)"
+      ],
+      "summary": {
+        "en": "Counts the elements of an array or a Countable object.",
+        "de": "Zählt die Elemente eines Arrays oder Countable-Objekts."
+      }
+    },
+    "sizeof": {
+      "signatures": [
+        "(Countable|array $value, int $mode = COUNT_NORMAL)"
+      ],
+      "summary": {
+        "en": "Alias of count().",
+        "de": "Alias von count()."
+      }
+    },
+    "array_map": {
+      "signatures": [
+        "(?callable $callback, array $array, array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Applies a callback to the elements of arrays.",
+        "de": "Wendet einen Callback auf die Elemente von Arrays an."
+      }
+    },
+    "array_filter": {
+      "signatures": [
+        "(array $array, ?callable $callback = null, int $mode = 0)"
+      ],
+      "summary": {
+        "en": "Filters elements of an array using a callback.",
+        "de": "Filtert Elemente eines Arrays mit einem Callback."
+      }
+    },
+    "array_reduce": {
+      "signatures": [
+        "(array $array, callable $callback, mixed $initial = null)"
+      ],
+      "summary": {
+        "en": "Reduces an array to a single value using a callback.",
+        "de": "Reduziert ein Array mit einem Callback auf einen einzelnen Wert."
+      }
+    },
+    "array_keys": {
+      "signatures": [
+        "(array $array)",
+        "(array $array, mixed $filter_value, bool $strict = false)"
+      ],
+      "summary": {
+        "en": "Returns the keys of an array.",
+        "de": "Gibt die Schlüssel eines Arrays zurück."
+      }
+    },
+    "array_values": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Returns all values of an array.",
+        "de": "Gibt alle Werte eines Arrays zurück."
+      }
+    },
+    "array_merge": {
+      "signatures": [
+        "(array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Merges one or more arrays.",
+        "de": "Führt ein oder mehrere Arrays zusammen."
+      }
+    },
+    "array_merge_recursive": {
+      "signatures": [
+        "(array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Merges one or more arrays recursively.",
+        "de": "Führt ein oder mehrere Arrays rekursiv zusammen."
+      }
+    },
+    "array_replace": {
+      "signatures": [
+        "(array $array, array ...$replacements)"
+      ],
+      "summary": {
+        "en": "Replaces elements of an array with those of other arrays.",
+        "de": "Ersetzt Elemente eines Arrays durch die anderer Arrays."
+      }
+    },
+    "array_replace_recursive": {
+      "signatures": [
+        "(array $array, array ...$replacements)"
+      ],
+      "summary": {
+        "en": "Replaces elements recursively.",
+        "de": "Ersetzt Elemente rekursiv."
+      }
+    },
+    "array_combine": {
+      "signatures": [
+        "(array $keys, array $values)"
+      ],
+      "summary": {
+        "en": "Creates an array using one array for keys and another for values.",
+        "de": "Erzeugt ein Array mit einem Array als Schlüssel und einem als Werte."
+      }
+    },
+    "array_flip": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Exchanges keys with their values.",
+        "de": "Vertauscht Schlüssel und Werte."
+      }
+    },
+    "array_slice": {
+      "signatures": [
+        "(array $array, int $offset, ?int $length = null, bool $preserve_keys = false)"
+      ],
+      "summary": {
+        "en": "Extracts a slice of an array.",
+        "de": "Extrahiert einen Ausschnitt eines Arrays."
+      }
+    },
+    "array_splice": {
+      "signatures": [
+        "(array &$array, int $offset, ?int $length = null, mixed $replacement = [])"
+      ],
+      "summary": {
+        "en": "Removes a portion of an array and replaces it.",
+        "de": "Entfernt einen Teil eines Arrays und ersetzt ihn."
+      }
+    },
+    "array_search": {
+      "signatures": [
+        "(mixed $needle, array $haystack, bool $strict = false)"
+      ],
+      "summary": {
+        "en": "Searches an array for a value and returns its key.",
+        "de": "Sucht einen Wert in einem Array und gibt seinen Schlüssel zurück."
+      }
+    },
+    "array_key_exists": {
+      "signatures": [
+        "(string|int $key, array $array)"
+      ],
+      "summary": {
+        "en": "Checks whether a key exists in an array.",
+        "de": "Prüft, ob ein Schlüssel in einem Array existiert."
+      }
+    },
+    "key_exists": {
+      "signatures": [
+        "(string|int $key, array $array)"
+      ],
+      "summary": {
+        "en": "Alias of array_key_exists().",
+        "de": "Alias von array_key_exists()."
+      }
+    },
+    "array_unique": {
+      "signatures": [
+        "(array $array, int $flags = SORT_STRING)"
+      ],
+      "summary": {
+        "en": "Removes duplicate values from an array.",
+        "de": "Entfernt doppelte Werte aus einem Array."
+      }
+    },
+    "array_column": {
+      "signatures": [
+        "(array $array, int|string|null $column_key, int|string|null $index_key = null)"
+      ],
+      "summary": {
+        "en": "Returns the values from a single column of an array.",
+        "de": "Gibt die Werte einer einzelnen Spalte eines Arrays zurück."
+      }
+    },
+    "array_diff": {
+      "signatures": [
+        "(array $array, array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Computes the difference of arrays.",
+        "de": "Berechnet die Differenz von Arrays."
+      }
+    },
+    "array_diff_key": {
+      "signatures": [
+        "(array $array, array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Computes the difference of arrays using keys.",
+        "de": "Berechnet die Differenz von Arrays anhand der Schlüssel."
+      }
+    },
+    "array_diff_assoc": {
+      "signatures": [
+        "(array $array, array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Computes the difference of arrays with key check.",
+        "de": "Berechnet die Differenz von Arrays mit Schlüsselvergleich."
+      }
+    },
+    "array_intersect": {
+      "signatures": [
+        "(array $array, array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Computes the intersection of arrays.",
+        "de": "Berechnet die Schnittmenge von Arrays."
+      }
+    },
+    "array_intersect_key": {
+      "signatures": [
+        "(array $array, array ...$arrays)"
+      ],
+      "summary": {
+        "en": "Computes the intersection of arrays using keys.",
+        "de": "Berechnet die Schnittmenge von Arrays anhand der Schlüssel."
+      }
+    },
+    "array_fill": {
+      "signatures": [
+        "(int $start_index, int $count, mixed $value)"
+      ],
+      "summary": {
+        "en": "Fills an array with values.",
+        "de": "Füllt ein Array mit Werten."
+      }
+    },
+    "array_fill_keys": {
+      "signatures": [
+        "(array $keys, mixed $value)"
+      ],
+      "summary": {
+        "en": "Fills an array with a value for the given keys.",
+        "de": "Füllt ein Array mit einem Wert für die angegebenen Schlüssel."
+      }
+    },
+    "array_chunk": {
+      "signatures": [
+        "(array $array, int $length, bool $preserve_keys = false)"
+      ],
+      "summary": {
+        "en": "Splits an array into chunks.",
+        "de": "Teilt ein Array in Teilstücke."
+      }
+    },
+    "array_reverse": {
+      "signatures": [
+        "(array $array, bool $preserve_keys = false)"
+      ],
+      "summary": {
+        "en": "Returns an array with elements in reverse order.",
+        "de": "Gibt ein Array in umgekehrter Reihenfolge zurück."
+      }
+    },
+    "array_sum": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Calculates the sum of the values in an array.",
+        "de": "Berechnet die Summe der Werte eines Arrays."
+      }
+    },
+    "array_product": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Calculates the product of the values in an array.",
+        "de": "Berechnet das Produkt der Werte eines Arrays."
+      }
+    },
+    "array_push": {
+      "signatures": [
+        "(array &$array, mixed ...$values)"
+      ],
+      "summary": {
+        "en": "Pushes one or more elements onto the end of an array.",
+        "de": "Fügt ein oder mehrere Elemente am Ende eines Arrays an."
+      }
+    },
+    "array_pop": {
+      "signatures": [
+        "(array &$array)"
+      ],
+      "summary": {
+        "en": "Pops the element off the end of an array.",
+        "de": "Entfernt das letzte Element eines Arrays und gibt es zurück."
+      }
+    },
+    "array_shift": {
+      "signatures": [
+        "(array &$array)"
+      ],
+      "summary": {
+        "en": "Shifts an element off the beginning of an array.",
+        "de": "Entfernt das erste Element eines Arrays und gibt es zurück."
+      }
+    },
+    "array_unshift": {
+      "signatures": [
+        "(array &$array, mixed ...$values)"
+      ],
+      "summary": {
+        "en": "Prepends elements to the beginning of an array.",
+        "de": "Fügt Elemente am Anfang eines Arrays ein."
+      }
+    },
+    "array_walk": {
+      "signatures": [
+        "(array|object &$array, callable $callback)",
+        "(array|object &$array, callable $callback, mixed $arg)"
+      ],
+      "summary": {
+        "en": "Applies a callback to every element of an array.",
+        "de": "Wendet einen Callback auf jedes Element eines Arrays an."
+      }
+    },
+    "array_key_first": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Gets the first key of an array.",
+        "de": "Gibt den ersten Schlüssel eines Arrays zurück."
+      }
+    },
+    "array_key_last": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Gets the last key of an array.",
+        "de": "Gibt den letzten Schlüssel eines Arrays zurück."
+      }
+    },
+    "array_is_list": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Checks whether an array is a list.",
+        "de": "Prüft, ob ein Array eine Liste ist."
+      }
+    },
+    "array_pad": {
+      "signatures": [
+        "(array $array, int $length, mixed $value)"
+      ],
+      "summary": {
+        "en": "Pads an array to a given length with a value.",
+        "de": "Füllt ein Array mit einem Wert auf eine bestimmte Länge auf."
+      }
+    },
+    "array_count_values": {
+      "signatures": [
+        "(array $array)"
+      ],
+      "summary": {
+        "en": "Counts the occurrences of each value in an array.",
+        "de": "Zählt die Vorkommen jedes Wertes in einem Array."
+      }
+    },
+    "array_rand": {
+      "signatures": [
+        "(array $array, int $num = 1)"
+      ],
+      "summary": {
+        "en": "Picks one or more random keys from an array.",
+        "de": "Wählt einen oder mehrere zufällige Schlüssel aus einem Array."
+      }
+    },
+    "array_change_key_case": {
+      "signatures": [
+        "(array $array, int $case = CASE_LOWER)"
+      ],
+      "summary": {
+        "en": "Changes the case of all keys in an array.",
+        "de": "Ändert die Groß-/Kleinschreibung aller Schlüssel eines Arrays."
+      }
+    },
+    "array_multisort": {
+      "signatures": [
+        "(&$array1, &...$rest)"
+      ],
+      "summary": {
+        "en": "Sorts multiple or multi-dimensional arrays.",
+        "de": "Sortiert mehrere oder mehrdimensionale Arrays."
+      }
+    },
+    "array_walk_recursive": {
+      "signatures": [
+        "(array|object &$array, callable $callback, mixed $arg)"
+      ],
+      "summary": {
+        "en": "Applies a callback recursively to every element.",
+        "de": "Wendet einen Callback rekursiv auf jedes Element an."
+      }
+    },
+    "array_udiff": {
+      "signatures": [
+        "(array $array, ...$rest)"
+      ],
+      "summary": {
+        "en": "Computes the difference of arrays using a callback for values.",
+        "de": "Berechnet die Differenz von Arrays mit einem Callback für die Werte."
+      }
+    },
+    "array_uintersect": {
+      "signatures": [
+        "(array $array, ...$rest)"
+      ],
+      "summary": {
+        "en": "Computes the intersection of arrays using a callback for values.",
+        "de": "Berechnet die Schnittmenge von Arrays mit einem Callback für die Werte."
+      }
+    },
+    "in_array": {
+      "signatures": [
+        "(mixed $needle, array $haystack, bool $strict = false)"
+      ],
+      "summary": {
+        "en": "Checks whether a value exists in an array.",
+        "de": "Prüft, ob ein Wert in einem Array vorhanden ist."
+      }
+    },
+    "sort": {
+      "signatures": [
+        "(array &$array, int $flags = SORT_REGULAR)"
+      ],
+      "summary": {
+        "en": "Sorts an array in ascending order.",
+        "de": "Sortiert ein Array aufsteigend."
+      }
+    },
+    "rsort": {
+      "signatures": [
+        "(array &$array, int $flags = SORT_REGULAR)"
+      ],
+      "summary": {
+        "en": "Sorts an array in descending order.",
+        "de": "Sortiert ein Array absteigend."
+      }
+    },
+    "usort": {
+      "signatures": [
+        "(array &$array, callable $callback)"
+      ],
+      "summary": {
+        "en": "Sorts an array by values using a callback.",
+        "de": "Sortiert ein Array nach Werten mit einem Callback."
+      }
+    },
+    "uasort": {
+      "signatures": [
+        "(array &$array, callable $callback)"
+      ],
+      "summary": {
+        "en": "Sorts an array with a callback and keeps the keys.",
+        "de": "Sortiert ein Array mit einem Callback und behält die Schlüssel."
+      }
+    },
+    "uksort": {
+      "signatures": [
+        "(array &$array, callable $callback)"
+      ],
+      "summary": {
+        "en": "Sorts an array by keys using a callback.",
+        "de": "Sortiert ein Array nach Schlüsseln mit einem Callback."
+      }
+    },
+    "ksort": {
+      "signatures": [
+        "(array &$array, int $flags = SORT_REGULAR)"
+      ],
+      "summary": {
+        "en": "Sorts an array by key in ascending order.",
+        "de": "Sortiert ein Array aufsteigend nach Schlüsseln."
+      }
+    },
+    "krsort": {
+      "signatures": [
+        "(array &$array, int $flags = SORT_REGULAR)"
+      ],
+      "summary": {
+        "en": "Sorts an array by key in descending order.",
+        "de": "Sortiert ein Array absteigend nach Schlüsseln."
+      }
+    },
+    "asort": {
+      "signatures": [
+        "(array &$array, int $flags = SORT_REGULAR)"
+      ],
+      "summary": {
+        "en": "Sorts an array in ascending order and keeps the keys.",
+        "de": "Sortiert ein Array aufsteigend und behält die Schlüssel."
+      }
+    },
+    "arsort": {
+      "signatures": [
+        "(array &$array, int $flags = SORT_REGULAR)"
+      ],
+      "summary": {
+        "en": "Sorts an array in descending order and keeps the keys.",
+        "de": "Sortiert ein Array absteigend und behält die Schlüssel."
+      }
+    },
+    "natsort": {
+      "signatures": [
+        "(array &$array)"
+      ],
+      "summary": {
+        "en": "Sorts an array using natural order.",
+        "de": "Sortiert ein Array in natürlicher Reihenfolge."
+      }
+    },
+    "natcasesort": {
+      "signatures": [
+        "(array &$array)"
+      ],
+      "summary": {
+        "en": "Sorts an array using case-insensitive natural order.",
+        "de": "Sortiert ein Array in natürlicher Reihenfolge ohne Beachtung der Groß-/Kleinschreibung."
+      }
+    },
+    "shuffle": {
+      "signatures": [
+        "(array &$array)"
+      ],
+      "summary": {
+        "en": "Shuffles an array.",
+        "de": "Mischt ein Array."
+      }
+    },
+    "range": {
+      "signatures": [
+        "(string|int|float $start, string|int|float $end, int|float $step = 1)"
+      ],
+      "summary": {
+        "en": "Creates an array containing a range of elements.",
+        "de": "Erzeugt ein Array mit einem Wertebereich."
+      }
+    },
+    "compact": {
+      "signatures": [
+        "(array|string $var_name, array|string ...$var_names)"
+      ],
+      "summary": {
+        "en": "Creates an array from variables and their values.",
+        "de": "Erzeugt ein Array aus Variablen und ihren Werten."
+      }
+    },
+    "extract": {
+      "signatures": [
+        "(array &$array, int $flags = EXTR_OVERWRITE, string $prefix = \"\")"
+      ],
+      "summary": {
+        "en": "Imports array entries into the current symbol table.",
+        "de": "Importiert Array-Einträge als Variablen."
+      }
+    },
+    "min": {
+      "signatures": [
+        "(mixed $value, mixed ...$values)"
+      ],
+      "summary": {
+        "en": "Finds the lowest value.",
+        "de": "Findet den kleinsten Wert."
+      }
+    },
+    "max": {
+      "signatures": [
+        "(mixed $value, mixed ...$values)"
+      ],
+      "summary": {
+        "en": "Finds the highest value.",
+        "de": "Findet den größten Wert."
+      }
+    },
+    "current": {
+      "signatures": [
+        "(array|object $array)"
+      ],
+      "summary": {
+        "en": "Returns the current element of an array.",
+        "de": "Gibt das aktuelle Element eines Arrays zurück."
+      }
+    },
+    "key": {
+      "signatures": [
+        "(array|object $array)"
+      ],
+      "summary": {
+        "en": "Returns the key of the current array element.",
+        "de": "Gibt den Schlüssel des aktuellen Array-Elements zurück."
+      }
+    },
+    "next": {
+      "signatures": [
+        "(array|object &$array)"
+      ],
+      "summary": {
+        "en": "Advances the internal array pointer.",
+        "de": "Setzt den internen Array-Zeiger vor."
+      }
+    },
+    "prev": {
+      "signatures": [
+        "(array|object &$array)"
+      ],
+      "summary": {
+        "en": "Moves the internal array pointer back.",
+        "de": "Setzt den internen Array-Zeiger zurück."
+      }
+    },
+    "reset": {
+      "signatures": [
+        "(array|object &$array)"
+      ],
+      "summary": {
+        "en": "Sets the internal array pointer to its first element.",
+        "de": "Setzt den internen Array-Zeiger auf das erste Element."
+      }
+    },
+    "end": {
+      "signatures": [
+        "(array|object &$array)"
+      ],
+      "summary": {
+        "en": "Sets the internal array pointer to its last element.",
+        "de": "Setzt den internen Array-Zeiger auf das letzte Element."
+      }
+    },
+    "iterator_to_array": {
+      "signatures": [
+        "(Traversable $iterator, bool $preserve_keys = true)"
+      ],
+      "summary": {
+        "en": "Copies an iterator into an array.",
+        "de": "Kopiert einen Iterator in ein Array."
+      }
+    },
+    "iterator_count": {
+      "signatures": [
+        "(Traversable $iterator)"
+      ],
+      "summary": {
+        "en": "Counts the elements of an iterator.",
+        "de": "Zählt die Elemente eines Iterators."
+      }
+    },
+    "iterator_apply": {
+      "signatures": [
+        "(Traversable $iterator, callable $callback, ?array $args = null)"
+      ],
+      "summary": {
+        "en": "Calls a function for every element of an iterator.",
+        "de": "Ruft eine Funktion für jedes Element eines Iterators auf."
+      }
+    },
+    "is_int": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is an integer.",
+        "de": "Prüft, ob eine Variable ein Integer ist."
+      }
+    },
+    "is_integer": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Alias of is_int().",
+        "de": "Alias von is_int()."
+      }
+    },
+    "is_float": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is a float.",
+        "de": "Prüft, ob eine Variable ein Float ist."
+      }
+    },
+    "is_string": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is a string.",
+        "de": "Prüft, ob eine Variable ein String ist."
+      }
+    },
+    "is_bool": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is a boolean.",
+        "de": "Prüft, ob eine Variable ein Boolean ist."
+      }
+    },
+    "is_array": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is an array.",
+        "de": "Prüft, ob eine Variable ein Array ist."
+      }
+    },
+    "is_object": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is an object.",
+        "de": "Prüft, ob eine Variable ein Objekt ist."
+      }
+    },
+    "is_null": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is null.",
+        "de": "Prüft, ob eine Variable null ist."
+      }
+    },
+    "is_numeric": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is a number or a numeric string.",
+        "de": "Prüft, ob eine Variable eine Zahl oder ein numerischer String ist."
+      }
+    },
+    "is_scalar": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is a scalar.",
+        "de": "Prüft, ob eine Variable ein Skalar ist."
+      }
+    },
+    "is_iterable": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is iterable.",
+        "de": "Prüft, ob ein Wert iterierbar ist."
+      }
+    },
+    "is_countable": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is countable.",
+        "de": "Prüft, ob ein Wert zählbar ist."
+      }
+    },
+    "is_callable": {
+      "signatures": [
+        "(mixed $value, bool $syntax_only = false, string &$callable_name = null)"
+      ],
+      "summary": {
+        "en": "Checks whether a value can be called as a function.",
+        "de": "Prüft, ob ein Wert als Funktion aufgerufen werden kann."
+      }
+    },
+    "is_resource": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Checks whether a variable is a resource.",
+        "de": "Prüft, ob eine Variable eine Ressource ist."
+      }
+    },
+    "is_a": {
+      "signatures": [
+        "(mixed $object_or_class, string $class, bool $allow_string = false)"
+      ],
+      "summary": {
+        "en": "Checks whether an object is of a class or has it as a parent.",
+        "de": "Prüft, ob ein Objekt zu einer Klasse gehört oder sie als Elternklasse hat."
+      }
+    },
+    "is_subclass_of": {
+      "signatures": [
+        "(mixed $object_or_class, string $class, bool $allow_string = true)"
+      ],
+      "summary": {
+        "en": "Checks whether a class is a subclass of another.",
+        "de": "Prüft, ob eine Klasse eine Unterklasse einer anderen ist."
+      }
+    },
+    "is_nan": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is not a number.",
+        "de": "Prüft, ob ein Wert keine Zahl (NAN) ist."
+      }
+    },
+    "is_finite": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is finite.",
+        "de": "Prüft, ob ein Wert endlich ist."
+      }
+    },
+    "is_infinite": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Checks whether a value is infinite.",
+        "de": "Prüft, ob ein Wert unendlich ist."
+      }
+    },
+    "intval": {
+      "signatures": [
+        "(mixed $value, int $base = 10)"
+      ],
+      "summary": {
+        "en": "Returns the integer value of a variable.",
+        "de": "Gibt den Integer-Wert einer Variable zurück."
+      }
+    },
+    "floatval": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Returns the float value of a variable.",
+        "de": "Gibt den Float-Wert einer Variable zurück."
+      }
+    },
+    "strval": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Returns the string value of a variable.",
+        "de": "Gibt den String-Wert einer Variable zurück."
+      }
+    },
+    "boolval": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Returns the boolean value of a variable.",
+        "de": "Gibt den Boolean-Wert einer Variable zurück."
+      }
+    },
+    "settype": {
+      "signatures": [
+        "(mixed &$var, string $type)"
+      ],
+      "summary": {
+        "en": "Sets the type of a variable.",
+        "de": "Setzt den Typ einer Variable."
+      }
+    },
+    "gettype": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Returns the type of a variable.",
+        "de": "Gibt den Typ einer Variable zurück."
+      }
+    },
+    "get_debug_type": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Returns the type name of a value for debugging.",
+        "de": "Gibt den Typnamen eines Wertes für die Fehlersuche zurück."
+      }
+    },
+    "var_dump": {
+      "signatures": [
+        "(mixed $value, mixed ...$values)"
+      ],
+      "summary": {
+        "en": "Dumps information about a variable.",
+        "de": "Gibt Informationen über eine Variable aus."
+      }
+    },
+    "var_export": {
+      "signatures": [
+        "(mixed $value, bool $return = false)"
+      ],
+      "summary": {
+        "en": "Outputs or returns a parsable string representation of a variable.",
+        "de": "Gibt eine ausführbare Darstellung einer Variable aus oder zurück."
+      }
+    },
+    "print_r": {
+      "signatures": [
+        "(mixed $value, bool $return = false)"
+      ],
+      "summary": {
+        "en": "Prints human-readable information about a variable.",
+        "de": "Gibt lesbare Informationen über eine Variable aus."
+      }
+    },
+    "serialize": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Generates a storable representation of a value.",
+        "de": "Erzeugt eine speicherbare Darstellung eines Wertes."
+      }
+    },
+    "unserialize": {
+      "signatures": [
+        "(string $data, array $options = [])"
+      ],
+      "summary": {
+        "en": "Creates a PHP value from a stored representation.",
+        "de": "Erzeugt einen PHP-Wert aus einer gespeicherten Darstellung."
+      }
+    },
+    "json_encode": {
+      "signatures": [
+        "(mixed $value, int $flags = 0, int $depth = 512)"
+      ],
+      "summary": {
+        "en": "Returns the JSON representation of a value.",
+        "de": "Gibt die JSON-Darstellung eines Wertes zurück."
+      }
+    },
+    "json_decode": {
+      "signatures": [
+        "(string $json, ?bool $associative = null, int $depth = 512, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Decodes a JSON string.",
+        "de": "Dekodiert einen JSON-String."
+      }
+    },
+    "json_last_error": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the last JSON error code.",
+        "de": "Gibt den letzten JSON-Fehlercode zurück."
+      }
+    },
+    "json_last_error_msg": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the last JSON error message.",
+        "de": "Gibt die letzte JSON-Fehlermeldung zurück."
+      }
+    },
+    "json_validate": {
+      "signatures": [
+        "(string $json, int $depth = 512, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Checks whether a string is valid JSON (PHP 8.3+).",
+        "de": "Prüft, ob ein String gültiges JSON ist (ab PHP 8.3)."
+      }
+    },
+    "abs": {
+      "signatures": [
+        "(int|float $num)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value.",
+        "de": "Gibt den Absolutwert zurück."
+      }
+    },
+    "ceil": {
+      "signatures": [
+        "(int|float $num)"
+      ],
+      "summary": {
+        "en": "Rounds a number up.",
+        "de": "Rundet eine Zahl auf."
+      }
+    },
+    "floor": {
+      "signatures": [
+        "(int|float $num)"
+      ],
+      "summary": {
+        "en": "Rounds a number down.",
+        "de": "Rundet eine Zahl ab."
+      }
+    },
+    "round": {
+      "signatures": [
+        "(int|float $num, int $precision = 0, int $mode = PHP_ROUND_HALF_UP)"
+      ],
+      "summary": {
+        "en": "Rounds a float.",
+        "de": "Rundet einen Float."
+      }
+    },
+    "sqrt": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Returns the square root.",
+        "de": "Gibt die Quadratwurzel zurück."
+      }
+    },
+    "pow": {
+      "signatures": [
+        "(mixed $num, mixed $exponent)"
+      ],
+      "summary": {
+        "en": "Raises a number to a power.",
+        "de": "Potenziert eine Zahl."
+      }
+    },
+    "intdiv": {
+      "signatures": [
+        "(int $num1, int $num2)"
+      ],
+      "summary": {
+        "en": "Integer division.",
+        "de": "Ganzzahldivision."
+      }
+    },
+    "fmod": {
+      "signatures": [
+        "(float $num1, float $num2)"
+      ],
+      "summary": {
+        "en": "Returns the floating point remainder of a division.",
+        "de": "Gibt den Gleitkomma-Rest einer Division zurück."
+      }
+    },
+    "exp": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Calculates e raised to a power.",
+        "de": "Berechnet e hoch einer Zahl."
+      }
+    },
+    "log": {
+      "signatures": [
+        "(float $num, float $base = M_E)"
+      ],
+      "summary": {
+        "en": "Returns the natural logarithm or a logarithm to a base.",
+        "de": "Gibt den natürlichen Logarithmus oder einen Logarithmus zu einer Basis zurück."
+      }
+    },
+    "log10": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Returns the base-10 logarithm.",
+        "de": "Gibt den Logarithmus zur Basis 10 zurück."
+      }
+    },
+    "sin": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Returns the sine.",
+        "de": "Gibt den Sinus zurück."
+      }
+    },
+    "cos": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Returns the cosine.",
+        "de": "Gibt den Kosinus zurück."
+      }
+    },
+    "tan": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Returns the tangent.",
+        "de": "Gibt den Tangens zurück."
+      }
+    },
+    "atan2": {
+      "signatures": [
+        "(float $y, float $x)"
+      ],
+      "summary": {
+        "en": "Returns the arc tangent of two variables.",
+        "de": "Gibt den Arkustangens von zwei Variablen zurück."
+      }
+    },
+    "pi": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the value of pi.",
+        "de": "Gibt den Wert von Pi zurück."
+      }
+    },
+    "hypot": {
+      "signatures": [
+        "(float $x, float $y)"
+      ],
+      "summary": {
+        "en": "Calculates the length of the hypotenuse.",
+        "de": "Berechnet die Länge der Hypotenuse."
+      }
+    },
+    "deg2rad": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Converts degrees to radians.",
+        "de": "Wandelt Grad in Bogenmaß um."
+      }
+    },
+    "rad2deg": {
+      "signatures": [
+        "(float $num)"
+      ],
+      "summary": {
+        "en": "Converts radians to degrees.",
+        "de": "Wandelt Bogenmaß in Grad um."
+      }
+    },
+    "rand": {
+      "signatures": [
+        "()",
+        "(int $min, int $max)"
+      ],
+      "summary": {
+        "en": "Generates a random integer.",
+        "de": "Erzeugt eine zufällige Ganzzahl."
+      }
+    },
+    "mt_rand": {
+      "signatures": [
+        "()",
+        "(int $min, int $max)"
+      ],
+      "summary": {
+        "en": "Generates a random integer using Mersenne Twister.",
+        "de": "Erzeugt eine zufällige Ganzzahl mit dem Mersenne Twister."
+      }
+    },
+    "mt_srand": {
+      "signatures": [
+        "(int $seed = 0, int $mode = MT_RAND_MT19937)"
+      ],
+      "summary": {
+        "en": "Seeds the Mersenne Twister generator.",
+        "de": "Initialisiert den Mersenne-Twister-Generator."
+      }
+    },
+    "mt_getrandmax": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the largest possible random value.",
+        "de": "Gibt den größtmöglichen Zufallswert zurück."
+      }
+    },
+    "random_int": {
+      "signatures": [
+        "(int $min, int $max)"
+      ],
+      "summary": {
+        "en": "Generates a cryptographically secure random integer.",
+        "de": "Erzeugt eine kryptografisch sichere Zufallsganzzahl."
+      }
+    },
+    "random_bytes": {
+      "signatures": [
+        "(int $length)"
+      ],
+      "summary": {
+        "en": "Generates cryptographically secure random bytes.",
+        "de": "Erzeugt kryptografisch sichere Zufallsbytes."
+      }
+    },
+    "file_get_contents": {
+      "signatures": [
+        "(string $filename, bool $use_include_path = false, ?resource $context = null, int $offset = 0, ?int $length = null)"
+      ],
+      "summary": {
+        "en": "Reads an entire file into a string.",
+        "de": "Liest eine ganze Datei in einen String."
+      }
+    },
+    "file_put_contents": {
+      "signatures": [
+        "(string $filename, mixed $data, int $flags = 0, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Writes data to a file.",
+        "de": "Schreibt Daten in eine Datei."
+      }
+    },
+    "fopen": {
+      "signatures": [
+        "(string $filename, string $mode, bool $use_include_path = false, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Opens a file or URL.",
+        "de": "Öffnet eine Datei oder URL."
+      }
+    },
+    "fclose": {
+      "signatures": [
+        "(resource $stream)"
+      ],
+      "summary": {
+        "en": "Closes an open file pointer.",
+        "de": "Schließt einen geöffneten Dateizeiger."
+      }
+    },
+    "fgets": {
+      "signatures": [
+        "(resource $stream, ?int $length = null)"
+      ],
+      "summary": {
+        "en": "Gets a line from a file pointer.",
+        "de": "Liest eine Zeile von einem Dateizeiger."
+      }
+    },
+    "fgetc": {
+      "signatures": [
+        "(resource $stream)"
+      ],
+      "summary": {
+        "en": "Gets a character from a file pointer.",
+        "de": "Liest ein Zeichen von einem Dateizeiger."
+      }
+    },
+    "fwrite": {
+      "signatures": [
+        "(resource $stream, string $data, ?int $length = null)"
+      ],
+      "summary": {
+        "en": "Writes to a file pointer.",
+        "de": "Schreibt auf einen Dateizeiger."
+      }
+    },
+    "fputs": {
+      "signatures": [
+        "(resource $stream, string $data, ?int $length = null)"
+      ],
+      "summary": {
+        "en": "Alias of fwrite().",
+        "de": "Alias von fwrite()."
+      }
+    },
+    "fread": {
+      "signatures": [
+        "(resource $stream, int $length)"
+      ],
+      "summary": {
+        "en": "Reads binary-safe from a file pointer.",
+        "de": "Liest binärsicher von einem Dateizeiger."
+      }
+    },
+    "feof": {
+      "signatures": [
+        "(resource $stream)"
+      ],
+      "summary": {
+        "en": "Tests for end-of-file on a file pointer.",
+        "de": "Prüft, ob das Dateiende erreicht ist."
+      }
+    },
+    "fflush": {
+      "signatures": [
+        "(resource $stream)"
+      ],
+      "summary": {
+        "en": "Flushes the output to a file.",
+        "de": "Schreibt den Puffer in die Datei."
+      }
+    },
+    "fseek": {
+      "signatures": [
+        "(resource $stream, int $offset, int $whence = SEEK_SET)"
+      ],
+      "summary": {
+        "en": "Seeks on a file pointer.",
+        "de": "Setzt den Dateizeiger an eine Position."
+      }
+    },
+    "ftell": {
+      "signatures": [
+        "(resource $stream)"
+      ],
+      "summary": {
+        "en": "Returns the current position of the file pointer.",
+        "de": "Gibt die aktuelle Position des Dateizeigers zurück."
+      }
+    },
+    "rewind": {
+      "signatures": [
+        "(resource $stream)"
+      ],
+      "summary": {
+        "en": "Rewinds the position of a file pointer.",
+        "de": "Setzt den Dateizeiger an den Anfang."
+      }
+    },
+    "ftruncate": {
+      "signatures": [
+        "(resource $stream, int $size)"
+      ],
+      "summary": {
+        "en": "Truncates a file to a given length.",
+        "de": "Kürzt eine Datei auf eine bestimmte Länge."
+      }
+    },
+    "flock": {
+      "signatures": [
+        "(resource $stream, int $operation, int &$would_block = null)"
+      ],
+      "summary": {
+        "en": "Locks or unlocks a file.",
+        "de": "Sperrt oder entsperrt eine Datei."
+      }
+    },
+    "file": {
+      "signatures": [
+        "(string $filename, int $flags = 0, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Reads a file into an array of lines.",
+        "de": "Liest eine Datei in ein Array aus Zeilen."
+      }
+    },
+    "readfile": {
+      "signatures": [
+        "(string $filename, bool $use_include_path = false, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Outputs a file.",
+        "de": "Gibt eine Datei aus."
+      }
+    },
+    "file_exists": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Checks whether a file or directory exists.",
+        "de": "Prüft, ob eine Datei oder ein Verzeichnis existiert."
+      }
+    },
+    "is_file": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Checks whether the path is a regular file.",
+        "de": "Prüft, ob der Pfad eine reguläre Datei ist."
+      }
+    },
+    "is_dir": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Checks whether the path is a directory.",
+        "de": "Prüft, ob der Pfad ein Verzeichnis ist."
+      }
+    },
+    "is_readable": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Checks whether a file is readable.",
+        "de": "Prüft, ob eine Datei lesbar ist."
+      }
+    },
+    "is_writable": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Checks whether a file is writable.",
+        "de": "Prüft, ob eine Datei beschreibbar ist."
+      }
+    },
+    "is_link": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Checks whether the path is a symbolic link.",
+        "de": "Prüft, ob der Pfad ein symbolischer Link ist."
+      }
+    },
+    "mkdir": {
+      "signatures": [
+        "(string $directory, int $permissions = 0777, bool $recursive = false, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Creates a directory.",
+        "de": "Erstellt ein Verzeichnis."
+      }
+    },
+    "rmdir": {
+      "signatures": [
+        "(string $directory, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Removes a directory.",
+        "de": "Löscht ein Verzeichnis."
+      }
+    },
+    "unlink": {
+      "signatures": [
+        "(string $filename, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Deletes a file.",
+        "de": "Löscht eine Datei."
+      }
+    },
+    "rename": {
+      "signatures": [
+        "(string $from, string $to, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Renames or moves a file or directory.",
+        "de": "Benennt eine Datei oder ein Verzeichnis um oder verschiebt es."
+      }
+    },
+    "copy": {
+      "signatures": [
+        "(string $from, string $to, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Copies a file.",
+        "de": "Kopiert eine Datei."
+      }
+    },
+    "scandir": {
+      "signatures": [
+        "(string $directory, int $sorting_order = SCANDIR_SORT_ASCENDING, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Lists files and directories inside a path.",
+        "de": "Listet Dateien und Verzeichnisse eines Pfades auf."
+      }
+    },
+    "glob": {
+      "signatures": [
+        "(string $pattern, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Finds pathnames matching a pattern.",
+        "de": "Sucht Pfade, die auf ein Muster passen."
+      }
+    },
+    "opendir": {
+      "signatures": [
+        "(string $directory, ?resource $context = null)"
+      ],
+      "summary": {
+        "en": "Opens a directory handle.",
+        "de": "Öffnet ein Verzeichnis-Handle."
+      }
+    },
+    "readdir": {
+      "signatures": [
+        "(?resource $dir_handle = null)"
+      ],
+      "summary": {
+        "en": "Reads an entry from a directory handle.",
+        "de": "Liest einen Eintrag aus einem Verzeichnis-Handle."
+      }
+    },
+    "closedir": {
+      "signatures": [
+        "(?resource $dir_handle = null)"
+      ],
+      "summary": {
+        "en": "Closes a directory handle.",
+        "de": "Schließt ein Verzeichnis-Handle."
+      }
+    },
+    "basename": {
+      "signatures": [
+        "(string $path, string $suffix = \"\")"
+      ],
+      "summary": {
+        "en": "Returns the trailing name component of a path.",
+        "de": "Gibt den Dateinamen eines Pfades zurück."
+      }
+    },
+    "dirname": {
+      "signatures": [
+        "(string $path, int $levels = 1)"
+      ],
+      "summary": {
+        "en": "Returns the parent directory of a path.",
+        "de": "Gibt das übergeordnete Verzeichnis eines Pfades zurück."
+      }
+    },
+    "pathinfo": {
+      "signatures": [
+        "(string $path, int $flags = PATHINFO_ALL)"
+      ],
+      "summary": {
+        "en": "Returns information about a file path.",
+        "de": "Gibt Informationen über einen Dateipfad zurück."
+      }
+    },
+    "realpath": {
+      "signatures": [
+        "(string $path)"
+      ],
+      "summary": {
+        "en": "Returns the canonicalized absolute pathname.",
+        "de": "Gibt den kanonischen absoluten Pfad zurück."
+      }
+    },
+    "tempnam": {
+      "signatures": [
+        "(string $directory, string $prefix)"
+      ],
+      "summary": {
+        "en": "Creates a file with a unique name.",
+        "de": "Erstellt eine Datei mit eindeutigem Namen."
+      }
+    },
+    "tmpfile": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a temporary file.",
+        "de": "Erstellt eine temporäre Datei."
+      }
+    },
+    "sys_get_temp_dir": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the directory for temporary files.",
+        "de": "Gibt das Verzeichnis für temporäre Dateien zurück."
+      }
+    },
+    "filesize": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Returns the file size.",
+        "de": "Gibt die Dateigröße zurück."
+      }
+    },
+    "filemtime": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Returns the file modification time.",
+        "de": "Gibt die Änderungszeit einer Datei zurück."
+      }
+    },
+    "fileperms": {
+      "signatures": [
+        "(string $filename)"
+      ],
+      "summary": {
+        "en": "Returns the file permissions.",
+        "de": "Gibt die Berechtigungen einer Datei zurück."
+      }
+    },
+    "touch": {
+      "signatures": [
+        "(string $filename, ?int $mtime = null, ?int $atime = null)"
+      ],
+      "summary": {
+        "en": "Sets the modification time of a file or creates it.",
+        "de": "Setzt die Änderungszeit einer Datei oder erstellt sie."
+      }
+    },
+    "chmod": {
+      "signatures": [
+        "(string $filename, int $permissions)"
+      ],
+      "summary": {
+        "en": "Changes file permissions.",
+        "de": "Ändert die Dateiberechtigungen."
+      }
+    },
+    "fputcsv": {
+      "signatures": [
+        "(resource $stream, array $fields, string $separator = \",\", string $enclosure = \"\\\"\", string $escape = \"\\\\\", string $eol = \"\\n\")"
+      ],
+      "summary": {
+        "en": "Formats a line as CSV and writes it to a file.",
+        "de": "Formatiert eine Zeile als CSV und schreibt sie in eine Datei."
+      }
+    },
+    "fgetcsv": {
+      "signatures": [
+        "(resource $stream, ?int $length = null, string $separator = \",\", string $enclosure = \"\\\"\", string $escape = \"\\\\\")"
+      ],
+      "summary": {
+        "en": "Reads a line and parses it as CSV.",
+        "de": "Liest eine Zeile und zerlegt sie als CSV."
+      }
+    },
+    "str_getcsv": {
+      "signatures": [
+        "(string $string, string $separator = \",\", string $enclosure = \"\\\"\", string $escape = \"\\\\\")"
+      ],
+      "summary": {
+        "en": "Parses a CSV string into an array.",
+        "de": "Zerlegt einen CSV-String in ein Array."
+      }
+    },
+    "date": {
+      "signatures": [
+        "(string $format, ?int $timestamp = null)"
+      ],
+      "summary": {
+        "en": "Formats a local date and time.",
+        "de": "Formatiert Datum und Uhrzeit."
+      }
+    },
+    "gmdate": {
+      "signatures": [
+        "(string $format, ?int $timestamp = null)"
+      ],
+      "summary": {
+        "en": "Formats a GMT/UTC date and time.",
+        "de": "Formatiert Datum und Uhrzeit in GMT/UTC."
+      }
+    },
+    "time": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current Unix timestamp.",
+        "de": "Gibt den aktuellen Unix-Zeitstempel zurück."
+      }
+    },
+    "mktime": {
+      "signatures": [
+        "(int $hour, ?int $minute = null, ?int $second = null, ?int $month = null, ?int $day = null, ?int $year = null)"
+      ],
+      "summary": {
+        "en": "Returns the Unix timestamp for a date.",
+        "de": "Gibt den Unix-Zeitstempel für ein Datum zurück."
+      }
+    },
+    "strtotime": {
+      "signatures": [
+        "(string $datetime, ?int $baseTimestamp = null)"
+      ],
+      "summary": {
+        "en": "Parses a date/time string into a Unix timestamp.",
+        "de": "Wandelt einen Datums-/Zeitstring in einen Unix-Zeitstempel um."
+      }
+    },
+    "checkdate": {
+      "signatures": [
+        "(int $month, int $day, int $year)"
+      ],
+      "summary": {
+        "en": "Validates a Gregorian date.",
+        "de": "Prüft ein gregorianisches Datum."
+      }
+    },
+    "date_default_timezone_set": {
+      "signatures": [
+        "(string $timezoneId)"
+      ],
+      "summary": {
+        "en": "Sets the default time zone.",
+        "de": "Setzt die Standard-Zeitzone."
+      }
+    },
+    "date_default_timezone_get": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Gets the default time zone.",
+        "de": "Gibt die Standard-Zeitzone zurück."
+      }
+    },
+    "date_create": {
+      "signatures": [
+        "(string $datetime = \"now\", ?DateTimeZone $timezone = null)"
+      ],
+      "summary": {
+        "en": "Creates a new DateTime object.",
+        "de": "Erzeugt ein neues DateTime-Objekt."
+      }
+    },
+    "date_diff": {
+      "signatures": [
+        "(DateTimeInterface $baseObject, DateTimeInterface $targetObject, bool $absolute = false)"
+      ],
+      "summary": {
+        "en": "Returns the difference between two dates.",
+        "de": "Gibt die Differenz zwischen zwei Daten zurück."
+      }
+    },
+    "microtime": {
+      "signatures": [
+        "(bool $as_float = false)"
+      ],
+      "summary": {
+        "en": "Returns the current Unix timestamp with microseconds.",
+        "de": "Gibt den aktuellen Unix-Zeitstempel mit Mikrosekunden zurück."
+      }
+    },
+    "hrtime": {
+      "signatures": [
+        "(bool $as_number = false)"
+      ],
+      "summary": {
+        "en": "Returns the high-resolution system time.",
+        "de": "Gibt die hochauflösende Systemzeit zurück."
+      }
+    },
+    "sleep": {
+      "signatures": [
+        "(int $seconds)"
+      ],
+      "summary": {
+        "en": "Delays execution for a number of seconds.",
+        "de": "Verzögert die Ausführung um eine Anzahl Sekunden."
+      }
+    },
+    "usleep": {
+      "signatures": [
+        "(int $microseconds)"
+      ],
+      "summary": {
+        "en": "Delays execution for a number of microseconds.",
+        "de": "Verzögert die Ausführung um eine Anzahl Mikrosekunden."
+      }
+    },
+    "header": {
+      "signatures": [
+        "(string $header, bool $replace = true, int $response_code = 0)"
+      ],
+      "summary": {
+        "en": "Sends a raw HTTP header.",
+        "de": "Sendet einen rohen HTTP-Header."
+      }
+    },
+    "headers_sent": {
+      "signatures": [
+        "(string &$filename = null, int &$line = null)"
+      ],
+      "summary": {
+        "en": "Checks whether headers were already sent.",
+        "de": "Prüft, ob die Header bereits gesendet wurden."
+      }
+    },
+    "setcookie": {
+      "signatures": [
+        "(string $name, string $value = \"\", array $options = [])",
+        "(string $name, string $value = \"\", int $expires_or_options = 0, string $path = \"\", string $domain = \"\", bool $secure = false, bool $httponly = false)"
+      ],
+      "summary": {
+        "en": "Sends a cookie.",
+        "de": "Sendet einen Cookie."
+      }
+    },
+    "session_start": {
+      "signatures": [
+        "(array $options = [])"
+      ],
+      "summary": {
+        "en": "Starts a new session or resumes an existing one.",
+        "de": "Startet eine neue Session oder setzt eine bestehende fort."
+      }
+    },
+    "session_destroy": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Destroys all data registered to a session.",
+        "de": "Zerstört alle Daten einer Session."
+      }
+    },
+    "session_regenerate_id": {
+      "signatures": [
+        "(bool $delete_old_session = false)"
+      ],
+      "summary": {
+        "en": "Replaces the current session ID.",
+        "de": "Ersetzt die aktuelle Session-ID."
+      }
+    },
+    "http_response_code": {
+      "signatures": [
+        "(int $response_code = 0)"
+      ],
+      "summary": {
+        "en": "Gets or sets the HTTP response status code.",
+        "de": "Liest oder setzt den HTTP-Statuscode der Antwort."
+      }
+    },
+    "filter_var": {
+      "signatures": [
+        "(mixed $value, int $filter = FILTER_DEFAULT, array|int $options = 0)"
+      ],
+      "summary": {
+        "en": "Filters a variable with a specified filter.",
+        "de": "Filtert eine Variable mit einem bestimmten Filter."
+      }
+    },
+    "filter_input": {
+      "signatures": [
+        "(int $type, string $var_name, int $filter = FILTER_DEFAULT, array|int $options = 0)"
+      ],
+      "summary": {
+        "en": "Gets an external variable and optionally filters it.",
+        "de": "Liest eine externe Variable und filtert sie optional."
+      }
+    },
+    "call_user_func": {
+      "signatures": [
+        "(callable $callback, mixed ...$args)"
+      ],
+      "summary": {
+        "en": "Calls a callback with the given arguments.",
+        "de": "Ruft einen Callback mit den angegebenen Argumenten auf."
+      }
+    },
+    "call_user_func_array": {
+      "signatures": [
+        "(callable $callback, array $args)"
+      ],
+      "summary": {
+        "en": "Calls a callback with an array of arguments.",
+        "de": "Ruft einen Callback mit einem Array von Argumenten auf."
+      }
+    },
+    "func_get_args": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns an array of the function's arguments.",
+        "de": "Gibt die Argumente der Funktion als Array zurück."
+      }
+    },
+    "func_get_arg": {
+      "signatures": [
+        "(int $position)"
+      ],
+      "summary": {
+        "en": "Returns a single argument of the function.",
+        "de": "Gibt ein einzelnes Argument der Funktion zurück."
+      }
+    },
+    "func_num_args": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of arguments passed to the function.",
+        "de": "Gibt die Anzahl der übergebenen Argumente zurück."
+      }
+    },
+    "function_exists": {
+      "signatures": [
+        "(string $function)"
+      ],
+      "summary": {
+        "en": "Checks whether a function is defined.",
+        "de": "Prüft, ob eine Funktion definiert ist."
+      }
+    },
+    "method_exists": {
+      "signatures": [
+        "(object|string $object_or_class, string $method)"
+      ],
+      "summary": {
+        "en": "Checks whether a class method exists.",
+        "de": "Prüft, ob eine Klassenmethode existiert."
+      }
+    },
+    "property_exists": {
+      "signatures": [
+        "(object|string $object_or_class, string $property)"
+      ],
+      "summary": {
+        "en": "Checks whether an object or class has a property.",
+        "de": "Prüft, ob ein Objekt oder eine Klasse eine Eigenschaft hat."
+      }
+    },
+    "class_exists": {
+      "signatures": [
+        "(string $class, bool $autoload = true)"
+      ],
+      "summary": {
+        "en": "Checks whether a class is defined.",
+        "de": "Prüft, ob eine Klasse definiert ist."
+      }
+    },
+    "interface_exists": {
+      "signatures": [
+        "(string $interface, bool $autoload = true)"
+      ],
+      "summary": {
+        "en": "Checks whether an interface is defined.",
+        "de": "Prüft, ob ein Interface definiert ist."
+      }
+    },
+    "get_class": {
+      "signatures": [
+        "(object $object = null)"
+      ],
+      "summary": {
+        "en": "Returns the class name of an object.",
+        "de": "Gibt den Klassennamen eines Objekts zurück."
+      }
+    },
+    "get_object_vars": {
+      "signatures": [
+        "(object $object)"
+      ],
+      "summary": {
+        "en": "Gets the properties of an object.",
+        "de": "Gibt die Eigenschaften eines Objekts zurück."
+      }
+    },
+    "get_class_methods": {
+      "signatures": [
+        "(object|string $object_or_class)"
+      ],
+      "summary": {
+        "en": "Gets the method names of a class.",
+        "de": "Gibt die Methodennamen einer Klasse zurück."
+      }
+    },
+    "get_parent_class": {
+      "signatures": [
+        "(object|string $object_or_class = null)"
+      ],
+      "summary": {
+        "en": "Retrieves the parent class name.",
+        "de": "Gibt den Namen der Elternklasse zurück."
+      }
+    },
+    "spl_autoload_register": {
+      "signatures": [
+        "(?callable $callback = null, bool $throw = true, bool $prepend = false)"
+      ],
+      "summary": {
+        "en": "Registers a function as an autoloader.",
+        "de": "Registriert eine Funktion als Autoloader."
+      }
+    },
+    "spl_object_id": {
+      "signatures": [
+        "(object $object)"
+      ],
+      "summary": {
+        "en": "Returns the integer ID of an object.",
+        "de": "Gibt die ganzzahlige ID eines Objekts zurück."
+      }
+    },
+    "define": {
+      "signatures": [
+        "(string $constant_name, mixed $value, bool $case_insensitive = false)"
+      ],
+      "summary": {
+        "en": "Defines a named constant.",
+        "de": "Definiert eine benannte Konstante."
+      }
+    },
+    "defined": {
+      "signatures": [
+        "(string $constant_name)"
+      ],
+      "summary": {
+        "en": "Checks whether a constant is defined.",
+        "de": "Prüft, ob eine Konstante definiert ist."
+      }
+    },
+    "constant": {
+      "signatures": [
+        "(string $name)"
+      ],
+      "summary": {
+        "en": "Returns the value of a constant.",
+        "de": "Gibt den Wert einer Konstante zurück."
+      }
+    },
+    "error_log": {
+      "signatures": [
+        "(string $message, int $message_type = 0, ?string $destination = null, ?string $additional_headers = null)"
+      ],
+      "summary": {
+        "en": "Sends an error message to the log.",
+        "de": "Schreibt eine Fehlermeldung ins Log."
+      }
+    },
+    "error_reporting": {
+      "signatures": [
+        "(?int $error_level = null)"
+      ],
+      "summary": {
+        "en": "Sets which PHP errors are reported.",
+        "de": "Legt fest, welche PHP-Fehler gemeldet werden."
+      }
+    },
+    "ini_set": {
+      "signatures": [
+        "(string $option, string|int|float|bool|null $value)"
+      ],
+      "summary": {
+        "en": "Sets the value of a configuration option.",
+        "de": "Setzt den Wert einer Konfigurationsoption."
+      }
+    },
+    "ini_get": {
+      "signatures": [
+        "(string $option)"
+      ],
+      "summary": {
+        "en": "Gets the value of a configuration option.",
+        "de": "Liest den Wert einer Konfigurationsoption."
+      }
+    },
+    "set_error_handler": {
+      "signatures": [
+        "(?callable $callback, int $error_levels = E_ALL)"
+      ],
+      "summary": {
+        "en": "Sets a user-defined error handler.",
+        "de": "Setzt einen benutzerdefinierten Fehlerhandler."
+      }
+    },
+    "restore_error_handler": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Restores the previous error handler.",
+        "de": "Stellt den vorherigen Fehlerhandler wieder her."
+      }
+    },
+    "set_exception_handler": {
+      "signatures": [
+        "(?callable $callback)"
+      ],
+      "summary": {
+        "en": "Sets a user-defined exception handler.",
+        "de": "Setzt einen benutzerdefinierten Exception-Handler."
+      }
+    },
+    "trigger_error": {
+      "signatures": [
+        "(string $message, int $error_level = E_USER_NOTICE)"
+      ],
+      "summary": {
+        "en": "Generates a user-level error message.",
+        "de": "Erzeugt eine benutzerdefinierte Fehlermeldung."
+      }
+    },
+    "register_shutdown_function": {
+      "signatures": [
+        "(callable $callback, mixed ...$args)"
+      ],
+      "summary": {
+        "en": "Registers a function to run at shutdown.",
+        "de": "Registriert eine Funktion, die beim Beenden läuft."
+      }
+    },
+    "getenv": {
+      "signatures": [
+        "(?string $name = null, bool $local_only = false)"
+      ],
+      "summary": {
+        "en": "Gets the value of an environment variable.",
+        "de": "Liest den Wert einer Umgebungsvariable."
+      }
+    },
+    "putenv": {
+      "signatures": [
+        "(string $assignment)"
+      ],
+      "summary": {
+        "en": "Sets the value of an environment variable.",
+        "de": "Setzt den Wert einer Umgebungsvariable."
+      }
+    },
+    "password_hash": {
+      "signatures": [
+        "(string $password, string|int|null $algo, array $options = [])"
+      ],
+      "summary": {
+        "en": "Creates a password hash.",
+        "de": "Erzeugt einen Passwort-Hash."
+      }
+    },
+    "password_verify": {
+      "signatures": [
+        "(string $password, string $hash)"
+      ],
+      "summary": {
+        "en": "Verifies that a password matches a hash.",
+        "de": "Prüft, ob ein Passwort zu einem Hash passt."
+      }
+    },
+    "password_needs_rehash": {
+      "signatures": [
+        "(string $hash, string|int|null $algo, array $options = [])"
+      ],
+      "summary": {
+        "en": "Checks whether a hash should be recreated.",
+        "de": "Prüft, ob ein Hash neu erzeugt werden sollte."
+      }
+    },
+    "ob_start": {
+      "signatures": [
+        "(callable $callback = null, int $chunk_size = 0, int $flags = PHP_OUTPUT_HANDLER_STDFLAGS)"
+      ],
+      "summary": {
+        "en": "Turns on output buffering.",
+        "de": "Aktiviert die Ausgabepufferung."
+      }
+    },
+    "ob_get_clean": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the buffer contents and ends buffering.",
+        "de": "Gibt den Pufferinhalt zurück und beendet die Pufferung."
+      }
+    },
+    "ob_get_contents": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the contents of the output buffer.",
+        "de": "Gibt den Inhalt des Ausgabepuffers zurück."
+      }
+    },
+    "ob_end_clean": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Cleans the output buffer and turns it off.",
+        "de": "Leert den Ausgabepuffer und schaltet ihn aus."
+      }
+    },
+    "ob_end_flush": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Flushes the output buffer and turns it off.",
+        "de": "Gibt den Ausgabepuffer aus und schaltet ihn aus."
+      }
+    },
+    "flush": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Flushes the system output buffer.",
+        "de": "Leert den Ausgabepuffer des Systems."
+      }
+    },
+    "memory_get_usage": {
+      "signatures": [
+        "(bool $real_usage = false)"
+      ],
+      "summary": {
+        "en": "Returns the amount of memory allocated by PHP.",
+        "de": "Gibt den von PHP belegten Speicher zurück."
+      }
+    },
+    "memory_get_peak_usage": {
+      "signatures": [
+        "(bool $real_usage = false)"
+      ],
+      "summary": {
+        "en": "Returns the peak memory usage.",
+        "de": "Gibt den Spitzenwert der Speichernutzung zurück."
+      }
+    },
+    "set_time_limit": {
+      "signatures": [
+        "(int $seconds)"
+      ],
+      "summary": {
+        "en": "Limits the maximum execution time.",
+        "de": "Begrenzt die maximale Ausführungszeit."
+      }
+    },
+    "php_sapi_name": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the type of interface between web server and PHP.",
+        "de": "Gibt die Art der Schnittstelle zwischen Webserver und PHP zurück."
+      }
+    },
+    "phpversion": {
+      "signatures": [
+        "(?string $extension = null)"
+      ],
+      "summary": {
+        "en": "Returns the current PHP version.",
+        "de": "Gibt die aktuelle PHP-Version zurück."
+      }
+    },
+    "version_compare": {
+      "signatures": [
+        "(string $version1, string $version2, ?string $operator = null)"
+      ],
+      "summary": {
+        "en": "Compares two version strings.",
+        "de": "Vergleicht zwei Versionsstrings."
+      }
+    },
+    "extension_loaded": {
+      "signatures": [
+        "(string $extension)"
+      ],
+      "summary": {
+        "en": "Checks whether an extension is loaded.",
+        "de": "Prüft, ob eine Erweiterung geladen ist."
+      }
+    },
+    "mail": {
+      "signatures": [
+        "(string $to, string $subject, string $message, array|string $additional_headers = [], string $additional_params = \"\")"
+      ],
+      "summary": {
+        "en": "Sends an email.",
+        "de": "Sendet eine E-Mail."
+      }
+    },
+    "curl_init": {
+      "signatures": [
+        "(?string $url = null)"
+      ],
+      "summary": {
+        "en": "Initializes a cURL session.",
+        "de": "Initialisiert eine cURL-Sitzung."
+      }
+    },
+    "curl_setopt": {
+      "signatures": [
+        "(CurlHandle $handle, int $option, mixed $value)"
+      ],
+      "summary": {
+        "en": "Sets an option for a cURL transfer.",
+        "de": "Setzt eine Option für eine cURL-Übertragung."
+      }
+    },
+    "curl_setopt_array": {
+      "signatures": [
+        "(CurlHandle $handle, array $options)"
+      ],
+      "summary": {
+        "en": "Sets multiple options for a cURL transfer.",
+        "de": "Setzt mehrere Optionen für eine cURL-Übertragung."
+      }
+    },
+    "curl_exec": {
+      "signatures": [
+        "(CurlHandle $handle)"
+      ],
+      "summary": {
+        "en": "Performs a cURL session.",
+        "de": "Führt eine cURL-Sitzung aus."
+      }
+    },
+    "curl_close": {
+      "signatures": [
+        "(CurlHandle $handle)"
+      ],
+      "summary": {
+        "en": "Closes a cURL session.",
+        "de": "Schließt eine cURL-Sitzung."
+      }
+    },
+    "curl_error": {
+      "signatures": [
+        "(CurlHandle $handle)"
+      ],
+      "summary": {
+        "en": "Returns a string describing the last error.",
+        "de": "Gibt eine Beschreibung des letzten Fehlers zurück."
+      }
+    },
+    "curl_errno": {
+      "signatures": [
+        "(CurlHandle $handle)"
+      ],
+      "summary": {
+        "en": "Returns the last error number.",
+        "de": "Gibt die letzte Fehlernummer zurück."
+      }
+    },
+    "curl_getinfo": {
+      "signatures": [
+        "(CurlHandle $handle, ?int $option = null)"
+      ],
+      "summary": {
+        "en": "Gets information about the last transfer.",
+        "de": "Gibt Informationen über die letzte Übertragung zurück."
+      }
+    },
+    "gzcompress": {
+      "signatures": [
+        "(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_DEFLATE)"
+      ],
+      "summary": {
+        "en": "Compresses a string with zlib.",
+        "de": "Komprimiert einen String mit zlib."
+      }
+    },
+    "gzuncompress": {
+      "signatures": [
+        "(string $data, int $max_length = 0)"
+      ],
+      "summary": {
+        "en": "Uncompresses a zlib-compressed string.",
+        "de": "Entpackt einen mit zlib komprimierten String."
+      }
+    },
+    "gzencode": {
+      "signatures": [
+        "(string $data, int $level = -1, int $encoding = FORCE_GZIP)"
+      ],
+      "summary": {
+        "en": "Creates a gzip-compressed string.",
+        "de": "Erzeugt einen gzip-komprimierten String."
+      }
+    },
+    "gzdecode": {
+      "signatures": [
+        "(string $data, int $max_length = 0)"
+      ],
+      "summary": {
+        "en": "Decodes a gzip-compressed string.",
+        "de": "Dekodiert einen gzip-komprimierten String."
+      }
+    },
+    "openssl_encrypt": {
+      "signatures": [
+        "(string $data, string $cipher_algo, string $passphrase, int $options = 0, string $iv = \"\", string &$tag = null, string $aad = \"\", int $tag_length = 16)"
+      ],
+      "summary": {
+        "en": "Encrypts data.",
+        "de": "Verschlüsselt Daten."
+      }
+    },
+    "openssl_decrypt": {
+      "signatures": [
+        "(string $data, string $cipher_algo, string $passphrase, int $options = 0, string $iv = \"\", ?string $tag = null, string $aad = \"\")"
+      ],
+      "summary": {
+        "en": "Decrypts data.",
+        "de": "Entschlüsselt Daten."
+      }
+    },
+    "openssl_random_pseudo_bytes": {
+      "signatures": [
+        "(int $length, bool &$strong_result = null)"
+      ],
+      "summary": {
+        "en": "Generates a string of pseudo-random bytes.",
+        "de": "Erzeugt einen String aus Pseudozufallsbytes."
+      }
+    },
+    "mysqli_connect": {
+      "signatures": [
+        "(?string $hostname = null, ?string $username = null, ?string $password = null, ?string $database = null, ?int $port = null, ?string $socket = null)"
+      ],
+      "summary": {
+        "en": "Opens a connection to a MySQL server.",
+        "de": "Öffnet eine Verbindung zu einem MySQL-Server."
+      }
+    },
+    "mysqli_query": {
+      "signatures": [
+        "(mysqli $mysql, string $query, int $result_mode = MYSQLI_STORE_RESULT)"
+      ],
+      "summary": {
+        "en": "Performs a query on the database.",
+        "de": "Führt eine Abfrage auf der Datenbank aus."
+      }
+    },
+    "mysqli_fetch_assoc": {
+      "signatures": [
+        "(mysqli_result $result)"
+      ],
+      "summary": {
+        "en": "Fetches the next row as an associative array.",
+        "de": "Liest die nächste Zeile als assoziatives Array."
+      }
+    },
+    "mysqli_close": {
+      "signatures": [
+        "(mysqli $mysql)"
+      ],
+      "summary": {
+        "en": "Closes a database connection.",
+        "de": "Schließt eine Datenbankverbindung."
+      }
+    },
+    "mysqli_real_escape_string": {
+      "signatures": [
+        "(mysqli $mysql, string $string)"
+      ],
+      "summary": {
+        "en": "Escapes special characters for use in an SQL statement.",
+        "de": "Maskiert Sonderzeichen zur Verwendung in einer SQL-Anweisung."
+      }
+    },
+    "ctype_digit": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for numeric characters.",
+        "de": "Prüft auf Ziffern."
+      }
+    },
+    "ctype_alpha": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for alphabetic characters.",
+        "de": "Prüft auf Buchstaben."
+      }
+    },
+    "ctype_alnum": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for alphanumeric characters.",
+        "de": "Prüft auf Buchstaben und Ziffern."
+      }
+    },
+    "ctype_upper": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for uppercase characters.",
+        "de": "Prüft auf Großbuchstaben."
+      }
+    },
+    "ctype_lower": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for lowercase characters.",
+        "de": "Prüft auf Kleinbuchstaben."
+      }
+    },
+    "ctype_space": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for whitespace characters.",
+        "de": "Prüft auf Leerraumzeichen."
+      }
+    },
+    "ctype_punct": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for punctuation characters.",
+        "de": "Prüft auf Satzzeichen."
+      }
+    },
+    "ctype_xdigit": {
+      "signatures": [
+        "(mixed $text)"
+      ],
+      "summary": {
+        "en": "Checks for hexadecimal digits.",
+        "de": "Prüft auf Hexadezimalziffern."
+      }
+    },
+    "spl_object_hash": {
+      "signatures": [
+        "(object $object)"
+      ],
+      "summary": {
+        "en": "Returns the hash ID of an object.",
+        "de": "Gibt die Hash-ID eines Objekts zurück."
+      }
+    },
+    "get_called_class": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the name of the class a static call was made on.",
+        "de": "Gibt den Namen der Klasse eines statischen Aufrufs zurück."
+      }
+    },
+    "class_implements": {
+      "signatures": [
+        "(object|string $object_or_class, bool $autoload = true)"
+      ],
+      "summary": {
+        "en": "Returns the interfaces a class implements.",
+        "de": "Gibt die von einer Klasse implementierten Interfaces zurück."
+      }
+    },
+    "gc_collect_cycles": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Forces collection of any existing garbage cycles.",
+        "de": "Erzwingt die Bereinigung vorhandener Zyklen im Speicher."
+      }
+    },
+    "debug_backtrace": {
+      "signatures": [
+        "(int $options = DEBUG_BACKTRACE_PROVIDE_OBJECT, int $limit = 0)"
+      ],
+      "summary": {
+        "en": "Generates a backtrace.",
+        "de": "Erzeugt einen Backtrace."
+      }
+    },
+    "debug_print_backtrace": {
+      "signatures": [
+        "(int $options = 0, int $limit = 0)"
+      ],
+      "summary": {
+        "en": "Prints a backtrace.",
+        "de": "Gibt einen Backtrace aus."
+      }
+    },
+    "highlight_string": {
+      "signatures": [
+        "(string $string, bool $return = false)"
+      ],
+      "summary": {
+        "en": "Applies syntax highlighting to a string of PHP code.",
+        "de": "Hebt einen String mit PHP-Code per Syntax hervor."
+      }
+    },
+    "escapeshellarg": {
+      "signatures": [
+        "(string $arg)"
+      ],
+      "summary": {
+        "en": "Escapes a string to be used as a shell argument.",
+        "de": "Maskiert einen String als Shell-Argument."
+      }
+    },
+    "escapeshellcmd": {
+      "signatures": [
+        "(string $command)"
+      ],
+      "summary": {
+        "en": "Escapes shell metacharacters.",
+        "de": "Maskiert Shell-Metazeichen."
+      }
+    },
+    "shell_exec": {
+      "signatures": [
+        "(string $command)"
+      ],
+      "summary": {
+        "en": "Executes a command via the shell and returns the output.",
+        "de": "Führt einen Befehl über die Shell aus und gibt die Ausgabe zurück."
+      }
+    },
+    "exec": {
+      "signatures": [
+        "(string $command, array &$output = null, int &$result_code = null)"
+      ],
+      "summary": {
+        "en": "Executes an external program.",
+        "de": "Führt ein externes Programm aus."
+      }
+    },
+    "system": {
+      "signatures": [
+        "(string $command, int &$result_code = null)"
+      ],
+      "summary": {
+        "en": "Executes an external program and displays the output.",
+        "de": "Führt ein externes Programm aus und zeigt die Ausgabe an."
+      }
+    },
+    "passthru": {
+      "signatures": [
+        "(string $command, int &$result_code = null)"
+      ],
+      "summary": {
+        "en": "Executes a program and passes the raw output through.",
+        "de": "Führt ein Programm aus und gibt die Rohausgabe weiter."
+      }
+    },
+    "DateTime::createFromFormat": {
+      "signatures": [
+        "(string $format, string $datetime, ?DateTimeZone $timezone = null)"
+      ],
+      "summary": {
+        "en": "Parses a date string according to a format.",
+        "de": "Erzeugt ein DateTime-Objekt aus einem Datumsstring nach einem Format."
+      }
+    },
+    "DateTimeImmutable::createFromFormat": {
+      "signatures": [
+        "(string $format, string $datetime, ?DateTimeZone $timezone = null)"
+      ],
+      "summary": {
+        "en": "Parses a date string into an immutable date object.",
+        "de": "Erzeugt ein unveränderliches Datumsobjekt aus einem Datumsstring nach einem Format."
+      }
+    },
+    "DateTime::createFromImmutable": {
+      "signatures": [
+        "(DateTimeImmutable $object)"
+      ],
+      "summary": {
+        "en": "Creates a DateTime from an immutable object.",
+        "de": "Erzeugt ein DateTime aus einem unveränderlichen Objekt."
+      }
+    },
+    "DateTime::createFromInterface": {
+      "signatures": [
+        "(DateTimeInterface $object)"
+      ],
+      "summary": {
+        "en": "Creates a DateTime from any date interface.",
+        "de": "Erzeugt ein DateTime aus einem beliebigen Datumsinterface."
+      }
+    },
+    "DateTimeImmutable::createFromMutable": {
+      "signatures": [
+        "(DateTime $object)"
+      ],
+      "summary": {
+        "en": "Creates an immutable object from a DateTime.",
+        "de": "Erzeugt ein unveränderliches Objekt aus einem DateTime."
+      }
+    },
+    "DateTime::getLastErrors": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the warnings and errors of the last parse.",
+        "de": "Gibt die Warnungen und Fehler der letzten Verarbeitung zurück."
+      }
+    },
+    "DateInterval::createFromDateString": {
+      "signatures": [
+        "(string $datetime)"
+      ],
+      "summary": {
+        "en": "Creates a DateInterval from a relative string.",
+        "de": "Erzeugt ein DateInterval aus einem relativen String."
+      }
+    },
+    "DateTimeZone::listIdentifiers": {
+      "signatures": [
+        "(int $timezoneGroup = DateTimeZone::ALL, ?string $countryCode = null)"
+      ],
+      "summary": {
+        "en": "Returns a list of time zone identifiers.",
+        "de": "Gibt eine Liste der Zeitzonen-Bezeichner zurück."
+      }
+    },
+    "PDO::getAvailableDrivers": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the available PDO drivers.",
+        "de": "Gibt die verfügbaren PDO-Treiber zurück."
+      }
+    },
+    "Closure::fromCallable": {
+      "signatures": [
+        "(callable $callback)"
+      ],
+      "summary": {
+        "en": "Creates a closure from a callable.",
+        "de": "Erzeugt eine Closure aus einem Callable."
+      }
+    },
+    "Closure::bind": {
+      "signatures": [
+        "(Closure $closure, ?object $newThis, object|string|null $newScope = \"static\")"
+      ],
+      "summary": {
+        "en": "Duplicates a closure with a bound object and scope.",
+        "de": "Dupliziert eine Closure mit gebundenem Objekt und Gültigkeitsbereich."
+      }
+    }
+  },
+  "methods": {
+    "PDO.prepare": {
+      "signatures": [
+        "(string $query, array $options = [])"
+      ],
+      "summary": {
+        "en": "Prepares a statement for execution.",
+        "de": "Bereitet eine Anweisung zur Ausführung vor."
+      }
+    },
+    "PDO.query": {
+      "signatures": [
+        "(string $query, ?int $fetchMode = null)"
+      ],
+      "summary": {
+        "en": "Executes an SQL statement and returns a result set.",
+        "de": "Führt eine SQL-Anweisung aus und gibt eine Ergebnismenge zurück."
+      }
+    },
+    "PDO.exec": {
+      "signatures": [
+        "(string $statement)"
+      ],
+      "summary": {
+        "en": "Executes an SQL statement and returns the number of affected rows.",
+        "de": "Führt eine SQL-Anweisung aus und gibt die Zahl der betroffenen Zeilen zurück."
+      }
+    },
+    "PDO.lastInsertId": {
+      "signatures": [
+        "(?string $name = null)"
+      ],
+      "summary": {
+        "en": "Returns the ID of the last inserted row.",
+        "de": "Gibt die ID der zuletzt eingefügten Zeile zurück."
+      }
+    },
+    "PDO.beginTransaction": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Starts a transaction.",
+        "de": "Startet eine Transaktion."
+      }
+    },
+    "PDO.commit": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Commits a transaction.",
+        "de": "Schließt eine Transaktion ab."
+      }
+    },
+    "PDO.rollBack": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Rolls back a transaction.",
+        "de": "Macht eine Transaktion rückgängig."
+      }
+    },
+    "PDO.inTransaction": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Checks whether a transaction is active.",
+        "de": "Prüft, ob eine Transaktion aktiv ist."
+      }
+    },
+    "PDO.quote": {
+      "signatures": [
+        "(string $string, int $type = PDO::PARAM_STR)"
+      ],
+      "summary": {
+        "en": "Quotes a string for use in a query.",
+        "de": "Maskiert einen String zur Verwendung in einer Abfrage."
+      }
+    },
+    "PDO.setAttribute": {
+      "signatures": [
+        "(int $attribute, mixed $value)"
+      ],
+      "summary": {
+        "en": "Sets an attribute of the connection.",
+        "de": "Setzt ein Attribut der Verbindung."
+      }
+    },
+    "PDO.errorInfo": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns extended error information.",
+        "de": "Gibt erweiterte Fehlerinformationen zurück."
+      }
+    },
+    "PDOStatement.execute": {
+      "signatures": [
+        "(?array $params = null)"
+      ],
+      "summary": {
+        "en": "Executes a prepared statement.",
+        "de": "Führt eine vorbereitete Anweisung aus."
+      }
+    },
+    "PDOStatement.fetch": {
+      "signatures": [
+        "(int $mode = PDO::FETCH_DEFAULT, int $cursorOrientation = PDO::FETCH_ORI_NEXT, int $cursorOffset = 0)"
+      ],
+      "summary": {
+        "en": "Fetches the next row of a result set.",
+        "de": "Liest die nächste Zeile einer Ergebnismenge."
+      }
+    },
+    "PDOStatement.fetchAll": {
+      "signatures": [
+        "(int $mode = PDO::FETCH_DEFAULT, mixed ...$args)"
+      ],
+      "summary": {
+        "en": "Fetches all rows of a result set.",
+        "de": "Liest alle Zeilen einer Ergebnismenge."
+      }
+    },
+    "PDOStatement.fetchColumn": {
+      "signatures": [
+        "(int $column = 0)"
+      ],
+      "summary": {
+        "en": "Returns a single column of the next row.",
+        "de": "Gibt eine einzelne Spalte der nächsten Zeile zurück."
+      }
+    },
+    "PDOStatement.fetchObject": {
+      "signatures": [
+        "(?string $class = \"stdClass\", array $constructorArgs = [])"
+      ],
+      "summary": {
+        "en": "Fetches the next row as an object.",
+        "de": "Liest die nächste Zeile als Objekt."
+      }
+    },
+    "PDOStatement.bindValue": {
+      "signatures": [
+        "(string|int $param, mixed $value, int $type = PDO::PARAM_STR)"
+      ],
+      "summary": {
+        "en": "Binds a value to a parameter.",
+        "de": "Bindet einen Wert an einen Parameter."
+      }
+    },
+    "PDOStatement.bindParam": {
+      "signatures": [
+        "(string|int $param, mixed &$var, int $type = PDO::PARAM_STR, int $maxLength = 0, mixed $driverOptions = null)"
+      ],
+      "summary": {
+        "en": "Binds a variable to a parameter by reference.",
+        "de": "Bindet eine Variable per Referenz an einen Parameter."
+      }
+    },
+    "PDOStatement.rowCount": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the number of affected rows.",
+        "de": "Gibt die Zahl der betroffenen Zeilen zurück."
+      }
+    },
+    "PDOStatement.closeCursor": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the cursor so the statement can be executed again.",
+        "de": "Schließt den Cursor, damit die Anweisung erneut ausgeführt werden kann."
+      }
+    },
+    "DateTime.format": {
+      "signatures": [
+        "(string $format)"
+      ],
+      "summary": {
+        "en": "Returns the date formatted according to a format.",
+        "de": "Gibt das Datum nach einem Format formatiert zurück."
+      }
+    },
+    "DateTime.modify": {
+      "signatures": [
+        "(string $modifier)"
+      ],
+      "summary": {
+        "en": "Alters the timestamp.",
+        "de": "Ändert den Zeitstempel."
+      }
+    },
+    "DateTime.setDate": {
+      "signatures": [
+        "(int $year, int $month, int $day)"
+      ],
+      "summary": {
+        "en": "Sets the date.",
+        "de": "Setzt das Datum."
+      }
+    },
+    "DateTime.setTime": {
+      "signatures": [
+        "(int $hour, int $minute, int $second = 0, int $microsecond = 0)"
+      ],
+      "summary": {
+        "en": "Sets the time.",
+        "de": "Setzt die Uhrzeit."
+      }
+    },
+    "DateTime.setTimezone": {
+      "signatures": [
+        "(DateTimeZone $timezone)"
+      ],
+      "summary": {
+        "en": "Sets the time zone.",
+        "de": "Setzt die Zeitzone."
+      }
+    },
+    "DateTime.getTimestamp": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the Unix timestamp.",
+        "de": "Gibt den Unix-Zeitstempel zurück."
+      }
+    },
+    "DateTime.setTimestamp": {
+      "signatures": [
+        "(int $timestamp)"
+      ],
+      "summary": {
+        "en": "Sets the date and time from a Unix timestamp.",
+        "de": "Setzt Datum und Uhrzeit aus einem Unix-Zeitstempel."
+      }
+    },
+    "DateTime.diff": {
+      "signatures": [
+        "(DateTimeInterface $targetObject, bool $absolute = false)"
+      ],
+      "summary": {
+        "en": "Returns the difference between two dates.",
+        "de": "Gibt die Differenz zwischen zwei Daten zurück."
+      }
+    },
+    "DateTime.add": {
+      "signatures": [
+        "(DateInterval $interval)"
+      ],
+      "summary": {
+        "en": "Adds an interval to the date.",
+        "de": "Addiert ein Intervall zum Datum."
+      }
+    },
+    "DateTime.sub": {
+      "signatures": [
+        "(DateInterval $interval)"
+      ],
+      "summary": {
+        "en": "Subtracts an interval from the date.",
+        "de": "Subtrahiert ein Intervall vom Datum."
+      }
+    },
+    "DateTimeImmutable.format": {
+      "signatures": [
+        "(string $format)"
+      ],
+      "summary": {
+        "en": "Returns the date formatted according to a format.",
+        "de": "Gibt das Datum nach einem Format formatiert zurück."
+      }
+    },
+    "DateTimeImmutable.modify": {
+      "signatures": [
+        "(string $modifier)"
+      ],
+      "summary": {
+        "en": "Returns a new object with the altered timestamp.",
+        "de": "Gibt ein neues Objekt mit geändertem Zeitstempel zurück."
+      }
+    },
+    "DateTimeImmutable.add": {
+      "signatures": [
+        "(DateInterval $interval)"
+      ],
+      "summary": {
+        "en": "Returns a new object with the interval added.",
+        "de": "Gibt ein neues Objekt mit addiertem Intervall zurück."
+      }
+    },
+    "DateTimeImmutable.sub": {
+      "signatures": [
+        "(DateInterval $interval)"
+      ],
+      "summary": {
+        "en": "Returns a new object with the interval subtracted.",
+        "de": "Gibt ein neues Objekt mit subtrahiertem Intervall zurück."
+      }
+    },
+    "DateTimeImmutable.setDate": {
+      "signatures": [
+        "(int $year, int $month, int $day)"
+      ],
+      "summary": {
+        "en": "Returns a new object with the date set.",
+        "de": "Gibt ein neues Objekt mit gesetztem Datum zurück."
+      }
+    },
+    "DateTimeImmutable.setTime": {
+      "signatures": [
+        "(int $hour, int $minute, int $second = 0, int $microsecond = 0)"
+      ],
+      "summary": {
+        "en": "Returns a new object with the time set.",
+        "de": "Gibt ein neues Objekt mit gesetzter Uhrzeit zurück."
+      }
+    },
+    "DateInterval.format": {
+      "signatures": [
+        "(string $format)"
+      ],
+      "summary": {
+        "en": "Formats the interval.",
+        "de": "Formatiert das Intervall."
+      }
+    },
+    "mysqli.query": {
+      "signatures": [
+        "(string $query, int $result_mode = MYSQLI_STORE_RESULT)"
+      ],
+      "summary": {
+        "en": "Performs a query on the database.",
+        "de": "Führt eine Abfrage auf der Datenbank aus."
+      }
+    },
+    "mysqli.prepare": {
+      "signatures": [
+        "(string $query)"
+      ],
+      "summary": {
+        "en": "Prepares an SQL statement for execution.",
+        "de": "Bereitet eine SQL-Anweisung zur Ausführung vor."
+      }
+    },
+    "mysqli.real_escape_string": {
+      "signatures": [
+        "(string $string)"
+      ],
+      "summary": {
+        "en": "Escapes special characters for use in an SQL statement.",
+        "de": "Maskiert Sonderzeichen zur Verwendung in einer SQL-Anweisung."
+      }
+    },
+    "mysqli.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes the database connection.",
+        "de": "Schließt die Datenbankverbindung."
+      }
+    },
+    "mysqli.begin_transaction": {
+      "signatures": [
+        "(int $flags = 0, ?string $name = null)"
+      ],
+      "summary": {
+        "en": "Starts a transaction.",
+        "de": "Startet eine Transaktion."
+      }
+    },
+    "mysqli.set_charset": {
+      "signatures": [
+        "(string $charset)"
+      ],
+      "summary": {
+        "en": "Sets the default client character set.",
+        "de": "Setzt den Standardzeichensatz des Clients."
+      }
+    },
+    "mysqli_stmt.bind_param": {
+      "signatures": [
+        "(string $types, mixed &$var, mixed &...$vars)"
+      ],
+      "summary": {
+        "en": "Binds variables to a prepared statement as parameters.",
+        "de": "Bindet Variablen als Parameter an eine vorbereitete Anweisung."
+      }
+    },
+    "mysqli_stmt.execute": {
+      "signatures": [
+        "(?array $params = null)"
+      ],
+      "summary": {
+        "en": "Executes a prepared statement.",
+        "de": "Führt eine vorbereitete Anweisung aus."
+      }
+    },
+    "mysqli_stmt.get_result": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Gets a result set from a prepared statement.",
+        "de": "Holt die Ergebnismenge einer vorbereiteten Anweisung."
+      }
+    },
+    "mysqli_stmt.close": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Closes a prepared statement.",
+        "de": "Schließt eine vorbereitete Anweisung."
+      }
+    },
+    "mysqli_result.fetch_assoc": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Fetches the next row as an associative array.",
+        "de": "Liest die nächste Zeile als assoziatives Array."
+      }
+    },
+    "mysqli_result.fetch_all": {
+      "signatures": [
+        "(int $mode = MYSQLI_NUM)"
+      ],
+      "summary": {
+        "en": "Fetches all result rows as an array.",
+        "de": "Liest alle Ergebniszeilen als Array."
+      }
+    },
+    "Exception.getMessage": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the exception message.",
+        "de": "Gibt die Fehlermeldung der Exception zurück."
+      }
+    },
+    "Exception.getCode": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the exception code.",
+        "de": "Gibt den Fehlercode der Exception zurück."
+      }
+    },
+    "Exception.getFile": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the file where the exception was created.",
+        "de": "Gibt die Datei zurück, in der die Exception erzeugt wurde."
+      }
+    },
+    "Exception.getLine": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the line where the exception was created.",
+        "de": "Gibt die Zeile zurück, in der die Exception erzeugt wurde."
+      }
+    },
+    "Exception.getTrace": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the stack trace as an array.",
+        "de": "Gibt den Stacktrace als Array zurück."
+      }
+    },
+    "Exception.getTraceAsString": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the stack trace as a string.",
+        "de": "Gibt den Stacktrace als String zurück."
+      }
+    },
+    "Exception.getPrevious": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the previous throwable.",
+        "de": "Gibt die vorherige Exception zurück."
+      }
+    },
+    "ReflectionClass.getMethods": {
+      "signatures": [
+        "(?int $filter = null)"
+      ],
+      "summary": {
+        "en": "Gets the methods of the class.",
+        "de": "Gibt die Methoden der Klasse zurück."
+      }
+    },
+    "ReflectionClass.getProperties": {
+      "signatures": [
+        "(?int $filter = null)"
+      ],
+      "summary": {
+        "en": "Gets the properties of the class.",
+        "de": "Gibt die Eigenschaften der Klasse zurück."
+      }
+    },
+    "ReflectionClass.newInstance": {
+      "signatures": [
+        "(mixed ...$args)"
+      ],
+      "summary": {
+        "en": "Creates a new instance of the class.",
+        "de": "Erzeugt eine neue Instanz der Klasse."
+      }
+    },
+    "ReflectionClass.newInstanceArgs": {
+      "signatures": [
+        "(array $args = [])"
+      ],
+      "summary": {
+        "en": "Creates a new instance using an array of arguments.",
+        "de": "Erzeugt eine neue Instanz mit einem Array von Argumenten."
+      }
+    },
+    "ReflectionClass.getName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Gets the class name.",
+        "de": "Gibt den Klassennamen zurück."
+      }
+    },
+    "ReflectionClass.getShortName": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Gets the short name of the class without namespace.",
+        "de": "Gibt den Klassennamen ohne Namespace zurück."
+      }
+    },
+    "ReflectionClass.hasMethod": {
+      "signatures": [
+        "(string $name)"
+      ],
+      "summary": {
+        "en": "Checks whether a method exists.",
+        "de": "Prüft, ob eine Methode existiert."
+      }
+    },
+    "ReflectionClass.getAttributes": {
+      "signatures": [
+        "(?string $name = null, int $flags = 0)"
+      ],
+      "summary": {
+        "en": "Gets the attributes of the class.",
+        "de": "Gibt die Attribute der Klasse zurück."
+      }
+    },
+    "ReflectionMethod.invoke": {
+      "signatures": [
+        "(?object $object = null, mixed ...$args)"
+      ],
+      "summary": {
+        "en": "Invokes the method.",
+        "de": "Ruft die Methode auf."
+      }
+    },
+    "ArrayObject.append": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Appends a value.",
+        "de": "Hängt einen Wert an."
+      }
+    },
+    "Generator.send": {
+      "signatures": [
+        "(mixed $value)"
+      ],
+      "summary": {
+        "en": "Sends a value to the generator.",
+        "de": "Sendet einen Wert an den Generator."
+      }
+    },
+    "Closure.call": {
+      "signatures": [
+        "(object $newThis, mixed ...$args)"
+      ],
+      "summary": {
+        "en": "Calls the closure with a bound object.",
+        "de": "Ruft die Closure mit gebundenem Objekt auf."
+      }
+    },
+    "Closure.bindTo": {
+      "signatures": [
+        "(?object $newThis, object|string|null $newScope = \"static\")"
+      ],
+      "summary": {
+        "en": "Duplicates the closure with a new bound object.",
+        "de": "Dupliziert die Closure mit neuem gebundenem Objekt."
+      }
+    }
+  }
+}

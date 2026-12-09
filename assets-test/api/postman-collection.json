@@ -1,0 +1,129 @@
+{
+  "info": {
+    "_postman_id": "8d4b1a52-0000-4000-8000-000000000001",
+    "name": "Shop API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://shop.example.org/api" },
+    { "key": "unused", "value": "x", "disabled": true }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.environment.set('token', pm.response.json().token);"] } }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "username", "value": "anna" },
+                { "key": "password", "value": "{{password}}" },
+                { "key": "debug", "value": "1", "disabled": true }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          { "key": "key", "value": "X-Api-Key" },
+          { "key": "value", "value": "s3cr3t-key" },
+          { "key": "in", "value": "header" }
+        ]
+      },
+      "item": [
+        {
+          "name": "Get order",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Debug", "value": "1", "disabled": true }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/:orderId?expand=items",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders", ":orderId"],
+              "query": [{ "key": "expand", "value": "items" }],
+              "variable": [{ "key": "orderId", "value": "42", "description": "The order" }]
+            }
+          }
+        },
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item\": \"book\",\n  \"count\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "Upload invoice",
+          "request": {
+            "method": "PUT",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "note", "value": "paid", "type": "text" },
+                { "key": "invoice", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{baseUrl}}/orders/42/invoice"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GraphQL search",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "accessTokenUrl", "value": "https://login.example.org/token" },
+            { "key": "clientId", "value": "shop-client" },
+            { "key": "clientSecret", "value": "client-s3cret" },
+            { "key": "scope", "value": "search" },
+            { "key": "client_authentication", "value": "body" }
+          ]
+        },
+        "method": "POST",
+        "body": {
+          "mode": "graphql",
+          "graphql": { "query": "{ products { id } }", "variables": "{\"first\": 5}" }
+        },
+        "url": "shop.example.org/graphql"
+      }
+    },
+    {
+      "name": "Digest login",
+      "request": {
+        "auth": { "type": "digest", "digest": [] },
+        "method": "GET",
+        "url": "{{baseUrl}}/digest"
+      }
+    }
+  ]
+}

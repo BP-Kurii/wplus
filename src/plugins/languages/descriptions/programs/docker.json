@@ -1,0 +1,1782 @@
+{
+  "commands": {
+    "docker": {
+      "syntax": "docker [options] <command>",
+      "summary": {
+        "en": "Builds, runs and manages containers.",
+        "de": "Baut, startet und verwaltet Container."
+      },
+      "parameters": {
+        "-H": {
+          "en": "The daemon to connect to",
+          "de": "Der Daemon, mit dem verbunden wird",
+          "value": {
+            "en": "host",
+            "de": "Host"
+          }
+        },
+        "--host": {
+          "en": "The daemon to connect to",
+          "de": "Der Daemon, mit dem verbunden wird",
+          "value": {
+            "en": "host",
+            "de": "Host"
+          }
+        },
+        "-c": {
+          "en": "The context to use",
+          "de": "Der zu verwendende Kontext",
+          "value": {
+            "en": "name",
+            "de": "Name"
+          }
+        },
+        "--context": {
+          "en": "The context to use",
+          "de": "Der zu verwendende Kontext",
+          "value": {
+            "en": "name",
+            "de": "Name"
+          }
+        },
+        "--config": {
+          "en": "Folder of the client configuration",
+          "de": "Ordner der Client-Konfiguration",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-l": {
+          "en": "debug, info, warn, error, fatal",
+          "de": "debug, info, warn, error, fatal",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        },
+        "--log-level": {
+          "en": "debug, info, warn, error, fatal",
+          "de": "debug, info, warn, error, fatal",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        },
+        "-v": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        }
+      },
+      "subcommands": {
+        "run": {
+          "syntax": "docker run [options] <image> [<command> [<args>...]]",
+          "summary": {
+            "en": "Creates and starts a container from an image.",
+            "de": "Erstellt und startet einen Container aus einem Image."
+          },
+          "parameters": {
+            "-d": {
+              "en": "Run in the background",
+              "de": "Im Hintergrund laufen"
+            },
+            "--detach": {
+              "en": "Run in the background",
+              "de": "Im Hintergrund laufen"
+            },
+            "-i": {
+              "en": "Keep standard input open",
+              "de": "Die Standardeingabe offen halten"
+            },
+            "--interactive": {
+              "en": "Keep standard input open",
+              "de": "Die Standardeingabe offen halten"
+            },
+            "-t": {
+              "en": "Allocate a terminal",
+              "de": "Ein Terminal zuweisen"
+            },
+            "--tty": {
+              "en": "Allocate a terminal",
+              "de": "Ein Terminal zuweisen"
+            },
+            "-e": {
+              "en": "Set an environment variable (NAME=value)",
+              "de": "Eine Umgebungsvariable setzen (NAME=wert)",
+              "value": {
+                "en": "variable",
+                "de": "Variable"
+              }
+            },
+            "--env": {
+              "en": "Set an environment variable (NAME=value)",
+              "de": "Eine Umgebungsvariable setzen (NAME=wert)",
+              "value": {
+                "en": "variable",
+                "de": "Variable"
+              }
+            },
+            "--env-file": {
+              "en": "Read environment variables from this file",
+              "de": "Umgebungsvariablen aus dieser Datei lesen",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-w": {
+              "en": "Working folder in the container",
+              "de": "Arbeitsordner im Container",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--workdir": {
+              "en": "Working folder in the container",
+              "de": "Arbeitsordner im Container",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-u": {
+              "en": "Run as this user",
+              "de": "Als dieser Benutzer ausführen",
+              "value": {
+                "en": "user",
+                "de": "Benutzer"
+              }
+            },
+            "--user": {
+              "en": "Run as this user",
+              "de": "Als dieser Benutzer ausführen",
+              "value": {
+                "en": "user",
+                "de": "Benutzer"
+              }
+            },
+            "--rm": {
+              "en": "Remove the container when it exits",
+              "de": "Den Container beim Beenden entfernen"
+            },
+            "--name": {
+              "en": "Name of the container",
+              "de": "Name des Containers",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-p": {
+              "en": "Publish a port (host:container)",
+              "de": "Einen Port veröffentlichen (host:container)",
+              "value": {
+                "en": "port",
+                "de": "Port"
+              }
+            },
+            "--publish": {
+              "en": "Publish a port (host:container)",
+              "de": "Einen Port veröffentlichen (host:container)",
+              "value": {
+                "en": "port",
+                "de": "Port"
+              }
+            },
+            "-P": {
+              "en": "Publish all exposed ports",
+              "de": "Alle freigegebenen Ports veröffentlichen"
+            },
+            "--publish-all": {
+              "en": "Publish all exposed ports",
+              "de": "Alle freigegebenen Ports veröffentlichen"
+            },
+            "-v": {
+              "en": "Mount a volume or folder (source:target)",
+              "de": "Ein Volume oder einen Ordner einhängen (quelle:ziel)",
+              "value": {
+                "en": "volume",
+                "de": "Volume"
+              }
+            },
+            "--volume": {
+              "en": "Mount a volume or folder (source:target)",
+              "de": "Ein Volume oder einen Ordner einhängen (quelle:ziel)",
+              "value": {
+                "en": "volume",
+                "de": "Volume"
+              }
+            },
+            "--mount": {
+              "en": "Mount (type=bind,source=...,target=...)",
+              "de": "Einhängen (type=bind,source=...,target=...)",
+              "value": {
+                "en": "mount",
+                "de": "Mount"
+              }
+            },
+            "--network": {
+              "en": "Connect to this network",
+              "de": "Mit diesem Netzwerk verbinden",
+              "value": {
+                "en": "network",
+                "de": "Netzwerk"
+              }
+            },
+            "--restart": {
+              "en": "Restart policy: no, always, unless-stopped, on-failure",
+              "de": "Neustartregel: no, always, unless-stopped, on-failure",
+              "value": {
+                "en": "policy",
+                "de": "Regel"
+              }
+            },
+            "--entrypoint": {
+              "en": "Override the entry point",
+              "de": "Den Einstiegspunkt ersetzen",
+              "value": {
+                "en": "command",
+                "de": "Befehl"
+              }
+            },
+            "-l": {
+              "en": "Set a label",
+              "de": "Ein Label setzen",
+              "value": {
+                "en": "label",
+                "de": "Label"
+              }
+            },
+            "--label": {
+              "en": "Set a label",
+              "de": "Ein Label setzen",
+              "value": {
+                "en": "label",
+                "de": "Label"
+              }
+            },
+            "-m": {
+              "en": "Memory limit, e.g. 512m",
+              "de": "Speichergrenze, z.B. 512m",
+              "value": {
+                "en": "size",
+                "de": "Größe"
+              }
+            },
+            "--memory": {
+              "en": "Memory limit, e.g. 512m",
+              "de": "Speichergrenze, z.B. 512m",
+              "value": {
+                "en": "size",
+                "de": "Größe"
+              }
+            },
+            "--cpus": {
+              "en": "Number of CPUs",
+              "de": "Anzahl CPUs",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--platform": {
+              "en": "Platform, e.g. linux/amd64",
+              "de": "Plattform, z.B. linux/amd64",
+              "value": {
+                "en": "platform",
+                "de": "Plattform"
+              }
+            },
+            "--pull": {
+              "en": "Pull: always, missing, never",
+              "de": "Holen: always, missing, never",
+              "value": {
+                "en": "mode",
+                "de": "Modus"
+              }
+            },
+            "-h": {
+              "en": "Host name of the container",
+              "de": "Hostname des Containers",
+              "value": {
+                "en": "host",
+                "de": "Host"
+              }
+            },
+            "--hostname": {
+              "en": "Host name of the container",
+              "de": "Hostname des Containers",
+              "value": {
+                "en": "host",
+                "de": "Host"
+              }
+            },
+            "--add-host": {
+              "en": "Add a hosts entry (host:ip)",
+              "de": "Einen hosts-Eintrag hinzufügen (host:ip)",
+              "value": {
+                "en": "host",
+                "de": "Host"
+              }
+            },
+            "--gpus": {
+              "en": "GPUs to use (all)",
+              "de": "Zu verwendende GPUs (all)",
+              "value": {
+                "en": "GPUs",
+                "de": "GPUs"
+              }
+            },
+            "--privileged": {
+              "en": "Give extended privileges",
+              "de": "Erweiterte Rechte geben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the image (name[:tag])",
+              "de": "das Image (name[:tag])",
+              "label": {
+                "en": "image",
+                "de": "Image"
+              }
+            },
+            {
+              "en": "command and arguments for the container",
+              "de": "Befehl und Argumente für den Container",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "build": {
+          "syntax": "docker build [options] <path|URL|->",
+          "summary": {
+            "en": "Builds an image from a Dockerfile.",
+            "de": "Baut ein Image aus einem Dockerfile."
+          },
+          "parameters": {
+            "-t": {
+              "en": "Name and tag of the image (name:tag)",
+              "de": "Name und Tag des Images (name:tag)",
+              "value": {
+                "en": "tag",
+                "de": "Tag"
+              }
+            },
+            "--tag": {
+              "en": "Name and tag of the image (name:tag)",
+              "de": "Name und Tag des Images (name:tag)",
+              "value": {
+                "en": "tag",
+                "de": "Tag"
+              }
+            },
+            "-f": {
+              "en": "The Dockerfile",
+              "de": "Das Dockerfile",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--file": {
+              "en": "The Dockerfile",
+              "de": "Das Dockerfile",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--build-arg": {
+              "en": "Set a build argument (NAME=value)",
+              "de": "Ein Build-Argument setzen (NAME=wert)",
+              "value": {
+                "en": "variable",
+                "de": "Variable"
+              }
+            },
+            "--target": {
+              "en": "Build up to this stage",
+              "de": "Bis zu dieser Stufe bauen",
+              "value": {
+                "en": "target",
+                "de": "Ziel"
+              }
+            },
+            "--no-cache": {
+              "en": "Do not use the cache",
+              "de": "Den Cache nicht verwenden"
+            },
+            "--pull": {
+              "en": "Always pull newer base images",
+              "de": "Neuere Basis-Images immer holen"
+            },
+            "--platform": {
+              "en": "Target platform",
+              "de": "Zielplattform",
+              "value": {
+                "en": "platform",
+                "de": "Plattform"
+              }
+            },
+            "--progress": {
+              "en": "auto, plain or tty",
+              "de": "auto, plain oder tty",
+              "value": {
+                "en": "mode",
+                "de": "Modus"
+              }
+            },
+            "-q": {
+              "en": "Only print the image ID",
+              "de": "Nur die Image-ID ausgeben"
+            },
+            "--quiet": {
+              "en": "Only print the image ID",
+              "de": "Nur die Image-ID ausgeben"
+            },
+            "--secret": {
+              "en": "A secret for the build",
+              "de": "Ein Geheimnis für den Build",
+              "value": {
+                "en": "secret",
+                "de": "Geheimnis"
+              }
+            },
+            "--label": {
+              "en": "Set a label",
+              "de": "Ein Label setzen",
+              "value": {
+                "en": "label",
+                "de": "Label"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the build context (folder, URL or -)",
+              "de": "der Build-Kontext (Ordner, URL oder -)",
+              "label": {
+                "en": "context",
+                "de": "Kontext"
+              }
+            }
+          ]
+        },
+        "pull": {
+          "syntax": "docker pull [options] <image>",
+          "summary": {
+            "en": "Downloads an image from a registry.",
+            "de": "Lädt ein Image aus einer Registry."
+          },
+          "parameters": {
+            "-a": {
+              "en": "All tags",
+              "de": "Alle Tags"
+            },
+            "--all-tags": {
+              "en": "All tags",
+              "de": "Alle Tags"
+            },
+            "--platform": {
+              "en": "Platform",
+              "de": "Plattform",
+              "value": {
+                "en": "platform",
+                "de": "Plattform"
+              }
+            },
+            "-q": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            },
+            "--quiet": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the image (name[:tag])",
+              "de": "das Image (name[:tag])",
+              "label": {
+                "en": "image",
+                "de": "Image"
+              }
+            }
+          ]
+        },
+        "push": {
+          "syntax": "docker push [options] <image>",
+          "summary": {
+            "en": "Uploads an image to a registry.",
+            "de": "Lädt ein Image in eine Registry hoch."
+          },
+          "parameters": {
+            "-a": {
+              "en": "All tags",
+              "de": "Alle Tags"
+            },
+            "--all-tags": {
+              "en": "All tags",
+              "de": "Alle Tags"
+            },
+            "-q": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            },
+            "--quiet": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the image (name[:tag])",
+              "de": "das Image (name[:tag])",
+              "label": {
+                "en": "image",
+                "de": "Image"
+              }
+            }
+          ]
+        },
+        "ps": {
+          "syntax": "docker ps [options]",
+          "summary": {
+            "en": "Lists containers.",
+            "de": "Listet Container."
+          },
+          "parameters": {
+            "-a": {
+              "en": "Also stopped containers",
+              "de": "Auch gestoppte Container"
+            },
+            "--all": {
+              "en": "Also stopped containers",
+              "de": "Auch gestoppte Container"
+            },
+            "-q": {
+              "en": "Only IDs",
+              "de": "Nur IDs"
+            },
+            "--quiet": {
+              "en": "Only IDs",
+              "de": "Nur IDs"
+            },
+            "-f": {
+              "en": "Filter, e.g. status=exited",
+              "de": "Filter, z.B. status=exited",
+              "value": {
+                "en": "filter",
+                "de": "Filter"
+              }
+            },
+            "--filter": {
+              "en": "Filter, e.g. status=exited",
+              "de": "Filter, z.B. status=exited",
+              "value": {
+                "en": "filter",
+                "de": "Filter"
+              }
+            },
+            "--format": {
+              "en": "Go template for the output",
+              "de": "Go-Vorlage für die Ausgabe",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "-n": {
+              "en": "The last n containers",
+              "de": "Die letzten n Container",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--last": {
+              "en": "The last n containers",
+              "de": "Die letzten n Container",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "-s": {
+              "en": "Show the sizes",
+              "de": "Die Größen zeigen"
+            },
+            "--size": {
+              "en": "Show the sizes",
+              "de": "Die Größen zeigen"
+            }
+          }
+        },
+        "images": {
+          "syntax": "docker images [options] [<repository>[:tag]]",
+          "summary": {
+            "en": "Lists images.",
+            "de": "Listet Images."
+          },
+          "parameters": {
+            "-a": {
+              "en": "Also intermediate images",
+              "de": "Auch Zwischen-Images"
+            },
+            "--all": {
+              "en": "Also intermediate images",
+              "de": "Auch Zwischen-Images"
+            },
+            "-q": {
+              "en": "Only IDs",
+              "de": "Nur IDs"
+            },
+            "--quiet": {
+              "en": "Only IDs",
+              "de": "Nur IDs"
+            },
+            "-f": {
+              "en": "Filter, e.g. dangling=true",
+              "de": "Filter, z.B. dangling=true",
+              "value": {
+                "en": "filter",
+                "de": "Filter"
+              }
+            },
+            "--filter": {
+              "en": "Filter, e.g. dangling=true",
+              "de": "Filter, z.B. dangling=true",
+              "value": {
+                "en": "filter",
+                "de": "Filter"
+              }
+            },
+            "--format": {
+              "en": "Go template for the output",
+              "de": "Go-Vorlage für die Ausgabe",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "only images of this repository",
+              "de": "nur Images dieses Repositorys",
+              "label": {
+                "en": "repository",
+                "de": "Repository"
+              }
+            }
+          ]
+        },
+        "exec": {
+          "syntax": "docker exec [options] <container> <command> [<args>...]",
+          "summary": {
+            "en": "Runs a command in a running container.",
+            "de": "Führt einen Befehl in einem laufenden Container aus."
+          },
+          "parameters": {
+            "-d": {
+              "en": "Run in the background",
+              "de": "Im Hintergrund laufen"
+            },
+            "--detach": {
+              "en": "Run in the background",
+              "de": "Im Hintergrund laufen"
+            },
+            "-i": {
+              "en": "Keep standard input open",
+              "de": "Die Standardeingabe offen halten"
+            },
+            "--interactive": {
+              "en": "Keep standard input open",
+              "de": "Die Standardeingabe offen halten"
+            },
+            "-t": {
+              "en": "Allocate a terminal",
+              "de": "Ein Terminal zuweisen"
+            },
+            "--tty": {
+              "en": "Allocate a terminal",
+              "de": "Ein Terminal zuweisen"
+            },
+            "-e": {
+              "en": "Set an environment variable (NAME=value)",
+              "de": "Eine Umgebungsvariable setzen (NAME=wert)",
+              "value": {
+                "en": "variable",
+                "de": "Variable"
+              }
+            },
+            "--env": {
+              "en": "Set an environment variable (NAME=value)",
+              "de": "Eine Umgebungsvariable setzen (NAME=wert)",
+              "value": {
+                "en": "variable",
+                "de": "Variable"
+              }
+            },
+            "--env-file": {
+              "en": "Read environment variables from this file",
+              "de": "Umgebungsvariablen aus dieser Datei lesen",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-w": {
+              "en": "Working folder in the container",
+              "de": "Arbeitsordner im Container",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--workdir": {
+              "en": "Working folder in the container",
+              "de": "Arbeitsordner im Container",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-u": {
+              "en": "Run as this user",
+              "de": "Als dieser Benutzer ausführen",
+              "value": {
+                "en": "user",
+                "de": "Benutzer"
+              }
+            },
+            "--user": {
+              "en": "Run as this user",
+              "de": "Als dieser Benutzer ausführen",
+              "value": {
+                "en": "user",
+                "de": "Benutzer"
+              }
+            },
+            "--privileged": {
+              "en": "Give extended privileges",
+              "de": "Erweiterte Rechte geben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the container",
+              "de": "der Container",
+              "label": {
+                "en": "container",
+                "de": "Container"
+              }
+            },
+            {
+              "en": "command and arguments for the container",
+              "de": "Befehl und Argumente für den Container",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "logs": {
+          "syntax": "docker logs [options] <container>",
+          "summary": {
+            "en": "Shows the output of a container.",
+            "de": "Zeigt die Ausgabe eines Containers."
+          },
+          "parameters": {
+            "-f": {
+              "en": "Keep following the output",
+              "de": "Der Ausgabe weiter folgen"
+            },
+            "--follow": {
+              "en": "Keep following the output",
+              "de": "Der Ausgabe weiter folgen"
+            },
+            "-n": {
+              "en": "Only the last lines",
+              "de": "Nur die letzten Zeilen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--tail": {
+              "en": "Only the last lines",
+              "de": "Nur die letzten Zeilen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "-t": {
+              "en": "Show time stamps",
+              "de": "Zeitstempel zeigen"
+            },
+            "--timestamps": {
+              "en": "Show time stamps",
+              "de": "Zeitstempel zeigen"
+            },
+            "--since": {
+              "en": "Since this time (e.g. 10m)",
+              "de": "Seit dieser Zeit (z.B. 10m)",
+              "value": {
+                "en": "time",
+                "de": "Zeit"
+              }
+            },
+            "--until": {
+              "en": "Until this time",
+              "de": "Bis zu dieser Zeit",
+              "value": {
+                "en": "time",
+                "de": "Zeit"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the container",
+              "de": "der Container",
+              "label": {
+                "en": "container",
+                "de": "Container"
+              }
+            }
+          ]
+        },
+        "stop": {
+          "syntax": "docker stop [options] <container>...",
+          "summary": {
+            "en": "Stops running containers.",
+            "de": "Stoppt laufende Container."
+          },
+          "parameters": {
+            "-t": {
+              "en": "Seconds to wait before killing",
+              "de": "Sekunden bis zum Abbruch",
+              "value": {
+                "en": "seconds",
+                "de": "Sekunden"
+              }
+            },
+            "--time": {
+              "en": "Seconds to wait before killing",
+              "de": "Sekunden bis zum Abbruch",
+              "value": {
+                "en": "seconds",
+                "de": "Sekunden"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the containers (name or ID)",
+              "de": "die Container (Name oder ID)",
+              "label": {
+                "en": "container",
+                "de": "Container"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "start": {
+          "syntax": "docker start [options] <container>...",
+          "summary": {
+            "en": "Starts stopped containers.",
+            "de": "Startet gestoppte Container."
+          },
+          "parameters": {
+            "-a": {
+              "en": "Attach the output",
+              "de": "Die Ausgabe anhängen"
+            },
+            "--attach": {
+              "en": "Attach the output",
+              "de": "Die Ausgabe anhängen"
+            },
+            "-i": {
+              "en": "Attach standard input",
+              "de": "Die Standardeingabe anhängen"
+            },
+            "--interactive": {
+              "en": "Attach standard input",
+              "de": "Die Standardeingabe anhängen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the containers (name or ID)",
+              "de": "die Container (Name oder ID)",
+              "label": {
+                "en": "container",
+                "de": "Container"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "rm": {
+          "syntax": "docker rm [options] <container>...",
+          "summary": {
+            "en": "Removes containers.",
+            "de": "Entfernt Container."
+          },
+          "parameters": {
+            "-f": {
+              "en": "Also running containers",
+              "de": "Auch laufende Container"
+            },
+            "--force": {
+              "en": "Also running containers",
+              "de": "Auch laufende Container"
+            },
+            "-v": {
+              "en": "Also their anonymous volumes",
+              "de": "Auch ihre anonymen Volumes"
+            },
+            "--volumes": {
+              "en": "Also their anonymous volumes",
+              "de": "Auch ihre anonymen Volumes"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the containers (name or ID)",
+              "de": "die Container (Name oder ID)",
+              "label": {
+                "en": "container",
+                "de": "Container"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "rmi": {
+          "syntax": "docker rmi [options] <image>...",
+          "summary": {
+            "en": "Removes images.",
+            "de": "Entfernt Images."
+          },
+          "parameters": {
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the images",
+              "de": "die Images",
+              "label": {
+                "en": "image",
+                "de": "Image"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "compose": {
+          "syntax": "docker compose [-f <file>] [-p <project>] <command> [options]",
+          "summary": {
+            "en": "Runs applications made of several containers (compose.yaml).",
+            "de": "Betreibt Anwendungen aus mehreren Containern (compose.yaml)."
+          },
+          "parameters": {
+            "-f": {
+              "en": "The compose file",
+              "de": "Die Compose-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--file": {
+              "en": "The compose file",
+              "de": "Die Compose-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-p": {
+              "en": "Project name",
+              "de": "Projektname",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--project-name": {
+              "en": "Project name",
+              "de": "Projektname",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--profile": {
+              "en": "Enable this profile",
+              "de": "Dieses Profil aktivieren",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--env-file": {
+              "en": "Environment file",
+              "de": "Umgebungsdatei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            }
+          },
+          "subcommands": {
+            "up": {
+              "syntax": "docker compose up [options] [<service>...]",
+              "summary": {
+                "en": "Creates and starts the services.",
+                "de": "Erstellt und startet die Dienste."
+              },
+              "parameters": {
+                "-d": {
+                  "en": "Run in the background",
+                  "de": "Im Hintergrund laufen"
+                },
+                "--detach": {
+                  "en": "Run in the background",
+                  "de": "Im Hintergrund laufen"
+                },
+                "--build": {
+                  "en": "Build the images first",
+                  "de": "Vorher die Images bauen"
+                },
+                "--force-recreate": {
+                  "en": "Recreate the containers",
+                  "de": "Die Container neu erstellen"
+                },
+                "--remove-orphans": {
+                  "en": "Remove containers of removed services",
+                  "de": "Container entfernter Dienste entfernen"
+                },
+                "--wait": {
+                  "en": "Wait until the services are healthy",
+                  "de": "Warten, bis die Dienste bereit sind"
+                },
+                "--pull": {
+                  "en": "Pull: always, missing, never",
+                  "de": "Holen: always, missing, never",
+                  "value": {
+                    "en": "mode",
+                    "de": "Modus"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the services (default: all)",
+                  "de": "die Dienste (Standard: alle)",
+                  "label": {
+                    "en": "service",
+                    "de": "Dienst"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "down": {
+              "syntax": "docker compose down [options]",
+              "summary": {
+                "en": "Stops and removes the containers and networks.",
+                "de": "Stoppt und entfernt die Container und Netzwerke."
+              },
+              "parameters": {
+                "-v": {
+                  "en": "Also remove the volumes",
+                  "de": "Auch die Volumes entfernen"
+                },
+                "--volumes": {
+                  "en": "Also remove the volumes",
+                  "de": "Auch die Volumes entfernen"
+                },
+                "--rmi": {
+                  "en": "Remove images: all or local",
+                  "de": "Images entfernen: all oder local",
+                  "value": {
+                    "en": "mode",
+                    "de": "Modus"
+                  }
+                },
+                "--remove-orphans": {
+                  "en": "Remove containers of removed services",
+                  "de": "Container entfernter Dienste entfernen"
+                }
+              }
+            },
+            "logs": {
+              "syntax": "docker compose logs [options] [<service>...]",
+              "summary": {
+                "en": "Shows the output of the services.",
+                "de": "Zeigt die Ausgabe der Dienste."
+              },
+              "parameters": {
+                "-f": {
+                  "en": "Keep following the output",
+                  "de": "Der Ausgabe weiter folgen"
+                },
+                "--follow": {
+                  "en": "Keep following the output",
+                  "de": "Der Ausgabe weiter folgen"
+                },
+                "-n": {
+                  "en": "Only the last lines",
+                  "de": "Nur die letzten Zeilen",
+                  "value": {
+                    "en": "number",
+                    "de": "Anzahl"
+                  }
+                },
+                "--tail": {
+                  "en": "Only the last lines",
+                  "de": "Nur die letzten Zeilen",
+                  "value": {
+                    "en": "number",
+                    "de": "Anzahl"
+                  }
+                },
+                "-t": {
+                  "en": "Show time stamps",
+                  "de": "Zeitstempel zeigen"
+                },
+                "--timestamps": {
+                  "en": "Show time stamps",
+                  "de": "Zeitstempel zeigen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the services (default: all)",
+                  "de": "die Dienste (Standard: alle)",
+                  "label": {
+                    "en": "service",
+                    "de": "Dienst"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "build": {
+              "syntax": "docker compose build [options] [<service>...]",
+              "summary": {
+                "en": "Builds the images of the services.",
+                "de": "Baut die Images der Dienste."
+              },
+              "parameters": {
+                "--no-cache": {
+                  "en": "Do not use the cache",
+                  "de": "Den Cache nicht verwenden"
+                },
+                "--pull": {
+                  "en": "Pull newer base images",
+                  "de": "Neuere Basis-Images holen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the services (default: all)",
+                  "de": "die Dienste (Standard: alle)",
+                  "label": {
+                    "en": "service",
+                    "de": "Dienst"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "ps": {
+              "syntax": "docker compose ps [options] [<service>...]",
+              "summary": {
+                "en": "Lists the containers of the project.",
+                "de": "Listet die Container des Projekts."
+              },
+              "parameters": {
+                "-a": {
+                  "en": "Also stopped containers",
+                  "de": "Auch gestoppte Container"
+                },
+                "--all": {
+                  "en": "Also stopped containers",
+                  "de": "Auch gestoppte Container"
+                },
+                "-q": {
+                  "en": "Only IDs",
+                  "de": "Nur IDs"
+                },
+                "--quiet": {
+                  "en": "Only IDs",
+                  "de": "Nur IDs"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the services (default: all)",
+                  "de": "die Dienste (Standard: alle)",
+                  "label": {
+                    "en": "service",
+                    "de": "Dienst"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "exec": {
+              "syntax": "docker compose exec [options] <service> <command> [<args>...]",
+              "summary": {
+                "en": "Runs a command in a running service.",
+                "de": "Führt einen Befehl in einem laufenden Dienst aus."
+              },
+              "parameters": {
+                "-T": {
+                  "en": "No terminal",
+                  "de": "Kein Terminal"
+                },
+                "-e": {
+                  "en": "Set an environment variable",
+                  "de": "Eine Umgebungsvariable setzen",
+                  "value": {
+                    "en": "variable",
+                    "de": "Variable"
+                  }
+                },
+                "--env": {
+                  "en": "Set an environment variable",
+                  "de": "Eine Umgebungsvariable setzen",
+                  "value": {
+                    "en": "variable",
+                    "de": "Variable"
+                  }
+                },
+                "-u": {
+                  "en": "Run as this user",
+                  "de": "Als dieser Benutzer ausführen",
+                  "value": {
+                    "en": "user",
+                    "de": "Benutzer"
+                  }
+                },
+                "--user": {
+                  "en": "Run as this user",
+                  "de": "Als dieser Benutzer ausführen",
+                  "value": {
+                    "en": "user",
+                    "de": "Benutzer"
+                  }
+                },
+                "-w": {
+                  "en": "Working folder",
+                  "de": "Arbeitsordner",
+                  "value": {
+                    "en": "folder",
+                    "de": "Ordner"
+                  }
+                },
+                "--workdir": {
+                  "en": "Working folder",
+                  "de": "Arbeitsordner",
+                  "value": {
+                    "en": "folder",
+                    "de": "Ordner"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the service",
+                  "de": "der Dienst",
+                  "label": {
+                    "en": "service",
+                    "de": "Dienst"
+                  }
+                },
+                {
+                  "en": "command and arguments for the container",
+                  "de": "Befehl und Argumente für den Container",
+                  "label": {
+                    "en": "arguments",
+                    "de": "Argumente"
+                  },
+                  "rest": true
+                }
+              ]
+            }
+          }
+        },
+        "volume": {
+          "syntax": "docker volume create|ls|inspect|rm|prune ...",
+          "summary": {
+            "en": "Manages volumes.",
+            "de": "Verwaltet Volumes."
+          },
+          "subcommands": {
+            "create": {
+              "syntax": "docker volume create [<name>]",
+              "summary": {
+                "en": "Creates a volume.",
+                "de": "Erstellt ein Volume."
+              },
+              "arguments": [
+                {
+                  "en": "the name",
+                  "de": "der Name",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            },
+            "ls": {
+              "syntax": "docker volume ls",
+              "summary": {
+                "en": "Lists volumes.",
+                "de": "Listet Volumes."
+              },
+              "parameters": {
+                "-q": {
+                  "en": "Only names",
+                  "de": "Nur Namen"
+                },
+                "--quiet": {
+                  "en": "Only names",
+                  "de": "Nur Namen"
+                }
+              }
+            },
+            "inspect": {
+              "syntax": "docker volume inspect <volume>...",
+              "summary": {
+                "en": "Shows details of volumes.",
+                "de": "Zeigt Details zu Volumes."
+              },
+              "arguments": [
+                {
+                  "en": "the volumes",
+                  "de": "die Volumes",
+                  "label": {
+                    "en": "volume",
+                    "de": "Volume"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "rm": {
+              "syntax": "docker volume rm <volume>...",
+              "summary": {
+                "en": "Removes volumes.",
+                "de": "Entfernt Volumes."
+              },
+              "parameters": {
+                "-f": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                },
+                "--force": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the volumes",
+                  "de": "die Volumes",
+                  "label": {
+                    "en": "volume",
+                    "de": "Volume"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "prune": {
+              "syntax": "docker volume prune",
+              "summary": {
+                "en": "Removes unused volumes.",
+                "de": "Entfernt unbenutzte Volumes."
+              },
+              "parameters": {
+                "-a": {
+                  "en": "Also named volumes",
+                  "de": "Auch benannte Volumes"
+                },
+                "--all": {
+                  "en": "Also named volumes",
+                  "de": "Auch benannte Volumes"
+                },
+                "-f": {
+                  "en": "Do not ask",
+                  "de": "Nicht nachfragen"
+                },
+                "--force": {
+                  "en": "Do not ask",
+                  "de": "Nicht nachfragen"
+                }
+              }
+            }
+          }
+        },
+        "network": {
+          "syntax": "docker network create|ls|inspect|rm|connect|disconnect|prune ...",
+          "summary": {
+            "en": "Manages networks.",
+            "de": "Verwaltet Netzwerke."
+          },
+          "subcommands": {
+            "create": {
+              "syntax": "docker network create [options] <name>",
+              "summary": {
+                "en": "Creates a network.",
+                "de": "Erstellt ein Netzwerk."
+              },
+              "parameters": {
+                "-d": {
+                  "en": "Driver, e.g. bridge",
+                  "de": "Treiber, z.B. bridge",
+                  "value": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                },
+                "--driver": {
+                  "en": "Driver, e.g. bridge",
+                  "de": "Treiber, z.B. bridge",
+                  "value": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                },
+                "--subnet": {
+                  "en": "Subnet in CIDR form",
+                  "de": "Subnetz in CIDR-Form",
+                  "value": {
+                    "en": "subnet",
+                    "de": "Subnetz"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the name",
+                  "de": "der Name",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            },
+            "ls": {
+              "syntax": "docker network ls",
+              "summary": {
+                "en": "Lists networks.",
+                "de": "Listet Netzwerke."
+              }
+            },
+            "inspect": {
+              "syntax": "docker network inspect <network>...",
+              "summary": {
+                "en": "Shows details of networks.",
+                "de": "Zeigt Details zu Netzwerken."
+              },
+              "arguments": [
+                {
+                  "en": "the networks",
+                  "de": "die Netzwerke",
+                  "label": {
+                    "en": "network",
+                    "de": "Netzwerk"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "rm": {
+              "syntax": "docker network rm <network>...",
+              "summary": {
+                "en": "Removes networks.",
+                "de": "Entfernt Netzwerke."
+              },
+              "arguments": [
+                {
+                  "en": "the networks",
+                  "de": "die Netzwerke",
+                  "label": {
+                    "en": "network",
+                    "de": "Netzwerk"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "connect": {
+              "syntax": "docker network connect <network> <container>",
+              "summary": {
+                "en": "Connects a container to a network.",
+                "de": "Verbindet einen Container mit einem Netzwerk."
+              },
+              "arguments": [
+                {
+                  "en": "the network",
+                  "de": "das Netzwerk",
+                  "label": {
+                    "en": "network",
+                    "de": "Netzwerk"
+                  }
+                },
+                {
+                  "en": "the container",
+                  "de": "der Container",
+                  "label": {
+                    "en": "container",
+                    "de": "Container"
+                  }
+                }
+              ]
+            },
+            "disconnect": {
+              "syntax": "docker network disconnect <network> <container>",
+              "summary": {
+                "en": "Disconnects a container from a network.",
+                "de": "Trennt einen Container von einem Netzwerk."
+              },
+              "arguments": [
+                {
+                  "en": "the network",
+                  "de": "das Netzwerk",
+                  "label": {
+                    "en": "network",
+                    "de": "Netzwerk"
+                  }
+                },
+                {
+                  "en": "the container",
+                  "de": "der Container",
+                  "label": {
+                    "en": "container",
+                    "de": "Container"
+                  }
+                }
+              ]
+            },
+            "prune": {
+              "syntax": "docker network prune",
+              "summary": {
+                "en": "Removes unused networks.",
+                "de": "Entfernt unbenutzte Netzwerke."
+              },
+              "parameters": {
+                "-f": {
+                  "en": "Do not ask",
+                  "de": "Nicht nachfragen"
+                },
+                "--force": {
+                  "en": "Do not ask",
+                  "de": "Nicht nachfragen"
+                }
+              }
+            }
+          }
+        },
+        "inspect": {
+          "syntax": "docker inspect [options] <name|id>...",
+          "summary": {
+            "en": "Shows low-level details of objects as JSON.",
+            "de": "Zeigt Details zu Objekten als JSON."
+          },
+          "parameters": {
+            "-f": {
+              "en": "Go template for the output",
+              "de": "Go-Vorlage für die Ausgabe",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "--format": {
+              "en": "Go template for the output",
+              "de": "Go-Vorlage für die Ausgabe",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "--type": {
+              "en": "Only this type (container, image ...)",
+              "de": "Nur dieser Typ (container, image ...)",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "containers, images, volumes ...",
+              "de": "Container, Images, Volumes ...",
+              "label": {
+                "en": "object",
+                "de": "Objekt"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "cp": {
+          "syntax": "docker cp [options] <container>:<path> <path> | <path> <container>:<path>",
+          "summary": {
+            "en": "Copies files between a container and this computer.",
+            "de": "Kopiert Dateien zwischen einem Container und diesem Rechner."
+          },
+          "parameters": {
+            "-a": {
+              "en": "Keep owner and permissions",
+              "de": "Besitzer und Rechte behalten"
+            },
+            "--archive": {
+              "en": "Keep owner and permissions",
+              "de": "Besitzer und Rechte behalten"
+            },
+            "-L": {
+              "en": "Follow symbolic links",
+              "de": "Symbolischen Links folgen"
+            },
+            "--follow-link": {
+              "en": "Follow symbolic links",
+              "de": "Symbolischen Links folgen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the source (container:path or path)",
+              "de": "die Quelle (container:pfad oder pfad)",
+              "label": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            {
+              "en": "the target (container:path or path)",
+              "de": "das Ziel (container:pfad oder pfad)",
+              "label": {
+                "en": "target",
+                "de": "Ziel"
+              }
+            }
+          ]
+        },
+        "tag": {
+          "syntax": "docker tag <source-image> <target-image>",
+          "summary": {
+            "en": "Gives an image another name.",
+            "de": "Gibt einem Image einen weiteren Namen."
+          },
+          "arguments": [
+            {
+              "en": "the existing image",
+              "de": "das vorhandene Image",
+              "label": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            {
+              "en": "the new name[:tag]",
+              "de": "der neue Name[:tag]",
+              "label": {
+                "en": "target",
+                "de": "Ziel"
+              }
+            }
+          ]
+        },
+        "login": {
+          "syntax": "docker login [options] [<server>]",
+          "summary": {
+            "en": "Logs in to a registry.",
+            "de": "Meldet sich an einer Registry an."
+          },
+          "parameters": {
+            "-u": {
+              "en": "User name",
+              "de": "Benutzername",
+              "value": {
+                "en": "user",
+                "de": "Benutzer"
+              }
+            },
+            "--username": {
+              "en": "User name",
+              "de": "Benutzername",
+              "value": {
+                "en": "user",
+                "de": "Benutzer"
+              }
+            },
+            "-p": {
+              "en": "Password",
+              "de": "Passwort",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "--password": {
+              "en": "Password",
+              "de": "Passwort",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "--password-stdin": {
+              "en": "Read the password from standard input",
+              "de": "Das Passwort von der Standardeingabe lesen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the registry (default: Docker Hub)",
+              "de": "die Registry (Standard: Docker Hub)",
+              "label": {
+                "en": "server",
+                "de": "Server"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

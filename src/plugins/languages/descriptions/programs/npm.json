@@ -1,0 +1,800 @@
+{
+  "commands": {
+    "npm": {
+      "syntax": "npm <command> [options]",
+      "summary": {
+        "en": "The package manager of Node.js.",
+        "de": "Der Paketmanager von Node.js."
+      },
+      "parameters": {
+        "-v": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--prefix": {
+          "en": "Run in this folder",
+          "de": "In diesem Ordner ausführen",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--loglevel": {
+          "en": "silent, error, warn, info, verbose, silly",
+          "de": "silent, error, warn, info, verbose, silly",
+          "value": {
+            "en": "level",
+            "de": "Stufe"
+          }
+        }
+      },
+      "subcommands": {
+        "install": {
+          "syntax": "npm install [<package>...] [options]",
+          "summary": {
+            "en": "Installs packages (without names: all of package.json).",
+            "de": "Installiert Pakete (ohne Namen: alle aus package.json)."
+          },
+          "parameters": {
+            "-D": {
+              "en": "Save as devDependency",
+              "de": "Als devDependency speichern"
+            },
+            "--save-dev": {
+              "en": "Save as devDependency",
+              "de": "Als devDependency speichern"
+            },
+            "-E": {
+              "en": "Save the exact version",
+              "de": "Die genaue Version speichern"
+            },
+            "--save-exact": {
+              "en": "Save the exact version",
+              "de": "Die genaue Version speichern"
+            },
+            "-O": {
+              "en": "Save as optionalDependency",
+              "de": "Als optionalDependency speichern"
+            },
+            "--save-optional": {
+              "en": "Save as optionalDependency",
+              "de": "Als optionalDependency speichern"
+            },
+            "--no-save": {
+              "en": "Do not change package.json",
+              "de": "package.json nicht ändern"
+            },
+            "-g": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--global": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "-w": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--workspace": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--omit": {
+              "en": "Leave out dev, optional or peer",
+              "de": "dev, optional oder peer weglassen",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "--production": {
+              "en": "Without devDependencies",
+              "de": "Ohne devDependencies"
+            },
+            "--legacy-peer-deps": {
+              "en": "Ignore peer dependency conflicts",
+              "de": "Peer-Abhängigkeitskonflikte ignorieren"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--ignore-scripts": {
+              "en": "Do not run install scripts",
+              "de": "Keine Installationsskripte ausführen"
+            },
+            "--registry": {
+              "en": "Use this registry",
+              "de": "Diese Registry verwenden",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages (name@version, folder, URL)",
+              "de": "Pakete (name@version, Ordner, URL)",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "i": {
+          "syntax": "npm install [<package>...] [options]",
+          "summary": {
+            "en": "Installs packages (without names: all of package.json).",
+            "de": "Installiert Pakete (ohne Namen: alle aus package.json)."
+          },
+          "parameters": {
+            "-D": {
+              "en": "Save as devDependency",
+              "de": "Als devDependency speichern"
+            },
+            "--save-dev": {
+              "en": "Save as devDependency",
+              "de": "Als devDependency speichern"
+            },
+            "-E": {
+              "en": "Save the exact version",
+              "de": "Die genaue Version speichern"
+            },
+            "--save-exact": {
+              "en": "Save the exact version",
+              "de": "Die genaue Version speichern"
+            },
+            "-O": {
+              "en": "Save as optionalDependency",
+              "de": "Als optionalDependency speichern"
+            },
+            "--save-optional": {
+              "en": "Save as optionalDependency",
+              "de": "Als optionalDependency speichern"
+            },
+            "--no-save": {
+              "en": "Do not change package.json",
+              "de": "package.json nicht ändern"
+            },
+            "-g": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--global": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "-w": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--workspace": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--omit": {
+              "en": "Leave out dev, optional or peer",
+              "de": "dev, optional oder peer weglassen",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "--production": {
+              "en": "Without devDependencies",
+              "de": "Ohne devDependencies"
+            },
+            "--legacy-peer-deps": {
+              "en": "Ignore peer dependency conflicts",
+              "de": "Peer-Abhängigkeitskonflikte ignorieren"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--ignore-scripts": {
+              "en": "Do not run install scripts",
+              "de": "Keine Installationsskripte ausführen"
+            },
+            "--registry": {
+              "en": "Use this registry",
+              "de": "Diese Registry verwenden",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages (name@version, folder, URL)",
+              "de": "Pakete (name@version, Ordner, URL)",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "ci": {
+          "syntax": "npm ci [options]",
+          "summary": {
+            "en": "Installs exactly the versions of package-lock.json (clean).",
+            "de": "Installiert genau die Versionen aus package-lock.json (sauber)."
+          },
+          "parameters": {
+            "--omit": {
+              "en": "Leave out dev, optional or peer",
+              "de": "dev, optional oder peer weglassen",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "--ignore-scripts": {
+              "en": "Do not run install scripts",
+              "de": "Keine Installationsskripte ausführen"
+            },
+            "-w": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--workspace": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            }
+          }
+        },
+        "run": {
+          "syntax": "npm run <script> [-- <args>]",
+          "summary": {
+            "en": "Runs a script of package.json.",
+            "de": "Führt ein Skript aus package.json aus."
+          },
+          "parameters": {
+            "-w": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--workspace": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--if-present": {
+              "en": "No error if the script is missing",
+              "de": "Kein Fehler, wenn das Skript fehlt"
+            },
+            "--silent": {
+              "en": "No npm output",
+              "de": "Keine npm-Ausgabe"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the script name",
+              "de": "der Name des Skripts",
+              "label": {
+                "en": "script",
+                "de": "Skript"
+              }
+            },
+            {
+              "en": "arguments for the script (after --)",
+              "de": "Argumente für das Skript (nach --)",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "start": {
+          "syntax": "npm start [-- <args>]",
+          "summary": {
+            "en": "Runs the start script.",
+            "de": "Führt das Skript start aus."
+          },
+          "arguments": [
+            {
+              "en": "arguments for the script",
+              "de": "Argumente für das Skript",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "test": {
+          "syntax": "npm test [-- <args>]",
+          "summary": {
+            "en": "Runs the test script.",
+            "de": "Führt das Skript test aus."
+          },
+          "arguments": [
+            {
+              "en": "arguments for the script",
+              "de": "Argumente für das Skript",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "init": {
+          "syntax": "npm init [<initializer>] [-y]",
+          "summary": {
+            "en": "Creates a package.json (or runs create-<initializer>).",
+            "de": "Erstellt eine package.json (oder führt create-<initializer> aus)."
+          },
+          "parameters": {
+            "-y": {
+              "en": "Accept all defaults",
+              "de": "Alle Standardwerte übernehmen"
+            },
+            "--yes": {
+              "en": "Accept all defaults",
+              "de": "Alle Standardwerte übernehmen"
+            },
+            "--scope": {
+              "en": "Package scope",
+              "de": "Paket-Scope",
+              "value": {
+                "en": "scope",
+                "de": "Bereich"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "e.g. vite for create-vite",
+              "de": "z.B. vite für create-vite",
+              "label": {
+                "en": "initializer",
+                "de": "Initializer"
+              }
+            }
+          ]
+        },
+        "uninstall": {
+          "syntax": "npm uninstall <package>... [options]",
+          "summary": {
+            "en": "Removes packages.",
+            "de": "Entfernt Pakete."
+          },
+          "parameters": {
+            "-g": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--global": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "-w": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--workspace": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--no-save": {
+              "en": "Do not change package.json",
+              "de": "package.json nicht ändern"
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages (name@version, folder, URL)",
+              "de": "Pakete (name@version, Ordner, URL)",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "update": {
+          "syntax": "npm update [<package>...] [options]",
+          "summary": {
+            "en": "Updates packages within the allowed versions.",
+            "de": "Aktualisiert Pakete innerhalb der erlaubten Versionen."
+          },
+          "parameters": {
+            "-g": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--global": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "-w": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--workspace": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages (name@version, folder, URL)",
+              "de": "Pakete (name@version, Ordner, URL)",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "publish": {
+          "syntax": "npm publish [<folder>|<tarball>] [options]",
+          "summary": {
+            "en": "Publishes the package to the registry.",
+            "de": "Veröffentlicht das Paket in der Registry."
+          },
+          "parameters": {
+            "--tag": {
+              "en": "Distribution tag (default: latest)",
+              "de": "Verteilungs-Tag (Standard: latest)",
+              "value": {
+                "en": "tag",
+                "de": "Tag"
+              }
+            },
+            "--access": {
+              "en": "public or restricted",
+              "de": "public oder restricted",
+              "value": {
+                "en": "mode",
+                "de": "Modus"
+              }
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "--otp": {
+              "en": "One-time password",
+              "de": "Einmalpasswort",
+              "value": {
+                "en": "password",
+                "de": "Passwort"
+              }
+            },
+            "--registry": {
+              "en": "Use this registry",
+              "de": "Diese Registry verwenden",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "folder or tarball (default: current folder)",
+              "de": "Ordner oder Tarball (Standard: aktueller Ordner)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              }
+            }
+          ]
+        },
+        "pack": {
+          "syntax": "npm pack [<folder>] [options]",
+          "summary": {
+            "en": "Creates a tarball of the package.",
+            "de": "Erstellt einen Tarball des Pakets."
+          },
+          "parameters": {
+            "--dry-run": {
+              "en": "Only list the files",
+              "de": "Nur die Dateien auflisten"
+            },
+            "--pack-destination": {
+              "en": "Folder for the tarball",
+              "de": "Ordner für den Tarball",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the package folder",
+              "de": "der Paketordner",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              }
+            }
+          ]
+        },
+        "audit": {
+          "syntax": "npm audit [fix] [options]",
+          "summary": {
+            "en": "Checks the dependencies for known vulnerabilities.",
+            "de": "Prüft die Abhängigkeiten auf bekannte Schwachstellen."
+          },
+          "parameters": {
+            "--audit-level": {
+              "en": "Minimum level: low, moderate, high, critical",
+              "de": "Mindeststufe: low, moderate, high, critical",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            },
+            "--omit": {
+              "en": "Leave out dev, optional or peer",
+              "de": "dev, optional oder peer weglassen",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            },
+            "--json": {
+              "en": "Output as JSON",
+              "de": "Ausgabe als JSON"
+            },
+            "--force": {
+              "en": "With fix: also breaking updates",
+              "de": "Mit fix: auch inkompatible Updates"
+            }
+          },
+          "arguments": [
+            {
+              "en": "fix: install fixed versions",
+              "de": "fix: korrigierte Versionen installieren",
+              "label": {
+                "en": "fix",
+                "de": "fix"
+              }
+            }
+          ]
+        },
+        "outdated": {
+          "syntax": "npm outdated [<package>...] [options]",
+          "summary": {
+            "en": "Lists packages with newer versions.",
+            "de": "Listet Pakete mit neueren Versionen."
+          },
+          "parameters": {
+            "-g": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--global": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--json": {
+              "en": "Output as JSON",
+              "de": "Ausgabe als JSON"
+            },
+            "--all": {
+              "en": "Also indirect packages",
+              "de": "Auch indirekte Pakete"
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages (name@version, folder, URL)",
+              "de": "Pakete (name@version, Ordner, URL)",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "ls": {
+          "syntax": "npm ls [<package>...] [options]",
+          "summary": {
+            "en": "Lists the installed packages.",
+            "de": "Listet die installierten Pakete."
+          },
+          "parameters": {
+            "-g": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--global": {
+              "en": "Global, not in the project",
+              "de": "Global, nicht im Projekt"
+            },
+            "--all": {
+              "en": "The whole tree",
+              "de": "Den ganzen Baum"
+            },
+            "--depth": {
+              "en": "Depth of the tree",
+              "de": "Tiefe des Baums",
+              "value": {
+                "en": "depth",
+                "de": "Tiefe"
+              }
+            },
+            "--json": {
+              "en": "Output as JSON",
+              "de": "Ausgabe als JSON"
+            },
+            "--omit": {
+              "en": "Leave out dev, optional or peer",
+              "de": "dev, optional oder peer weglassen",
+              "value": {
+                "en": "type",
+                "de": "Typ"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "packages (name@version, folder, URL)",
+              "de": "Pakete (name@version, Ordner, URL)",
+              "label": {
+                "en": "package",
+                "de": "Paket"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "exec": {
+          "syntax": "npm exec [--package=<pkg>] -- <command> [<args>]",
+          "summary": {
+            "en": "Runs a command of a package (like npx).",
+            "de": "Führt einen Befehl eines Pakets aus (wie npx)."
+          },
+          "parameters": {
+            "--package": {
+              "en": "The package that provides the command",
+              "de": "Das Paket, das den Befehl liefert",
+              "value": {
+                "en": "package",
+                "de": "Paket"
+              }
+            },
+            "-c": {
+              "en": "A command line to run",
+              "de": "Eine auszuführende Befehlszeile",
+              "value": {
+                "en": "command",
+                "de": "Befehl"
+              }
+            },
+            "--call": {
+              "en": "A command line to run",
+              "de": "Eine auszuführende Befehlszeile",
+              "value": {
+                "en": "command",
+                "de": "Befehl"
+              }
+            },
+            "-w": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "--workspace": {
+              "en": "Only in this workspace",
+              "de": "Nur in diesem Workspace",
+              "value": {
+                "en": "workspace",
+                "de": "Workspace"
+              }
+            },
+            "-y": {
+              "en": "Install without asking",
+              "de": "Ohne Nachfrage installieren"
+            },
+            "--yes": {
+              "en": "Install without asking",
+              "de": "Ohne Nachfrage installieren"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the command",
+              "de": "der Befehl",
+              "label": {
+                "en": "command",
+                "de": "Befehl"
+              }
+            },
+            {
+              "en": "its arguments",
+              "de": "seine Argumente",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "ktx",
+  "name": "KTX texture",
+  "extensions": ["ktx", "ktx2"],
+  "magic": [{"offset": 0, "anyOf": ["AB4B5458203131BB0D0A1A0A", "AB4B5458203230BB0D0A1A0A"]}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "if": "peek(5, 2) == 0x3131",
+      "items": [
+        {
+          "section": "Header (KTX 1)",
+          "category": "header",
+          "items": [
+            {"field": "Identifier", "type": "bytes[12]"},
+            {"field": "Endianness", "type": "u32", "show": "hex"},
+            {"field": "GLType", "type": "u32", "show": "hex"},
+            {"field": "GLTypeSize", "type": "u32"},
+            {"field": "GLFormat", "type": "u32", "show": "hex"},
+            {"field": "GLInternalFormat", "type": "u32", "show": "hex"},
+            {"field": "GLBaseInternalFormat", "type": "u32", "show": "hex"},
+            {"field": "Width", "type": "u32"},
+            {"field": "Height", "type": "u32"},
+            {"field": "Depth", "type": "u32"},
+            {"field": "ArrayElements", "type": "u32"},
+            {"field": "Faces", "type": "u32"},
+            {"field": "MipLevels", "type": "u32"},
+            {"field": "KeyValueBytes", "type": "u32", "id": "kvBytes"}
+          ]
+        },
+        {"section": "Key/value data", "size": "kvBytes", "category": "metadata", "items": []},
+        {"section": "Mip levels", "size": "rest", "category": "data", "items": []}
+      ],
+      "else": [
+        {
+          "section": "Header (KTX 2)",
+          "category": "header",
+          "items": [
+            {"field": "Identifier", "type": "bytes[12]"},
+            {"field": "VkFormat", "type": "u32"},
+            {"field": "TypeSize", "type": "u32"},
+            {"field": "Width", "type": "u32"},
+            {"field": "Height", "type": "u32"},
+            {"field": "Depth", "type": "u32"},
+            {"field": "Layers", "type": "u32"},
+            {"field": "Faces", "type": "u32"},
+            {"field": "Levels", "type": "u32", "id": "levelCount"},
+            {
+              "field": "Supercompression",
+              "type": "u32",
+              "enum": {"0": "none", "1": "BasisLZ", "2": "Zstandard", "3": "ZLIB"}
+            },
+            {"field": "DfdOffset", "type": "u32"},
+            {"field": "DfdLength", "type": "u32"},
+            {"field": "KvdOffset", "type": "u32"},
+            {"field": "KvdLength", "type": "u32"},
+            {"field": "SgdOffset", "type": "u64"},
+            {"field": "SgdLength", "type": "u64"}
+          ]
+        },
+        {
+          "section": "Level index",
+          "category": "index",
+          "items": [
+            {
+              "repeat": "max(levelCount, 1)",
+              "section": "Level {index}",
+              "items": [
+                {"field": "Offset", "type": "u64"},
+                {"field": "Length", "type": "u64"},
+                {"field": "UncompressedLength", "type": "u64"}
+              ]
+            }
+          ]
+        },
+        {"section": "Descriptors, key/values and levels", "size": "rest", "category": "data", "items": []}
+      ]
+    }
+  ]
+}

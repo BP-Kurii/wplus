@@ -1,0 +1,19 @@
+{
+  "name": "w+ sample",
+  "version": "1.2.0",
+  "description": "Größen, Umlaute und Escapes: \"quoted\", \\ backslash, ä 😀",
+  "private": true,
+  "license": null,
+  "port": 8080,
+  "ratio": -0.25,
+  "big": 1.5e+21,
+  "users": [
+    {"id": 1, "name": "Anna", "email": "anna@example.org", "roles": ["admin", "dev"]},
+    {"id": 2, "name": "Bernd", "roles": []},
+    {"id": 3, "name": "Clara", "enabled": false, "address": {"city": "Köln", "zip": "50667"}}
+  ],
+  "matrix": [[1, 2, 3], [4, 5, 6], []],
+  "nested": {"a": {"b": {"c": {"d": {"e": "deep"}}}}},
+  "empty object": {},
+  "key with spaces": "value"
+}

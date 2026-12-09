@@ -1,0 +1,36 @@
+{
+  "id": "vmdk",
+  "name": "VMware disk (VMDK sparse extent)",
+  "extensions": ["vmdk"],
+  "magic": [{"offset": 0, "text": "KDMV"}],
+  "byteOrder": "little",
+  "items": [
+    {"section": "Header", "category": "header", "size": "512", "rest": "Padding", "items": [
+      {"field": "Magic", "type": "char[4]"},
+      {"field": "Version", "type": "u32"},
+      {"field": "Flags", "type": "u32", "show": "hex"},
+      {"field": "Capacity", "type": "u64", "id": "capacity"},
+      {"field": "GrainSize", "type": "u64", "id": "grainSize"},
+      {"field": "DescriptorOffset", "type": "u64", "id": "descriptorOffset"},
+      {"field": "DescriptorSize", "type": "u64", "id": "descriptorSize"},
+      {"field": "GrainTableEntries", "type": "u32", "id": "gtes"},
+      {"field": "RedundantDirectoryOffset", "type": "u64"},
+      {"field": "DirectoryOffset", "type": "u64", "id": "gdOffset"},
+      {"field": "Overhead", "type": "u64"},
+      {"field": "UncleanShutdown", "type": "u8"},
+      {"field": "LineCheck", "type": "bytes[4]"},
+      {"field": "Compression", "type": "u16", "enum": {"0": "none", "1": "deflate"}},
+      {"inspect": [["Capacity (sectors)", "{capacity}"], ["Grain (sectors)", "{grainSize}"]]}
+    ]},
+    {"if": "descriptorOffset > 0 && descriptorSize > 0", "items": [
+      {"section": "Descriptor", "category": "text", "offset": "descriptorOffset * 512", "size": "descriptorSize * 512",
+       "return": true, "rest": "Padding", "items": [
+        {"field": "Text", "type": "char[find(x'00', here, here + rest) >= 0 ? find(x'00', here, here + rest) - here : rest]"}
+      ]}
+    ]},
+    {"if": "gdOffset > 0 && gdOffset < 0xFFFFFFFFFFFF && grainSize > 0 && gtes > 0", "items": [
+      {"section": "Grain directory", "category": "index", "offset": "gdOffset * 512",
+       "size": "((capacity / grainSize + gtes - 1) / gtes) * 4", "return": true, "rest": "Entries", "items": []}
+    ]}
+  ]
+}

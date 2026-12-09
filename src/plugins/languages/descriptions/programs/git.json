@@ -1,0 +1,3577 @@
+{
+  "commands": {
+    "git": {
+      "syntax": "git [--version] [--help] [-C <path>] [-c <name>=<value>] <command> [<args>]",
+      "summary": {
+        "en": "The distributed version control system.",
+        "de": "Das verteilte Versionsverwaltungssystem."
+      },
+      "parameters": {
+        "-C": {
+          "en": "Run as if git was started in this folder",
+          "de": "So ausführen, als wäre git in diesem Ordner gestartet",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "-c": {
+          "en": "Set a configuration value for this call",
+          "de": "Einen Konfigurationswert für diesen Aufruf setzen",
+          "value": {
+            "en": "name=value",
+            "de": "Name=Wert"
+          }
+        },
+        "--version": {
+          "en": "Show the version",
+          "de": "Die Version anzeigen"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--git-dir": {
+          "en": "The .git folder",
+          "de": "Der .git-Ordner",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--work-tree": {
+          "en": "The working tree",
+          "de": "Das Arbeitsverzeichnis",
+          "value": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "--no-pager": {
+          "en": "Do not page the output",
+          "de": "Die Ausgabe nicht seitenweise anzeigen"
+        },
+        "-p": {
+          "en": "Page the output",
+          "de": "Die Ausgabe seitenweise anzeigen"
+        },
+        "--paginate": {
+          "en": "Page the output",
+          "de": "Die Ausgabe seitenweise anzeigen"
+        },
+        "--bare": {
+          "en": "Treat the repository as bare",
+          "de": "Das Repository als Bare-Repository behandeln"
+        }
+      },
+      "subcommands": {
+        "clone": {
+          "syntax": "git clone [options] <repository> [<directory>]",
+          "summary": {
+            "en": "Copies a repository into a new folder.",
+            "de": "Kopiert ein Repository in einen neuen Ordner."
+          },
+          "parameters": {
+            "-b": {
+              "en": "Check out this branch instead of the default one",
+              "de": "Diesen Branch statt des Standard-Branches auschecken",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--branch": {
+              "en": "Check out this branch instead of the default one",
+              "de": "Diesen Branch statt des Standard-Branches auschecken",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--depth": {
+              "en": "Only fetch this many recent commits (shallow clone)",
+              "de": "Nur so viele neue Commits holen (flacher Klon)",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--single-branch": {
+              "en": "Only fetch one branch",
+              "de": "Nur einen Branch holen"
+            },
+            "--recurse-submodules": {
+              "en": "Also clone the submodules",
+              "de": "Auch die Submodule klonen"
+            },
+            "--bare": {
+              "en": "Make a bare repository without working tree",
+              "de": "Ein Bare-Repository ohne Arbeitsverzeichnis anlegen"
+            },
+            "--mirror": {
+              "en": "Mirror all references (implies --bare)",
+              "de": "Alle Referenzen spiegeln (setzt --bare voraus)"
+            },
+            "-o": {
+              "en": "Name of the remote instead of origin",
+              "de": "Name des Remotes statt origin",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--origin": {
+              "en": "Name of the remote instead of origin",
+              "de": "Name des Remotes statt origin",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--filter": {
+              "en": "Partial clone, e.g. blob:none",
+              "de": "Teilklon, z.B. blob:none",
+              "value": {
+                "en": "filter",
+                "de": "Filter"
+              }
+            },
+            "-n": {
+              "en": "Do not check out files",
+              "de": "Keine Dateien auschecken"
+            },
+            "--no-checkout": {
+              "en": "Do not check out files",
+              "de": "Keine Dateien auschecken"
+            },
+            "-c": {
+              "en": "Set a configuration value in the new repository",
+              "de": "Einen Konfigurationswert im neuen Repository setzen",
+              "value": {
+                "en": "key=value",
+                "de": "Schlüssel=Wert"
+              }
+            },
+            "--config": {
+              "en": "Set a configuration value in the new repository",
+              "de": "Einen Konfigurationswert im neuen Repository setzen",
+              "value": {
+                "en": "key=value",
+                "de": "Schlüssel=Wert"
+              }
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the URL or path of the repository",
+              "de": "die URL oder der Pfad des Repositorys",
+              "label": {
+                "en": "repository",
+                "de": "Repository"
+              }
+            },
+            {
+              "en": "the new folder (default: name of the repository)",
+              "de": "der neue Ordner (Standard: Name des Repositorys)",
+              "label": {
+                "en": "directory",
+                "de": "Ordner"
+              }
+            }
+          ]
+        },
+        "init": {
+          "syntax": "git init [options] [<directory>]",
+          "summary": {
+            "en": "Creates an empty repository.",
+            "de": "Legt ein leeres Repository an."
+          },
+          "parameters": {
+            "-b": {
+              "en": "Name of the first branch",
+              "de": "Name des ersten Branches",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--initial-branch": {
+              "en": "Name of the first branch",
+              "de": "Name des ersten Branches",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--bare": {
+              "en": "Make a bare repository",
+              "de": "Ein Bare-Repository anlegen"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the folder (default: the current one)",
+              "de": "der Ordner (Standard: der aktuelle)",
+              "label": {
+                "en": "directory",
+                "de": "Ordner"
+              }
+            }
+          ]
+        },
+        "add": {
+          "syntax": "git add [options] [<pathspec>...]",
+          "summary": {
+            "en": "Adds changes to the index (stages them for the next commit).",
+            "de": "Nimmt Änderungen in den Index auf (für den nächsten Commit vormerken)."
+          },
+          "parameters": {
+            "-A": {
+              "en": "Add all changes, also deleted files",
+              "de": "Alle Änderungen aufnehmen, auch gelöschte Dateien"
+            },
+            "--all": {
+              "en": "Add all changes, also deleted files",
+              "de": "Alle Änderungen aufnehmen, auch gelöschte Dateien"
+            },
+            "-u": {
+              "en": "Only add changes of files already tracked",
+              "de": "Nur Änderungen bereits versionierter Dateien aufnehmen"
+            },
+            "--update": {
+              "en": "Only add changes of files already tracked",
+              "de": "Nur Änderungen bereits versionierter Dateien aufnehmen"
+            },
+            "-p": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "--patch": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "-i": {
+              "en": "Interactive mode",
+              "de": "Interaktiver Modus"
+            },
+            "--interactive": {
+              "en": "Interactive mode",
+              "de": "Interaktiver Modus"
+            },
+            "-N": {
+              "en": "Only record that the file will be added",
+              "de": "Nur vermerken, dass die Datei hinzukommt"
+            },
+            "--intent-to-add": {
+              "en": "Only record that the file will be added",
+              "de": "Nur vermerken, dass die Datei hinzukommt"
+            },
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "-n": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "commit": {
+          "syntax": "git commit [options] [--] [<pathspec>...]",
+          "summary": {
+            "en": "Records the staged changes as a new commit.",
+            "de": "Speichert die vorgemerkten Änderungen als neuen Commit."
+          },
+          "parameters": {
+            "-m": {
+              "en": "The commit message",
+              "de": "Die Commit-Nachricht",
+              "value": {
+                "en": "message",
+                "de": "Nachricht"
+              }
+            },
+            "--message": {
+              "en": "The commit message",
+              "de": "Die Commit-Nachricht",
+              "value": {
+                "en": "message",
+                "de": "Nachricht"
+              }
+            },
+            "-a": {
+              "en": "Stage all changes of tracked files first",
+              "de": "Vorher alle Änderungen versionierter Dateien vormerken"
+            },
+            "--all": {
+              "en": "Stage all changes of tracked files first",
+              "de": "Vorher alle Änderungen versionierter Dateien vormerken"
+            },
+            "--amend": {
+              "en": "Replace the last commit",
+              "de": "Den letzten Commit ersetzen"
+            },
+            "--no-edit": {
+              "en": "Keep the message (with --amend)",
+              "de": "Die Nachricht behalten (mit --amend)"
+            },
+            "-F": {
+              "en": "Read the message from this file",
+              "de": "Die Nachricht aus dieser Datei lesen",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--file": {
+              "en": "Read the message from this file",
+              "de": "Die Nachricht aus dieser Datei lesen",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--author": {
+              "en": "Use this author (\"Name <email>\")",
+              "de": "Diesen Autor verwenden (\"Name <E-Mail>\")",
+              "value": {
+                "en": "author",
+                "de": "Autor"
+              }
+            },
+            "--date": {
+              "en": "Use this author date",
+              "de": "Dieses Autor-Datum verwenden",
+              "value": {
+                "en": "date",
+                "de": "Datum"
+              }
+            },
+            "-S": {
+              "en": "Sign the commit",
+              "de": "Den Commit signieren"
+            },
+            "--gpg-sign": {
+              "en": "Sign the commit",
+              "de": "Den Commit signieren"
+            },
+            "-s": {
+              "en": "Add a Signed-off-by line",
+              "de": "Eine Signed-off-by-Zeile anfügen"
+            },
+            "--signoff": {
+              "en": "Add a Signed-off-by line",
+              "de": "Eine Signed-off-by-Zeile anfügen"
+            },
+            "--allow-empty": {
+              "en": "Allow a commit without changes",
+              "de": "Einen Commit ohne Änderungen erlauben"
+            },
+            "--no-verify": {
+              "en": "Skip the pre-commit and commit-msg hooks",
+              "de": "Die Hooks pre-commit und commit-msg überspringen"
+            },
+            "--fixup": {
+              "en": "Make a fixup commit for this commit",
+              "de": "Einen Fixup-Commit für diesen Commit anlegen",
+              "value": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            "-p": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "--patch": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "push": {
+          "syntax": "git push [options] [<repository> [<refspec>...]]",
+          "summary": {
+            "en": "Sends local commits to a remote repository.",
+            "de": "Sendet lokale Commits an ein entferntes Repository."
+          },
+          "parameters": {
+            "-u": {
+              "en": "Remember the remote branch as upstream",
+              "de": "Den entfernten Branch als Upstream merken"
+            },
+            "--set-upstream": {
+              "en": "Remember the remote branch as upstream",
+              "de": "Den entfernten Branch als Upstream merken"
+            },
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force-with-lease": {
+              "en": "Force only if the remote branch is as expected",
+              "de": "Nur erzwingen, wenn der entfernte Branch wie erwartet ist"
+            },
+            "--tags": {
+              "en": "Also push all tags",
+              "de": "Auch alle Tags senden"
+            },
+            "--follow-tags": {
+              "en": "Push annotated tags of the pushed commits",
+              "de": "Annotierte Tags der gesendeten Commits mitsenden"
+            },
+            "--all": {
+              "en": "Push all branches",
+              "de": "Alle Branches senden"
+            },
+            "-d": {
+              "en": "Delete the remote references",
+              "de": "Die entfernten Referenzen löschen"
+            },
+            "--delete": {
+              "en": "Delete the remote references",
+              "de": "Die entfernten Referenzen löschen"
+            },
+            "--no-verify": {
+              "en": "Skip the pre-push hook",
+              "de": "Den Hook pre-push überspringen"
+            },
+            "-o": {
+              "en": "Pass an option to the server",
+              "de": "Eine Option an den Server übergeben",
+              "value": {
+                "en": "option",
+                "de": "Option"
+              }
+            },
+            "--push-option": {
+              "en": "Pass an option to the server",
+              "de": "Eine Option an den Server übergeben",
+              "value": {
+                "en": "option",
+                "de": "Option"
+              }
+            },
+            "-n": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the remote (default: upstream or origin)",
+              "de": "das Remote (Standard: Upstream oder origin)",
+              "label": {
+                "en": "remote",
+                "de": "Remote"
+              }
+            },
+            {
+              "en": "what to push, e.g. main or local:remote",
+              "de": "was gesendet wird, z.B. main oder lokal:entfernt",
+              "label": {
+                "en": "refspec",
+                "de": "Refspec"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "pull": {
+          "syntax": "git pull [options] [<repository> [<refspec>...]]",
+          "summary": {
+            "en": "Fetches from a remote and merges (or rebases) into the current branch.",
+            "de": "Holt von einem Remote und führt in den aktuellen Branch zusammen (oder rebased)."
+          },
+          "parameters": {
+            "-r": {
+              "en": "Rebase instead of merge",
+              "de": "Rebase statt Merge"
+            },
+            "--rebase": {
+              "en": "Rebase instead of merge",
+              "de": "Rebase statt Merge"
+            },
+            "--no-rebase": {
+              "en": "Merge instead of rebase",
+              "de": "Merge statt Rebase"
+            },
+            "--ff-only": {
+              "en": "Only fast-forward",
+              "de": "Nur Fast-Forward"
+            },
+            "--no-ff": {
+              "en": "Always make a merge commit",
+              "de": "Immer einen Merge-Commit anlegen"
+            },
+            "--autostash": {
+              "en": "Stash local changes before and restore them after",
+              "de": "Lokale Änderungen vorher stashen und danach wiederherstellen"
+            },
+            "--depth": {
+              "en": "Limit the history fetched",
+              "de": "Die geholte Historie begrenzen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--tags": {
+              "en": "Fetch all tags",
+              "de": "Alle Tags holen"
+            },
+            "--recurse-submodules": {
+              "en": "Also update submodules",
+              "de": "Auch Submodule aktualisieren"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the remote",
+              "de": "das Remote",
+              "label": {
+                "en": "remote",
+                "de": "Remote"
+              }
+            },
+            {
+              "en": "the branch(es) to pull",
+              "de": "der oder die zu holenden Branches",
+              "label": {
+                "en": "refspec",
+                "de": "Refspec"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "fetch": {
+          "syntax": "git fetch [options] [<repository> [<refspec>...]]",
+          "summary": {
+            "en": "Downloads commits and references from a remote without merging.",
+            "de": "Lädt Commits und Referenzen von einem Remote, ohne zusammenzuführen."
+          },
+          "parameters": {
+            "--all": {
+              "en": "Fetch from all remotes",
+              "de": "Von allen Remotes holen"
+            },
+            "-p": {
+              "en": "Remove references deleted on the remote",
+              "de": "Auf dem Remote gelöschte Referenzen entfernen"
+            },
+            "--prune": {
+              "en": "Remove references deleted on the remote",
+              "de": "Auf dem Remote gelöschte Referenzen entfernen"
+            },
+            "-t": {
+              "en": "Fetch all tags",
+              "de": "Alle Tags holen"
+            },
+            "--tags": {
+              "en": "Fetch all tags",
+              "de": "Alle Tags holen"
+            },
+            "--depth": {
+              "en": "Limit the history fetched",
+              "de": "Die geholte Historie begrenzen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--unshallow": {
+              "en": "Fetch the full history of a shallow clone",
+              "de": "Die ganze Historie eines flachen Klons holen"
+            },
+            "--recurse-submodules": {
+              "en": "Also fetch submodules",
+              "de": "Auch Submodule holen"
+            },
+            "-n": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the remote",
+              "de": "das Remote",
+              "label": {
+                "en": "remote",
+                "de": "Remote"
+              }
+            },
+            {
+              "en": "what to fetch",
+              "de": "was geholt wird",
+              "label": {
+                "en": "refspec",
+                "de": "Refspec"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "status": {
+          "syntax": "git status [options] [<pathspec>...]",
+          "summary": {
+            "en": "Shows changed, staged and untracked files.",
+            "de": "Zeigt geänderte, vorgemerkte und unversionierte Dateien."
+          },
+          "parameters": {
+            "-s": {
+              "en": "Short format",
+              "de": "Kurzes Format"
+            },
+            "--short": {
+              "en": "Short format",
+              "de": "Kurzes Format"
+            },
+            "-b": {
+              "en": "Show the branch (with --short)",
+              "de": "Den Branch anzeigen (mit --short)"
+            },
+            "--branch": {
+              "en": "Show the branch (with --short)",
+              "de": "Den Branch anzeigen (mit --short)"
+            },
+            "--porcelain": {
+              "en": "Stable format for scripts",
+              "de": "Stabiles Format für Skripte"
+            },
+            "-u": {
+              "en": "Show untracked files: no, normal, all",
+              "de": "Unversionierte Dateien zeigen: no, normal, all",
+              "value": {
+                "en": "mode",
+                "de": "Modus"
+              }
+            },
+            "--untracked-files": {
+              "en": "Show untracked files: no, normal, all",
+              "de": "Unversionierte Dateien zeigen: no, normal, all",
+              "value": {
+                "en": "mode",
+                "de": "Modus"
+              }
+            },
+            "--ignored": {
+              "en": "Also show ignored files",
+              "de": "Auch ignorierte Dateien zeigen"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "log": {
+          "syntax": "git log [options] [<revision-range>] [[--] <path>...]",
+          "summary": {
+            "en": "Shows the commit history.",
+            "de": "Zeigt die Commit-Historie."
+          },
+          "parameters": {
+            "--oneline": {
+              "en": "One line per commit",
+              "de": "Eine Zeile pro Commit"
+            },
+            "--graph": {
+              "en": "Draw the branch graph",
+              "de": "Den Branch-Graphen zeichnen"
+            },
+            "--all": {
+              "en": "All branches and tags",
+              "de": "Alle Branches und Tags"
+            },
+            "--decorate": {
+              "en": "Show branch and tag names",
+              "de": "Branch- und Tag-Namen zeigen"
+            },
+            "-n": {
+              "en": "Show at most this many commits",
+              "de": "Höchstens so viele Commits zeigen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--max-count": {
+              "en": "Show at most this many commits",
+              "de": "Höchstens so viele Commits zeigen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "-p": {
+              "en": "Show the changes of each commit",
+              "de": "Die Änderungen jedes Commits zeigen"
+            },
+            "--patch": {
+              "en": "Show the changes of each commit",
+              "de": "Die Änderungen jedes Commits zeigen"
+            },
+            "--stat": {
+              "en": "Show changed files with statistics",
+              "de": "Geänderte Dateien mit Statistik zeigen"
+            },
+            "--author": {
+              "en": "Only commits of this author",
+              "de": "Nur Commits dieses Autors",
+              "value": {
+                "en": "author",
+                "de": "Autor"
+              }
+            },
+            "--grep": {
+              "en": "Only commits whose message matches",
+              "de": "Nur Commits, deren Nachricht passt",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "--since": {
+              "en": "Only commits after this date",
+              "de": "Nur Commits nach diesem Datum",
+              "value": {
+                "en": "date",
+                "de": "Datum"
+              }
+            },
+            "--after": {
+              "en": "Only commits after this date",
+              "de": "Nur Commits nach diesem Datum",
+              "value": {
+                "en": "date",
+                "de": "Datum"
+              }
+            },
+            "--until": {
+              "en": "Only commits before this date",
+              "de": "Nur Commits vor diesem Datum",
+              "value": {
+                "en": "date",
+                "de": "Datum"
+              }
+            },
+            "--before": {
+              "en": "Only commits before this date",
+              "de": "Nur Commits vor diesem Datum",
+              "value": {
+                "en": "date",
+                "de": "Datum"
+              }
+            },
+            "--follow": {
+              "en": "Follow renames of a single file",
+              "de": "Umbenennungen einer einzelnen Datei verfolgen"
+            },
+            "--format": {
+              "en": "Output format, e.g. oneline or format:%h %s",
+              "de": "Ausgabeformat, z.B. oneline oder format:%h %s",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "--pretty": {
+              "en": "Output format, e.g. oneline or format:%h %s",
+              "de": "Ausgabeformat, z.B. oneline oder format:%h %s",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "-S": {
+              "en": "Commits that add or remove this text",
+              "de": "Commits, die diesen Text hinzufügen oder entfernen",
+              "value": {
+                "en": "text",
+                "de": "Text"
+              }
+            },
+            "--no-merges": {
+              "en": "Leave out merge commits",
+              "de": "Merge-Commits weglassen"
+            },
+            "--reverse": {
+              "en": "Oldest first",
+              "de": "Älteste zuerst"
+            }
+          },
+          "arguments": [
+            {
+              "en": "a commit or range like main..feature",
+              "de": "ein Commit oder Bereich wie main..feature",
+              "label": {
+                "en": "revision",
+                "de": "Revision"
+              }
+            },
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "diff": {
+          "syntax": "git diff [options] [<commit> [<commit>]] [--] [<path>...]",
+          "summary": {
+            "en": "Shows changes between the working tree, the index and commits.",
+            "de": "Zeigt Änderungen zwischen Arbeitsverzeichnis, Index und Commits."
+          },
+          "parameters": {
+            "--staged": {
+              "en": "Staged changes against the last commit",
+              "de": "Vorgemerkte Änderungen gegenüber dem letzten Commit"
+            },
+            "--cached": {
+              "en": "Staged changes against the last commit",
+              "de": "Vorgemerkte Änderungen gegenüber dem letzten Commit"
+            },
+            "--stat": {
+              "en": "Only statistics per file",
+              "de": "Nur Statistik pro Datei"
+            },
+            "--name-only": {
+              "en": "Only the names of changed files",
+              "de": "Nur die Namen geänderter Dateien"
+            },
+            "--name-status": {
+              "en": "Names and kind of change",
+              "de": "Namen und Art der Änderung"
+            },
+            "-w": {
+              "en": "Ignore white space",
+              "de": "Leerraum ignorieren"
+            },
+            "--ignore-all-space": {
+              "en": "Ignore white space",
+              "de": "Leerraum ignorieren"
+            },
+            "--word-diff": {
+              "en": "Show changed words",
+              "de": "Geänderte Wörter zeigen"
+            },
+            "-U": {
+              "en": "Lines of context",
+              "de": "Zeilen Kontext",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--unified": {
+              "en": "Lines of context",
+              "de": "Zeilen Kontext",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--no-color": {
+              "en": "Without colors",
+              "de": "Ohne Farben"
+            },
+            "--check": {
+              "en": "Warn about white space errors",
+              "de": "Vor Leerraumfehlern warnen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the first commit",
+              "de": "der erste Commit",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            {
+              "en": "the second commit",
+              "de": "der zweite Commit",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "show": {
+          "syntax": "git show [options] [<object>...]",
+          "summary": {
+            "en": "Shows a commit, tag or file content.",
+            "de": "Zeigt einen Commit, ein Tag oder einen Dateiinhalt."
+          },
+          "parameters": {
+            "--stat": {
+              "en": "Show changed files with statistics",
+              "de": "Geänderte Dateien mit Statistik zeigen"
+            },
+            "--name-only": {
+              "en": "Only the names of changed files",
+              "de": "Nur die Namen geänderter Dateien"
+            },
+            "--format": {
+              "en": "Output format",
+              "de": "Ausgabeformat",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "--pretty": {
+              "en": "Output format",
+              "de": "Ausgabeformat",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "-s": {
+              "en": "Without the changes",
+              "de": "Ohne die Änderungen"
+            },
+            "--no-patch": {
+              "en": "Without the changes",
+              "de": "Ohne die Änderungen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "commits, tags or commit:path (default: HEAD)",
+              "de": "Commits, Tags oder commit:pfad (Standard: HEAD)",
+              "label": {
+                "en": "object",
+                "de": "Objekt"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "checkout": {
+          "syntax": "git checkout [options] <branch> | [<commit>] -- <path>...",
+          "summary": {
+            "en": "Switches branches or restores files (older command; see switch and restore).",
+            "de": "Wechselt den Branch oder stellt Dateien wieder her (älterer Befehl; siehe switch und restore)."
+          },
+          "parameters": {
+            "-b": {
+              "en": "Create a new branch and switch to it",
+              "de": "Einen neuen Branch anlegen und dorthin wechseln",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "-B": {
+              "en": "Create or reset a branch and switch to it",
+              "de": "Einen Branch anlegen oder zurücksetzen und dorthin wechseln",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "-t": {
+              "en": "Track the remote branch",
+              "de": "Dem entfernten Branch folgen"
+            },
+            "--track": {
+              "en": "Track the remote branch",
+              "de": "Dem entfernten Branch folgen"
+            },
+            "--detach": {
+              "en": "Check out without a branch",
+              "de": "Ohne Branch auschecken"
+            },
+            "--orphan": {
+              "en": "Create a branch without history",
+              "de": "Einen Branch ohne Historie anlegen",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the branch or commit",
+              "de": "der Branch oder Commit",
+              "label": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "switch": {
+          "syntax": "git switch [options] <branch>",
+          "summary": {
+            "en": "Switches to another branch.",
+            "de": "Wechselt zu einem anderen Branch."
+          },
+          "parameters": {
+            "-c": {
+              "en": "Create a new branch and switch to it",
+              "de": "Einen neuen Branch anlegen und dorthin wechseln",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--create": {
+              "en": "Create a new branch and switch to it",
+              "de": "Einen neuen Branch anlegen und dorthin wechseln",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "-C": {
+              "en": "Create or reset a branch and switch to it",
+              "de": "Einen Branch anlegen oder zurücksetzen und dorthin wechseln",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--force-create": {
+              "en": "Create or reset a branch and switch to it",
+              "de": "Einen Branch anlegen oder zurücksetzen und dorthin wechseln",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "-d": {
+              "en": "Switch to a commit without a branch",
+              "de": "Ohne Branch zu einem Commit wechseln"
+            },
+            "--detach": {
+              "en": "Switch to a commit without a branch",
+              "de": "Ohne Branch zu einem Commit wechseln"
+            },
+            "--orphan": {
+              "en": "Create a branch without history",
+              "de": "Einen Branch ohne Historie anlegen",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--discard-changes": {
+              "en": "Throw away local changes",
+              "de": "Lokale Änderungen verwerfen"
+            },
+            "-t": {
+              "en": "Track the remote branch",
+              "de": "Dem entfernten Branch folgen"
+            },
+            "--track": {
+              "en": "Track the remote branch",
+              "de": "Dem entfernten Branch folgen"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the branch (or start point with -c)",
+              "de": "der Branch (oder Startpunkt mit -c)",
+              "label": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            }
+          ]
+        },
+        "restore": {
+          "syntax": "git restore [options] <pathspec>...",
+          "summary": {
+            "en": "Restores files in the working tree or the index.",
+            "de": "Stellt Dateien im Arbeitsverzeichnis oder Index wieder her."
+          },
+          "parameters": {
+            "-s": {
+              "en": "Take the files from this commit",
+              "de": "Die Dateien aus diesem Commit nehmen",
+              "value": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            "--source": {
+              "en": "Take the files from this commit",
+              "de": "Die Dateien aus diesem Commit nehmen",
+              "value": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            "-S": {
+              "en": "Restore the index (unstage)",
+              "de": "Den Index wiederherstellen (Vormerkung aufheben)"
+            },
+            "--staged": {
+              "en": "Restore the index (unstage)",
+              "de": "Den Index wiederherstellen (Vormerkung aufheben)"
+            },
+            "-W": {
+              "en": "Restore the working tree (default)",
+              "de": "Das Arbeitsverzeichnis wiederherstellen (Standard)"
+            },
+            "--worktree": {
+              "en": "Restore the working tree (default)",
+              "de": "Das Arbeitsverzeichnis wiederherstellen (Standard)"
+            },
+            "-p": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "--patch": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "branch": {
+          "syntax": "git branch [options] [<name> [<start-point>]]",
+          "summary": {
+            "en": "Lists, creates, renames or deletes branches.",
+            "de": "Listet, erstellt, benennt um oder löscht Branches."
+          },
+          "parameters": {
+            "-a": {
+              "en": "List local and remote branches",
+              "de": "Lokale und entfernte Branches auflisten"
+            },
+            "--all": {
+              "en": "List local and remote branches",
+              "de": "Lokale und entfernte Branches auflisten"
+            },
+            "-r": {
+              "en": "List remote branches",
+              "de": "Entfernte Branches auflisten"
+            },
+            "--remotes": {
+              "en": "List remote branches",
+              "de": "Entfernte Branches auflisten"
+            },
+            "-d": {
+              "en": "Delete a merged branch",
+              "de": "Einen zusammengeführten Branch löschen"
+            },
+            "--delete": {
+              "en": "Delete a merged branch",
+              "de": "Einen zusammengeführten Branch löschen"
+            },
+            "-D": {
+              "en": "Delete a branch even if not merged",
+              "de": "Einen Branch löschen, auch wenn nicht zusammengeführt"
+            },
+            "-m": {
+              "en": "Rename a branch",
+              "de": "Einen Branch umbenennen"
+            },
+            "--move": {
+              "en": "Rename a branch",
+              "de": "Einen Branch umbenennen"
+            },
+            "-M": {
+              "en": "Rename a branch, even over an existing one",
+              "de": "Einen Branch umbenennen, auch über einen bestehenden"
+            },
+            "-c": {
+              "en": "Copy a branch",
+              "de": "Einen Branch kopieren"
+            },
+            "--copy": {
+              "en": "Copy a branch",
+              "de": "Einen Branch kopieren"
+            },
+            "-u": {
+              "en": "Set the upstream branch",
+              "de": "Den Upstream-Branch setzen",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--set-upstream-to": {
+              "en": "Set the upstream branch",
+              "de": "Den Upstream-Branch setzen",
+              "value": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            "--unset-upstream": {
+              "en": "Remove the upstream",
+              "de": "Den Upstream entfernen"
+            },
+            "--merged": {
+              "en": "Only branches merged into this commit",
+              "de": "Nur in diesen Commit zusammengeführte Branches",
+              "value": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            "--no-merged": {
+              "en": "Only branches not merged into this commit",
+              "de": "Nur nicht in diesen Commit zusammengeführte Branches",
+              "value": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            "--show-current": {
+              "en": "Print the current branch",
+              "de": "Den aktuellen Branch ausgeben"
+            },
+            "--list": {
+              "en": "List branches matching a pattern",
+              "de": "Zu einem Muster passende Branches auflisten"
+            },
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the branch",
+              "de": "der Branch",
+              "label": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            },
+            {
+              "en": "where the new branch starts (default: HEAD)",
+              "de": "wo der neue Branch beginnt (Standard: HEAD)",
+              "label": {
+                "en": "start",
+                "de": "Start"
+              }
+            }
+          ]
+        },
+        "merge": {
+          "syntax": "git merge [options] [<commit>...]",
+          "summary": {
+            "en": "Merges other branches into the current one.",
+            "de": "Führt andere Branches in den aktuellen zusammen."
+          },
+          "parameters": {
+            "--no-ff": {
+              "en": "Always make a merge commit",
+              "de": "Immer einen Merge-Commit anlegen"
+            },
+            "--ff-only": {
+              "en": "Only fast-forward",
+              "de": "Nur Fast-Forward"
+            },
+            "--squash": {
+              "en": "Combine the changes without committing",
+              "de": "Die Änderungen ohne Commit zusammenfassen"
+            },
+            "-m": {
+              "en": "The merge commit message",
+              "de": "Die Nachricht des Merge-Commits",
+              "value": {
+                "en": "message",
+                "de": "Nachricht"
+              }
+            },
+            "--abort": {
+              "en": "Abort the merge in progress",
+              "de": "Den laufenden Merge abbrechen"
+            },
+            "--continue": {
+              "en": "Continue after solving conflicts",
+              "de": "Nach dem Lösen der Konflikte fortfahren"
+            },
+            "-s": {
+              "en": "The merge strategy",
+              "de": "Die Merge-Strategie",
+              "value": {
+                "en": "strategy",
+                "de": "Strategie"
+              }
+            },
+            "--strategy": {
+              "en": "The merge strategy",
+              "de": "Die Merge-Strategie",
+              "value": {
+                "en": "strategy",
+                "de": "Strategie"
+              }
+            },
+            "-X": {
+              "en": "Option of the strategy, e.g. ours or theirs",
+              "de": "Option der Strategie, z.B. ours oder theirs",
+              "value": {
+                "en": "option",
+                "de": "Option"
+              }
+            },
+            "--strategy-option": {
+              "en": "Option of the strategy, e.g. ours or theirs",
+              "de": "Option der Strategie, z.B. ours oder theirs",
+              "value": {
+                "en": "option",
+                "de": "Option"
+              }
+            },
+            "--no-commit": {
+              "en": "Merge but do not commit",
+              "de": "Zusammenführen, aber nicht committen"
+            },
+            "--no-edit": {
+              "en": "Accept the generated message",
+              "de": "Die erzeugte Nachricht übernehmen"
+            },
+            "--allow-unrelated-histories": {
+              "en": "Merge histories without a common commit",
+              "de": "Historien ohne gemeinsamen Commit zusammenführen"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the branches or commits to merge",
+              "de": "die zusammenzuführenden Branches oder Commits",
+              "label": {
+                "en": "branch",
+                "de": "Branch"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "rebase": {
+          "syntax": "git rebase [options] [<upstream> [<branch>]]",
+          "summary": {
+            "en": "Replays commits on top of another base.",
+            "de": "Setzt Commits auf eine andere Basis neu auf."
+          },
+          "parameters": {
+            "-i": {
+              "en": "Edit the list of commits first",
+              "de": "Die Liste der Commits vorher bearbeiten"
+            },
+            "--interactive": {
+              "en": "Edit the list of commits first",
+              "de": "Die Liste der Commits vorher bearbeiten"
+            },
+            "--onto": {
+              "en": "Put the commits onto this base",
+              "de": "Die Commits auf diese Basis setzen",
+              "value": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            "--continue": {
+              "en": "Continue after solving conflicts",
+              "de": "Nach dem Lösen der Konflikte fortfahren"
+            },
+            "--abort": {
+              "en": "Abort and return to the original branch",
+              "de": "Abbrechen und zum ursprünglichen Branch zurückkehren"
+            },
+            "--skip": {
+              "en": "Skip the current commit",
+              "de": "Den aktuellen Commit überspringen"
+            },
+            "--autosquash": {
+              "en": "Apply fixup! and squash! commits",
+              "de": "fixup!- und squash!-Commits anwenden"
+            },
+            "--autostash": {
+              "en": "Stash local changes before and restore them after",
+              "de": "Lokale Änderungen vorher stashen und danach wiederherstellen"
+            },
+            "--root": {
+              "en": "Rebase all commits down to the first one",
+              "de": "Alle Commits bis zum ersten neu aufsetzen"
+            },
+            "-x": {
+              "en": "Run this command after each commit",
+              "de": "Diesen Befehl nach jedem Commit ausführen",
+              "value": {
+                "en": "command",
+                "de": "Befehl"
+              }
+            },
+            "--exec": {
+              "en": "Run this command after each commit",
+              "de": "Diesen Befehl nach jedem Commit ausführen",
+              "value": {
+                "en": "command",
+                "de": "Befehl"
+              }
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the new base (default: the upstream)",
+              "de": "die neue Basis (Standard: der Upstream)",
+              "label": {
+                "en": "upstream",
+                "de": "Upstream"
+              }
+            },
+            {
+              "en": "the branch to rebase (default: the current one)",
+              "de": "der neu aufzusetzende Branch (Standard: der aktuelle)",
+              "label": {
+                "en": "branch",
+                "de": "Branch"
+              }
+            }
+          ]
+        },
+        "tag": {
+          "syntax": "git tag [options] [<tagname> [<commit>]]",
+          "summary": {
+            "en": "Lists, creates or deletes tags.",
+            "de": "Listet, erstellt oder löscht Tags."
+          },
+          "parameters": {
+            "-a": {
+              "en": "Make an annotated tag",
+              "de": "Ein annotiertes Tag anlegen"
+            },
+            "--annotate": {
+              "en": "Make an annotated tag",
+              "de": "Ein annotiertes Tag anlegen"
+            },
+            "-m": {
+              "en": "The tag message",
+              "de": "Die Nachricht des Tags",
+              "value": {
+                "en": "message",
+                "de": "Nachricht"
+              }
+            },
+            "--message": {
+              "en": "The tag message",
+              "de": "Die Nachricht des Tags",
+              "value": {
+                "en": "message",
+                "de": "Nachricht"
+              }
+            },
+            "-s": {
+              "en": "Make a signed tag",
+              "de": "Ein signiertes Tag anlegen"
+            },
+            "--sign": {
+              "en": "Make a signed tag",
+              "de": "Ein signiertes Tag anlegen"
+            },
+            "-d": {
+              "en": "Delete tags",
+              "de": "Tags löschen"
+            },
+            "--delete": {
+              "en": "Delete tags",
+              "de": "Tags löschen"
+            },
+            "-l": {
+              "en": "List tags matching a pattern",
+              "de": "Zu einem Muster passende Tags auflisten"
+            },
+            "--list": {
+              "en": "List tags matching a pattern",
+              "de": "Zu einem Muster passende Tags auflisten"
+            },
+            "-n": {
+              "en": "Show this many lines of the message",
+              "de": "So viele Zeilen der Nachricht zeigen",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--sort": {
+              "en": "Sort by this key, e.g. -v:refname",
+              "de": "Nach diesem Schlüssel sortieren, z.B. -v:refname",
+              "value": {
+                "en": "key",
+                "de": "Schlüssel"
+              }
+            },
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the tag name",
+              "de": "der Name des Tags",
+              "label": {
+                "en": "tag",
+                "de": "Tag"
+              }
+            },
+            {
+              "en": "the commit (default: HEAD)",
+              "de": "der Commit (Standard: HEAD)",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            }
+          ]
+        },
+        "stash": {
+          "syntax": "git stash [push | pop | apply | list | show | drop | clear | branch] [options]",
+          "summary": {
+            "en": "Puts local changes aside and brings them back later.",
+            "de": "Legt lokale Änderungen beiseite und holt sie später zurück."
+          },
+          "parameters": {
+            "-m": {
+              "en": "A description",
+              "de": "Eine Beschreibung",
+              "value": {
+                "en": "message",
+                "de": "Nachricht"
+              }
+            },
+            "--message": {
+              "en": "A description",
+              "de": "Eine Beschreibung",
+              "value": {
+                "en": "message",
+                "de": "Nachricht"
+              }
+            },
+            "-u": {
+              "en": "Also untracked files",
+              "de": "Auch unversionierte Dateien"
+            },
+            "--include-untracked": {
+              "en": "Also untracked files",
+              "de": "Auch unversionierte Dateien"
+            }
+          },
+          "subcommands": {
+            "push": {
+              "syntax": "git stash push [options] [-- <pathspec>...]",
+              "summary": {
+                "en": "Stashes the local changes.",
+                "de": "Legt die lokalen Änderungen beiseite."
+              },
+              "parameters": {
+                "-m": {
+                  "en": "A description",
+                  "de": "Eine Beschreibung",
+                  "value": {
+                    "en": "message",
+                    "de": "Nachricht"
+                  }
+                },
+                "--message": {
+                  "en": "A description",
+                  "de": "Eine Beschreibung",
+                  "value": {
+                    "en": "message",
+                    "de": "Nachricht"
+                  }
+                },
+                "-u": {
+                  "en": "Also untracked files",
+                  "de": "Auch unversionierte Dateien"
+                },
+                "--include-untracked": {
+                  "en": "Also untracked files",
+                  "de": "Auch unversionierte Dateien"
+                },
+                "-k": {
+                  "en": "Keep the staged changes",
+                  "de": "Die vorgemerkten Änderungen behalten"
+                },
+                "--keep-index": {
+                  "en": "Keep the staged changes",
+                  "de": "Die vorgemerkten Änderungen behalten"
+                },
+                "-p": {
+                  "en": "Choose the changes interactively",
+                  "de": "Die Änderungen interaktiv auswählen"
+                },
+                "--patch": {
+                  "en": "Choose the changes interactively",
+                  "de": "Die Änderungen interaktiv auswählen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "files or folders (pathspec)",
+                  "de": "Dateien oder Ordner (Pathspec)",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "pop": {
+              "syntax": "git stash pop [<stash>]",
+              "summary": {
+                "en": "Applies a stash and removes it.",
+                "de": "Wendet einen Stash an und entfernt ihn."
+              },
+              "parameters": {
+                "--index": {
+                  "en": "Also restore the index",
+                  "de": "Auch den Index wiederherstellen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the stash (default: stash@{0})",
+                  "de": "der Stash (Standard: stash@{0})",
+                  "label": {
+                    "en": "stash",
+                    "de": "Stash"
+                  }
+                }
+              ]
+            },
+            "apply": {
+              "syntax": "git stash apply [<stash>]",
+              "summary": {
+                "en": "Applies a stash and keeps it.",
+                "de": "Wendet einen Stash an und behält ihn."
+              },
+              "parameters": {
+                "--index": {
+                  "en": "Also restore the index",
+                  "de": "Auch den Index wiederherstellen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the stash (default: stash@{0})",
+                  "de": "der Stash (Standard: stash@{0})",
+                  "label": {
+                    "en": "stash",
+                    "de": "Stash"
+                  }
+                }
+              ]
+            },
+            "list": {
+              "syntax": "git stash list",
+              "summary": {
+                "en": "Lists the stashes.",
+                "de": "Listet die Stashes."
+              }
+            },
+            "show": {
+              "syntax": "git stash show [-p] [<stash>]",
+              "summary": {
+                "en": "Shows the changes of a stash.",
+                "de": "Zeigt die Änderungen eines Stashs."
+              },
+              "parameters": {
+                "-p": {
+                  "en": "Show the full changes",
+                  "de": "Die vollständigen Änderungen zeigen"
+                },
+                "--patch": {
+                  "en": "Show the full changes",
+                  "de": "Die vollständigen Änderungen zeigen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the stash",
+                  "de": "der Stash",
+                  "label": {
+                    "en": "stash",
+                    "de": "Stash"
+                  }
+                }
+              ]
+            },
+            "drop": {
+              "syntax": "git stash drop [<stash>]",
+              "summary": {
+                "en": "Removes a stash.",
+                "de": "Entfernt einen Stash."
+              },
+              "arguments": [
+                {
+                  "en": "the stash",
+                  "de": "der Stash",
+                  "label": {
+                    "en": "stash",
+                    "de": "Stash"
+                  }
+                }
+              ]
+            },
+            "clear": {
+              "syntax": "git stash clear",
+              "summary": {
+                "en": "Removes all stashes.",
+                "de": "Entfernt alle Stashes."
+              }
+            },
+            "branch": {
+              "syntax": "git stash branch <branch> [<stash>]",
+              "summary": {
+                "en": "Creates a branch from a stash.",
+                "de": "Erstellt einen Branch aus einem Stash."
+              },
+              "arguments": [
+                {
+                  "en": "the new branch",
+                  "de": "der neue Branch",
+                  "label": {
+                    "en": "branch",
+                    "de": "Branch"
+                  }
+                },
+                {
+                  "en": "the stash",
+                  "de": "der Stash",
+                  "label": {
+                    "en": "stash",
+                    "de": "Stash"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "reset": {
+          "syntax": "git reset [--soft | --mixed | --hard] [<commit>] | [<commit>] -- <path>...",
+          "summary": {
+            "en": "Moves the current branch to a commit or unstages files.",
+            "de": "Setzt den aktuellen Branch auf einen Commit oder hebt Vormerkungen auf."
+          },
+          "parameters": {
+            "--soft": {
+              "en": "Keep index and working tree",
+              "de": "Index und Arbeitsverzeichnis behalten"
+            },
+            "--mixed": {
+              "en": "Reset the index, keep the working tree (default)",
+              "de": "Den Index zurücksetzen, das Arbeitsverzeichnis behalten (Standard)"
+            },
+            "--hard": {
+              "en": "Reset index and working tree (changes are lost)",
+              "de": "Index und Arbeitsverzeichnis zurücksetzen (Änderungen gehen verloren)"
+            },
+            "--keep": {
+              "en": "Like --hard but keep local changes",
+              "de": "Wie --hard, aber lokale Änderungen behalten"
+            },
+            "-p": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "--patch": {
+              "en": "Choose the changes interactively",
+              "de": "Die Änderungen interaktiv auswählen"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the target commit (default: HEAD)",
+              "de": "der Ziel-Commit (Standard: HEAD)",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "revert": {
+          "syntax": "git revert [options] <commit>...",
+          "summary": {
+            "en": "Makes new commits that undo earlier ones.",
+            "de": "Erstellt neue Commits, die frühere rückgängig machen."
+          },
+          "parameters": {
+            "-n": {
+              "en": "Undo in the working tree without committing",
+              "de": "Im Arbeitsverzeichnis rückgängig machen, ohne zu committen"
+            },
+            "--no-commit": {
+              "en": "Undo in the working tree without committing",
+              "de": "Im Arbeitsverzeichnis rückgängig machen, ohne zu committen"
+            },
+            "-m": {
+              "en": "Parent number for merge commits",
+              "de": "Nummer des Elternteils bei Merge-Commits",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--mainline": {
+              "en": "Parent number for merge commits",
+              "de": "Nummer des Elternteils bei Merge-Commits",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--no-edit": {
+              "en": "Accept the generated message",
+              "de": "Die erzeugte Nachricht übernehmen"
+            },
+            "--continue": {
+              "en": "Continue after solving conflicts",
+              "de": "Nach dem Lösen der Konflikte fortfahren"
+            },
+            "--abort": {
+              "en": "Abort",
+              "de": "Abbrechen"
+            },
+            "--skip": {
+              "en": "Skip the current commit",
+              "de": "Den aktuellen Commit überspringen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the commits to undo",
+              "de": "die rückgängig zu machenden Commits",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "cherry-pick": {
+          "syntax": "git cherry-pick [options] <commit>...",
+          "summary": {
+            "en": "Applies the changes of existing commits to the current branch.",
+            "de": "Übernimmt die Änderungen bestehender Commits in den aktuellen Branch."
+          },
+          "parameters": {
+            "-n": {
+              "en": "Apply without committing",
+              "de": "Ohne Commit übernehmen"
+            },
+            "--no-commit": {
+              "en": "Apply without committing",
+              "de": "Ohne Commit übernehmen"
+            },
+            "-x": {
+              "en": "Note the original commit in the message",
+              "de": "Den ursprünglichen Commit in der Nachricht vermerken"
+            },
+            "-m": {
+              "en": "Parent number for merge commits",
+              "de": "Nummer des Elternteils bei Merge-Commits",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--mainline": {
+              "en": "Parent number for merge commits",
+              "de": "Nummer des Elternteils bei Merge-Commits",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "-e": {
+              "en": "Edit the message",
+              "de": "Die Nachricht bearbeiten"
+            },
+            "--edit": {
+              "en": "Edit the message",
+              "de": "Die Nachricht bearbeiten"
+            },
+            "--continue": {
+              "en": "Continue after solving conflicts",
+              "de": "Nach dem Lösen der Konflikte fortfahren"
+            },
+            "--abort": {
+              "en": "Abort",
+              "de": "Abbrechen"
+            },
+            "--skip": {
+              "en": "Skip the current commit",
+              "de": "Den aktuellen Commit überspringen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the commits to apply",
+              "de": "die zu übernehmenden Commits",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "remote": {
+          "syntax": "git remote [-v] [add | remove | rename | set-url | get-url | show | prune] ...",
+          "summary": {
+            "en": "Manages the remotes (other repositories).",
+            "de": "Verwaltet die Remotes (andere Repositorys)."
+          },
+          "parameters": {
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "subcommands": {
+            "add": {
+              "syntax": "git remote add [-f] [-t <branch>] <name> <url>",
+              "summary": {
+                "en": "Adds a remote.",
+                "de": "Fügt ein Remote hinzu."
+              },
+              "parameters": {
+                "-f": {
+                  "en": "Fetch right away",
+                  "de": "Sofort holen"
+                },
+                "-t": {
+                  "en": "Only track this branch",
+                  "de": "Nur diesem Branch folgen",
+                  "value": {
+                    "en": "branch",
+                    "de": "Branch"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the name of the remote",
+                  "de": "der Name des Remotes",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                },
+                {
+                  "en": "the URL",
+                  "de": "die URL",
+                  "label": {
+                    "en": "URL",
+                    "de": "URL"
+                  }
+                }
+              ]
+            },
+            "remove": {
+              "syntax": "git remote remove <name>",
+              "summary": {
+                "en": "Removes a remote.",
+                "de": "Entfernt ein Remote."
+              },
+              "arguments": [
+                {
+                  "en": "the remote",
+                  "de": "das Remote",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            },
+            "rm": {
+              "syntax": "git remote rm <name>",
+              "summary": {
+                "en": "Removes a remote.",
+                "de": "Entfernt ein Remote."
+              },
+              "arguments": [
+                {
+                  "en": "the remote",
+                  "de": "das Remote",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            },
+            "rename": {
+              "syntax": "git remote rename <old> <new>",
+              "summary": {
+                "en": "Renames a remote.",
+                "de": "Benennt ein Remote um."
+              },
+              "arguments": [
+                {
+                  "en": "the current name",
+                  "de": "der aktuelle Name",
+                  "label": {
+                    "en": "old",
+                    "de": "alt"
+                  }
+                },
+                {
+                  "en": "the new name",
+                  "de": "der neue Name",
+                  "label": {
+                    "en": "new",
+                    "de": "neu"
+                  }
+                }
+              ]
+            },
+            "set-url": {
+              "syntax": "git remote set-url [--push] <name> <url>",
+              "summary": {
+                "en": "Changes the URL of a remote.",
+                "de": "Ändert die URL eines Remotes."
+              },
+              "parameters": {
+                "--push": {
+                  "en": "Change the push URL",
+                  "de": "Die Push-URL ändern"
+                },
+                "--add": {
+                  "en": "Add a URL",
+                  "de": "Eine URL hinzufügen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the remote",
+                  "de": "das Remote",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                },
+                {
+                  "en": "the new URL",
+                  "de": "die neue URL",
+                  "label": {
+                    "en": "URL",
+                    "de": "URL"
+                  }
+                }
+              ]
+            },
+            "get-url": {
+              "syntax": "git remote get-url <name>",
+              "summary": {
+                "en": "Prints the URL of a remote.",
+                "de": "Gibt die URL eines Remotes aus."
+              },
+              "arguments": [
+                {
+                  "en": "the remote",
+                  "de": "das Remote",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            },
+            "show": {
+              "syntax": "git remote show <name>",
+              "summary": {
+                "en": "Shows details of a remote.",
+                "de": "Zeigt Details eines Remotes."
+              },
+              "arguments": [
+                {
+                  "en": "the remote",
+                  "de": "das Remote",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            },
+            "prune": {
+              "syntax": "git remote prune [-n] <name>",
+              "summary": {
+                "en": "Removes branches deleted on the remote.",
+                "de": "Entfernt auf dem Remote gelöschte Branches."
+              },
+              "parameters": {
+                "-n": {
+                  "en": "Only show what would happen",
+                  "de": "Nur zeigen, was passieren würde"
+                },
+                "--dry-run": {
+                  "en": "Only show what would happen",
+                  "de": "Nur zeigen, was passieren würde"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the remote",
+                  "de": "das Remote",
+                  "label": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "config": {
+          "syntax": "git config [options] [<name> [<value>]]",
+          "summary": {
+            "en": "Reads and writes settings.",
+            "de": "Liest und schreibt Einstellungen."
+          },
+          "parameters": {
+            "--global": {
+              "en": "The user's settings (~/.gitconfig)",
+              "de": "Die Einstellungen des Benutzers (~/.gitconfig)"
+            },
+            "--system": {
+              "en": "The settings of all users",
+              "de": "Die Einstellungen aller Benutzer"
+            },
+            "--local": {
+              "en": "The settings of the repository (default)",
+              "de": "Die Einstellungen des Repositorys (Standard)"
+            },
+            "-f": {
+              "en": "Use this configuration file",
+              "de": "Diese Konfigurationsdatei verwenden",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--file": {
+              "en": "Use this configuration file",
+              "de": "Diese Konfigurationsdatei verwenden",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-l": {
+              "en": "List all settings",
+              "de": "Alle Einstellungen auflisten"
+            },
+            "--list": {
+              "en": "List all settings",
+              "de": "Alle Einstellungen auflisten"
+            },
+            "--get": {
+              "en": "Read a value",
+              "de": "Einen Wert lesen"
+            },
+            "--unset": {
+              "en": "Remove a setting",
+              "de": "Eine Einstellung entfernen"
+            },
+            "--add": {
+              "en": "Add another value",
+              "de": "Einen weiteren Wert hinzufügen"
+            },
+            "-e": {
+              "en": "Open the file in the editor",
+              "de": "Die Datei im Editor öffnen"
+            },
+            "--edit": {
+              "en": "Open the file in the editor",
+              "de": "Die Datei im Editor öffnen"
+            },
+            "--show-origin": {
+              "en": "Show where each value comes from",
+              "de": "Zeigen, woher jeder Wert stammt"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the setting, e.g. user.name",
+              "de": "die Einstellung, z.B. user.name",
+              "label": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            {
+              "en": "the new value",
+              "de": "der neue Wert",
+              "label": {
+                "en": "value",
+                "de": "Wert"
+              }
+            }
+          ]
+        },
+        "clean": {
+          "syntax": "git clean [options] [-- <pathspec>...]",
+          "summary": {
+            "en": "Deletes untracked files from the working tree.",
+            "de": "Löscht unversionierte Dateien aus dem Arbeitsverzeichnis."
+          },
+          "parameters": {
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "-n": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "-d": {
+              "en": "Also untracked folders",
+              "de": "Auch unversionierte Ordner"
+            },
+            "-x": {
+              "en": "Also ignored files",
+              "de": "Auch ignorierte Dateien"
+            },
+            "-X": {
+              "en": "Only ignored files",
+              "de": "Nur ignorierte Dateien"
+            },
+            "-i": {
+              "en": "Ask for each file",
+              "de": "Bei jeder Datei fragen"
+            },
+            "--interactive": {
+              "en": "Ask for each file",
+              "de": "Bei jeder Datei fragen"
+            },
+            "-e": {
+              "en": "Keep files matching this pattern",
+              "de": "Zu diesem Muster passende Dateien behalten",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "--exclude": {
+              "en": "Keep files matching this pattern",
+              "de": "Zu diesem Muster passende Dateien behalten",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "rm": {
+          "syntax": "git rm [options] [--] <pathspec>...",
+          "summary": {
+            "en": "Removes files from the working tree and the index.",
+            "de": "Entfernt Dateien aus Arbeitsverzeichnis und Index."
+          },
+          "parameters": {
+            "--cached": {
+              "en": "Only from the index, keep the file",
+              "de": "Nur aus dem Index, die Datei behalten"
+            },
+            "-r": {
+              "en": "Recursively in folders",
+              "de": "Rekursiv in Ordnern"
+            },
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "-n": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "mv": {
+          "syntax": "git mv [options] <source>... <destination>",
+          "summary": {
+            "en": "Moves or renames a file or folder.",
+            "de": "Verschiebt oder benennt eine Datei oder einen Ordner um."
+          },
+          "parameters": {
+            "-f": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "--force": {
+              "en": "Force it",
+              "de": "Erzwingen"
+            },
+            "-n": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "-k": {
+              "en": "Skip moves that would fail",
+              "de": "Fehlschlagende Verschiebungen überspringen"
+            }
+          },
+          "arguments": [
+            {
+              "en": "what to move",
+              "de": "was verschoben wird",
+              "label": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            {
+              "en": "the new name or folder",
+              "de": "der neue Name oder Ordner",
+              "label": {
+                "en": "destination",
+                "de": "Ziel"
+              }
+            }
+          ]
+        },
+        "blame": {
+          "syntax": "git blame [options] [<rev>] [--] <file>",
+          "summary": {
+            "en": "Shows who last changed each line of a file.",
+            "de": "Zeigt, wer jede Zeile einer Datei zuletzt geändert hat."
+          },
+          "parameters": {
+            "-L": {
+              "en": "Only these lines (start,end)",
+              "de": "Nur diese Zeilen (start,ende)",
+              "value": {
+                "en": "range",
+                "de": "Bereich"
+              }
+            },
+            "-w": {
+              "en": "Ignore white space changes",
+              "de": "Leerraumänderungen ignorieren"
+            },
+            "-M": {
+              "en": "Detect moved lines in the file",
+              "de": "Verschobene Zeilen in der Datei erkennen"
+            },
+            "-C": {
+              "en": "Detect lines copied from other files",
+              "de": "Aus anderen Dateien kopierte Zeilen erkennen"
+            },
+            "-e": {
+              "en": "Show the email instead of the name",
+              "de": "Die E-Mail statt des Namens zeigen"
+            },
+            "--show-email": {
+              "en": "Show the email instead of the name",
+              "de": "Die E-Mail statt des Namens zeigen"
+            },
+            "--ignore-rev": {
+              "en": "Ignore this commit",
+              "de": "Diesen Commit ignorieren",
+              "value": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            "--porcelain": {
+              "en": "Format for scripts",
+              "de": "Format für Skripte"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the revision (default: working tree)",
+              "de": "die Revision (Standard: Arbeitsverzeichnis)",
+              "label": {
+                "en": "revision",
+                "de": "Revision"
+              }
+            },
+            {
+              "en": "the file",
+              "de": "die Datei",
+              "label": {
+                "en": "file",
+                "de": "Datei"
+              }
+            }
+          ]
+        },
+        "submodule": {
+          "syntax": "git submodule [add | init | update | status | sync | foreach | deinit] ...",
+          "summary": {
+            "en": "Manages repositories inside the repository.",
+            "de": "Verwaltet Repositorys innerhalb des Repositorys."
+          },
+          "parameters": {
+            "-q": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            },
+            "--quiet": {
+              "en": "Show less output",
+              "de": "Weniger ausgeben"
+            }
+          },
+          "subcommands": {
+            "add": {
+              "syntax": "git submodule add [-b <branch>] <repository> [<path>]",
+              "summary": {
+                "en": "Adds a submodule.",
+                "de": "Fügt ein Submodul hinzu."
+              },
+              "parameters": {
+                "-b": {
+                  "en": "Track this branch",
+                  "de": "Diesem Branch folgen",
+                  "value": {
+                    "en": "branch",
+                    "de": "Branch"
+                  }
+                },
+                "--branch": {
+                  "en": "Track this branch",
+                  "de": "Diesem Branch folgen",
+                  "value": {
+                    "en": "branch",
+                    "de": "Branch"
+                  }
+                },
+                "--name": {
+                  "en": "Name of the submodule",
+                  "de": "Name des Submoduls",
+                  "value": {
+                    "en": "name",
+                    "de": "Name"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the URL of the repository",
+                  "de": "die URL des Repositorys",
+                  "label": {
+                    "en": "repository",
+                    "de": "Repository"
+                  }
+                },
+                {
+                  "en": "the folder",
+                  "de": "der Ordner",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  }
+                }
+              ]
+            },
+            "init": {
+              "syntax": "git submodule init [<path>...]",
+              "summary": {
+                "en": "Registers the submodules in .git/config.",
+                "de": "Trägt die Submodule in .git/config ein."
+              },
+              "arguments": [
+                {
+                  "en": "files or folders (pathspec)",
+                  "de": "Dateien oder Ordner (Pathspec)",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "update": {
+              "syntax": "git submodule update [options] [<path>...]",
+              "summary": {
+                "en": "Checks out the recorded commits of the submodules.",
+                "de": "Checkt die vermerkten Commits der Submodule aus."
+              },
+              "parameters": {
+                "--init": {
+                  "en": "Initialize them first",
+                  "de": "Vorher initialisieren"
+                },
+                "--recursive": {
+                  "en": "Also nested submodules",
+                  "de": "Auch verschachtelte Submodule"
+                },
+                "--remote": {
+                  "en": "Use the newest commit of the tracked branch",
+                  "de": "Den neuesten Commit des verfolgten Branches verwenden"
+                },
+                "--depth": {
+                  "en": "Shallow clone with this depth",
+                  "de": "Flacher Klon mit dieser Tiefe",
+                  "value": {
+                    "en": "number",
+                    "de": "Anzahl"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "files or folders (pathspec)",
+                  "de": "Dateien oder Ordner (Pathspec)",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "status": {
+              "syntax": "git submodule status [--recursive]",
+              "summary": {
+                "en": "Shows the state of the submodules.",
+                "de": "Zeigt den Zustand der Submodule."
+              },
+              "parameters": {
+                "--recursive": {
+                  "en": "Also nested submodules",
+                  "de": "Auch verschachtelte Submodule"
+                }
+              }
+            },
+            "sync": {
+              "syntax": "git submodule sync [--recursive]",
+              "summary": {
+                "en": "Updates the submodule URLs from .gitmodules.",
+                "de": "Übernimmt die Submodul-URLs aus .gitmodules."
+              },
+              "parameters": {
+                "--recursive": {
+                  "en": "Also nested submodules",
+                  "de": "Auch verschachtelte Submodule"
+                }
+              }
+            },
+            "foreach": {
+              "syntax": "git submodule foreach [--recursive] <command>",
+              "summary": {
+                "en": "Runs a command in every submodule.",
+                "de": "Führt einen Befehl in jedem Submodul aus."
+              },
+              "parameters": {
+                "--recursive": {
+                  "en": "Also nested submodules",
+                  "de": "Auch verschachtelte Submodule"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the command line",
+                  "de": "die Befehlszeile",
+                  "label": {
+                    "en": "command",
+                    "de": "Befehl"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "deinit": {
+              "syntax": "git submodule deinit [-f] [--all] <path>...",
+              "summary": {
+                "en": "Unregisters submodules.",
+                "de": "Meldet Submodule ab."
+              },
+              "parameters": {
+                "-f": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                },
+                "--force": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                },
+                "--all": {
+                  "en": "All submodules",
+                  "de": "Alle Submodule"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "files or folders (pathspec)",
+                  "de": "Dateien oder Ordner (Pathspec)",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  },
+                  "rest": true
+                }
+              ]
+            }
+          }
+        },
+        "worktree": {
+          "syntax": "git worktree [add | list | remove | move | prune | lock | unlock] ...",
+          "summary": {
+            "en": "Manages several working trees of one repository.",
+            "de": "Verwaltet mehrere Arbeitsverzeichnisse eines Repositorys."
+          },
+          "subcommands": {
+            "add": {
+              "syntax": "git worktree add [-b <branch>] <path> [<commit-ish>]",
+              "summary": {
+                "en": "Adds a working tree.",
+                "de": "Fügt ein Arbeitsverzeichnis hinzu."
+              },
+              "parameters": {
+                "-b": {
+                  "en": "Create this new branch",
+                  "de": "Diesen neuen Branch anlegen",
+                  "value": {
+                    "en": "branch",
+                    "de": "Branch"
+                  }
+                },
+                "-B": {
+                  "en": "Create or reset this branch",
+                  "de": "Diesen Branch anlegen oder zurücksetzen",
+                  "value": {
+                    "en": "branch",
+                    "de": "Branch"
+                  }
+                },
+                "--detach": {
+                  "en": "Without a branch",
+                  "de": "Ohne Branch"
+                },
+                "-f": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                },
+                "--force": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the new folder",
+                  "de": "der neue Ordner",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  }
+                },
+                {
+                  "en": "the branch or commit",
+                  "de": "der Branch oder Commit",
+                  "label": {
+                    "en": "branch",
+                    "de": "Branch"
+                  }
+                }
+              ]
+            },
+            "list": {
+              "syntax": "git worktree list [--porcelain]",
+              "summary": {
+                "en": "Lists the working trees.",
+                "de": "Listet die Arbeitsverzeichnisse."
+              },
+              "parameters": {
+                "--porcelain": {
+                  "en": "Format for scripts",
+                  "de": "Format für Skripte"
+                }
+              }
+            },
+            "remove": {
+              "syntax": "git worktree remove [-f] <worktree>",
+              "summary": {
+                "en": "Removes a working tree.",
+                "de": "Entfernt ein Arbeitsverzeichnis."
+              },
+              "parameters": {
+                "-f": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                },
+                "--force": {
+                  "en": "Force it",
+                  "de": "Erzwingen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the working tree",
+                  "de": "das Arbeitsverzeichnis",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  }
+                }
+              ]
+            },
+            "move": {
+              "syntax": "git worktree move <worktree> <new-path>",
+              "summary": {
+                "en": "Moves a working tree.",
+                "de": "Verschiebt ein Arbeitsverzeichnis."
+              },
+              "arguments": [
+                {
+                  "en": "the working tree",
+                  "de": "das Arbeitsverzeichnis",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  }
+                },
+                {
+                  "en": "the new folder",
+                  "de": "der neue Ordner",
+                  "label": {
+                    "en": "new path",
+                    "de": "neuer Pfad"
+                  }
+                }
+              ]
+            },
+            "prune": {
+              "syntax": "git worktree prune [-n]",
+              "summary": {
+                "en": "Removes information about deleted working trees.",
+                "de": "Entfernt Angaben zu gelöschten Arbeitsverzeichnissen."
+              },
+              "parameters": {
+                "-n": {
+                  "en": "Only show what would happen",
+                  "de": "Nur zeigen, was passieren würde"
+                },
+                "--dry-run": {
+                  "en": "Only show what would happen",
+                  "de": "Nur zeigen, was passieren würde"
+                }
+              }
+            },
+            "lock": {
+              "syntax": "git worktree lock [--reason <text>] <worktree>",
+              "summary": {
+                "en": "Protects a working tree from pruning.",
+                "de": "Schützt ein Arbeitsverzeichnis vor dem Aufräumen."
+              },
+              "parameters": {
+                "--reason": {
+                  "en": "Why it is locked",
+                  "de": "Warum es gesperrt ist",
+                  "value": {
+                    "en": "text",
+                    "de": "Text"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the working tree",
+                  "de": "das Arbeitsverzeichnis",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  }
+                }
+              ]
+            },
+            "unlock": {
+              "syntax": "git worktree unlock <worktree>",
+              "summary": {
+                "en": "Unlocks a working tree.",
+                "de": "Entsperrt ein Arbeitsverzeichnis."
+              },
+              "arguments": [
+                {
+                  "en": "the working tree",
+                  "de": "das Arbeitsverzeichnis",
+                  "label": {
+                    "en": "path",
+                    "de": "Pfad"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "describe": {
+          "syntax": "git describe [options] [<commit-ish>...]",
+          "summary": {
+            "en": "Names a commit after the nearest tag (e.g. v1.2-3-gabc123).",
+            "de": "Benennt einen Commit nach dem nächsten Tag (z.B. v1.2-3-gabc123)."
+          },
+          "parameters": {
+            "--tags": {
+              "en": "Also use lightweight tags",
+              "de": "Auch einfache Tags verwenden"
+            },
+            "--all": {
+              "en": "Use any reference",
+              "de": "Jede Referenz verwenden"
+            },
+            "--always": {
+              "en": "Show the short hash if no tag is found",
+              "de": "Den kurzen Hash zeigen, wenn kein Tag gefunden wird"
+            },
+            "--long": {
+              "en": "Always the long format",
+              "de": "Immer das lange Format"
+            },
+            "--dirty": {
+              "en": "Append -dirty if the working tree is changed",
+              "de": "-dirty anhängen, wenn das Arbeitsverzeichnis geändert ist"
+            },
+            "--abbrev": {
+              "en": "Length of the hash",
+              "de": "Länge des Hashs",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--match": {
+              "en": "Only tags matching this pattern",
+              "de": "Nur zu diesem Muster passende Tags",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "--exclude": {
+              "en": "Not tags matching this pattern",
+              "de": "Keine zu diesem Muster passenden Tags",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the commits (default: HEAD)",
+              "de": "die Commits (Standard: HEAD)",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "archive": {
+          "syntax": "git archive [options] <tree-ish> [<path>...]",
+          "summary": {
+            "en": "Packs the files of a commit into a ZIP or tar archive.",
+            "de": "Packt die Dateien eines Commits in ein ZIP- oder tar-Archiv."
+          },
+          "parameters": {
+            "--format": {
+              "en": "zip, tar, tar.gz or tgz",
+              "de": "zip, tar, tar.gz oder tgz",
+              "value": {
+                "en": "format",
+                "de": "Format"
+              }
+            },
+            "-o": {
+              "en": "Write the archive to this file",
+              "de": "Das Archiv in diese Datei schreiben",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--output": {
+              "en": "Write the archive to this file",
+              "de": "Das Archiv in diese Datei schreiben",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--prefix": {
+              "en": "Put this folder in front of every path",
+              "de": "Diesen Ordner vor jeden Pfad setzen",
+              "value": {
+                "en": "prefix",
+                "de": "Präfix"
+              }
+            },
+            "--remote": {
+              "en": "Take the archive from this repository",
+              "de": "Das Archiv aus diesem Repository holen",
+              "value": {
+                "en": "URL",
+                "de": "URL"
+              }
+            },
+            "-l": {
+              "en": "List the formats",
+              "de": "Die Formate auflisten"
+            },
+            "--list": {
+              "en": "List the formats",
+              "de": "Die Formate auflisten"
+            },
+            "-v": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            },
+            "--verbose": {
+              "en": "Show more output",
+              "de": "Mehr ausgeben"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the commit, branch or tag",
+              "de": "der Commit, Branch oder Tag",
+              "label": {
+                "en": "commit",
+                "de": "Commit"
+              }
+            },
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "bisect": {
+          "syntax": "git bisect [start | good | bad | skip | reset | run | log] ...",
+          "summary": {
+            "en": "Finds the commit that introduced a bug by binary search.",
+            "de": "Findet den Commit, der einen Fehler einführte, per binärer Suche."
+          },
+          "subcommands": {
+            "start": {
+              "syntax": "git bisect start [<bad> [<good>...]]",
+              "summary": {
+                "en": "Starts the search.",
+                "de": "Startet die Suche."
+              },
+              "arguments": [
+                {
+                  "en": "a bad commit",
+                  "de": "ein schlechter Commit",
+                  "label": {
+                    "en": "bad",
+                    "de": "schlecht"
+                  }
+                },
+                {
+                  "en": "good commits",
+                  "de": "gute Commits",
+                  "label": {
+                    "en": "good",
+                    "de": "gut"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "good": {
+              "syntax": "git bisect good [<rev>...]",
+              "summary": {
+                "en": "Marks a commit as good.",
+                "de": "Markiert einen Commit als gut."
+              },
+              "arguments": [
+                {
+                  "en": "the commit (default: current)",
+                  "de": "der Commit (Standard: aktueller)",
+                  "label": {
+                    "en": "revision",
+                    "de": "Revision"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "bad": {
+              "syntax": "git bisect bad [<rev>]",
+              "summary": {
+                "en": "Marks a commit as bad.",
+                "de": "Markiert einen Commit als schlecht."
+              },
+              "arguments": [
+                {
+                  "en": "the commit (default: current)",
+                  "de": "der Commit (Standard: aktueller)",
+                  "label": {
+                    "en": "revision",
+                    "de": "Revision"
+                  }
+                }
+              ]
+            },
+            "skip": {
+              "syntax": "git bisect skip [<rev>...]",
+              "summary": {
+                "en": "Skips a commit that cannot be tested.",
+                "de": "Überspringt einen nicht testbaren Commit."
+              },
+              "arguments": [
+                {
+                  "en": "the commits",
+                  "de": "die Commits",
+                  "label": {
+                    "en": "revision",
+                    "de": "Revision"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "reset": {
+              "syntax": "git bisect reset [<commit>]",
+              "summary": {
+                "en": "Ends the search.",
+                "de": "Beendet die Suche."
+              },
+              "arguments": [
+                {
+                  "en": "where to return to",
+                  "de": "wohin zurückgekehrt wird",
+                  "label": {
+                    "en": "commit",
+                    "de": "Commit"
+                  }
+                }
+              ]
+            },
+            "run": {
+              "syntax": "git bisect run <command> [<args>...]",
+              "summary": {
+                "en": "Searches automatically with a test command (exit code 0 = good).",
+                "de": "Sucht automatisch mit einem Testbefehl (Exit-Code 0 = gut)."
+              },
+              "arguments": [
+                {
+                  "en": "the test command line",
+                  "de": "die Testbefehlszeile",
+                  "label": {
+                    "en": "command",
+                    "de": "Befehl"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "log": {
+              "syntax": "git bisect log",
+              "summary": {
+                "en": "Shows the steps so far.",
+                "de": "Zeigt die bisherigen Schritte."
+              }
+            }
+          }
+        },
+        "grep": {
+          "syntax": "git grep [options] <pattern> [<tree>...] [--] [<pathspec>...]",
+          "summary": {
+            "en": "Searches the tracked files for a pattern.",
+            "de": "Durchsucht die versionierten Dateien nach einem Muster."
+          },
+          "parameters": {
+            "-i": {
+              "en": "Ignore case",
+              "de": "Groß-/Kleinschreibung ignorieren"
+            },
+            "--ignore-case": {
+              "en": "Ignore case",
+              "de": "Groß-/Kleinschreibung ignorieren"
+            },
+            "-n": {
+              "en": "Show line numbers",
+              "de": "Zeilennummern zeigen"
+            },
+            "--line-number": {
+              "en": "Show line numbers",
+              "de": "Zeilennummern zeigen"
+            },
+            "-l": {
+              "en": "Only the names of matching files",
+              "de": "Nur die Namen passender Dateien"
+            },
+            "--files-with-matches": {
+              "en": "Only the names of matching files",
+              "de": "Nur die Namen passender Dateien"
+            },
+            "-c": {
+              "en": "Count matches per file",
+              "de": "Treffer pro Datei zählen"
+            },
+            "--count": {
+              "en": "Count matches per file",
+              "de": "Treffer pro Datei zählen"
+            },
+            "-w": {
+              "en": "Whole words only",
+              "de": "Nur ganze Wörter"
+            },
+            "--word-regexp": {
+              "en": "Whole words only",
+              "de": "Nur ganze Wörter"
+            },
+            "-v": {
+              "en": "Lines that do not match",
+              "de": "Nicht passende Zeilen"
+            },
+            "--invert-match": {
+              "en": "Lines that do not match",
+              "de": "Nicht passende Zeilen"
+            },
+            "-E": {
+              "en": "Extended regular expressions",
+              "de": "Erweiterte reguläre Ausdrücke"
+            },
+            "--extended-regexp": {
+              "en": "Extended regular expressions",
+              "de": "Erweiterte reguläre Ausdrücke"
+            },
+            "-F": {
+              "en": "Plain text, no pattern",
+              "de": "Einfacher Text, kein Muster"
+            },
+            "--fixed-strings": {
+              "en": "Plain text, no pattern",
+              "de": "Einfacher Text, kein Muster"
+            },
+            "-P": {
+              "en": "Perl regular expressions",
+              "de": "Perl-Ausdrücke"
+            },
+            "--perl-regexp": {
+              "en": "Perl regular expressions",
+              "de": "Perl-Ausdrücke"
+            },
+            "-e": {
+              "en": "The pattern (can be repeated)",
+              "de": "Das Muster (wiederholbar)",
+              "value": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            "--untracked": {
+              "en": "Also untracked files",
+              "de": "Auch unversionierte Dateien"
+            },
+            "-C": {
+              "en": "Lines of context",
+              "de": "Zeilen Kontext",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            },
+            "--context": {
+              "en": "Lines of context",
+              "de": "Zeilen Kontext",
+              "value": {
+                "en": "number",
+                "de": "Anzahl"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the pattern",
+              "de": "das Muster",
+              "label": {
+                "en": "pattern",
+                "de": "Muster"
+              }
+            },
+            {
+              "en": "files or folders (pathspec)",
+              "de": "Dateien oder Ordner (Pathspec)",
+              "label": {
+                "en": "path",
+                "de": "Pfad"
+              },
+              "rest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

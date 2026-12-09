@@ -1,0 +1,205 @@
+{
+  "id": "c",
+  "name": "C",
+  "extensions": [
+    "c"
+  ],
+  "lineComments": [
+    "//"
+  ],
+  "blockComments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "rules": [
+    {
+      "match": "#\\s*include\\s*<[^>]*>",
+      "kind": "directive"
+    },
+    {
+      "match": "#\\s*[a-z]+",
+      "kind": "directive"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "auto",
+      "break",
+      "case",
+      "const",
+      "continue",
+      "default",
+      "do",
+      "else",
+      "enum",
+      "extern",
+      "for",
+      "goto",
+      "if",
+      "inline",
+      "register",
+      "restrict",
+      "return",
+      "sizeof",
+      "static",
+      "struct",
+      "switch",
+      "typedef",
+      "union",
+      "volatile",
+      "while",
+      "_Alignas",
+      "_Alignof",
+      "_Atomic",
+      "_Bool",
+      "_Complex",
+      "_Generic",
+      "_Noreturn",
+      "_Static_assert",
+      "_Thread_local"
+    ],
+    "type": [
+      "char",
+      "double",
+      "float",
+      "int",
+      "long",
+      "short",
+      "signed",
+      "unsigned",
+      "void",
+      "size_t",
+      "ssize_t",
+      "ptrdiff_t",
+      "int8_t",
+      "int16_t",
+      "int32_t",
+      "int64_t",
+      "uint8_t",
+      "uint16_t",
+      "uint32_t",
+      "uint64_t",
+      "bool",
+      "FILE",
+      "wchar_t"
+    ],
+    "constant": [
+      "NULL",
+      "true",
+      "false",
+      "EOF",
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "builtin": [
+      "printf",
+      "fprintf",
+      "sprintf",
+      "snprintf",
+      "scanf",
+      "malloc",
+      "calloc",
+      "realloc",
+      "free",
+      "memcpy",
+      "memset",
+      "memmove",
+      "strlen",
+      "strcpy",
+      "strncpy",
+      "strcmp",
+      "strncmp",
+      "strcat",
+      "fopen",
+      "fclose",
+      "fread",
+      "fwrite",
+      "exit",
+      "assert"
+    ]
+  },
+  "syntaxChecks": {"brackets": true, "strings": true},
+  "folding": {
+    "brackets": "{}",
+    "blocks": [
+      {
+        "open": "#if",
+        "close": "#endif",
+        "atLineStart": true
+      },
+      {
+        "open": "#ifdef",
+        "close": "#endif",
+        "atLineStart": true
+      },
+      {
+        "open": "#ifndef",
+        "close": "#endif",
+        "atLineStart": true
+      }
+    ]
+  },
+  "symbols": {
+    "classes": "\\b(?:struct|union)\\s+(?<name>[A-Za-z_]\\w*)",
+    "functions": [
+      {
+        "match": "^\\s*(?:(?:static|inline|extern|const|unsigned|signed|struct|enum|union|volatile|register)\\s+)*(?<type>[A-Za-z_]\\w*)\\s*\\**\\s+\\**(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+        "where": "body"
+      }
+    ],
+    "fields": [
+      {
+        "match": "^\\s*(?:(?:static|inline|extern|const|unsigned|signed|struct|enum|union|volatile|register)\\s+)*(?<type>[A-Za-z_]\\w*)\\s*\\**\\s+\\**(?<name>[A-Za-z_]\\w*)\\s*(?:\\[[^\\]]*\\])*\\s*;",
+        "where": "class"
+      }
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:(?:static|inline|extern|const|unsigned|signed|struct|enum|union|volatile|register)\\s+)*(?<type>[A-Za-z_]\\w*\\s*\\**)\\s*(?<=[\\s*])(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret}) {\n\t${return}\n}",
+      "textOwnLine": "(${caret})\n{\n\t${return}\n}",
+      "return": "return ${value};",
+      "values": {
+        "int": "0",
+        "long": "0",
+        "short": "0",
+        "char": "0",
+        "unsigned": "0",
+        "size_t": "0",
+        "ssize_t": "0",
+        "int8_t": "0",
+        "int16_t": "0",
+        "int32_t": "0",
+        "int64_t": "0",
+        "uint8_t": "0",
+        "uint16_t": "0",
+        "uint32_t": "0",
+        "uint64_t": "0",
+        "float": "0",
+        "double": "0",
+        "bool": "false",
+        "_Bool": "0",
+        "pointer": "NULL"
+      },
+      "noReturn": [
+        "void"
+      ]
+    }
+  ],
+  "spellIgnore": ["gcc", "clang", "msvc", "printf", "malloc", "stdio", "stdlib", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

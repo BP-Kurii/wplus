@@ -1,0 +1,773 @@
+{
+  "id": "batch",
+  "name": "Batch",
+  "extensions": [
+    "bat",
+    "cmd"
+  ],
+  "caseSensitive": false,
+  "identifier": "[A-Za-z_][A-Za-z0-9_.\\-]*",
+  "lineComments": [
+    {
+      "start": "::",
+      "atLineStart": true
+    },
+    {
+      "start": "rem",
+      "word": true,
+      "atLineStart": true
+    },
+    {
+      "start": "@rem",
+      "word": true,
+      "atLineStart": true
+    }
+  ],
+  "strings": [
+    {
+      "open": "\""
+    }
+  ],
+  "rules": [
+    {
+      "match": "%%~?[A-Za-z]+",
+      "kind": "variable"
+    },
+    {
+      "match": "%~[A-Za-z$:]*[0-9]",
+      "kind": "variable"
+    },
+    {
+      "match": "%[0-9*]",
+      "kind": "variable"
+    },
+    {
+      "match": "%[A-Za-z_][^%\\s]*%",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "![A-Za-z_][^!\\s]*!",
+      "kind": "variable",
+      "inStrings": true
+    },
+    {
+      "match": "(?<![^\\s(]):[A-Za-z_][\\w.\\-]*",
+      "kind": "label"
+    },
+    {
+      "match": "@(?=[A-Za-z])",
+      "kind": "directive"
+    },
+    {
+      "match": "\\^.",
+      "kind": "operator"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "if",
+      "else",
+      "for",
+      "in",
+      "do",
+      "goto",
+      "call",
+      "exit",
+      "setlocal",
+      "endlocal",
+      "not",
+      "exist",
+      "defined",
+      "errorlevel",
+      "equ",
+      "neq",
+      "lss",
+      "leq",
+      "gtr",
+      "geq",
+      "shift",
+      "cmdextversion",
+      "enabledelayedexpansion",
+      "enableextensions",
+      "disabledelayedexpansion"
+    ],
+    "builtin": [
+      "echo",
+      "set",
+      "cd",
+      "chdir",
+      "pause",
+      "cls",
+      "start",
+      "title",
+      "color",
+      "pushd",
+      "popd",
+      "ver",
+      "vol",
+      "date",
+      "time",
+      "path",
+      "prompt",
+      "break",
+      "verify"
+    ],
+    "program": [
+      "copy",
+      "del",
+      "erase",
+      "dir",
+      "md",
+      "mkdir",
+      "rd",
+      "rmdir",
+      "move",
+      "ren",
+      "rename",
+      "type",
+      "find",
+      "findstr",
+      "xcopy",
+      "robocopy",
+      "timeout",
+      "where",
+      "choice",
+      "cmd",
+      "assoc",
+      "ftype",
+      "attrib",
+      "tasklist",
+      "taskkill",
+      "sc",
+      "net",
+      "reg",
+      "powershell",
+      "msiexec",
+      "mklink",
+      "icacls",
+      "takeown",
+      "wmic",
+      "schtasks",
+      "certutil",
+      "curl",
+      "tar",
+      "sort",
+      "more",
+      "fc",
+      "comp",
+      "label"
+    ],
+    "constant": [
+      "on",
+      "off",
+      "nul",
+      "con",
+      "aux",
+      "prn"
+    ]
+  },
+  "brackets": "()",
+  "operators": "=<>|&",
+  "folding": {
+    "brackets": "()"
+  },
+  "variables": {
+    "use": "[%!](?<name>[A-Za-z_][^%!:\\s]*)",
+    "definitions": [
+      "\\bset\\s+(?:/[ap]\\s+)?\"?(?<name>[A-Za-z_][^=\\s\"+\\-*/%&|^]*)\\s*[+\\-*/%&|^]?="
+    ],
+    "builtins": [
+      "CD",
+      "DATE",
+      "TIME",
+      "RANDOM",
+      "ERRORLEVEL",
+      "CMDCMDLINE",
+      "CMDEXTVERSION",
+      "COMPUTERNAME",
+      "USERNAME",
+      "USERPROFILE",
+      "USERDOMAIN",
+      "TEMP",
+      "TMP",
+      "APPDATA",
+      "LOCALAPPDATA",
+      "ProgramFiles",
+      "ProgramFiles(x86)",
+      "ProgramW6432",
+      "ProgramData",
+      "SystemRoot",
+      "SystemDrive",
+      "windir",
+      "OS",
+      "PATH",
+      "PATHEXT",
+      "PROCESSOR_ARCHITECTURE",
+      "PROCESSOR_IDENTIFIER",
+      "PROCESSOR_LEVEL",
+      "PROCESSOR_REVISION",
+      "NUMBER_OF_PROCESSORS",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "HOMESHARE",
+      "PUBLIC",
+      "ALLUSERSPROFILE",
+      "ComSpec",
+      "LOGONSERVER",
+      "CommonProgramFiles",
+      "CommonProgramFiles(x86)",
+      "CommonProgramW6432",
+      "SESSIONNAME",
+      "PSModulePath",
+      "DriverData",
+      "OneDrive",
+      "HIGHESTNUMANODENUMBER",
+      "__CD__",
+      "__APPDIR__",
+      "PROMPT"
+    ],
+    "check": true,
+    "completion": [
+      {
+        "prefix": "%",
+        "suffix": "%"
+      },
+      {
+        "prefix": "!",
+        "suffix": "!"
+      }
+    ]
+  },
+  "symbols": {
+    "functions": [
+      "^:(?<name>[A-Za-z_][\\w.\\-]*)"
+    ]
+  },
+  "programs": {
+    "commands": [
+      "(?:^|[&|(]|\\bdo\\b|\\belse\\b)\\s*@?\\s*(?<name>\"[^\"]+\"|[^\\s&|()<>\"=,;]+)",
+      "\\bcall\\s+(?<name>\"[^\"]+\"|[^\\s:&|()<>\"][^\\s&|()<>\"]*)"
+    ],
+    "check": "windows",
+    "pathVariables": [
+      "%~dp0"
+    ],
+    "highlight": true,
+    "separators": "&|)"
+  },
+  "options": [
+    "/"
+  ],
+  "labels": {
+    "definition": "^\\s*:(?<name>[^\\s:+&|<>]+)",
+    "uses": [
+      "\\bgoto\\s+:?(?<name>[^\\s&|()<>]+)",
+      "\\bcall\\s+:(?<name>[^\\s&|()<>]+)"
+    ],
+    "builtins": [
+      "eof"
+    ],
+    "complete": [
+      "\\bgoto\\s+:?(?<name>[^\\s&|()<>]*)$",
+      "\\bcall\\s+:(?<name>[^\\s&|()<>]*)$"
+    ]
+  },
+  "number": "0[xX][0-9A-Fa-f]+(?![A-Za-z0-9_])|[0-9]+(?![A-Za-z_])",
+  "spellIgnore": [
+    "cmd",
+    "php",
+    "powershell",
+    "pwsh",
+    "regsvr32",
+    "msiexec",
+    "rundll32",
+    "reg",
+    "regedit",
+    "net",
+    "sc",
+    "taskkill",
+    "tasklist",
+    "xcopy",
+    "robocopy",
+    "icacls",
+    "netsh",
+    "schtasks",
+    "wscript",
+    "cscript",
+    "mysql",
+    "mysqldump",
+    "java",
+    "python",
+    "py",
+    "node",
+    "npm",
+    "npx",
+    "git",
+    "curl",
+    "findstr",
+    "exe",
+    "json",
+    "xml",
+    "yaml",
+    "html",
+    "css",
+    "http",
+    "https",
+    "url",
+    "uri",
+    "api",
+    "sql",
+    "utf",
+    "ascii",
+    "localhost",
+    "config",
+    "admin",
+    "login",
+    "logout",
+    "username",
+    "email",
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "svg",
+    "pdf",
+    "csv",
+    "txt",
+    "dll",
+    "id",
+    "ok",
+    "todo",
+    "fixme",
+    "regex",
+    "stdout",
+    "stderr",
+    "stdin",
+    "async",
+    "await",
+    "boolean",
+    "bool",
+    "int",
+    "enum",
+    "struct",
+    "namespace",
+    "param",
+    "params",
+    "args",
+    "argv",
+    "null",
+    "nullptr",
+    "getter",
+    "setter",
+    "callback",
+    "timestamp",
+    "datetime",
+    "uuid",
+    "guid",
+    "tcp",
+    "udp",
+    "ip",
+    "dns",
+    "ssl",
+    "tls",
+    "ssh",
+    "ftp",
+    "smtp",
+    "oauth",
+    "jwt",
+    "cors",
+    "crud",
+    "repo",
+    "dev",
+    "prod",
+    "env"
+  ],
+  "statements": [
+    {
+      "match": "(?:^|[&|(]|\\bdo\\b|\\belse\\b)\\s*@?\\s*echo(?:\\s+|[.:;,/(])(?!(?:on|off)\\s*(?:$|[&|]))(?<text>(?:[^&|<>^)\\r\\n]|\\^.)+?)(?=\\s*(?:(?<=\\s)[0-9]?>|>|<|[&|)]|$))",
+      "parts": {
+        "text": {
+          "kind": "string",
+          "label": {
+            "en": "text",
+            "de": "Text"
+          },
+          "text": {
+            "en": "The text echo writes (to the console, or where the line redirects it)",
+            "de": "Der Text, den echo ausgibt (in die Konsole oder wohin die Zeile umleitet)"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bset\\s+/p\\s+\"?(?<variable>[^=\\s\"]+)=(?<prompt>[^\"&|<>\\r\\n]*)",
+      "parts": {
+        "variable": {
+          "kind": "variable",
+          "label": {
+            "en": "variable",
+            "de": "Variable"
+          }
+        },
+        "prompt": {
+          "kind": "string",
+          "label": {
+            "en": "prompt",
+            "de": "Eingabeaufforderung"
+          },
+          "text": {
+            "en": "Shown before the input; what the user types goes into the variable",
+            "de": "Wird vor der Eingabe angezeigt; was der Benutzer eingibt, kommt in die Variable"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bset\\s+/a\\s+\"?(?<expression>[^\"&|<>\\r\\n]+)",
+      "parts": {
+        "expression": {
+          "label": {
+            "en": "expression",
+            "de": "Ausdruck"
+          },
+          "text": {
+            "en": "Arithmetic with whole numbers: + - * / % ( ) and = += -= ...; variables without %",
+            "de": "Rechnen mit ganzen Zahlen: + - * / % ( ) und = += -= ...; Variablen ohne %"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bset\\s+(?!/[ap]\\b)\"?(?<variable>[A-Za-z_$][^=\\s\"]*)=(?<value>[^\"&|<>\\r\\n]*)",
+      "parts": {
+        "variable": {
+          "kind": "variable",
+          "label": {
+            "en": "variable",
+            "de": "Variable"
+          }
+        },
+        "value": {
+          "label": {
+            "en": "value",
+            "de": "Wert"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bfor\\s+(?:/[dr]\\s+)?(?:/r\\s+(?<folder>\"[^\"]*\"|[^\\s%]+)\\s+)?(?:/l\\s+)?(?:/f\\s+(?:(?<options>\"[^\"]*\")\\s+)?)?(?<variable>%%~?[A-Za-z0-9]|%~?[A-Za-z0-9])\\s+in\\s*\\((?<set>[^)]*)\\)\\s*do\\b",
+      "parts": {
+        "folder": {
+          "label": {
+            "en": "folder",
+            "de": "Ordner"
+          }
+        },
+        "options": {
+          "label": {
+            "en": "options",
+            "de": "Optionen"
+          },
+          "text": {
+            "en": "tokens=1,2* (which parts), delims=,; (separators), skip=n (lines skipped), eol=; (comment character), usebackq (`command` and \"file names\")",
+            "de": "tokens=1,2* (welche Teile), delims=,; (Trennzeichen), skip=n (übersprungene Zeilen), eol=; (Kommentarzeichen), usebackq (`Befehl` und \"Dateinamen\")"
+          }
+        },
+        "variable": {
+          "kind": "variable",
+          "label": {
+            "en": "variable",
+            "de": "Variable"
+          },
+          "text": {
+            "en": "One letter; with tokens= the next letters hold the further parts (%%a, %%b ...)",
+            "de": "Ein Buchstabe; mit tokens= enthalten die folgenden Buchstaben die weiteren Teile (%%a, %%b ...)"
+          }
+        },
+        "set": {
+          "label": {
+            "en": "set",
+            "de": "Menge"
+          },
+          "text": {
+            "en": "Files, words, a file to read (/F), 'a command' (/F), or start,step,end (/L)",
+            "de": "Dateien, Wörter, eine zu lesende Datei (/F), 'ein Befehl' (/F) oder Start,Schritt,Ende (/L)"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bgoto\\s+(?<target>:?[A-Za-z_][^\\s&|()<>]*)",
+      "parts": {
+        "target": {
+          "kind": "label"
+        }
+      }
+    },
+    {
+      "match": "(?:^|[&|(]|\\bdo\\b|\\belse\\b)\\s*@?\\s*start\\s+(?<title>\"[^\"]*\")",
+      "parts": {
+        "title": {
+          "label": {
+            "en": "window title",
+            "de": "Fenstertitel"
+          },
+          "text": {
+            "en": "start takes the first quoted argument as the window title; give \"\" before a quoted program",
+            "de": "start nimmt das erste Argument in Anführungszeichen als Fenstertitel; vor einem Programm in Anführungszeichen \"\" angeben"
+          }
+        }
+      }
+    },
+    {
+      "match": "(?:^|[&|(]|\\bdo\\b|\\belse\\b)\\s*@?\\s*title\\s+(?<text>[^&|<>\\r\\n]+)",
+      "parts": {
+        "text": {
+          "kind": "string",
+          "label": {
+            "en": "text",
+            "de": "Text"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bexit\\s+(?:/b\\s+)?(?<code>-?[0-9]+|%[^%\\s]+%|![^!\\s]+!)",
+      "parts": {
+        "code": {
+          "label": {
+            "en": "exit code",
+            "de": "Exit-Code"
+          },
+          "text": {
+            "en": "The ERRORLEVEL the script (with /b: the subroutine) leaves",
+            "de": "Das ERRORLEVEL, das das Skript (mit /b: die Unterroutine) hinterlässt"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bif\\s+(?:/i\\s+)?(?:not\\s+)?errorlevel\\s+(?<level>[0-9]+)",
+      "parts": {
+        "level": {
+          "label": {
+            "en": "at least",
+            "de": "mindestens"
+          },
+          "text": {
+            "en": "true when ERRORLEVEL is this number or higher",
+            "de": "wahr, wenn ERRORLEVEL diese Zahl oder größer ist"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bif\\s+(?:not\\s+)?exist\\s+(?<path>\"[^\"]*\"|[^\\s()&|]+)",
+      "parts": {
+        "path": {
+          "label": {
+            "en": "path",
+            "de": "Pfad"
+          }
+        }
+      }
+    },
+    {
+      "match": "\\bif\\s+(?:not\\s+)?defined\\s+(?<name>[^\\s()&|]+)",
+      "parts": {
+        "name": {
+          "kind": "variable",
+          "label": {
+            "en": "variable",
+            "de": "Variable"
+          }
+        }
+      }
+    }
+  ],
+  "redirections": {
+    "match": "(?<![\\^>&<])(?<op>(?:(?<=^|[\\s(&|])[0-9])?>>?(?:&[0-9])?|<)(?:(?<!&[0-9])[ \\t]*(?<target>\"[^\"]*\"|[^\\s&|()<>\"]+))?",
+    "targetKind": "string",
+    "operators": {
+      ">": {
+        "label": {
+          "en": "write to",
+          "de": "schreiben in"
+        },
+        "text": {
+          "en": "Writes the output into the file (replaces its content); >nul discards it",
+          "de": "Schreibt die Ausgabe in die Datei (ersetzt ihren Inhalt); >nul verwirft sie"
+        }
+      },
+      ">>": {
+        "label": {
+          "en": "append to",
+          "de": "anhängen an"
+        },
+        "text": {
+          "en": "Appends the output to the file (creates it when missing)",
+          "de": "Hängt die Ausgabe an die Datei an (legt sie an, wenn sie fehlt)"
+        }
+      },
+      "2>": {
+        "label": {
+          "en": "errors to",
+          "de": "Fehler in"
+        },
+        "text": {
+          "en": "Writes the error output (stream 2) into the file; 2>nul hides errors",
+          "de": "Schreibt die Fehlerausgabe (Kanal 2) in die Datei; 2>nul blendet Fehler aus"
+        }
+      },
+      "2>>": {
+        "label": {
+          "en": "append errors to",
+          "de": "Fehler anhängen an"
+        },
+        "text": {
+          "en": "Appends the error output (stream 2) to the file",
+          "de": "Hängt die Fehlerausgabe (Kanal 2) an die Datei an"
+        }
+      },
+      "2>&1": {
+        "label": {
+          "en": "errors to output",
+          "de": "Fehler in Ausgabe"
+        },
+        "text": {
+          "en": "The error output goes where the normal output goes (put it after > file)",
+          "de": "Die Fehlerausgabe geht dorthin, wohin die normale Ausgabe geht (nach > Datei setzen)"
+        }
+      },
+      ">&2": {
+        "label": {
+          "en": "output to errors",
+          "de": "Ausgabe in Fehler"
+        },
+        "text": {
+          "en": "The normal output goes to the error output (stream 2)",
+          "de": "Die normale Ausgabe geht in die Fehlerausgabe (Kanal 2)"
+        }
+      },
+      "<": {
+        "label": {
+          "en": "read from",
+          "de": "lesen aus"
+        },
+        "text": {
+          "en": "The command reads its input from the file",
+          "de": "Der Befehl liest seine Eingabe aus der Datei"
+        }
+      }
+    },
+    "duplicates": {
+      "2>&": "1",
+      "1>&": "2",
+      ">&": "2"
+    },
+    "together": "2>&1"
+  },
+  "modifiers": {
+    "loopVariables": "\\bfor\\b[^\\r\\n]*?(?<!%)%%(?<name>[A-Za-z0-9])\\s+in\\b",
+    "forms": [
+      {
+        "prefix": "%%",
+        "loop": true
+      },
+      {
+        "prefix": "%",
+        "names": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "name": "~",
+        "en": "without surrounding quotes",
+        "de": "ohne umgebende Anführungszeichen"
+      },
+      {
+        "name": "~f",
+        "en": "full path",
+        "de": "vollständiger Pfad"
+      },
+      {
+        "name": "~d",
+        "en": "drive letter",
+        "de": "Laufwerksbuchstabe"
+      },
+      {
+        "name": "~p",
+        "en": "folder, without the drive",
+        "de": "Ordner, ohne Laufwerk"
+      },
+      {
+        "name": "~n",
+        "en": "file name without extension",
+        "de": "Dateiname ohne Endung"
+      },
+      {
+        "name": "~x",
+        "en": "extension (with the dot)",
+        "de": "Endung (mit Punkt)"
+      },
+      {
+        "name": "~nx",
+        "en": "file name with extension",
+        "de": "Dateiname mit Endung"
+      },
+      {
+        "name": "~dp",
+        "en": "drive and folder (%~dp0: the folder of the script)",
+        "de": "Laufwerk und Ordner (%~dp0: der Ordner des Skripts)"
+      },
+      {
+        "name": "~dpn",
+        "en": "full path without extension",
+        "de": "vollständiger Pfad ohne Endung"
+      },
+      {
+        "name": "~dpnx",
+        "en": "full path (like ~f)",
+        "de": "vollständiger Pfad (wie ~f)"
+      },
+      {
+        "name": "~s",
+        "en": "short 8.3 names",
+        "de": "kurze 8.3-Namen"
+      },
+      {
+        "name": "~a",
+        "en": "attributes",
+        "de": "Attribute"
+      },
+      {
+        "name": "~t",
+        "en": "date and time of the file",
+        "de": "Datum und Uhrzeit der Datei"
+      },
+      {
+        "name": "~z",
+        "en": "size in bytes",
+        "de": "Größe in Bytes"
+      },
+      {
+        "name": "~$PATH:",
+        "en": "the first folder of PATH that holds the file",
+        "de": "der erste Ordner aus PATH, der die Datei enthält"
+      }
+    ]
+  }
+}

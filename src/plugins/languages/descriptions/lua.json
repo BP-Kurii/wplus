@@ -1,0 +1,121 @@
+{
+  "id": "lua",
+  "syntaxChecks": {"brackets": true, "strings": true, "blocks": true},
+  "name": "Lua",
+  "extensions": [
+    "lua"
+  ],
+  "shebang": [
+    "lua"
+  ],
+  "lineComments": [
+    "--"
+  ],
+  "blockComments": [
+    ["--[=[", "]=]"], ["--[==[", "]==]"], ["--[===[", "]===]"], ["--[====[", "]====]"], [
+      "--[[",
+      "]]"
+    ]
+  ],
+  "strings": [
+    {
+      "open": "[[",
+      "close": "]]",
+      "multiLine": true
+    },
+    {"open": "[=[", "close": "]=]", "multiLine": true},
+    {"open": "[==[", "close": "]==]", "multiLine": true},
+    {"open": "[===[", "close": "]===]", "multiLine": true},
+    {"open": "[====[", "close": "]====]", "multiLine": true},
+    {
+      "open": "\"",
+      "escape": "\\"
+    },
+    {
+      "open": "'",
+      "escape": "\\"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "and",
+      "break",
+      "do",
+      "else",
+      "elseif",
+      "end",
+      "for",
+      "function",
+      "goto",
+      "if",
+      "in",
+      "local",
+      "not",
+      "or",
+      "repeat",
+      "return",
+      "then",
+      "until",
+      "while"
+    ],
+    "constant": [
+      "true",
+      "false",
+      "nil",
+      "self"
+    ],
+    "builtin": [
+      "print",
+      "pairs",
+      "ipairs",
+      "tostring",
+      "tonumber",
+      "type",
+      "require",
+      "assert",
+      "error",
+      "pcall",
+      "setmetatable",
+      "getmetatable",
+      "string",
+      "table",
+      "math",
+      "io",
+      "os"
+    ]
+  },
+  "folding": {
+    "brackets": "{",
+    "blocks": [
+      {
+        "open": "function",
+        "close": "end"
+      },
+      {
+        "open": "if",
+        "close": "end"
+      },
+      {
+        "open": "do",
+        "close": "end"
+      },
+      {
+        "open": "repeat",
+        "close": "until"
+      }
+    ]
+  },
+  "symbols": {
+    "functions": [
+      "\\bfunction\\s+(?:[\\w]+[.:])*(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)",
+      "\\b(?:local\\s+)?(?<name>[A-Za-z_]\\w*)\\s*=\\s*function\\s*(?<params>\\([^)]*\\)?)"
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:local\\s+)?function\\s+(?<name>[\\w.:]+)$",
+      "text": "(${caret})\nend"
+    }
+  ],
+  "spellIgnore": ["lua", "luarocks", "json", "xml", "yaml", "html", "css", "http", "https", "url", "uri", "api", "sql", "utf", "ascii", "localhost", "config", "admin", "login", "logout", "username", "email", "png", "jpg", "jpeg", "gif", "svg", "pdf", "csv", "txt", "exe", "dll", "id", "ok", "todo", "fixme", "regex", "stdout", "stderr", "stdin", "async", "await", "boolean", "bool", "int", "enum", "struct", "namespace", "param", "params", "args", "argv", "null", "nullptr", "getter", "setter", "callback", "timestamp", "datetime", "uuid", "guid", "tcp", "udp", "ip", "dns", "ssl", "tls", "ssh", "ftp", "smtp", "oauth", "jwt", "cors", "crud", "repo", "dev", "prod", "env"]
+}

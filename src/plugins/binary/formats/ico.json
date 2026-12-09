@@ -1,0 +1,78 @@
+{
+  "id": "ico",
+  "name": "Windows icon / cursor",
+  "extensions": ["ico", "cur"],
+  "magic": [{"offset": 0, "anyOf": ["00000100", "00000200"]}],
+  "when": "peekle(4, 2) >= 1 && peekle(4, 2) <= 255 && peek(9, 1) == 0",
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Reserved", "type": "u16"},
+        {"field": "Type", "type": "u16", "id": "icoType", "enum": {"1": "icon", "2": "cursor"}},
+        {"field": "Images", "type": "u16", "id": "imageCount"}
+      ]
+    },
+    {
+      "repeat": "imageCount",
+      "section": "Directory entry {index}",
+      "category": "index",
+      "items": [
+        {"field": "Width", "type": "u8", "enum": {"0": "256"}},
+        {"field": "Height", "type": "u8", "enum": {"0": "256"}},
+        {"field": "Colors", "type": "u8"},
+        {"field": "Reserved", "type": "u8"},
+        {
+          "if": "icoType == 2",
+          "items": [{"field": "HotspotX", "type": "u16"}, {"field": "HotspotY", "type": "u16"}],
+          "else": [{"field": "Planes", "type": "u16"}, {"field": "BitCount", "type": "u16"}]
+        },
+        {"field": "Size", "type": "u32", "id": "imageSize"},
+        {"field": "Offset", "type": "u32", "id": "imageOffset"},
+        {
+          "if": "peek(imageOffset, 4) == 0x89504E47",
+          "items": [
+            {
+              "section": "Image {index} (PNG)",
+              "offset": "imageOffset",
+              "size": "imageSize",
+              "root": true,
+              "category": "data",
+              "return": true,
+              "items": []
+            }
+          ],
+          "else": [
+            {
+              "section": "Image {index} (bitmap)",
+              "offset": "imageOffset",
+              "size": "imageSize",
+              "root": true,
+              "category": "data",
+              "rest": "Pixels and mask",
+              "return": true,
+              "items": [
+                {
+                  "section": "BITMAPINFOHEADER",
+                  "size": 40,
+                  "category": "header",
+                  "items": [
+                    {"field": "HeaderSize", "type": "u32"},
+                    {"field": "Width", "type": "i32"},
+                    {"field": "Height", "type": "i32"},
+                    {"field": "Planes", "type": "u16"},
+                    {"field": "BitCount", "type": "u16"},
+                    {"field": "Compression", "type": "u32"},
+                    {"field": "ImageSize", "type": "u32"}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

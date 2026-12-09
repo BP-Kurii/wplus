@@ -1,0 +1,30 @@
+{
+  "resourceType": "Bundle",
+  "id": "sammlung-1",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:7b5b1e3a-5f0d-4b7e-9a51-1f2c3d4e5f60",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "beispiel-1",
+        "name": [{ "family": "Mustermann", "given": ["Max"] }],
+        "gender": "male",
+        "birthDate": "1980-05-17"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0e8f6c2d-3b4a-4f1e-8d7c-6a5b4c3d2e10",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "gewicht-1",
+        "status": "final",
+        "code": {
+          "coding": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Body weight" }]
+        },
+        "subject": { "reference": "urn:uuid:7b5b1e3a-5f0d-4b7e-9a51-1f2c3d4e5f60" },
+        "valueQuantity": { "value": 82.5, "unit": "kg", "system": "http://unitsofmeasure.org", "code": "kg" }
+      }
+    }
+  ]
+}

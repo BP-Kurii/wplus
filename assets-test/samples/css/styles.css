@@ -1,0 +1,77 @@
+/* w+ test style sheet: colors in every notation, comments, strings,
+   url(data:...;...), @media and nested blocks. Colors in this comment: #ff0000 rgb(0, 0, 255) */
+
+@import url("theme-dark.css") screen and (prefers-color-scheme: dark);
+@charset "utf-8";
+
+:root {
+  --brand: #3874D8;
+  --brand-dark: #1d4f9e;
+  --accent: #f80;
+  --accent-soft: #ff880033;
+  --danger: rgb(198, 40, 40);
+  --warning: rgba(178, 106, 0, 0.85);
+  --success: rgb(46 125 50);
+  --info: rgb(92 107 192 / 60%);
+  --muted: hsl(210, 10%, 45%);
+  --overlay: hsla(220, 30%, 10%, 0.5);
+  --space: 8px;
+}
+
+html,
+body {
+  margin: 0;
+  color: #1e1e1e;
+  background-color: #FFFFFF;
+  font: 14px/1.5 "Segoe UI", "Ubuntu", sans-serif;
+}
+
+/* Hex forms: 3, 4, 6 and 8 digits; upper and lower case. */
+.swatch-3 { color: #abc; }
+.swatch-4 { color: #abcd; }
+.swatch-6 { color: #AABBCC; }
+.swatch-8 { color: #aabbcc80; }
+.digits-only { color: #123; border-color: #456789; }
+
+.button {
+  color: #fff;
+  background: linear-gradient(180deg, #3874D8 0%, #1D4F9E 100%);
+  border: 1px solid rgba(0, 0, 0, .3);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25), inset 0 1px 0 hsla(0, 0%, 100%, 0.2);
+}
+
+.button:hover { background: #2a63c2; }
+.button:disabled { color: hsl(0 0% 60%); background: hsl(0 0% 90% / 0.8); }
+
+.alert::before {
+  content: "Note: {braces; and #ff00ff} in a string";
+  color: var(--danger);
+}
+
+.icon-check {
+  background-image: url(data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E);
+  background-color: transparent;
+}
+
+.logo {
+  background: url("img/logo.png") no-repeat, #fafafa;
+}
+
+@media (max-width: 600px) {
+  .button {
+    color: #000;
+    padding: calc(var(--space) * 2);
+  }
+
+  .nav a:hover,
+  .nav a:focus {
+    color: hsl(32, 100%, 50%);
+    outline: 2px dashed #ff8800;
+  }
+}
+
+@supports (display: grid) {
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #eee; }
+}
+
+.empty {}

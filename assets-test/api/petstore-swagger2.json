@@ -1,0 +1,63 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Petstore (Swagger 2)", "version": "1.0.7" },
+  "host": "petstore.swagger.io",
+  "basePath": "/v2",
+  "schemes": ["https", "http"],
+  "consumes": ["application/json"],
+  "securityDefinitions": {
+    "api_key": { "type": "apiKey", "name": "api_key", "in": "header" },
+    "basicAuth": { "type": "basic" },
+    "petstore_auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://petstore.swagger.io/oauth/authorize",
+      "tokenUrl": "https://petstore.swagger.io/oauth/token",
+      "scopes": { "read:pets": "read your pets" }
+    }
+  },
+  "paths": {
+    "/pet": {
+      "post": {
+        "tags": ["pet"],
+        "summary": "Add a new pet",
+        "parameters": [
+          { "in": "body", "name": "body", "required": true, "schema": { "$ref": "#/definitions/Pet" } }
+        ],
+        "security": [{ "petstore_auth": ["read:pets"] }]
+      }
+    },
+    "/pet/{petId}/uploadImage": {
+      "post": {
+        "tags": ["pet"],
+        "summary": "uploads an image",
+        "consumes": ["multipart/form-data"],
+        "parameters": [
+          { "name": "petId", "in": "path", "required": true, "type": "integer" },
+          { "name": "additionalMetadata", "in": "formData", "type": "string" },
+          { "name": "file", "in": "formData", "type": "file" }
+        ]
+      }
+    },
+    "/user/login": {
+      "get": {
+        "tags": ["user"],
+        "summary": "Logs user into the system",
+        "security": [{ "basicAuth": [] }],
+        "parameters": [
+          { "name": "username", "in": "query", "required": true, "type": "string" },
+          { "name": "password", "in": "query", "required": true, "type": "string" }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "Pet": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "example": "doggie" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

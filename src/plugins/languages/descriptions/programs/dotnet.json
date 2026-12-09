@@ -1,0 +1,1796 @@
+{
+  "commands": {
+    "dotnet": {
+      "syntax": "dotnet [options] <command> [<args>]",
+      "summary": {
+        "en": "The .NET command line: builds, runs and publishes .NET projects.",
+        "de": "Die .NET-Befehlszeile: baut, startet und veröffentlicht .NET-Projekte."
+      },
+      "parameters": {
+        "--version": {
+          "en": "Show the SDK version",
+          "de": "Die SDK-Version anzeigen"
+        },
+        "--info": {
+          "en": "Show details of the installation",
+          "de": "Details der Installation anzeigen"
+        },
+        "--list-sdks": {
+          "en": "List the installed SDKs",
+          "de": "Die installierten SDKs auflisten"
+        },
+        "--list-runtimes": {
+          "en": "List the installed runtimes",
+          "de": "Die installierten Runtimes auflisten"
+        },
+        "-h": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        },
+        "--help": {
+          "en": "Show the help",
+          "de": "Die Hilfe anzeigen"
+        }
+      },
+      "subcommands": {
+        "new": {
+          "syntax": "dotnet new <template> [options]",
+          "summary": {
+            "en": "Creates a project or file from a template.",
+            "de": "Erstellt ein Projekt oder eine Datei aus einer Vorlage."
+          },
+          "parameters": {
+            "-n": {
+              "en": "Name of the result",
+              "de": "Name des Ergebnisses",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--name": {
+              "en": "Name of the result",
+              "de": "Name des Ergebnisses",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-o": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--output": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-f": {
+              "en": "Target framework",
+              "de": "Ziel-Framework",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "--framework": {
+              "en": "Target framework",
+              "de": "Ziel-Framework",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "--force": {
+              "en": "Overwrite existing files",
+              "de": "Vorhandene Dateien überschreiben"
+            },
+            "--dry-run": {
+              "en": "Only show what would happen",
+              "de": "Nur zeigen, was passieren würde"
+            },
+            "-lang": {
+              "en": "Language: C#, F#, VB",
+              "de": "Sprache: C#, F#, VB",
+              "value": {
+                "en": "language",
+                "de": "Sprache"
+              }
+            },
+            "--language": {
+              "en": "Language: C#, F#, VB",
+              "de": "Sprache: C#, F#, VB",
+              "value": {
+                "en": "language",
+                "de": "Sprache"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the template, e.g. console, classlib, winforms (list: show all)",
+              "de": "die Vorlage, z.B. console, classlib, winforms (list: alle zeigen)",
+              "label": {
+                "en": "template",
+                "de": "Vorlage"
+              }
+            }
+          ]
+        },
+        "build": {
+          "syntax": "dotnet build [<project>] [options]",
+          "summary": {
+            "en": "Builds a project and its dependencies.",
+            "de": "Baut ein Projekt und seine Abhängigkeiten."
+          },
+          "parameters": {
+            "-c": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "--configuration": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "-f": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "--framework": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "-r": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "--runtime": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "-o": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--output": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-v": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--verbosity": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--no-restore": {
+              "en": "Do not restore packages first",
+              "de": "Pakete vorher nicht wiederherstellen"
+            },
+            "-p": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "--property": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "--no-incremental": {
+              "en": "Build everything again",
+              "de": "Alles neu bauen"
+            },
+            "--sc": {
+              "en": "Include the .NET runtime",
+              "de": "Die .NET-Runtime mitliefern"
+            },
+            "--self-contained": {
+              "en": "Include the .NET runtime",
+              "de": "Die .NET-Runtime mitliefern"
+            },
+            "-a": {
+              "en": "Target architecture",
+              "de": "Zielarchitektur",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--arch": {
+              "en": "Target architecture",
+              "de": "Zielarchitektur",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--nologo": {
+              "en": "No banner",
+              "de": "Kein Banner"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ]
+        },
+        "run": {
+          "syntax": "dotnet run [options] [-- <arguments>]",
+          "summary": {
+            "en": "Builds and runs a project.",
+            "de": "Baut ein Projekt und führt es aus."
+          },
+          "parameters": {
+            "--project": {
+              "en": "The project to run",
+              "de": "Das auszuführende Projekt",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "-c": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "--configuration": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "-f": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "--framework": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "-r": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "--runtime": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "--no-restore": {
+              "en": "Do not restore packages first",
+              "de": "Pakete vorher nicht wiederherstellen"
+            },
+            "--no-build": {
+              "en": "Do not build first",
+              "de": "Vorher nicht bauen"
+            },
+            "-p": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "--property": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "-lp": {
+              "en": "Profile from launchSettings.json",
+              "de": "Profil aus launchSettings.json",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--launch-profile": {
+              "en": "Profile from launchSettings.json",
+              "de": "Profil aus launchSettings.json",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "--no-launch-profile": {
+              "en": "Ignore launchSettings.json",
+              "de": "launchSettings.json ignorieren"
+            }
+          },
+          "arguments": [
+            {
+              "en": "arguments for the program (after --)",
+              "de": "Argumente für das Programm (nach --)",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        },
+        "test": {
+          "syntax": "dotnet test [<project>] [options]",
+          "summary": {
+            "en": "Runs the unit tests.",
+            "de": "Führt die Unit-Tests aus."
+          },
+          "parameters": {
+            "-c": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "--configuration": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "-f": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "--framework": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "-r": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "--runtime": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "-o": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--output": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-v": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--verbosity": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--no-restore": {
+              "en": "Do not restore packages first",
+              "de": "Pakete vorher nicht wiederherstellen"
+            },
+            "--no-build": {
+              "en": "Do not build first",
+              "de": "Vorher nicht bauen"
+            },
+            "--filter": {
+              "en": "Only tests matching this expression",
+              "de": "Nur zu diesem Ausdruck passende Tests",
+              "value": {
+                "en": "expression",
+                "de": "Ausdruck"
+              }
+            },
+            "-l": {
+              "en": "Logger, e.g. trx or console;verbosity=detailed",
+              "de": "Logger, z.B. trx oder console;verbosity=detailed",
+              "value": {
+                "en": "logger",
+                "de": "Logger"
+              }
+            },
+            "--logger": {
+              "en": "Logger, e.g. trx or console;verbosity=detailed",
+              "de": "Logger, z.B. trx oder console;verbosity=detailed",
+              "value": {
+                "en": "logger",
+                "de": "Logger"
+              }
+            },
+            "--collect": {
+              "en": "Data collector, e.g. \"XPlat Code Coverage\"",
+              "de": "Datensammler, z.B. \"XPlat Code Coverage\"",
+              "value": {
+                "en": "name",
+                "de": "Name"
+              }
+            },
+            "-s": {
+              "en": "The .runsettings file",
+              "de": "Die .runsettings-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--settings": {
+              "en": "The .runsettings file",
+              "de": "Die .runsettings-Datei",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--results-directory": {
+              "en": "Folder for the results",
+              "de": "Ordner für die Ergebnisse",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--list-tests": {
+              "en": "Only list the tests",
+              "de": "Nur die Tests auflisten"
+            },
+            "--blame": {
+              "en": "Find the test that crashed the run",
+              "de": "Den Test finden, der den Lauf abstürzen ließ"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ]
+        },
+        "publish": {
+          "syntax": "dotnet publish [<project>] [options]",
+          "summary": {
+            "en": "Builds and copies the app ready for deployment.",
+            "de": "Baut die App und kopiert sie fertig zur Verteilung."
+          },
+          "parameters": {
+            "-c": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "--configuration": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "-f": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "--framework": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "-r": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "--runtime": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "-o": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--output": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-v": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--verbosity": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--no-restore": {
+              "en": "Do not restore packages first",
+              "de": "Pakete vorher nicht wiederherstellen"
+            },
+            "--no-build": {
+              "en": "Do not build first",
+              "de": "Vorher nicht bauen"
+            },
+            "-p": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "--property": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "--sc": {
+              "en": "Include the .NET runtime",
+              "de": "Die .NET-Runtime mitliefern"
+            },
+            "--self-contained": {
+              "en": "Include the .NET runtime",
+              "de": "Die .NET-Runtime mitliefern"
+            },
+            "--no-self-contained": {
+              "en": "Use the installed .NET runtime",
+              "de": "Die installierte .NET-Runtime verwenden"
+            },
+            "-a": {
+              "en": "Target architecture",
+              "de": "Zielarchitektur",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--arch": {
+              "en": "Target architecture",
+              "de": "Zielarchitektur",
+              "value": {
+                "en": "architecture",
+                "de": "Architektur"
+              }
+            },
+            "--os": {
+              "en": "Target operating system",
+              "de": "Zielbetriebssystem",
+              "value": {
+                "en": "OS",
+                "de": "Betriebssystem"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ]
+        },
+        "restore": {
+          "syntax": "dotnet restore [<project>] [options]",
+          "summary": {
+            "en": "Restores the NuGet packages of a project.",
+            "de": "Stellt die NuGet-Pakete eines Projekts wieder her."
+          },
+          "parameters": {
+            "-s": {
+              "en": "Package source",
+              "de": "Paketquelle",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "--source": {
+              "en": "Package source",
+              "de": "Paketquelle",
+              "value": {
+                "en": "source",
+                "de": "Quelle"
+              }
+            },
+            "-r": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "--runtime": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "-v": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--verbosity": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--packages": {
+              "en": "Folder for the packages",
+              "de": "Ordner für die Pakete",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--force": {
+              "en": "Restore even if up to date",
+              "de": "Auch wiederherstellen, wenn aktuell"
+            },
+            "--no-cache": {
+              "en": "Do not use the HTTP cache",
+              "de": "Den HTTP-Cache nicht verwenden"
+            },
+            "--locked-mode": {
+              "en": "Fail if the lock file would change",
+              "de": "Fehlschlagen, wenn sich die Lock-Datei ändern würde"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ]
+        },
+        "clean": {
+          "syntax": "dotnet clean [<project>] [options]",
+          "summary": {
+            "en": "Deletes the build output.",
+            "de": "Löscht die Build-Ausgabe."
+          },
+          "parameters": {
+            "-c": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "--configuration": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "-f": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "--framework": {
+              "en": "Target framework, e.g. net10.0",
+              "de": "Ziel-Framework, z.B. net10.0",
+              "value": {
+                "en": "framework",
+                "de": "Framework"
+              }
+            },
+            "-r": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "--runtime": {
+              "en": "Target runtime, e.g. win-x64",
+              "de": "Ziel-Runtime, z.B. win-x64",
+              "value": {
+                "en": "runtime",
+                "de": "Runtime"
+              }
+            },
+            "-o": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--output": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-v": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--verbosity": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ]
+        },
+        "pack": {
+          "syntax": "dotnet pack [<project>] [options]",
+          "summary": {
+            "en": "Creates a NuGet package.",
+            "de": "Erstellt ein NuGet-Paket."
+          },
+          "parameters": {
+            "-c": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "--configuration": {
+              "en": "Build configuration (Debug, Release)",
+              "de": "Build-Konfiguration (Debug, Release)",
+              "value": {
+                "en": "configuration",
+                "de": "Konfiguration"
+              }
+            },
+            "-o": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "--output": {
+              "en": "Output folder",
+              "de": "Ausgabeordner",
+              "value": {
+                "en": "folder",
+                "de": "Ordner"
+              }
+            },
+            "-v": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--verbosity": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--no-restore": {
+              "en": "Do not restore packages first",
+              "de": "Pakete vorher nicht wiederherstellen"
+            },
+            "--no-build": {
+              "en": "Do not build first",
+              "de": "Vorher nicht bauen"
+            },
+            "-p": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "--property": {
+              "en": "Set an MSBuild property (Name=Value)",
+              "de": "Eine MSBuild-Eigenschaft setzen (Name=Wert)",
+              "value": {
+                "en": "property",
+                "de": "Eigenschaft"
+              }
+            },
+            "--include-symbols": {
+              "en": "Also a symbols package",
+              "de": "Auch ein Symbolpaket"
+            },
+            "--include-source": {
+              "en": "Include the source files",
+              "de": "Die Quelldateien einschließen"
+            },
+            "--version-suffix": {
+              "en": "Suffix of the version, e.g. beta1",
+              "de": "Suffix der Version, z.B. beta1",
+              "value": {
+                "en": "text",
+                "de": "Text"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ]
+        },
+        "add": {
+          "syntax": "dotnet add [<project>] package|reference ...",
+          "summary": {
+            "en": "Adds a package or project reference.",
+            "de": "Fügt ein Paket oder einen Projektverweis hinzu."
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ],
+          "subcommands": {
+            "package": {
+              "syntax": "dotnet add [<project>] package <name> [options]",
+              "summary": {
+                "en": "Adds a NuGet package.",
+                "de": "Fügt ein NuGet-Paket hinzu."
+              },
+              "parameters": {
+                "-v": {
+                  "en": "The package version",
+                  "de": "Die Paketversion",
+                  "value": {
+                    "en": "version",
+                    "de": "Version"
+                  }
+                },
+                "--version": {
+                  "en": "The package version",
+                  "de": "Die Paketversion",
+                  "value": {
+                    "en": "version",
+                    "de": "Version"
+                  }
+                },
+                "-s": {
+                  "en": "Package source",
+                  "de": "Paketquelle",
+                  "value": {
+                    "en": "source",
+                    "de": "Quelle"
+                  }
+                },
+                "--source": {
+                  "en": "Package source",
+                  "de": "Paketquelle",
+                  "value": {
+                    "en": "source",
+                    "de": "Quelle"
+                  }
+                },
+                "--prerelease": {
+                  "en": "Allow prerelease versions",
+                  "de": "Vorabversionen erlauben"
+                },
+                "-n": {
+                  "en": "Do not restore",
+                  "de": "Nicht wiederherstellen"
+                },
+                "--no-restore": {
+                  "en": "Do not restore",
+                  "de": "Nicht wiederherstellen"
+                },
+                "-f": {
+                  "en": "Only for this framework",
+                  "de": "Nur für dieses Framework",
+                  "value": {
+                    "en": "framework",
+                    "de": "Framework"
+                  }
+                },
+                "--framework": {
+                  "en": "Only for this framework",
+                  "de": "Nur für dieses Framework",
+                  "value": {
+                    "en": "framework",
+                    "de": "Framework"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the package ID",
+                  "de": "die Paket-ID",
+                  "label": {
+                    "en": "package",
+                    "de": "Paket"
+                  }
+                }
+              ]
+            },
+            "reference": {
+              "syntax": "dotnet add [<project>] reference <project>...",
+              "summary": {
+                "en": "Adds project references.",
+                "de": "Fügt Projektverweise hinzu."
+              },
+              "parameters": {
+                "-f": {
+                  "en": "Only for this framework",
+                  "de": "Nur für dieses Framework",
+                  "value": {
+                    "en": "framework",
+                    "de": "Framework"
+                  }
+                },
+                "--framework": {
+                  "en": "Only for this framework",
+                  "de": "Nur für dieses Framework",
+                  "value": {
+                    "en": "framework",
+                    "de": "Framework"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the referenced projects",
+                  "de": "die referenzierten Projekte",
+                  "label": {
+                    "en": "project",
+                    "de": "Projekt"
+                  },
+                  "rest": true
+                }
+              ]
+            }
+          }
+        },
+        "remove": {
+          "syntax": "dotnet remove [<project>] package|reference ...",
+          "summary": {
+            "en": "Removes a package or project reference.",
+            "de": "Entfernt ein Paket oder einen Projektverweis."
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ],
+          "subcommands": {
+            "package": {
+              "syntax": "dotnet remove [<project>] package <name>",
+              "summary": {
+                "en": "Removes a NuGet package.",
+                "de": "Entfernt ein NuGet-Paket."
+              },
+              "arguments": [
+                {
+                  "en": "the package ID",
+                  "de": "die Paket-ID",
+                  "label": {
+                    "en": "package",
+                    "de": "Paket"
+                  }
+                }
+              ]
+            },
+            "reference": {
+              "syntax": "dotnet remove [<project>] reference <project>...",
+              "summary": {
+                "en": "Removes project references.",
+                "de": "Entfernt Projektverweise."
+              },
+              "arguments": [
+                {
+                  "en": "the projects",
+                  "de": "die Projekte",
+                  "label": {
+                    "en": "project",
+                    "de": "Projekt"
+                  },
+                  "rest": true
+                }
+              ]
+            }
+          }
+        },
+        "list": {
+          "syntax": "dotnet list [<project>] package|reference [options]",
+          "summary": {
+            "en": "Lists packages or project references.",
+            "de": "Listet Pakete oder Projektverweise."
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ],
+          "subcommands": {
+            "package": {
+              "syntax": "dotnet list [<project>] package [options]",
+              "summary": {
+                "en": "Lists the NuGet packages.",
+                "de": "Listet die NuGet-Pakete."
+              },
+              "parameters": {
+                "--outdated": {
+                  "en": "Only packages with newer versions",
+                  "de": "Nur Pakete mit neueren Versionen"
+                },
+                "--vulnerable": {
+                  "en": "Only packages with known vulnerabilities",
+                  "de": "Nur Pakete mit bekannten Schwachstellen"
+                },
+                "--deprecated": {
+                  "en": "Only deprecated packages",
+                  "de": "Nur veraltete Pakete"
+                },
+                "--include-transitive": {
+                  "en": "Also indirect packages",
+                  "de": "Auch indirekte Pakete"
+                },
+                "--format": {
+                  "en": "console or json",
+                  "de": "console oder json",
+                  "value": {
+                    "en": "format",
+                    "de": "Format"
+                  }
+                }
+              }
+            },
+            "reference": {
+              "syntax": "dotnet list [<project>] reference",
+              "summary": {
+                "en": "Lists the project references.",
+                "de": "Listet die Projektverweise."
+              }
+            }
+          }
+        },
+        "sln": {
+          "syntax": "dotnet sln [<solution>] add|remove|list ...",
+          "summary": {
+            "en": "Edits a solution file.",
+            "de": "Bearbeitet eine Projektmappe."
+          },
+          "arguments": [
+            {
+              "en": "the solution (default: the one in the current folder)",
+              "de": "die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "solution",
+                "de": "Projektmappe"
+              }
+            }
+          ],
+          "subcommands": {
+            "add": {
+              "syntax": "dotnet sln [<solution>] add <project>...",
+              "summary": {
+                "en": "Adds projects.",
+                "de": "Fügt Projekte hinzu."
+              },
+              "parameters": {
+                "-s": {
+                  "en": "Folder inside the solution",
+                  "de": "Ordner in der Projektmappe",
+                  "value": {
+                    "en": "folder",
+                    "de": "Ordner"
+                  }
+                },
+                "--solution-folder": {
+                  "en": "Folder inside the solution",
+                  "de": "Ordner in der Projektmappe",
+                  "value": {
+                    "en": "folder",
+                    "de": "Ordner"
+                  }
+                },
+                "--in-root": {
+                  "en": "Put the projects at the top",
+                  "de": "Die Projekte oben einordnen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the projects",
+                  "de": "die Projekte",
+                  "label": {
+                    "en": "project",
+                    "de": "Projekt"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "remove": {
+              "syntax": "dotnet sln [<solution>] remove <project>...",
+              "summary": {
+                "en": "Removes projects.",
+                "de": "Entfernt Projekte."
+              },
+              "arguments": [
+                {
+                  "en": "the projects",
+                  "de": "die Projekte",
+                  "label": {
+                    "en": "project",
+                    "de": "Projekt"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "list": {
+              "syntax": "dotnet sln [<solution>] list",
+              "summary": {
+                "en": "Lists the projects.",
+                "de": "Listet die Projekte."
+              }
+            }
+          }
+        },
+        "tool": {
+          "syntax": "dotnet tool install|update|uninstall|list|run|restore ...",
+          "summary": {
+            "en": "Manages .NET tools.",
+            "de": "Verwaltet .NET-Tools."
+          },
+          "subcommands": {
+            "install": {
+              "syntax": "dotnet tool install <package> [options]",
+              "summary": {
+                "en": "Installs a tool.",
+                "de": "Installiert ein Tool."
+              },
+              "parameters": {
+                "-g": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                },
+                "--global": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                },
+                "--version": {
+                  "en": "The version",
+                  "de": "Die Version",
+                  "value": {
+                    "en": "version",
+                    "de": "Version"
+                  }
+                },
+                "--tool-path": {
+                  "en": "Install into this folder",
+                  "de": "In diesen Ordner installieren",
+                  "value": {
+                    "en": "folder",
+                    "de": "Ordner"
+                  }
+                },
+                "--add-source": {
+                  "en": "Another package source",
+                  "de": "Eine weitere Paketquelle",
+                  "value": {
+                    "en": "source",
+                    "de": "Quelle"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the package ID",
+                  "de": "die Paket-ID",
+                  "label": {
+                    "en": "package",
+                    "de": "Paket"
+                  }
+                }
+              ]
+            },
+            "update": {
+              "syntax": "dotnet tool update <package> [options]",
+              "summary": {
+                "en": "Updates a tool.",
+                "de": "Aktualisiert ein Tool."
+              },
+              "parameters": {
+                "-g": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                },
+                "--global": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                },
+                "--version": {
+                  "en": "The version",
+                  "de": "Die Version",
+                  "value": {
+                    "en": "version",
+                    "de": "Version"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the package ID",
+                  "de": "die Paket-ID",
+                  "label": {
+                    "en": "package",
+                    "de": "Paket"
+                  }
+                }
+              ]
+            },
+            "uninstall": {
+              "syntax": "dotnet tool uninstall <package> [options]",
+              "summary": {
+                "en": "Uninstalls a tool.",
+                "de": "Deinstalliert ein Tool."
+              },
+              "parameters": {
+                "-g": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                },
+                "--global": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the package ID",
+                  "de": "die Paket-ID",
+                  "label": {
+                    "en": "package",
+                    "de": "Paket"
+                  }
+                }
+              ]
+            },
+            "list": {
+              "syntax": "dotnet tool list [options]",
+              "summary": {
+                "en": "Lists the installed tools.",
+                "de": "Listet die installierten Tools."
+              },
+              "parameters": {
+                "-g": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                },
+                "--global": {
+                  "en": "For the user, not the local manifest",
+                  "de": "Für den Benutzer, nicht das lokale Manifest"
+                }
+              }
+            },
+            "run": {
+              "syntax": "dotnet tool run <command> [<args>]",
+              "summary": {
+                "en": "Runs a local tool.",
+                "de": "Führt ein lokales Tool aus."
+              },
+              "arguments": [
+                {
+                  "en": "the tool's command",
+                  "de": "der Befehl des Tools",
+                  "label": {
+                    "en": "command",
+                    "de": "Befehl"
+                  }
+                },
+                {
+                  "en": "its arguments",
+                  "de": "seine Argumente",
+                  "label": {
+                    "en": "arguments",
+                    "de": "Argumente"
+                  },
+                  "rest": true
+                }
+              ]
+            },
+            "restore": {
+              "syntax": "dotnet tool restore",
+              "summary": {
+                "en": "Installs the tools of the local manifest.",
+                "de": "Installiert die Tools des lokalen Manifests."
+              }
+            }
+          }
+        },
+        "nuget": {
+          "syntax": "dotnet nuget push|delete|add source|list source|locals ...",
+          "summary": {
+            "en": "Works with NuGet packages and sources.",
+            "de": "Arbeitet mit NuGet-Paketen und -Quellen."
+          },
+          "subcommands": {
+            "push": {
+              "syntax": "dotnet nuget push <package> [options]",
+              "summary": {
+                "en": "Uploads a package.",
+                "de": "Lädt ein Paket hoch."
+              },
+              "parameters": {
+                "-s": {
+                  "en": "The package source",
+                  "de": "Die Paketquelle",
+                  "value": {
+                    "en": "source",
+                    "de": "Quelle"
+                  }
+                },
+                "--source": {
+                  "en": "The package source",
+                  "de": "Die Paketquelle",
+                  "value": {
+                    "en": "source",
+                    "de": "Quelle"
+                  }
+                },
+                "-k": {
+                  "en": "The API key",
+                  "de": "Der API-Schlüssel",
+                  "value": {
+                    "en": "key",
+                    "de": "Schlüssel"
+                  }
+                },
+                "--api-key": {
+                  "en": "The API key",
+                  "de": "Der API-Schlüssel",
+                  "value": {
+                    "en": "key",
+                    "de": "Schlüssel"
+                  }
+                },
+                "--skip-duplicate": {
+                  "en": "Skip versions that already exist",
+                  "de": "Vorhandene Versionen überspringen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the .nupkg file",
+                  "de": "die .nupkg-Datei",
+                  "label": {
+                    "en": "package",
+                    "de": "Paket"
+                  }
+                }
+              ]
+            },
+            "delete": {
+              "syntax": "dotnet nuget delete <package> <version> [options]",
+              "summary": {
+                "en": "Deletes or unlists a package.",
+                "de": "Löscht ein Paket oder blendet es aus."
+              },
+              "parameters": {
+                "-s": {
+                  "en": "The package source",
+                  "de": "Die Paketquelle",
+                  "value": {
+                    "en": "source",
+                    "de": "Quelle"
+                  }
+                },
+                "--source": {
+                  "en": "The package source",
+                  "de": "Die Paketquelle",
+                  "value": {
+                    "en": "source",
+                    "de": "Quelle"
+                  }
+                },
+                "-k": {
+                  "en": "The API key",
+                  "de": "Der API-Schlüssel",
+                  "value": {
+                    "en": "key",
+                    "de": "Schlüssel"
+                  }
+                },
+                "--api-key": {
+                  "en": "The API key",
+                  "de": "Der API-Schlüssel",
+                  "value": {
+                    "en": "key",
+                    "de": "Schlüssel"
+                  }
+                }
+              },
+              "arguments": [
+                {
+                  "en": "the package ID",
+                  "de": "die Paket-ID",
+                  "label": {
+                    "en": "package",
+                    "de": "Paket"
+                  }
+                },
+                {
+                  "en": "the version",
+                  "de": "die Version",
+                  "label": {
+                    "en": "version",
+                    "de": "Version"
+                  }
+                }
+              ]
+            },
+            "locals": {
+              "syntax": "dotnet nuget locals <cache> [--clear | --list]",
+              "summary": {
+                "en": "Lists or clears the local caches.",
+                "de": "Listet oder leert die lokalen Caches."
+              },
+              "parameters": {
+                "-c": {
+                  "en": "Clear the cache",
+                  "de": "Den Cache leeren"
+                },
+                "--clear": {
+                  "en": "Clear the cache",
+                  "de": "Den Cache leeren"
+                },
+                "-l": {
+                  "en": "Show the folder",
+                  "de": "Den Ordner zeigen"
+                },
+                "--list": {
+                  "en": "Show the folder",
+                  "de": "Den Ordner zeigen"
+                }
+              },
+              "arguments": [
+                {
+                  "en": "all, http-cache, global-packages, temp",
+                  "de": "all, http-cache, global-packages, temp",
+                  "label": {
+                    "en": "cache",
+                    "de": "Cache"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "format": {
+          "syntax": "dotnet format [<project>] [options]",
+          "summary": {
+            "en": "Formats the code by the .editorconfig rules.",
+            "de": "Formatiert den Code nach den .editorconfig-Regeln."
+          },
+          "parameters": {
+            "--verify-no-changes": {
+              "en": "Only check, fail if something would change",
+              "de": "Nur prüfen, fehlschlagen, wenn sich etwas ändern würde"
+            },
+            "--include": {
+              "en": "Only these files",
+              "de": "Nur diese Dateien",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--exclude": {
+              "en": "Not these files",
+              "de": "Nicht diese Dateien",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--severity": {
+              "en": "Minimum severity: info, warn, error",
+              "de": "Mindestschwere: info, warn, error",
+              "value": {
+                "en": "level",
+                "de": "Stufe"
+              }
+            },
+            "-v": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            },
+            "--verbosity": {
+              "en": "Output detail: q, m, n, d, diag",
+              "de": "Ausgabedetail: q, m, n, d, diag",
+              "value": {
+                "en": "verbosity",
+                "de": "Ausführlichkeit"
+              }
+            }
+          },
+          "arguments": [
+            {
+              "en": "the project or solution (default: the one in the current folder)",
+              "de": "das Projekt oder die Projektmappe (Standard: die im aktuellen Ordner)",
+              "label": {
+                "en": "project",
+                "de": "Projekt"
+              }
+            }
+          ]
+        },
+        "watch": {
+          "syntax": "dotnet watch [run|test|build] [options]",
+          "summary": {
+            "en": "Runs a command again whenever files change (hot reload).",
+            "de": "Führt einen Befehl bei jeder Dateiänderung erneut aus (Hot Reload)."
+          },
+          "parameters": {
+            "--project": {
+              "en": "The project",
+              "de": "Das Projekt",
+              "value": {
+                "en": "file",
+                "de": "Datei"
+              }
+            },
+            "--no-hot-reload": {
+              "en": "Restart instead of hot reload",
+              "de": "Neu starten statt Hot Reload"
+            },
+            "-q": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            },
+            "--quiet": {
+              "en": "Less output",
+              "de": "Weniger Ausgabe"
+            }
+          },
+          "arguments": [
+            {
+              "en": "the dotnet command (default: run)",
+              "de": "der dotnet-Befehl (Standard: run)",
+              "label": {
+                "en": "command",
+                "de": "Befehl"
+              }
+            },
+            {
+              "en": "its arguments",
+              "de": "seine Argumente",
+              "label": {
+                "en": "arguments",
+                "de": "Argumente"
+              },
+              "rest": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

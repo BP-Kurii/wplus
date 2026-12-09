@@ -1,0 +1,94 @@
+{
+  "id": "aiff",
+  "name": "AIFF audio",
+  "extensions": ["aif", "aiff", "aifc"],
+  "magic": [{"offset": 0, "text": "FORM"}, {"offset": 8, "anyOf": ["41494646", "41494643"]}],
+  "byteOrder": "big",
+  "types": {
+    "chunk": {
+      "section": "{chunkId}",
+      "categoryBy": {
+        "id": "chunkId",
+        "default": "other",
+        "map": {
+          "SSND": "data",
+          "NAME": "metadata",
+          "AUTH": "metadata",
+          "ANNO": "metadata",
+          "(c) ": "metadata",
+          "COMT": "metadata",
+          "ID3 ": "metadata",
+          "COMM": "header",
+          "FVER": "header",
+          "FORM": "index"
+        }
+      },
+      "items": [
+        {
+          "field": "ChunkId",
+          "type": "char[4]",
+          "id": "chunkId",
+          "enum": {
+            "COMM": "COMM (common)",
+            "SSND": "SSND (sound data)",
+            "NAME": "NAME",
+            "AUTH": "AUTH (author)",
+            "ANNO": "ANNO (annotation)",
+            "(c) ": "copyright",
+            "MARK": "MARK (markers)",
+            "INST": "INST (instrument)",
+            "COMT": "COMT (comments)",
+            "FVER": "FVER (version)",
+            "ID3 ": "ID3"
+          }
+        },
+        {"field": "Size", "type": "u32", "id": "chunkSize"},
+        {
+          "switch": "chunkId",
+          "cases": {
+            "FORM": [
+              {
+                "field": "FormType",
+                "type": "char[4]",
+                "id": "formType",
+                "enum": {"AIFF": "audio", "AIFC": "compressed audio"}
+              },
+              {"rename": "FORM {formType}"},
+              {
+                "section": "Chunks",
+                "size": "chunkSize - 4",
+                "items": [{"repeat": "toEnd", "align": 2, "use": "chunk"}]
+              }
+            ],
+            "default": [
+              {
+                "section": "Data",
+                "size": "chunkSize",
+                "rest": "Data",
+                "items": [
+                  {
+                    "switch": "chunkId",
+                    "cases": {
+                      "COMM": [
+                        {"field": "Channels", "type": "i16"},
+                        {"field": "SampleFrames", "type": "u32"},
+                        {"field": "SampleSize", "type": "i16"},
+                        {"field": "SampleRate", "type": "bytes[10]"},
+                        {
+                          "if": "rest >= 4",
+                          "items": [{"field": "Compression", "type": "char[4]"}, {"field": "CompressionName", "type": "pstring"}]
+                        }
+                      ],
+                      "SSND": [{"field": "Offset", "type": "u32"}, {"field": "BlockSize", "type": "u32"}]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "items": [{"use": "chunk"}]
+}

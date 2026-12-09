@@ -1,0 +1,27 @@
+{
+  "id": "pickle",
+  "name": "Python pickle",
+  "extensions": ["pkl", "pickle", "p"],
+  "magic": [{"offset": 0, "hex": "80"}],
+  "when": "peek(1, 1) >= 2 && peek(1, 1) <= 5",
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Protocol",
+      "category": "header",
+      "items": [{"field": "Opcode", "type": "u8", "show": "hex"}, {"field": "Version", "type": "u8"}]
+    },
+    {
+      "repeat": "while",
+      "while": "peek(here, 1) == 0x95",
+      "section": "Frame ({frameSize} bytes)",
+      "category": "data",
+      "items": [
+        {"field": "Opcode", "type": "u8", "show": "hex", "enum": {"149": "FRAME"}},
+        {"field": "Size", "type": "u64", "id": "frameSize"},
+        {"section": "Opcodes", "size": "frameSize", "items": []}
+      ]
+    },
+    {"section": "Opcodes", "size": "rest", "category": "data", "items": []}
+  ]
+}

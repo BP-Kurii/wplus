@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.ini",
+    "name": "INI",
+    "description": "Highlighting, sections, folding and suggestions for INI files.",
+    "context": "wplus::IniPlugin",
+    "order": 50
+}

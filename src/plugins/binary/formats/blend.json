@@ -1,0 +1,56 @@
+{
+  "id": "blend",
+  "name": "Blender file",
+  "extensions": ["blend"],
+  "magic": [{"offset": 0, "text": "BLENDER"}],
+  "byteOrder": "little",
+  "items": [
+    {
+      "section": "Header",
+      "category": "header",
+      "items": [
+        {"field": "Magic", "type": "char[7]"},
+        {"field": "PointerSize", "type": "char[1]", "enum": {"_": "4 bytes", "-": "8 bytes"}},
+        {"field": "Endianness", "type": "char[1]", "enum": {"v": "little endian", "V": "big endian"}},
+        {"field": "Version", "type": "char[3]"}
+      ]
+    },
+    {"let": "pointerSize", "value": "peek(7, 1) == 0x2D ? 8 : 4"},
+    {
+      "repeat": "toEnd",
+      "until": "blockCode == 0x454E4442",
+      "section": "{blockName} block",
+      "items": [
+        {
+          "field": "Code",
+          "type": "char[4]",
+          "id": "blockName",
+          "enum": {
+            "REND": "render",
+            "TEST": "thumbnail",
+            "GLOB": "global",
+            "DATA": "data",
+            "DNA1": "structure DNA",
+            "ENDB": "end",
+            "SC\u0000\u0000": "scene",
+            "OB\u0000\u0000": "object",
+            "ME\u0000\u0000": "mesh",
+            "MA\u0000\u0000": "material"
+          }
+        },
+        {"let": "blockCode", "value": "peek(here - 4, 4)"},
+        {"field": "Size", "type": "i32", "id": "blockSize"},
+        {"field": "OldPointer", "type": "uvar[pointerSize]", "show": "hex"},
+        {"field": "SdnaIndex", "type": "i32"},
+        {"field": "Count", "type": "i32"},
+        {"section": "Data", "size": "blockSize", "items": []}
+      ],
+      "bigEndian": "peek(8, 1) == 0x56",
+      "categoryBy": {
+        "id": "blockName",
+        "default": "data",
+        "map": {"DNA1": "index", "TEST": "metadata", "REND": "header", "GLOB": "header", "ENDB": "signature"}
+      }
+    }
+  ]
+}

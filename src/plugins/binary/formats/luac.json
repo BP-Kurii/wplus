@@ -1,0 +1,37 @@
+{
+  "id": "luac",
+  "name": "Lua bytecode",
+  "extensions": ["luac", "lub"],
+  "magic": [{"offset": 0, "hex": "1B4C7561"}],
+  "byteOrder": "little",
+  "items": [
+    {"section": "Header", "category": "header", "items": [
+      {"field": "Signature", "type": "bytes[4]"},
+      {"field": "Version", "type": "u8", "id": "version", "show": "hex", "enum": {"0x51": "Lua 5.1", "0x52": "Lua 5.2", "0x53": "Lua 5.3", "0x54": "Lua 5.4"}},
+      {"field": "Format", "type": "u8", "enum": {"0": "official"}},
+      {"if": "version <= 0x52", "items": [
+        {"field": "Endianness", "type": "u8", "enum": {"0": "big endian", "1": "little endian"}},
+        {"field": "IntSize", "type": "u8"},
+        {"field": "SizeTSize", "type": "u8"},
+        {"field": "InstructionSize", "type": "u8"},
+        {"field": "NumberSize", "type": "u8"},
+        {"field": "IntegralNumbers", "type": "u8", "enum": {"0": "floating point", "1": "integers"}},
+        {"if": "version == 0x52", "items": [{"field": "Tail", "type": "bytes[6]"}]}
+      ], "else": [
+        {"field": "Check", "type": "bytes[6]"},
+        {"if": "version == 0x53", "items": [
+          {"field": "IntSize", "type": "u8"},
+          {"field": "SizeTSize", "type": "u8"}
+        ]},
+        {"field": "InstructionSize", "type": "u8"},
+        {"field": "IntegerSize", "type": "u8", "id": "integerSize"},
+        {"field": "NumberSize", "type": "u8", "id": "numberSize"},
+        {"field": "CheckInteger", "type": "bytes[integerSize]"},
+        {"field": "CheckNumber", "type": "bytes[numberSize]"},
+        {"field": "Upvalues", "type": "u8"}
+      ]},
+      {"inspect": [["Lua", "{version}"]]}
+    ]},
+    {"section": "Main function", "category": "data", "size": "rest", "items": []}
+  ]
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patient xmlns="http://hl7.org/fhir">
+  <id value="beispiel-1"/>
+  <identifier>
+    <system value="http://fhir.de/sid/gkv/kvid-10"/>
+    <value value="A123456789"/>
+  </identifier>
+  <active value="true"/>
+  <name>
+    <use value="official"/>
+    <family value="Mustermann"/>
+    <given value="Max"/>
+  </name>
+  <gender value="male"/>
+  <birthDate value="1980-05-17"/>
+  <address>
+    <use value="home"/>
+    <line value="Musterstraße 1"/>
+    <city value="Köln"/>
+    <postalCode value="50667"/>
+    <country value="DE"/>
+  </address>
+</Patient>

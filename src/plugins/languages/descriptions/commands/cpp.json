@@ -1,0 +1,4246 @@
+{
+  "functions": {
+    "printf": {
+      "signatures": [
+        "(const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to stdout.",
+        "de": "Schreibt formatierte Ausgabe nach stdout."
+      }
+    },
+    "fprintf": {
+      "signatures": [
+        "(FILE *stream, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to a stream.",
+        "de": "Schreibt formatierte Ausgabe in einen Stream."
+      }
+    },
+    "sprintf": {
+      "signatures": [
+        "(char *buffer, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to a character string (no size check).",
+        "de": "Schreibt formatierte Ausgabe in eine Zeichenkette (ohne Größenprüfung)."
+      }
+    },
+    "snprintf": {
+      "signatures": [
+        "(char *buffer, size_t bufsz, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes at most bufsz - 1 formatted characters to a string and terminates it.",
+        "de": "Schreibt höchstens bufsz - 1 formatierte Zeichen in eine Zeichenkette und schließt sie ab."
+      }
+    },
+    "vprintf": {
+      "signatures": [
+        "(const char *format, va_list vlist)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to stdout using a va_list.",
+        "de": "Schreibt formatierte Ausgabe mit einer va_list nach stdout."
+      }
+    },
+    "vfprintf": {
+      "signatures": [
+        "(FILE *stream, const char *format, va_list vlist)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to a stream using a va_list.",
+        "de": "Schreibt formatierte Ausgabe mit einer va_list in einen Stream."
+      }
+    },
+    "vsprintf": {
+      "signatures": [
+        "(char *buffer, const char *format, va_list vlist)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to a string using a va_list.",
+        "de": "Schreibt formatierte Ausgabe mit einer va_list in eine Zeichenkette."
+      }
+    },
+    "vsnprintf": {
+      "signatures": [
+        "(char *buffer, size_t bufsz, const char *format, va_list vlist)"
+      ],
+      "summary": {
+        "en": "Writes at most bufsz - 1 formatted characters to a string using a va_list.",
+        "de": "Schreibt höchstens bufsz - 1 formatierte Zeichen mit einer va_list in eine Zeichenkette."
+      }
+    },
+    "scanf": {
+      "signatures": [
+        "(const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Reads formatted input from stdin.",
+        "de": "Liest formatierte Eingabe von stdin."
+      }
+    },
+    "fscanf": {
+      "signatures": [
+        "(FILE *stream, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Reads formatted input from a stream.",
+        "de": "Liest formatierte Eingabe aus einem Stream."
+      }
+    },
+    "sscanf": {
+      "signatures": [
+        "(const char *buffer, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Reads formatted input from a string.",
+        "de": "Liest formatierte Eingabe aus einer Zeichenkette."
+      }
+    },
+    "vscanf": {
+      "signatures": [
+        "(const char *format, va_list vlist)"
+      ],
+      "summary": {
+        "en": "Reads formatted input from stdin using a va_list.",
+        "de": "Liest formatierte Eingabe mit einer va_list von stdin."
+      }
+    },
+    "vfscanf": {
+      "signatures": [
+        "(FILE *stream, const char *format, va_list vlist)"
+      ],
+      "summary": {
+        "en": "Reads formatted input from a stream using a va_list.",
+        "de": "Liest formatierte Eingabe mit einer va_list aus einem Stream."
+      }
+    },
+    "vsscanf": {
+      "signatures": [
+        "(const char *buffer, const char *format, va_list vlist)"
+      ],
+      "summary": {
+        "en": "Reads formatted input from a string using a va_list.",
+        "de": "Liest formatierte Eingabe mit einer va_list aus einer Zeichenkette."
+      }
+    },
+    "fopen": {
+      "signatures": [
+        "(const char *filename, const char *mode)"
+      ],
+      "summary": {
+        "en": "Opens a file and returns a stream, or NULL on failure.",
+        "de": "Öffnet eine Datei und gibt einen Stream zurück, bei einem Fehler NULL."
+      }
+    },
+    "freopen": {
+      "signatures": [
+        "(const char *filename, const char *mode, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reopens an existing stream with another file or mode.",
+        "de": "Öffnet einen bestehenden Stream mit einer anderen Datei oder einem anderen Modus neu."
+      }
+    },
+    "fclose": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Flushes and closes a stream.",
+        "de": "Leert und schließt einen Stream."
+      }
+    },
+    "fread": {
+      "signatures": [
+        "(void *buffer, size_t size, size_t count, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reads up to count objects of size bytes from a stream.",
+        "de": "Liest bis zu count Objekte zu je size Bytes aus einem Stream."
+      }
+    },
+    "fwrite": {
+      "signatures": [
+        "(const void *buffer, size_t size, size_t count, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Writes count objects of size bytes to a stream.",
+        "de": "Schreibt count Objekte zu je size Bytes in einen Stream."
+      }
+    },
+    "fgets": {
+      "signatures": [
+        "(char *str, int count, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reads at most count - 1 characters up to and including a newline.",
+        "de": "Liest höchstens count - 1 Zeichen bis einschließlich eines Zeilenumbruchs."
+      }
+    },
+    "fputs": {
+      "signatures": [
+        "(const char *str, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Writes a string to a stream (without a newline).",
+        "de": "Schreibt eine Zeichenkette in einen Stream (ohne Zeilenumbruch)."
+      }
+    },
+    "fgetc": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reads the next character from a stream, or EOF.",
+        "de": "Liest das nächste Zeichen aus einem Stream oder EOF."
+      }
+    },
+    "fputc": {
+      "signatures": [
+        "(int ch, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Writes a character to a stream.",
+        "de": "Schreibt ein Zeichen in einen Stream."
+      }
+    },
+    "getc": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reads the next character from a stream (may be a macro).",
+        "de": "Liest das nächste Zeichen aus einem Stream (kann ein Makro sein)."
+      }
+    },
+    "putc": {
+      "signatures": [
+        "(int ch, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Writes a character to a stream (may be a macro).",
+        "de": "Schreibt ein Zeichen in einen Stream (kann ein Makro sein)."
+      }
+    },
+    "getchar": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Reads the next character from stdin.",
+        "de": "Liest das nächste Zeichen von stdin."
+      }
+    },
+    "putchar": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Writes a character to stdout.",
+        "de": "Schreibt ein Zeichen nach stdout."
+      }
+    },
+    "puts": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Writes a string and a newline to stdout.",
+        "de": "Schreibt eine Zeichenkette und einen Zeilenumbruch nach stdout."
+      }
+    },
+    "ungetc": {
+      "signatures": [
+        "(int ch, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Pushes a character back into a stream.",
+        "de": "Schiebt ein Zeichen in einen Stream zurück."
+      }
+    },
+    "fseek": {
+      "signatures": [
+        "(FILE *stream, long offset, int origin)"
+      ],
+      "summary": {
+        "en": "Moves the file position of a stream (SEEK_SET, SEEK_CUR, SEEK_END).",
+        "de": "Verschiebt die Dateiposition eines Streams (SEEK_SET, SEEK_CUR, SEEK_END)."
+      }
+    },
+    "ftell": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Returns the current file position of a stream.",
+        "de": "Gibt die aktuelle Dateiposition eines Streams zurück."
+      }
+    },
+    "rewind": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Moves the file position to the start and clears the error flag.",
+        "de": "Setzt die Dateiposition an den Anfang und löscht das Fehlerkennzeichen."
+      }
+    },
+    "fgetpos": {
+      "signatures": [
+        "(FILE *stream, fpos_t *pos)"
+      ],
+      "summary": {
+        "en": "Stores the current file position of a stream.",
+        "de": "Speichert die aktuelle Dateiposition eines Streams."
+      }
+    },
+    "fsetpos": {
+      "signatures": [
+        "(FILE *stream, const fpos_t *pos)"
+      ],
+      "summary": {
+        "en": "Restores a file position stored by fgetpos.",
+        "de": "Stellt eine mit fgetpos gespeicherte Dateiposition wieder her."
+      }
+    },
+    "fflush": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Writes buffered output of a stream (NULL: all output streams).",
+        "de": "Schreibt die gepufferte Ausgabe eines Streams (NULL: alle Ausgabestreams)."
+      }
+    },
+    "feof": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Tells whether the end of a stream was reached.",
+        "de": "Gibt an, ob das Ende eines Streams erreicht wurde."
+      }
+    },
+    "ferror": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Tells whether an error occurred on a stream.",
+        "de": "Gibt an, ob bei einem Stream ein Fehler aufgetreten ist."
+      }
+    },
+    "clearerr": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Clears the end-of-file and error flags of a stream.",
+        "de": "Löscht das Dateiende- und das Fehlerkennzeichen eines Streams."
+      }
+    },
+    "perror": {
+      "signatures": [
+        "(const char *s)"
+      ],
+      "summary": {
+        "en": "Prints s and the message for errno to stderr.",
+        "de": "Gibt s und die Meldung zu errno auf stderr aus."
+      }
+    },
+    "remove": {
+      "signatures": [
+        "(const char *pathname)"
+      ],
+      "summary": {
+        "en": "Deletes a file.",
+        "de": "Löscht eine Datei."
+      }
+    },
+    "rename": {
+      "signatures": [
+        "(const char *old_filename, const char *new_filename)"
+      ],
+      "summary": {
+        "en": "Renames or moves a file.",
+        "de": "Benennt eine Datei um oder verschiebt sie."
+      }
+    },
+    "tmpfile": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a temporary file that is deleted when closed.",
+        "de": "Erzeugt eine temporäre Datei, die beim Schließen gelöscht wird."
+      }
+    },
+    "tmpnam": {
+      "signatures": [
+        "(char *filename)"
+      ],
+      "summary": {
+        "en": "Creates a unique file name (unsafe; prefer tmpfile).",
+        "de": "Erzeugt einen eindeutigen Dateinamen (unsicher; besser tmpfile)."
+      }
+    },
+    "setvbuf": {
+      "signatures": [
+        "(FILE *stream, char *buffer, int mode, size_t size)"
+      ],
+      "summary": {
+        "en": "Sets the buffer and buffering mode of a stream (_IOFBF, _IOLBF, _IONBF).",
+        "de": "Legt Puffer und Puffermodus eines Streams fest (_IOFBF, _IOLBF, _IONBF)."
+      }
+    },
+    "setbuf": {
+      "signatures": [
+        "(FILE *stream, char *buffer)"
+      ],
+      "summary": {
+        "en": "Sets the buffer of a stream (NULL: unbuffered).",
+        "de": "Legt den Puffer eines Streams fest (NULL: ungepuffert)."
+      }
+    },
+    "fileno": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Returns the file descriptor of a stream (POSIX).",
+        "de": "Gibt den Dateideskriptor eines Streams zurück (POSIX)."
+      }
+    },
+    "fdopen": {
+      "signatures": [
+        "(int fd, const char *mode)"
+      ],
+      "summary": {
+        "en": "Opens a stream for an existing file descriptor (POSIX).",
+        "de": "Öffnet einen Stream für einen bestehenden Dateideskriptor (POSIX)."
+      }
+    },
+    "popen": {
+      "signatures": [
+        "(const char *command, const char *mode)"
+      ],
+      "summary": {
+        "en": "Starts a command and opens a pipe to or from it (POSIX).",
+        "de": "Startet einen Befehl und öffnet eine Pipe zu ihm oder von ihm (POSIX)."
+      }
+    },
+    "pclose": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Closes a pipe opened by popen and waits for the command (POSIX).",
+        "de": "Schließt eine mit popen geöffnete Pipe und wartet auf den Befehl (POSIX)."
+      }
+    },
+    "getline": {
+      "signatures": [
+        "(char **lineptr, size_t *n, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reads a whole line into a buffer that grows as needed (POSIX).",
+        "de": "Liest eine ganze Zeile in einen Puffer, der bei Bedarf wächst (POSIX)."
+      }
+    },
+    "malloc": {
+      "signatures": [
+        "(size_t size)"
+      ],
+      "summary": {
+        "en": "Allocates size bytes of uninitialized memory.",
+        "de": "Reserviert size Bytes nicht initialisierten Speicher."
+      }
+    },
+    "calloc": {
+      "signatures": [
+        "(size_t num, size_t size)"
+      ],
+      "summary": {
+        "en": "Allocates zeroed memory for num objects of size bytes.",
+        "de": "Reserviert mit Nullen gefüllten Speicher für num Objekte zu je size Bytes."
+      }
+    },
+    "realloc": {
+      "signatures": [
+        "(void *ptr, size_t new_size)"
+      ],
+      "summary": {
+        "en": "Resizes a memory block, moving it if necessary.",
+        "de": "Ändert die Größe eines Speicherblocks und verschiebt ihn bei Bedarf."
+      }
+    },
+    "free": {
+      "signatures": [
+        "(void *ptr)"
+      ],
+      "summary": {
+        "en": "Releases memory allocated by malloc, calloc or realloc.",
+        "de": "Gibt mit malloc, calloc oder realloc reservierten Speicher frei."
+      }
+    },
+    "aligned_alloc": {
+      "signatures": [
+        "(size_t alignment, size_t size)"
+      ],
+      "summary": {
+        "en": "Allocates size bytes aligned to alignment.",
+        "de": "Reserviert size Bytes mit der Ausrichtung alignment."
+      }
+    },
+    "atoi": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Converts a string to int (no error checking).",
+        "de": "Wandelt eine Zeichenkette in int um (ohne Fehlerprüfung)."
+      }
+    },
+    "atol": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Converts a string to long (no error checking).",
+        "de": "Wandelt eine Zeichenkette in long um (ohne Fehlerprüfung)."
+      }
+    },
+    "atoll": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Converts a string to long long (no error checking).",
+        "de": "Wandelt eine Zeichenkette in long long um (ohne Fehlerprüfung)."
+      }
+    },
+    "atof": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Converts a string to double (no error checking).",
+        "de": "Wandelt eine Zeichenkette in double um (ohne Fehlerprüfung)."
+      }
+    },
+    "strtol": {
+      "signatures": [
+        "(const char *str, char **str_end, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to long in the given base.",
+        "de": "Wandelt eine Zeichenkette zur angegebenen Basis in long um."
+      }
+    },
+    "strtoll": {
+      "signatures": [
+        "(const char *str, char **str_end, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to long long in the given base.",
+        "de": "Wandelt eine Zeichenkette zur angegebenen Basis in long long um."
+      }
+    },
+    "strtoul": {
+      "signatures": [
+        "(const char *str, char **str_end, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to unsigned long in the given base.",
+        "de": "Wandelt eine Zeichenkette zur angegebenen Basis in unsigned long um."
+      }
+    },
+    "strtoull": {
+      "signatures": [
+        "(const char *str, char **str_end, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to unsigned long long in the given base.",
+        "de": "Wandelt eine Zeichenkette zur angegebenen Basis in unsigned long long um."
+      }
+    },
+    "strtod": {
+      "signatures": [
+        "(const char *str, char **str_end)"
+      ],
+      "summary": {
+        "en": "Converts a string to double.",
+        "de": "Wandelt eine Zeichenkette in double um."
+      }
+    },
+    "strtof": {
+      "signatures": [
+        "(const char *str, char **str_end)"
+      ],
+      "summary": {
+        "en": "Converts a string to float.",
+        "de": "Wandelt eine Zeichenkette in float um."
+      }
+    },
+    "strtold": {
+      "signatures": [
+        "(const char *str, char **str_end)"
+      ],
+      "summary": {
+        "en": "Converts a string to long double.",
+        "de": "Wandelt eine Zeichenkette in long double um."
+      }
+    },
+    "abs": {
+      "signatures": [
+        "(int n)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value of an int.",
+        "de": "Gibt den Betrag eines int zurück."
+      }
+    },
+    "labs": {
+      "signatures": [
+        "(long n)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value of a long.",
+        "de": "Gibt den Betrag eines long zurück."
+      }
+    },
+    "llabs": {
+      "signatures": [
+        "(long long n)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value of a long long.",
+        "de": "Gibt den Betrag eines long long zurück."
+      }
+    },
+    "div": {
+      "signatures": [
+        "(int x, int y)"
+      ],
+      "summary": {
+        "en": "Computes quotient and remainder of an int division.",
+        "de": "Berechnet Quotient und Rest einer int-Division."
+      }
+    },
+    "ldiv": {
+      "signatures": [
+        "(long x, long y)"
+      ],
+      "summary": {
+        "en": "Computes quotient and remainder of a long division.",
+        "de": "Berechnet Quotient und Rest einer long-Division."
+      }
+    },
+    "lldiv": {
+      "signatures": [
+        "(long long x, long long y)"
+      ],
+      "summary": {
+        "en": "Computes quotient and remainder of a long long division.",
+        "de": "Berechnet Quotient und Rest einer long-long-Division."
+      }
+    },
+    "rand": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a pseudo-random number between 0 and RAND_MAX.",
+        "de": "Gibt eine Pseudozufallszahl zwischen 0 und RAND_MAX zurück."
+      }
+    },
+    "srand": {
+      "signatures": [
+        "(unsigned seed)"
+      ],
+      "summary": {
+        "en": "Seeds the pseudo-random number generator used by rand.",
+        "de": "Setzt den Startwert des Pseudozufallsgenerators von rand."
+      }
+    },
+    "qsort": {
+      "signatures": [
+        "(void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *))"
+      ],
+      "summary": {
+        "en": "Sorts an array with a comparison function.",
+        "de": "Sortiert ein Array mit einer Vergleichsfunktion."
+      }
+    },
+    "bsearch": {
+      "signatures": [
+        "(const void *key, const void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *))"
+      ],
+      "summary": {
+        "en": "Searches a sorted array for key.",
+        "de": "Sucht key in einem sortierten Array."
+      }
+    },
+    "exit": {
+      "signatures": [
+        "(int exit_code)"
+      ],
+      "summary": {
+        "en": "Ends the program normally, running atexit handlers and flushing streams.",
+        "de": "Beendet das Programm normal, ruft atexit-Funktionen auf und leert die Streams."
+      }
+    },
+    "abort": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Ends the program abnormally (raises SIGABRT).",
+        "de": "Beendet das Programm abnormal (löst SIGABRT aus)."
+      }
+    },
+    "atexit": {
+      "signatures": [
+        "(void (*func)(void))"
+      ],
+      "summary": {
+        "en": "Registers a function to be called at normal program end.",
+        "de": "Registriert eine Funktion, die beim normalen Programmende aufgerufen wird."
+      }
+    },
+    "at_quick_exit": {
+      "signatures": [
+        "(void (*func)(void))"
+      ],
+      "summary": {
+        "en": "Registers a function to be called by quick_exit.",
+        "de": "Registriert eine Funktion, die von quick_exit aufgerufen wird."
+      }
+    },
+    "quick_exit": {
+      "signatures": [
+        "(int exit_code)"
+      ],
+      "summary": {
+        "en": "Ends the program, running only at_quick_exit handlers.",
+        "de": "Beendet das Programm und ruft nur at_quick_exit-Funktionen auf."
+      }
+    },
+    "_Exit": {
+      "signatures": [
+        "(int exit_code)"
+      ],
+      "summary": {
+        "en": "Ends the program at once without cleanup.",
+        "de": "Beendet das Programm sofort ohne Aufräumen."
+      }
+    },
+    "getenv": {
+      "signatures": [
+        "(const char *name)"
+      ],
+      "summary": {
+        "en": "Returns the value of an environment variable, or NULL.",
+        "de": "Gibt den Wert einer Umgebungsvariablen zurück oder NULL."
+      }
+    },
+    "setenv": {
+      "signatures": [
+        "(const char *name, const char *value, int overwrite)"
+      ],
+      "summary": {
+        "en": "Sets an environment variable (POSIX).",
+        "de": "Setzt eine Umgebungsvariable (POSIX)."
+      }
+    },
+    "system": {
+      "signatures": [
+        "(const char *command)"
+      ],
+      "summary": {
+        "en": "Runs a command in the system shell.",
+        "de": "Führt einen Befehl in der System-Shell aus."
+      }
+    },
+    "mblen": {
+      "signatures": [
+        "(const char *s, size_t n)"
+      ],
+      "summary": {
+        "en": "Returns the number of bytes of the next multibyte character.",
+        "de": "Gibt die Anzahl Bytes des nächsten Multibyte-Zeichens zurück."
+      }
+    },
+    "mbtowc": {
+      "signatures": [
+        "(wchar_t *pwc, const char *s, size_t n)"
+      ],
+      "summary": {
+        "en": "Converts the next multibyte character to a wide character.",
+        "de": "Wandelt das nächste Multibyte-Zeichen in ein Wide-Zeichen um."
+      }
+    },
+    "wctomb": {
+      "signatures": [
+        "(char *s, wchar_t wc)"
+      ],
+      "summary": {
+        "en": "Converts a wide character to a multibyte character.",
+        "de": "Wandelt ein Wide-Zeichen in ein Multibyte-Zeichen um."
+      }
+    },
+    "mbstowcs": {
+      "signatures": [
+        "(wchar_t *dst, const char *src, size_t len)"
+      ],
+      "summary": {
+        "en": "Converts a multibyte string to a wide string.",
+        "de": "Wandelt eine Multibyte-Zeichenkette in eine Wide-Zeichenkette um."
+      }
+    },
+    "wcstombs": {
+      "signatures": [
+        "(char *dst, const wchar_t *src, size_t len)"
+      ],
+      "summary": {
+        "en": "Converts a wide string to a multibyte string.",
+        "de": "Wandelt eine Wide-Zeichenkette in eine Multibyte-Zeichenkette um."
+      }
+    },
+    "strcpy": {
+      "signatures": [
+        "(char *dest, const char *src)"
+      ],
+      "summary": {
+        "en": "Copies a string including its terminating null.",
+        "de": "Kopiert eine Zeichenkette einschließlich der abschließenden Null."
+      }
+    },
+    "strncpy": {
+      "signatures": [
+        "(char *dest, const char *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Copies at most count characters (may leave dest unterminated).",
+        "de": "Kopiert höchstens count Zeichen (dest bleibt eventuell ohne Abschluss)."
+      }
+    },
+    "strcat": {
+      "signatures": [
+        "(char *dest, const char *src)"
+      ],
+      "summary": {
+        "en": "Appends src to the end of dest.",
+        "de": "Hängt src an das Ende von dest an."
+      }
+    },
+    "strncat": {
+      "signatures": [
+        "(char *dest, const char *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Appends at most count characters of src to dest.",
+        "de": "Hängt höchstens count Zeichen von src an dest an."
+      }
+    },
+    "strcmp": {
+      "signatures": [
+        "(const char *lhs, const char *rhs)"
+      ],
+      "summary": {
+        "en": "Compares two strings (<0, 0, >0).",
+        "de": "Vergleicht zwei Zeichenketten (<0, 0, >0)."
+      }
+    },
+    "strncmp": {
+      "signatures": [
+        "(const char *lhs, const char *rhs, size_t count)"
+      ],
+      "summary": {
+        "en": "Compares at most count characters of two strings.",
+        "de": "Vergleicht höchstens count Zeichen zweier Zeichenketten."
+      }
+    },
+    "strcoll": {
+      "signatures": [
+        "(const char *lhs, const char *rhs)"
+      ],
+      "summary": {
+        "en": "Compares two strings according to the current locale.",
+        "de": "Vergleicht zwei Zeichenketten nach dem aktuellen Gebietsschema."
+      }
+    },
+    "strxfrm": {
+      "signatures": [
+        "(char *dest, const char *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Transforms a string so that strcmp gives the same order as strcoll.",
+        "de": "Wandelt eine Zeichenkette so um, dass strcmp dieselbe Reihenfolge wie strcoll liefert."
+      }
+    },
+    "strchr": {
+      "signatures": [
+        "(const char *str, int ch)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a character in a string.",
+        "de": "Sucht das erste Vorkommen eines Zeichens in einer Zeichenkette."
+      }
+    },
+    "strrchr": {
+      "signatures": [
+        "(const char *str, int ch)"
+      ],
+      "summary": {
+        "en": "Finds the last occurrence of a character in a string.",
+        "de": "Sucht das letzte Vorkommen eines Zeichens in einer Zeichenkette."
+      }
+    },
+    "strstr": {
+      "signatures": [
+        "(const char *str, const char *substr)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a substring.",
+        "de": "Sucht das erste Vorkommen einer Teilzeichenkette."
+      }
+    },
+    "strspn": {
+      "signatures": [
+        "(const char *dest, const char *src)"
+      ],
+      "summary": {
+        "en": "Returns the length of the prefix made only of characters in src.",
+        "de": "Gibt die Länge des Anfangs zurück, der nur aus Zeichen von src besteht."
+      }
+    },
+    "strcspn": {
+      "signatures": [
+        "(const char *dest, const char *src)"
+      ],
+      "summary": {
+        "en": "Returns the length of the prefix made of characters not in src.",
+        "de": "Gibt die Länge des Anfangs zurück, der keine Zeichen von src enthält."
+      }
+    },
+    "strpbrk": {
+      "signatures": [
+        "(const char *dest, const char *breakset)"
+      ],
+      "summary": {
+        "en": "Finds the first character that is in breakset.",
+        "de": "Sucht das erste Zeichen, das in breakset vorkommt."
+      }
+    },
+    "strtok": {
+      "signatures": [
+        "(char *str, const char *delim)"
+      ],
+      "summary": {
+        "en": "Splits a string into tokens (keeps state between calls).",
+        "de": "Zerlegt eine Zeichenkette in Teile (merkt sich den Zustand zwischen Aufrufen)."
+      }
+    },
+    "strtok_r": {
+      "signatures": [
+        "(char *str, const char *delim, char **saveptr)"
+      ],
+      "summary": {
+        "en": "Splits a string into tokens with caller-held state (POSIX).",
+        "de": "Zerlegt eine Zeichenkette in Teile mit vom Aufrufer gehaltenem Zustand (POSIX)."
+      }
+    },
+    "strlen": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Returns the length of a string without the terminating null.",
+        "de": "Gibt die Länge einer Zeichenkette ohne die abschließende Null zurück."
+      }
+    },
+    "strnlen": {
+      "signatures": [
+        "(const char *str, size_t strsz)"
+      ],
+      "summary": {
+        "en": "Returns the length of a string, at most strsz.",
+        "de": "Gibt die Länge einer Zeichenkette zurück, höchstens strsz."
+      }
+    },
+    "strerror": {
+      "signatures": [
+        "(int errnum)"
+      ],
+      "summary": {
+        "en": "Returns the text of an error number.",
+        "de": "Gibt den Text zu einer Fehlernummer zurück."
+      }
+    },
+    "memcpy": {
+      "signatures": [
+        "(void *dest, const void *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Copies count bytes from src to dest (the areas must not overlap).",
+        "de": "Kopiert count Bytes von src nach dest (die Bereiche dürfen sich nicht überlappen)."
+      }
+    },
+    "memmove": {
+      "signatures": [
+        "(void *dest, const void *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Copies count bytes from src to dest (the areas may overlap).",
+        "de": "Kopiert count Bytes von src nach dest (die Bereiche dürfen sich überlappen)."
+      }
+    },
+    "memcmp": {
+      "signatures": [
+        "(const void *lhs, const void *rhs, size_t count)"
+      ],
+      "summary": {
+        "en": "Compares the first count bytes of two memory areas.",
+        "de": "Vergleicht die ersten count Bytes zweier Speicherbereiche."
+      }
+    },
+    "memchr": {
+      "signatures": [
+        "(const void *ptr, int ch, size_t count)"
+      ],
+      "summary": {
+        "en": "Finds the first byte ch in the first count bytes.",
+        "de": "Sucht das erste Byte ch in den ersten count Bytes."
+      }
+    },
+    "memset": {
+      "signatures": [
+        "(void *dest, int ch, size_t count)"
+      ],
+      "summary": {
+        "en": "Fills count bytes with the value ch.",
+        "de": "Füllt count Bytes mit dem Wert ch."
+      }
+    },
+    "strdup": {
+      "signatures": [
+        "(const char *src)"
+      ],
+      "summary": {
+        "en": "Returns a malloc'ed copy of a string (C23, POSIX).",
+        "de": "Gibt eine mit malloc reservierte Kopie einer Zeichenkette zurück (C23, POSIX)."
+      }
+    },
+    "strndup": {
+      "signatures": [
+        "(const char *src, size_t size)"
+      ],
+      "summary": {
+        "en": "Returns a malloc'ed copy of at most size characters (C23, POSIX).",
+        "de": "Gibt eine mit malloc reservierte Kopie von höchstens size Zeichen zurück (C23, POSIX)."
+      }
+    },
+    "isalnum": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a letter or digit.",
+        "de": "Prüft, ob ein Zeichen ein Buchstabe oder eine Ziffer ist."
+      }
+    },
+    "isalpha": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a letter.",
+        "de": "Prüft, ob ein Zeichen ein Buchstabe ist."
+      }
+    },
+    "islower": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a lowercase letter.",
+        "de": "Prüft, ob ein Zeichen ein Kleinbuchstabe ist."
+      }
+    },
+    "isupper": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is an uppercase letter.",
+        "de": "Prüft, ob ein Zeichen ein Großbuchstabe ist."
+      }
+    },
+    "isdigit": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a decimal digit.",
+        "de": "Prüft, ob ein Zeichen eine Dezimalziffer ist."
+      }
+    },
+    "isxdigit": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a hexadecimal digit.",
+        "de": "Prüft, ob ein Zeichen eine Hexadezimalziffer ist."
+      }
+    },
+    "iscntrl": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a control character.",
+        "de": "Prüft, ob ein Zeichen ein Steuerzeichen ist."
+      }
+    },
+    "isgraph": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is printable and not a space.",
+        "de": "Prüft, ob ein Zeichen druckbar und kein Leerzeichen ist."
+      }
+    },
+    "isspace": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is white space.",
+        "de": "Prüft, ob ein Zeichen ein Leerraumzeichen ist."
+      }
+    },
+    "isblank": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a space or tab.",
+        "de": "Prüft, ob ein Zeichen ein Leerzeichen oder Tabulator ist."
+      }
+    },
+    "isprint": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is printable.",
+        "de": "Prüft, ob ein Zeichen druckbar ist."
+      }
+    },
+    "ispunct": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a punctuation character.",
+        "de": "Prüft, ob ein Zeichen ein Satzzeichen ist."
+      }
+    },
+    "tolower": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Converts a character to lowercase.",
+        "de": "Wandelt ein Zeichen in einen Kleinbuchstaben um."
+      }
+    },
+    "toupper": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Converts a character to uppercase.",
+        "de": "Wandelt ein Zeichen in einen Großbuchstaben um."
+      }
+    },
+    "sin": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the sine (in radians).",
+        "de": "Berechnet den Sinus (im Bogenmaß)."
+      }
+    },
+    "cos": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the cosine (in radians).",
+        "de": "Berechnet den Kosinus (im Bogenmaß)."
+      }
+    },
+    "tan": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the tangent (in radians).",
+        "de": "Berechnet den Tangens (im Bogenmaß)."
+      }
+    },
+    "asin": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the arc sine.",
+        "de": "Berechnet den Arkussinus."
+      }
+    },
+    "acos": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the arc cosine.",
+        "de": "Berechnet den Arkuskosinus."
+      }
+    },
+    "atan": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the arc tangent.",
+        "de": "Berechnet den Arkustangens."
+      }
+    },
+    "atan2": {
+      "signatures": [
+        "(double y, double x)"
+      ],
+      "summary": {
+        "en": "Computes the arc tangent of y/x using the signs to find the quadrant.",
+        "de": "Berechnet den Arkustangens von y/x und bestimmt den Quadranten aus den Vorzeichen."
+      }
+    },
+    "sinh": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the hyperbolic sine.",
+        "de": "Berechnet den Sinus hyperbolicus."
+      }
+    },
+    "cosh": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the hyperbolic cosine.",
+        "de": "Berechnet den Kosinus hyperbolicus."
+      }
+    },
+    "tanh": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the hyperbolic tangent.",
+        "de": "Berechnet den Tangens hyperbolicus."
+      }
+    },
+    "exp": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes e raised to the power arg.",
+        "de": "Berechnet e hoch arg."
+      }
+    },
+    "exp2": {
+      "signatures": [
+        "(double n)"
+      ],
+      "summary": {
+        "en": "Computes 2 raised to the power n.",
+        "de": "Berechnet 2 hoch n."
+      }
+    },
+    "log": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the natural logarithm.",
+        "de": "Berechnet den natürlichen Logarithmus."
+      }
+    },
+    "log10": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the base-10 logarithm.",
+        "de": "Berechnet den Zehnerlogarithmus."
+      }
+    },
+    "log2": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the base-2 logarithm.",
+        "de": "Berechnet den Zweierlogarithmus."
+      }
+    },
+    "pow": {
+      "signatures": [
+        "(double base, double exponent)"
+      ],
+      "summary": {
+        "en": "Computes base raised to the power exponent.",
+        "de": "Berechnet base hoch exponent."
+      }
+    },
+    "sqrt": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the square root.",
+        "de": "Berechnet die Quadratwurzel."
+      }
+    },
+    "cbrt": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the cube root.",
+        "de": "Berechnet die Kubikwurzel."
+      }
+    },
+    "hypot": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Computes sqrt(x*x + y*y) without overflow.",
+        "de": "Berechnet sqrt(x*x + y*y) ohne Überlauf."
+      }
+    },
+    "ceil": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Rounds up to the nearest integer.",
+        "de": "Rundet auf die nächste ganze Zahl auf."
+      }
+    },
+    "floor": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Rounds down to the nearest integer.",
+        "de": "Rundet auf die nächste ganze Zahl ab."
+      }
+    },
+    "round": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Rounds to the nearest integer, halves away from zero.",
+        "de": "Rundet auf die nächste ganze Zahl, Hälften von null weg."
+      }
+    },
+    "trunc": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Rounds toward zero.",
+        "de": "Rundet in Richtung null."
+      }
+    },
+    "lround": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Rounds to the nearest integer and returns a long.",
+        "de": "Rundet auf die nächste ganze Zahl und gibt long zurück."
+      }
+    },
+    "llround": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Rounds to the nearest integer and returns a long long.",
+        "de": "Rundet auf die nächste ganze Zahl und gibt long long zurück."
+      }
+    },
+    "fmod": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Computes the floating-point remainder of x/y (sign of x).",
+        "de": "Berechnet den Gleitkommarest von x/y (Vorzeichen von x)."
+      }
+    },
+    "remainder": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Computes the IEEE remainder of x/y.",
+        "de": "Berechnet den IEEE-Rest von x/y."
+      }
+    },
+    "fabs": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value of a floating-point number.",
+        "de": "Gibt den Betrag einer Gleitkommazahl zurück."
+      }
+    },
+    "fmin": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Returns the smaller of two floating-point numbers.",
+        "de": "Gibt die kleinere von zwei Gleitkommazahlen zurück."
+      }
+    },
+    "fmax": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Returns the larger of two floating-point numbers.",
+        "de": "Gibt die größere von zwei Gleitkommazahlen zurück."
+      }
+    },
+    "fma": {
+      "signatures": [
+        "(double x, double y, double z)"
+      ],
+      "summary": {
+        "en": "Computes x*y + z with a single rounding.",
+        "de": "Berechnet x*y + z mit nur einer Rundung."
+      }
+    },
+    "modf": {
+      "signatures": [
+        "(double num, double *iptr)"
+      ],
+      "summary": {
+        "en": "Splits a number into integer part (*iptr) and fraction.",
+        "de": "Zerlegt eine Zahl in ganzzahligen Teil (*iptr) und Nachkommateil."
+      }
+    },
+    "frexp": {
+      "signatures": [
+        "(double arg, int *exp)"
+      ],
+      "summary": {
+        "en": "Splits a number into mantissa and power of 2.",
+        "de": "Zerlegt eine Zahl in Mantisse und Zweierpotenz."
+      }
+    },
+    "ldexp": {
+      "signatures": [
+        "(double arg, int exp)"
+      ],
+      "summary": {
+        "en": "Multiplies arg by 2 raised to exp.",
+        "de": "Multipliziert arg mit 2 hoch exp."
+      }
+    },
+    "isnan": {
+      "signatures": [
+        "(arg)"
+      ],
+      "summary": {
+        "en": "Checks whether a floating-point value is NaN (macro).",
+        "de": "Prüft, ob ein Gleitkommawert NaN ist (Makro)."
+      }
+    },
+    "isinf": {
+      "signatures": [
+        "(arg)"
+      ],
+      "summary": {
+        "en": "Checks whether a floating-point value is infinite (macro).",
+        "de": "Prüft, ob ein Gleitkommawert unendlich ist (Makro)."
+      }
+    },
+    "isfinite": {
+      "signatures": [
+        "(arg)"
+      ],
+      "summary": {
+        "en": "Checks whether a floating-point value is finite (macro).",
+        "de": "Prüft, ob ein Gleitkommawert endlich ist (Makro)."
+      }
+    },
+    "nan": {
+      "signatures": [
+        "(const char *arg)"
+      ],
+      "summary": {
+        "en": "Returns a quiet NaN.",
+        "de": "Gibt ein stilles NaN zurück."
+      }
+    },
+    "time": {
+      "signatures": [
+        "(time_t *arg)"
+      ],
+      "summary": {
+        "en": "Returns the current calendar time (also stored in *arg if not NULL).",
+        "de": "Gibt die aktuelle Kalenderzeit zurück (auch in *arg, falls nicht NULL)."
+      }
+    },
+    "clock": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the processor time used by the program (divide by CLOCKS_PER_SEC).",
+        "de": "Gibt die vom Programm verbrauchte Prozessorzeit zurück (durch CLOCKS_PER_SEC teilen)."
+      }
+    },
+    "difftime": {
+      "signatures": [
+        "(time_t time_end, time_t time_beg)"
+      ],
+      "summary": {
+        "en": "Returns the difference between two times in seconds.",
+        "de": "Gibt die Differenz zweier Zeiten in Sekunden zurück."
+      }
+    },
+    "mktime": {
+      "signatures": [
+        "(struct tm *time)"
+      ],
+      "summary": {
+        "en": "Converts local broken-down time to time_t.",
+        "de": "Wandelt eine zerlegte Ortszeit in time_t um."
+      }
+    },
+    "gmtime": {
+      "signatures": [
+        "(const time_t *timer)"
+      ],
+      "summary": {
+        "en": "Converts time_t to broken-down UTC time.",
+        "de": "Wandelt time_t in eine zerlegte UTC-Zeit um."
+      }
+    },
+    "localtime": {
+      "signatures": [
+        "(const time_t *timer)"
+      ],
+      "summary": {
+        "en": "Converts time_t to broken-down local time.",
+        "de": "Wandelt time_t in eine zerlegte Ortszeit um."
+      }
+    },
+    "strftime": {
+      "signatures": [
+        "(char *str, size_t count, const char *format, const struct tm *tp)"
+      ],
+      "summary": {
+        "en": "Formats a broken-down time as text.",
+        "de": "Formatiert eine zerlegte Zeit als Text."
+      }
+    },
+    "asctime": {
+      "signatures": [
+        "(const struct tm *time_ptr)"
+      ],
+      "summary": {
+        "en": "Converts broken-down time to a fixed text form.",
+        "de": "Wandelt eine zerlegte Zeit in eine feste Textform um."
+      }
+    },
+    "ctime": {
+      "signatures": [
+        "(const time_t *timer)"
+      ],
+      "summary": {
+        "en": "Converts time_t to local time as text.",
+        "de": "Wandelt time_t in Ortszeit als Text um."
+      }
+    },
+    "timespec_get": {
+      "signatures": [
+        "(struct timespec *ts, int base)"
+      ],
+      "summary": {
+        "en": "Gets the current time with nanosecond resolution (base TIME_UTC).",
+        "de": "Liefert die aktuelle Zeit mit Nanosekundenauflösung (base TIME_UTC)."
+      }
+    },
+    "wcslen": {
+      "signatures": [
+        "(const wchar_t *str)"
+      ],
+      "summary": {
+        "en": "Returns the length of a wide string.",
+        "de": "Gibt die Länge einer Wide-Zeichenkette zurück."
+      }
+    },
+    "wcscpy": {
+      "signatures": [
+        "(wchar_t *dest, const wchar_t *src)"
+      ],
+      "summary": {
+        "en": "Copies a wide string.",
+        "de": "Kopiert eine Wide-Zeichenkette."
+      }
+    },
+    "wcsncpy": {
+      "signatures": [
+        "(wchar_t *dest, const wchar_t *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Copies at most count wide characters.",
+        "de": "Kopiert höchstens count Wide-Zeichen."
+      }
+    },
+    "wcscat": {
+      "signatures": [
+        "(wchar_t *dest, const wchar_t *src)"
+      ],
+      "summary": {
+        "en": "Appends a wide string to another.",
+        "de": "Hängt eine Wide-Zeichenkette an eine andere an."
+      }
+    },
+    "wcscmp": {
+      "signatures": [
+        "(const wchar_t *lhs, const wchar_t *rhs)"
+      ],
+      "summary": {
+        "en": "Compares two wide strings.",
+        "de": "Vergleicht zwei Wide-Zeichenketten."
+      }
+    },
+    "wcschr": {
+      "signatures": [
+        "(const wchar_t *str, wchar_t ch)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a wide character.",
+        "de": "Sucht das erste Vorkommen eines Wide-Zeichens."
+      }
+    },
+    "wcsstr": {
+      "signatures": [
+        "(const wchar_t *dest, const wchar_t *src)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a wide substring.",
+        "de": "Sucht das erste Vorkommen einer Wide-Teilzeichenkette."
+      }
+    },
+    "wcstol": {
+      "signatures": [
+        "(const wchar_t *str, wchar_t **str_end, int base)"
+      ],
+      "summary": {
+        "en": "Converts a wide string to long in the given base.",
+        "de": "Wandelt eine Wide-Zeichenkette zur angegebenen Basis in long um."
+      }
+    },
+    "wprintf": {
+      "signatures": [
+        "(const wchar_t *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted wide output to stdout.",
+        "de": "Schreibt formatierte Wide-Ausgabe nach stdout."
+      }
+    },
+    "fwprintf": {
+      "signatures": [
+        "(FILE *stream, const wchar_t *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted wide output to a stream.",
+        "de": "Schreibt formatierte Wide-Ausgabe in einen Stream."
+      }
+    },
+    "swprintf": {
+      "signatures": [
+        "(wchar_t *buffer, size_t bufsz, const wchar_t *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted wide output to a wide string.",
+        "de": "Schreibt formatierte Wide-Ausgabe in eine Wide-Zeichenkette."
+      }
+    },
+    "signal": {
+      "signatures": [
+        "(int sig, void (*handler)(int))"
+      ],
+      "summary": {
+        "en": "Sets the handler for a signal.",
+        "de": "Legt die Behandlungsfunktion für ein Signal fest."
+      }
+    },
+    "raise": {
+      "signatures": [
+        "(int sig)"
+      ],
+      "summary": {
+        "en": "Sends a signal to the program.",
+        "de": "Sendet ein Signal an das Programm."
+      }
+    },
+    "setjmp": {
+      "signatures": [
+        "(jmp_buf env)"
+      ],
+      "summary": {
+        "en": "Saves the calling environment for longjmp (returns 0 the first time).",
+        "de": "Speichert die Aufrufumgebung für longjmp (gibt beim ersten Mal 0 zurück)."
+      }
+    },
+    "longjmp": {
+      "signatures": [
+        "(jmp_buf env, int status)"
+      ],
+      "summary": {
+        "en": "Jumps back to the place saved by setjmp.",
+        "de": "Springt zu der mit setjmp gespeicherten Stelle zurück."
+      }
+    },
+    "assert": {
+      "signatures": [
+        "(condition)"
+      ],
+      "summary": {
+        "en": "Aborts with a message if condition is false (unless NDEBUG is defined).",
+        "de": "Bricht mit einer Meldung ab, wenn condition falsch ist (außer bei NDEBUG)."
+      }
+    },
+    "static_assert": {
+      "signatures": [
+        "(expression, message)"
+      ],
+      "summary": {
+        "en": "Checks a constant expression at compile time.",
+        "de": "Prüft einen konstanten Ausdruck zur Übersetzungszeit."
+      }
+    },
+    "va_start": {
+      "signatures": [
+        "(va_list ap, parmN)"
+      ],
+      "summary": {
+        "en": "Starts access to the variadic arguments after parmN.",
+        "de": "Beginnt den Zugriff auf die variablen Argumente nach parmN."
+      }
+    },
+    "va_arg": {
+      "signatures": [
+        "(va_list ap, T)"
+      ],
+      "summary": {
+        "en": "Returns the next variadic argument as type T.",
+        "de": "Gibt das nächste variable Argument als Typ T zurück."
+      }
+    },
+    "va_end": {
+      "signatures": [
+        "(va_list ap)"
+      ],
+      "summary": {
+        "en": "Ends access to the variadic arguments.",
+        "de": "Beendet den Zugriff auf die variablen Argumente."
+      }
+    },
+    "va_copy": {
+      "signatures": [
+        "(va_list dest, va_list src)"
+      ],
+      "summary": {
+        "en": "Copies a va_list.",
+        "de": "Kopiert eine va_list."
+      }
+    },
+    "thrd_create": {
+      "signatures": [
+        "(thrd_t *thr, thrd_start_t func, void *arg)"
+      ],
+      "summary": {
+        "en": "Creates a thread that runs func(arg).",
+        "de": "Erzeugt einen Thread, der func(arg) ausführt."
+      }
+    },
+    "thrd_join": {
+      "signatures": [
+        "(thrd_t thr, int *res)"
+      ],
+      "summary": {
+        "en": "Waits for a thread to finish.",
+        "de": "Wartet, bis ein Thread beendet ist."
+      }
+    },
+    "thrd_sleep": {
+      "signatures": [
+        "(const struct timespec *duration, struct timespec *remaining)"
+      ],
+      "summary": {
+        "en": "Suspends the thread for the given duration.",
+        "de": "Hält den Thread für die angegebene Dauer an."
+      }
+    },
+    "mtx_init": {
+      "signatures": [
+        "(mtx_t *mutex, int type)"
+      ],
+      "summary": {
+        "en": "Creates a mutex (mtx_plain, mtx_timed, mtx_recursive).",
+        "de": "Erzeugt einen Mutex (mtx_plain, mtx_timed, mtx_recursive)."
+      }
+    },
+    "mtx_lock": {
+      "signatures": [
+        "(mtx_t *mutex)"
+      ],
+      "summary": {
+        "en": "Locks a mutex, blocking until it is available.",
+        "de": "Sperrt einen Mutex und wartet, bis er frei ist."
+      }
+    },
+    "mtx_unlock": {
+      "signatures": [
+        "(mtx_t *mutex)"
+      ],
+      "summary": {
+        "en": "Unlocks a mutex.",
+        "de": "Gibt einen Mutex frei."
+      }
+    },
+    "mtx_destroy": {
+      "signatures": [
+        "(mtx_t *mutex)"
+      ],
+      "summary": {
+        "en": "Destroys a mutex.",
+        "de": "Zerstört einen Mutex."
+      }
+    },
+    "open": {
+      "signatures": [
+        "(const char *path, int oflag, ...)"
+      ],
+      "summary": {
+        "en": "Opens a file and returns a file descriptor (POSIX).",
+        "de": "Öffnet eine Datei und gibt einen Dateideskriptor zurück (POSIX)."
+      }
+    },
+    "close": {
+      "signatures": [
+        "(int fd)"
+      ],
+      "summary": {
+        "en": "Closes a file descriptor (POSIX).",
+        "de": "Schließt einen Dateideskriptor (POSIX)."
+      }
+    },
+    "read": {
+      "signatures": [
+        "(int fd, void *buf, size_t count)"
+      ],
+      "summary": {
+        "en": "Reads up to count bytes from a file descriptor (POSIX).",
+        "de": "Liest bis zu count Bytes aus einem Dateideskriptor (POSIX)."
+      }
+    },
+    "write": {
+      "signatures": [
+        "(int fd, const void *buf, size_t count)"
+      ],
+      "summary": {
+        "en": "Writes up to count bytes to a file descriptor (POSIX).",
+        "de": "Schreibt bis zu count Bytes in einen Dateideskriptor (POSIX)."
+      }
+    },
+    "lseek": {
+      "signatures": [
+        "(int fd, off_t offset, int whence)"
+      ],
+      "summary": {
+        "en": "Moves the file offset of a file descriptor (POSIX).",
+        "de": "Verschiebt die Dateiposition eines Dateideskriptors (POSIX)."
+      }
+    },
+    "sleep": {
+      "signatures": [
+        "(unsigned int seconds)"
+      ],
+      "summary": {
+        "en": "Suspends the thread for the given seconds (POSIX).",
+        "de": "Hält den Thread für die angegebenen Sekunden an (POSIX)."
+      }
+    },
+    "usleep": {
+      "signatures": [
+        "(useconds_t usec)"
+      ],
+      "summary": {
+        "en": "Suspends the thread for the given microseconds (POSIX, obsolete).",
+        "de": "Hält den Thread für die angegebenen Mikrosekunden an (POSIX, veraltet)."
+      }
+    },
+    "getpid": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the process ID (POSIX).",
+        "de": "Gibt die Prozess-ID zurück (POSIX)."
+      }
+    },
+    "fork": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Creates a child process (returns 0 in the child) (POSIX).",
+        "de": "Erzeugt einen Kindprozess (gibt im Kind 0 zurück) (POSIX)."
+      }
+    },
+    "execvp": {
+      "signatures": [
+        "(const char *file, char *const argv[])"
+      ],
+      "summary": {
+        "en": "Replaces the process with a program found on PATH (POSIX).",
+        "de": "Ersetzt den Prozess durch ein über PATH gefundenes Programm (POSIX)."
+      }
+    },
+    "execv": {
+      "signatures": [
+        "(const char *path, char *const argv[])"
+      ],
+      "summary": {
+        "en": "Replaces the process with the program at path (POSIX).",
+        "de": "Ersetzt den Prozess durch das Programm unter path (POSIX)."
+      }
+    },
+    "waitpid": {
+      "signatures": [
+        "(pid_t pid, int *stat_loc, int options)"
+      ],
+      "summary": {
+        "en": "Waits for a child process to change state (POSIX).",
+        "de": "Wartet auf eine Zustandsänderung eines Kindprozesses (POSIX)."
+      }
+    },
+    "pipe": {
+      "signatures": [
+        "(int fildes[2])"
+      ],
+      "summary": {
+        "en": "Creates a pipe: fildes[0] for reading, fildes[1] for writing (POSIX).",
+        "de": "Erzeugt eine Pipe: fildes[0] zum Lesen, fildes[1] zum Schreiben (POSIX)."
+      }
+    },
+    "dup": {
+      "signatures": [
+        "(int fildes)"
+      ],
+      "summary": {
+        "en": "Duplicates a file descriptor (POSIX).",
+        "de": "Dupliziert einen Dateideskriptor (POSIX)."
+      }
+    },
+    "dup2": {
+      "signatures": [
+        "(int fildes, int fildes2)"
+      ],
+      "summary": {
+        "en": "Duplicates a file descriptor onto fildes2 (POSIX).",
+        "de": "Dupliziert einen Dateideskriptor auf fildes2 (POSIX)."
+      }
+    },
+    "opendir": {
+      "signatures": [
+        "(const char *dirname)"
+      ],
+      "summary": {
+        "en": "Opens a directory stream (POSIX).",
+        "de": "Öffnet einen Verzeichnisstream (POSIX)."
+      }
+    },
+    "readdir": {
+      "signatures": [
+        "(DIR *dirp)"
+      ],
+      "summary": {
+        "en": "Returns the next directory entry, or NULL (POSIX).",
+        "de": "Gibt den nächsten Verzeichniseintrag zurück oder NULL (POSIX)."
+      }
+    },
+    "closedir": {
+      "signatures": [
+        "(DIR *dirp)"
+      ],
+      "summary": {
+        "en": "Closes a directory stream (POSIX).",
+        "de": "Schließt einen Verzeichnisstream (POSIX)."
+      }
+    },
+    "stat": {
+      "signatures": [
+        "(const char *path, struct stat *buf)"
+      ],
+      "summary": {
+        "en": "Gets the status of a file (POSIX).",
+        "de": "Liefert den Status einer Datei (POSIX)."
+      }
+    },
+    "fstat": {
+      "signatures": [
+        "(int fildes, struct stat *buf)"
+      ],
+      "summary": {
+        "en": "Gets the status of an open file (POSIX).",
+        "de": "Liefert den Status einer geöffneten Datei (POSIX)."
+      }
+    },
+    "mkdir": {
+      "signatures": [
+        "(const char *path, mode_t mode)"
+      ],
+      "summary": {
+        "en": "Creates a directory (POSIX).",
+        "de": "Erzeugt ein Verzeichnis (POSIX)."
+      }
+    },
+    "rmdir": {
+      "signatures": [
+        "(const char *path)"
+      ],
+      "summary": {
+        "en": "Removes an empty directory (POSIX).",
+        "de": "Entfernt ein leeres Verzeichnis (POSIX)."
+      }
+    },
+    "unlink": {
+      "signatures": [
+        "(const char *path)"
+      ],
+      "summary": {
+        "en": "Removes a directory entry, i.e. deletes a file (POSIX).",
+        "de": "Entfernt einen Verzeichniseintrag, löscht also eine Datei (POSIX)."
+      }
+    },
+    "access": {
+      "signatures": [
+        "(const char *path, int amode)"
+      ],
+      "summary": {
+        "en": "Checks whether a file exists or is accessible (F_OK, R_OK, W_OK, X_OK) (POSIX).",
+        "de": "Prüft, ob eine Datei existiert oder zugänglich ist (F_OK, R_OK, W_OK, X_OK) (POSIX)."
+      }
+    },
+    "getcwd": {
+      "signatures": [
+        "(char *buf, size_t size)"
+      ],
+      "summary": {
+        "en": "Gets the current working directory (POSIX).",
+        "de": "Liefert das aktuelle Arbeitsverzeichnis (POSIX)."
+      }
+    },
+    "chdir": {
+      "signatures": [
+        "(const char *path)"
+      ],
+      "summary": {
+        "en": "Changes the current working directory (POSIX).",
+        "de": "Wechselt das aktuelle Arbeitsverzeichnis (POSIX)."
+      }
+    },
+    "isatty": {
+      "signatures": [
+        "(int fd)"
+      ],
+      "summary": {
+        "en": "Tells whether a file descriptor refers to a terminal (POSIX).",
+        "de": "Gibt an, ob ein Dateideskriptor ein Terminal ist (POSIX)."
+      }
+    },
+    "strcasecmp": {
+      "signatures": [
+        "(const char *s1, const char *s2)"
+      ],
+      "summary": {
+        "en": "Compares two strings ignoring case (POSIX).",
+        "de": "Vergleicht zwei Zeichenketten ohne Groß-/Kleinschreibung (POSIX)."
+      }
+    },
+    "strncasecmp": {
+      "signatures": [
+        "(const char *s1, const char *s2, size_t n)"
+      ],
+      "summary": {
+        "en": "Compares at most n characters ignoring case (POSIX).",
+        "de": "Vergleicht höchstens n Zeichen ohne Groß-/Kleinschreibung (POSIX)."
+      }
+    },
+    "pthread_create": {
+      "signatures": [
+        "(pthread_t *thread, const pthread_attr_t *attr, void *(*start_routine)(void *), void *arg)"
+      ],
+      "summary": {
+        "en": "Creates a thread that runs start_routine(arg) (POSIX).",
+        "de": "Erzeugt einen Thread, der start_routine(arg) ausführt (POSIX)."
+      }
+    },
+    "pthread_join": {
+      "signatures": [
+        "(pthread_t thread, void **value_ptr)"
+      ],
+      "summary": {
+        "en": "Waits for a thread to finish (POSIX).",
+        "de": "Wartet, bis ein Thread beendet ist (POSIX)."
+      }
+    },
+    "pthread_mutex_lock": {
+      "signatures": [
+        "(pthread_mutex_t *mutex)"
+      ],
+      "summary": {
+        "en": "Locks a mutex (POSIX).",
+        "de": "Sperrt einen Mutex (POSIX)."
+      }
+    },
+    "pthread_mutex_unlock": {
+      "signatures": [
+        "(pthread_mutex_t *mutex)"
+      ],
+      "summary": {
+        "en": "Unlocks a mutex (POSIX).",
+        "de": "Gibt einen Mutex frei (POSIX)."
+      }
+    },
+    "_strdup": {
+      "signatures": [
+        "(const char *strSource)"
+      ],
+      "summary": {
+        "en": "Returns a malloc'ed copy of a string (Windows CRT).",
+        "de": "Gibt eine mit malloc reservierte Kopie einer Zeichenkette zurück (Windows-CRT)."
+      }
+    },
+    "_stricmp": {
+      "signatures": [
+        "(const char *string1, const char *string2)"
+      ],
+      "summary": {
+        "en": "Compares two strings ignoring case (Windows CRT).",
+        "de": "Vergleicht zwei Zeichenketten ohne Groß-/Kleinschreibung (Windows-CRT)."
+      }
+    },
+    "_strnicmp": {
+      "signatures": [
+        "(const char *string1, const char *string2, size_t count)"
+      ],
+      "summary": {
+        "en": "Compares at most count characters ignoring case (Windows CRT).",
+        "de": "Vergleicht höchstens count Zeichen ohne Groß-/Kleinschreibung (Windows-CRT)."
+      }
+    },
+    "_snprintf": {
+      "signatures": [
+        "(char *buffer, size_t count, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes at most count formatted characters (does not always terminate) (Windows CRT).",
+        "de": "Schreibt höchstens count formatierte Zeichen (schließt nicht immer ab) (Windows-CRT)."
+      }
+    },
+    "fopen_s": {
+      "signatures": [
+        "(FILE **pFile, const char *filename, const char *mode)"
+      ],
+      "summary": {
+        "en": "Opens a file with checks and returns an error code (C11 Annex K, Windows CRT).",
+        "de": "Öffnet eine Datei mit Prüfungen und gibt einen Fehlercode zurück (C11 Annex K, Windows-CRT)."
+      }
+    },
+    "strcpy_s": {
+      "signatures": [
+        "(char *dest, rsize_t destsz, const char *src)"
+      ],
+      "summary": {
+        "en": "Copies a string with a size check (C11 Annex K, Windows CRT).",
+        "de": "Kopiert eine Zeichenkette mit Größenprüfung (C11 Annex K, Windows-CRT)."
+      }
+    },
+    "strncpy_s": {
+      "signatures": [
+        "(char *dest, rsize_t destsz, const char *src, rsize_t count)"
+      ],
+      "summary": {
+        "en": "Copies at most count characters with a size check (C11 Annex K, Windows CRT).",
+        "de": "Kopiert höchstens count Zeichen mit Größenprüfung (C11 Annex K, Windows-CRT)."
+      }
+    },
+    "strcat_s": {
+      "signatures": [
+        "(char *dest, rsize_t destsz, const char *src)"
+      ],
+      "summary": {
+        "en": "Appends a string with a size check (C11 Annex K, Windows CRT).",
+        "de": "Hängt eine Zeichenkette mit Größenprüfung an (C11 Annex K, Windows-CRT)."
+      }
+    },
+    "sprintf_s": {
+      "signatures": [
+        "(char *buffer, rsize_t bufsz, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted output with a size check (C11 Annex K, Windows CRT).",
+        "de": "Schreibt formatierte Ausgabe mit Größenprüfung (C11 Annex K, Windows-CRT)."
+      }
+    },
+    "memcpy_s": {
+      "signatures": [
+        "(void *dest, rsize_t destsz, const void *src, rsize_t count)"
+      ],
+      "summary": {
+        "en": "Copies bytes with a size check (C11 Annex K, Windows CRT).",
+        "de": "Kopiert Bytes mit Größenprüfung (C11 Annex K, Windows-CRT)."
+      }
+    },
+    "_wfopen": {
+      "signatures": [
+        "(const wchar_t *filename, const wchar_t *mode)"
+      ],
+      "summary": {
+        "en": "Opens a file with a wide-character name (Windows CRT).",
+        "de": "Öffnet eine Datei mit einem Wide-Zeichen-Namen (Windows-CRT)."
+      }
+    },
+    "_access": {
+      "signatures": [
+        "(const char *path, int mode)"
+      ],
+      "summary": {
+        "en": "Checks whether a file exists or is accessible (0, 2, 4, 6) (Windows CRT).",
+        "de": "Prüft, ob eine Datei existiert oder zugänglich ist (0, 2, 4, 6) (Windows-CRT)."
+      }
+    },
+    "_getcwd": {
+      "signatures": [
+        "(char *buffer, int maxlen)"
+      ],
+      "summary": {
+        "en": "Gets the current working directory (Windows CRT).",
+        "de": "Liefert das aktuelle Arbeitsverzeichnis (Windows-CRT)."
+      }
+    },
+    "_mkdir": {
+      "signatures": [
+        "(const char *dirname)"
+      ],
+      "summary": {
+        "en": "Creates a directory (Windows CRT).",
+        "de": "Erzeugt ein Verzeichnis (Windows-CRT)."
+      }
+    },
+    "std::printf": {
+      "signatures": [
+        "(const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to stdout.",
+        "de": "Schreibt formatierte Ausgabe nach stdout."
+      }
+    },
+    "std::fprintf": {
+      "signatures": [
+        "(FILE *stream, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to a stream.",
+        "de": "Schreibt formatierte Ausgabe in einen Stream."
+      }
+    },
+    "std::snprintf": {
+      "signatures": [
+        "(char *buffer, size_t bufsz, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes at most bufsz - 1 formatted characters to a string and terminates it.",
+        "de": "Schreibt höchstens bufsz - 1 formatierte Zeichen in eine Zeichenkette und schließt sie ab."
+      }
+    },
+    "std::sprintf": {
+      "signatures": [
+        "(char *buffer, const char *format, ...)"
+      ],
+      "summary": {
+        "en": "Writes formatted output to a character string (no size check).",
+        "de": "Schreibt formatierte Ausgabe in eine Zeichenkette (ohne Größenprüfung)."
+      }
+    },
+    "std::memcpy": {
+      "signatures": [
+        "(void *dest, const void *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Copies count bytes from src to dest (the areas must not overlap).",
+        "de": "Kopiert count Bytes von src nach dest (die Bereiche dürfen sich nicht überlappen)."
+      }
+    },
+    "std::memmove": {
+      "signatures": [
+        "(void *dest, const void *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Copies count bytes from src to dest (the areas may overlap).",
+        "de": "Kopiert count Bytes von src nach dest (die Bereiche dürfen sich überlappen)."
+      }
+    },
+    "std::memset": {
+      "signatures": [
+        "(void *dest, int ch, size_t count)"
+      ],
+      "summary": {
+        "en": "Fills count bytes with the value ch.",
+        "de": "Füllt count Bytes mit dem Wert ch."
+      }
+    },
+    "std::memcmp": {
+      "signatures": [
+        "(const void *lhs, const void *rhs, size_t count)"
+      ],
+      "summary": {
+        "en": "Compares the first count bytes of two memory areas.",
+        "de": "Vergleicht die ersten count Bytes zweier Speicherbereiche."
+      }
+    },
+    "std::strlen": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Returns the length of a string without the terminating null.",
+        "de": "Gibt die Länge einer Zeichenkette ohne die abschließende Null zurück."
+      }
+    },
+    "std::strcmp": {
+      "signatures": [
+        "(const char *lhs, const char *rhs)"
+      ],
+      "summary": {
+        "en": "Compares two strings (<0, 0, >0).",
+        "de": "Vergleicht zwei Zeichenketten (<0, 0, >0)."
+      }
+    },
+    "std::strcpy": {
+      "signatures": [
+        "(char *dest, const char *src)"
+      ],
+      "summary": {
+        "en": "Copies a string including its terminating null.",
+        "de": "Kopiert eine Zeichenkette einschließlich der abschließenden Null."
+      }
+    },
+    "std::strncpy": {
+      "signatures": [
+        "(char *dest, const char *src, size_t count)"
+      ],
+      "summary": {
+        "en": "Copies at most count characters (may leave dest unterminated).",
+        "de": "Kopiert höchstens count Zeichen (dest bleibt eventuell ohne Abschluss)."
+      }
+    },
+    "std::strchr": {
+      "signatures": [
+        "(const char *str, int ch)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a character in a string.",
+        "de": "Sucht das erste Vorkommen eines Zeichens in einer Zeichenkette."
+      }
+    },
+    "std::strstr": {
+      "signatures": [
+        "(const char *str, const char *substr)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a substring.",
+        "de": "Sucht das erste Vorkommen einer Teilzeichenkette."
+      }
+    },
+    "std::malloc": {
+      "signatures": [
+        "(size_t size)"
+      ],
+      "summary": {
+        "en": "Allocates size bytes of uninitialized memory.",
+        "de": "Reserviert size Bytes nicht initialisierten Speicher."
+      }
+    },
+    "std::calloc": {
+      "signatures": [
+        "(size_t num, size_t size)"
+      ],
+      "summary": {
+        "en": "Allocates zeroed memory for num objects of size bytes.",
+        "de": "Reserviert mit Nullen gefüllten Speicher für num Objekte zu je size Bytes."
+      }
+    },
+    "std::realloc": {
+      "signatures": [
+        "(void *ptr, size_t new_size)"
+      ],
+      "summary": {
+        "en": "Resizes a memory block, moving it if necessary.",
+        "de": "Ändert die Größe eines Speicherblocks und verschiebt ihn bei Bedarf."
+      }
+    },
+    "std::free": {
+      "signatures": [
+        "(void *ptr)"
+      ],
+      "summary": {
+        "en": "Releases memory allocated by malloc, calloc or realloc.",
+        "de": "Gibt mit malloc, calloc oder realloc reservierten Speicher frei."
+      }
+    },
+    "std::abort": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Ends the program abnormally (raises SIGABRT).",
+        "de": "Beendet das Programm abnormal (löst SIGABRT aus)."
+      }
+    },
+    "std::fopen": {
+      "signatures": [
+        "(const char *filename, const char *mode)"
+      ],
+      "summary": {
+        "en": "Opens a file and returns a stream, or NULL on failure.",
+        "de": "Öffnet eine Datei und gibt einen Stream zurück, bei einem Fehler NULL."
+      }
+    },
+    "std::fclose": {
+      "signatures": [
+        "(FILE *stream)"
+      ],
+      "summary": {
+        "en": "Flushes and closes a stream.",
+        "de": "Leert und schließt einen Stream."
+      }
+    },
+    "std::fread": {
+      "signatures": [
+        "(void *buffer, size_t size, size_t count, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reads up to count objects of size bytes from a stream.",
+        "de": "Liest bis zu count Objekte zu je size Bytes aus einem Stream."
+      }
+    },
+    "std::fwrite": {
+      "signatures": [
+        "(const void *buffer, size_t size, size_t count, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Writes count objects of size bytes to a stream.",
+        "de": "Schreibt count Objekte zu je size Bytes in einen Stream."
+      }
+    },
+    "std::fgets": {
+      "signatures": [
+        "(char *str, int count, FILE *stream)"
+      ],
+      "summary": {
+        "en": "Reads at most count - 1 characters up to and including a newline.",
+        "de": "Liest höchstens count - 1 Zeichen bis einschließlich eines Zeilenumbruchs."
+      }
+    },
+    "std::puts": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Writes a string and a newline to stdout.",
+        "de": "Schreibt eine Zeichenkette und einen Zeilenumbruch nach stdout."
+      }
+    },
+    "std::qsort": {
+      "signatures": [
+        "(void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *))"
+      ],
+      "summary": {
+        "en": "Sorts an array with a comparison function.",
+        "de": "Sortiert ein Array mit einer Vergleichsfunktion."
+      }
+    },
+    "std::rand": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns a pseudo-random number between 0 and RAND_MAX.",
+        "de": "Gibt eine Pseudozufallszahl zwischen 0 und RAND_MAX zurück."
+      }
+    },
+    "std::srand": {
+      "signatures": [
+        "(unsigned seed)"
+      ],
+      "summary": {
+        "en": "Seeds the pseudo-random number generator used by rand.",
+        "de": "Setzt den Startwert des Pseudozufallsgenerators von rand."
+      }
+    },
+    "std::atoi": {
+      "signatures": [
+        "(const char *str)"
+      ],
+      "summary": {
+        "en": "Converts a string to int (no error checking).",
+        "de": "Wandelt eine Zeichenkette in int um (ohne Fehlerprüfung)."
+      }
+    },
+    "std::strtol": {
+      "signatures": [
+        "(const char *str, char **str_end, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to long in the given base.",
+        "de": "Wandelt eine Zeichenkette zur angegebenen Basis in long um."
+      }
+    },
+    "std::strtod": {
+      "signatures": [
+        "(const char *str, char **str_end)"
+      ],
+      "summary": {
+        "en": "Converts a string to double.",
+        "de": "Wandelt eine Zeichenkette in double um."
+      }
+    },
+    "std::isdigit": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a decimal digit.",
+        "de": "Prüft, ob ein Zeichen eine Dezimalziffer ist."
+      }
+    },
+    "std::isspace": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is white space.",
+        "de": "Prüft, ob ein Zeichen ein Leerraumzeichen ist."
+      }
+    },
+    "std::isalpha": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Checks whether a character is a letter.",
+        "de": "Prüft, ob ein Zeichen ein Buchstabe ist."
+      }
+    },
+    "std::tolower": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Converts a character to lowercase.",
+        "de": "Wandelt ein Zeichen in einen Kleinbuchstaben um."
+      }
+    },
+    "std::toupper": {
+      "signatures": [
+        "(int ch)"
+      ],
+      "summary": {
+        "en": "Converts a character to uppercase.",
+        "de": "Wandelt ein Zeichen in einen Großbuchstaben um."
+      }
+    },
+    "std::time": {
+      "signatures": [
+        "(time_t *arg)"
+      ],
+      "summary": {
+        "en": "Returns the current calendar time (also stored in *arg if not NULL).",
+        "de": "Gibt die aktuelle Kalenderzeit zurück (auch in *arg, falls nicht NULL)."
+      }
+    },
+    "std::strftime": {
+      "signatures": [
+        "(char *str, size_t count, const char *format, const struct tm *tp)"
+      ],
+      "summary": {
+        "en": "Formats a broken-down time as text.",
+        "de": "Formatiert eine zerlegte Zeit als Text."
+      }
+    },
+    "std::sin": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the sine (in radians).",
+        "de": "Berechnet den Sinus (im Bogenmaß)."
+      }
+    },
+    "std::cos": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the cosine (in radians).",
+        "de": "Berechnet den Kosinus (im Bogenmaß)."
+      }
+    },
+    "std::exp": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes e raised to the power arg.",
+        "de": "Berechnet e hoch arg."
+      }
+    },
+    "std::log": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the natural logarithm.",
+        "de": "Berechnet den natürlichen Logarithmus."
+      }
+    },
+    "std::log10": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Computes the base-10 logarithm.",
+        "de": "Berechnet den Zehnerlogarithmus."
+      }
+    },
+    "std::fabs": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value of a floating-point number.",
+        "de": "Gibt den Betrag einer Gleitkommazahl zurück."
+      }
+    },
+    "std::fmod": {
+      "signatures": [
+        "(double x, double y)"
+      ],
+      "summary": {
+        "en": "Computes the floating-point remainder of x/y (sign of x).",
+        "de": "Berechnet den Gleitkommarest von x/y (Vorzeichen von x)."
+      }
+    },
+    "std::atan2": {
+      "signatures": [
+        "(double y, double x)"
+      ],
+      "summary": {
+        "en": "Computes the arc tangent of y/x using the signs to find the quadrant.",
+        "de": "Berechnet den Arkustangens von y/x und bestimmt den Quadranten aus den Vorzeichen."
+      }
+    },
+    "std::trunc": {
+      "signatures": [
+        "(double arg)"
+      ],
+      "summary": {
+        "en": "Rounds toward zero.",
+        "de": "Rundet in Richtung null."
+      }
+    },
+    "std::sort": {
+      "signatures": [
+        "(RandomIt first, RandomIt last)",
+        "(RandomIt first, RandomIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Sorts a range in ascending order (not stable).",
+        "de": "Sortiert einen Bereich aufsteigend (nicht stabil)."
+      }
+    },
+    "std::stable_sort": {
+      "signatures": [
+        "(RandomIt first, RandomIt last)",
+        "(RandomIt first, RandomIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Sorts a range, keeping the order of equal elements.",
+        "de": "Sortiert einen Bereich und erhält die Reihenfolge gleicher Elemente."
+      }
+    },
+    "std::partial_sort": {
+      "signatures": [
+        "(RandomIt first, RandomIt middle, RandomIt last)",
+        "(RandomIt first, RandomIt middle, RandomIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Sorts the first elements of a range up to middle.",
+        "de": "Sortiert die ersten Elemente eines Bereichs bis middle."
+      }
+    },
+    "std::nth_element": {
+      "signatures": [
+        "(RandomIt first, RandomIt nth, RandomIt last)",
+        "(RandomIt first, RandomIt nth, RandomIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Puts the element that belongs at nth in sorted order there and partitions around it.",
+        "de": "Setzt das Element, das sortiert an nth gehört, dorthin und teilt den Bereich darum auf."
+      }
+    },
+    "std::is_sorted": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last)",
+        "(ForwardIt first, ForwardIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Checks whether a range is sorted.",
+        "de": "Prüft, ob ein Bereich sortiert ist."
+      }
+    },
+    "std::find": {
+      "signatures": [
+        "(InputIt first, InputIt last, const T &value)"
+      ],
+      "summary": {
+        "en": "Finds the first element equal to value.",
+        "de": "Sucht das erste Element, das gleich value ist."
+      }
+    },
+    "std::find_if": {
+      "signatures": [
+        "(InputIt first, InputIt last, UnaryPred p)"
+      ],
+      "summary": {
+        "en": "Finds the first element for which p is true.",
+        "de": "Sucht das erste Element, für das p wahr ist."
+      }
+    },
+    "std::find_if_not": {
+      "signatures": [
+        "(InputIt first, InputIt last, UnaryPred q)"
+      ],
+      "summary": {
+        "en": "Finds the first element for which q is false.",
+        "de": "Sucht das erste Element, für das q falsch ist."
+      }
+    },
+    "std::count": {
+      "signatures": [
+        "(InputIt first, InputIt last, const T &value)"
+      ],
+      "summary": {
+        "en": "Counts the elements equal to value.",
+        "de": "Zählt die Elemente, die gleich value sind."
+      }
+    },
+    "std::count_if": {
+      "signatures": [
+        "(InputIt first, InputIt last, UnaryPred p)"
+      ],
+      "summary": {
+        "en": "Counts the elements for which p is true.",
+        "de": "Zählt die Elemente, für die p wahr ist."
+      }
+    },
+    "std::copy": {
+      "signatures": [
+        "(InputIt first, InputIt last, OutputIt d_first)"
+      ],
+      "summary": {
+        "en": "Copies a range to d_first.",
+        "de": "Kopiert einen Bereich nach d_first."
+      }
+    },
+    "std::copy_if": {
+      "signatures": [
+        "(InputIt first, InputIt last, OutputIt d_first, UnaryPred pred)"
+      ],
+      "summary": {
+        "en": "Copies the elements for which pred is true.",
+        "de": "Kopiert die Elemente, für die pred wahr ist."
+      }
+    },
+    "std::copy_n": {
+      "signatures": [
+        "(InputIt first, Size count, OutputIt result)"
+      ],
+      "summary": {
+        "en": "Copies count elements to result.",
+        "de": "Kopiert count Elemente nach result."
+      }
+    },
+    "std::copy_backward": {
+      "signatures": [
+        "(BidirIt1 first, BidirIt1 last, BidirIt2 d_last)"
+      ],
+      "summary": {
+        "en": "Copies a range backwards so that it ends at d_last.",
+        "de": "Kopiert einen Bereich rückwärts, sodass er bei d_last endet."
+      }
+    },
+    "std::move": {
+      "signatures": [
+        "(T &&t)",
+        "(InputIt first, InputIt last, OutputIt d_first)"
+      ],
+      "summary": {
+        "en": "Casts t to an rvalue so it can be moved from; with a range, moves the elements to d_first.",
+        "de": "Wandelt t in einen R-Wert, damit er verschoben werden kann; mit einem Bereich werden die Elemente nach d_first verschoben."
+      }
+    },
+    "std::move_backward": {
+      "signatures": [
+        "(BidirIt1 first, BidirIt1 last, BidirIt2 d_last)"
+      ],
+      "summary": {
+        "en": "Moves a range backwards so that it ends at d_last.",
+        "de": "Verschiebt einen Bereich rückwärts, sodass er bei d_last endet."
+      }
+    },
+    "std::fill": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, const T &value)"
+      ],
+      "summary": {
+        "en": "Assigns value to every element of a range.",
+        "de": "Weist jedem Element eines Bereichs value zu."
+      }
+    },
+    "std::fill_n": {
+      "signatures": [
+        "(OutputIt first, Size count, const T &value)"
+      ],
+      "summary": {
+        "en": "Assigns value to the first count elements.",
+        "de": "Weist den ersten count Elementen value zu."
+      }
+    },
+    "std::transform": {
+      "signatures": [
+        "(InputIt first1, InputIt last1, OutputIt d_first, UnaryOp unary_op)",
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, OutputIt d_first, BinaryOp binary_op)"
+      ],
+      "summary": {
+        "en": "Applies a function to a range (or two) and stores the results at d_first.",
+        "de": "Wendet eine Funktion auf einen Bereich (oder zwei) an und speichert die Ergebnisse ab d_first."
+      }
+    },
+    "std::generate": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, Generator g)"
+      ],
+      "summary": {
+        "en": "Assigns the results of successive calls of g to a range.",
+        "de": "Weist einem Bereich die Ergebnisse aufeinanderfolgender Aufrufe von g zu."
+      }
+    },
+    "std::generate_n": {
+      "signatures": [
+        "(OutputIt first, Size count, Generator g)"
+      ],
+      "summary": {
+        "en": "Assigns the results of count calls of g.",
+        "de": "Weist die Ergebnisse von count Aufrufen von g zu."
+      }
+    },
+    "std::remove": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, const T &value)"
+      ],
+      "summary": {
+        "en": "Moves elements not equal to value to the front and returns the new end (use with erase).",
+        "de": "Schiebt Elemente ungleich value nach vorn und gibt das neue Ende zurück (mit erase verwenden)."
+      }
+    },
+    "std::remove_if": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, UnaryPred p)"
+      ],
+      "summary": {
+        "en": "Moves elements for which p is false to the front and returns the new end.",
+        "de": "Schiebt Elemente, für die p falsch ist, nach vorn und gibt das neue Ende zurück."
+      }
+    },
+    "std::replace": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, const T &old_value, const T &new_value)"
+      ],
+      "summary": {
+        "en": "Replaces every old_value with new_value.",
+        "de": "Ersetzt jedes old_value durch new_value."
+      }
+    },
+    "std::replace_if": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, UnaryPred p, const T &new_value)"
+      ],
+      "summary": {
+        "en": "Replaces elements for which p is true with new_value.",
+        "de": "Ersetzt Elemente, für die p wahr ist, durch new_value."
+      }
+    },
+    "std::reverse": {
+      "signatures": [
+        "(BidirIt first, BidirIt last)"
+      ],
+      "summary": {
+        "en": "Reverses the order of a range.",
+        "de": "Kehrt die Reihenfolge eines Bereichs um."
+      }
+    },
+    "std::rotate": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt middle, ForwardIt last)"
+      ],
+      "summary": {
+        "en": "Rotates a range so that middle becomes the first element.",
+        "de": "Rotiert einen Bereich, sodass middle das erste Element wird."
+      }
+    },
+    "std::unique": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last)",
+        "(ForwardIt first, ForwardIt last, BinaryPred p)"
+      ],
+      "summary": {
+        "en": "Removes consecutive duplicates and returns the new end.",
+        "de": "Entfernt aufeinanderfolgende Duplikate und gibt das neue Ende zurück."
+      }
+    },
+    "std::lower_bound": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, const T &value)",
+        "(ForwardIt first, ForwardIt last, const T &value, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns the first element not less than value in a sorted range.",
+        "de": "Gibt in einem sortierten Bereich das erste Element zurück, das nicht kleiner als value ist."
+      }
+    },
+    "std::upper_bound": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, const T &value)",
+        "(ForwardIt first, ForwardIt last, const T &value, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns the first element greater than value in a sorted range.",
+        "de": "Gibt in einem sortierten Bereich das erste Element zurück, das größer als value ist."
+      }
+    },
+    "std::equal_range": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, const T &value)",
+        "(ForwardIt first, ForwardIt last, const T &value, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns the range of elements equal to value in a sorted range.",
+        "de": "Gibt den Teilbereich der Elemente gleich value in einem sortierten Bereich zurück."
+      }
+    },
+    "std::binary_search": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, const T &value)",
+        "(ForwardIt first, ForwardIt last, const T &value, Compare comp)"
+      ],
+      "summary": {
+        "en": "Checks whether a sorted range contains value.",
+        "de": "Prüft, ob ein sortierter Bereich value enthält."
+      }
+    },
+    "std::merge": {
+      "signatures": [
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt d_first)",
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt d_first, Compare comp)"
+      ],
+      "summary": {
+        "en": "Merges two sorted ranges into d_first.",
+        "de": "Führt zwei sortierte Bereiche nach d_first zusammen."
+      }
+    },
+    "std::min": {
+      "signatures": [
+        "(const T &a, const T &b)",
+        "(std::initializer_list<T> ilist)",
+        "(const T &a, const T &b, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns the smaller of the values.",
+        "de": "Gibt den kleineren der Werte zurück."
+      }
+    },
+    "std::max": {
+      "signatures": [
+        "(const T &a, const T &b)",
+        "(std::initializer_list<T> ilist)",
+        "(const T &a, const T &b, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns the larger of the values.",
+        "de": "Gibt den größeren der Werte zurück."
+      }
+    },
+    "std::minmax": {
+      "signatures": [
+        "(const T &a, const T &b)",
+        "(std::initializer_list<T> ilist)",
+        "(const T &a, const T &b, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns a pair of the smaller and the larger value.",
+        "de": "Gibt ein Paar aus kleinerem und größerem Wert zurück."
+      }
+    },
+    "std::min_element": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last)",
+        "(ForwardIt first, ForwardIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns an iterator to the smallest element.",
+        "de": "Gibt einen Iterator auf das kleinste Element zurück."
+      }
+    },
+    "std::max_element": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last)",
+        "(ForwardIt first, ForwardIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns an iterator to the largest element.",
+        "de": "Gibt einen Iterator auf das größte Element zurück."
+      }
+    },
+    "std::minmax_element": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last)",
+        "(ForwardIt first, ForwardIt last, Compare comp)"
+      ],
+      "summary": {
+        "en": "Returns iterators to the smallest and the largest element.",
+        "de": "Gibt Iteratoren auf das kleinste und das größte Element zurück."
+      }
+    },
+    "std::clamp": {
+      "signatures": [
+        "(const T &v, const T &lo, const T &hi)",
+        "(const T &v, const T &lo, const T &hi, Compare comp)"
+      ],
+      "summary": {
+        "en": "Limits v to the range [lo, hi].",
+        "de": "Begrenzt v auf den Bereich [lo, hi]."
+      }
+    },
+    "std::all_of": {
+      "signatures": [
+        "(InputIt first, InputIt last, UnaryPred p)"
+      ],
+      "summary": {
+        "en": "Checks whether p is true for all elements.",
+        "de": "Prüft, ob p für alle Elemente wahr ist."
+      }
+    },
+    "std::any_of": {
+      "signatures": [
+        "(InputIt first, InputIt last, UnaryPred p)"
+      ],
+      "summary": {
+        "en": "Checks whether p is true for at least one element.",
+        "de": "Prüft, ob p für mindestens ein Element wahr ist."
+      }
+    },
+    "std::none_of": {
+      "signatures": [
+        "(InputIt first, InputIt last, UnaryPred p)"
+      ],
+      "summary": {
+        "en": "Checks whether p is true for no element.",
+        "de": "Prüft, ob p für kein Element wahr ist."
+      }
+    },
+    "std::for_each": {
+      "signatures": [
+        "(InputIt first, InputIt last, UnaryFunc f)"
+      ],
+      "summary": {
+        "en": "Calls f for every element of a range.",
+        "de": "Ruft f für jedes Element eines Bereichs auf."
+      }
+    },
+    "std::equal": {
+      "signatures": [
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2)",
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, BinaryPred p)",
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, BinaryPred p)"
+      ],
+      "summary": {
+        "en": "Checks whether two ranges are equal.",
+        "de": "Prüft, ob zwei Bereiche gleich sind."
+      }
+    },
+    "std::mismatch": {
+      "signatures": [
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2)",
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, BinaryPred p)"
+      ],
+      "summary": {
+        "en": "Returns the first position where two ranges differ.",
+        "de": "Gibt die erste Stelle zurück, an der sich zwei Bereiche unterscheiden."
+      }
+    },
+    "std::search": {
+      "signatures": [
+        "(ForwardIt1 first, ForwardIt1 last, ForwardIt2 s_first, ForwardIt2 s_last)",
+        "(ForwardIt1 first, ForwardIt1 last, ForwardIt2 s_first, ForwardIt2 s_last, BinaryPred p)"
+      ],
+      "summary": {
+        "en": "Finds the first occurrence of a subsequence.",
+        "de": "Sucht das erste Vorkommen einer Teilfolge."
+      }
+    },
+    "std::shuffle": {
+      "signatures": [
+        "(RandomIt first, RandomIt last, URBG &&g)"
+      ],
+      "summary": {
+        "en": "Puts the elements in random order using the generator g.",
+        "de": "Bringt die Elemente mit dem Generator g in zufällige Reihenfolge."
+      }
+    },
+    "std::partition": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, UnaryPred p)"
+      ],
+      "summary": {
+        "en": "Moves elements for which p is true before the others.",
+        "de": "Stellt Elemente, für die p wahr ist, vor die anderen."
+      }
+    },
+    "std::ranges::sort": {
+      "signatures": [
+        "(R &&r)",
+        "(R &&r, Comp comp)",
+        "(I first, S last, Comp comp, Proj proj)"
+      ],
+      "summary": {
+        "en": "Sorts a range (with optional comparison and projection).",
+        "de": "Sortiert einen Bereich (wahlweise mit Vergleich und Projektion)."
+      }
+    },
+    "std::ranges::find": {
+      "signatures": [
+        "(R &&r, const T &value)",
+        "(R &&r, const T &value, Proj proj)",
+        "(I first, S last, const T &value, Proj proj)"
+      ],
+      "summary": {
+        "en": "Finds the first element equal to value.",
+        "de": "Sucht das erste Element, das gleich value ist."
+      }
+    },
+    "std::ranges::copy": {
+      "signatures": [
+        "(R &&r, O result)",
+        "(I first, S last, O result)"
+      ],
+      "summary": {
+        "en": "Copies a range to result.",
+        "de": "Kopiert einen Bereich nach result."
+      }
+    },
+    "std::iota": {
+      "signatures": [
+        "(ForwardIt first, ForwardIt last, T value)"
+      ],
+      "summary": {
+        "en": "Fills a range with value, value + 1, value + 2 ...",
+        "de": "Füllt einen Bereich mit value, value + 1, value + 2 ..."
+      }
+    },
+    "std::accumulate": {
+      "signatures": [
+        "(InputIt first, InputIt last, T init)",
+        "(InputIt first, InputIt last, T init, BinaryOp op)"
+      ],
+      "summary": {
+        "en": "Sums up a range starting with init (or folds it with op).",
+        "de": "Summiert einen Bereich ab init (oder faltet ihn mit op)."
+      }
+    },
+    "std::reduce": {
+      "signatures": [
+        "(InputIt first, InputIt last)",
+        "(InputIt first, InputIt last, T init)",
+        "(InputIt first, InputIt last, T init, BinaryOp op)"
+      ],
+      "summary": {
+        "en": "Like accumulate, but the order of the operations is unspecified.",
+        "de": "Wie accumulate, aber die Reihenfolge der Operationen ist nicht festgelegt."
+      }
+    },
+    "std::inner_product": {
+      "signatures": [
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, T init)",
+        "(InputIt1 first1, InputIt1 last1, InputIt2 first2, T init, BinaryOp1 op1, BinaryOp2 op2)"
+      ],
+      "summary": {
+        "en": "Computes the inner product of two ranges plus init.",
+        "de": "Berechnet das Skalarprodukt zweier Bereiche plus init."
+      }
+    },
+    "std::partial_sum": {
+      "signatures": [
+        "(InputIt first, InputIt last, OutputIt d_first)",
+        "(InputIt first, InputIt last, OutputIt d_first, BinaryOp op)"
+      ],
+      "summary": {
+        "en": "Writes the running sums of a range to d_first.",
+        "de": "Schreibt die laufenden Summen eines Bereichs nach d_first."
+      }
+    },
+    "std::gcd": {
+      "signatures": [
+        "(M m, N n)"
+      ],
+      "summary": {
+        "en": "Returns the greatest common divisor.",
+        "de": "Gibt den größten gemeinsamen Teiler zurück."
+      }
+    },
+    "std::lcm": {
+      "signatures": [
+        "(M m, N n)"
+      ],
+      "summary": {
+        "en": "Returns the least common multiple.",
+        "de": "Gibt das kleinste gemeinsame Vielfache zurück."
+      }
+    },
+    "std::swap": {
+      "signatures": [
+        "(T &a, T &b)"
+      ],
+      "summary": {
+        "en": "Exchanges the values of a and b.",
+        "de": "Vertauscht die Werte von a und b."
+      }
+    },
+    "std::exchange": {
+      "signatures": [
+        "(T &obj, U &&new_value)"
+      ],
+      "summary": {
+        "en": "Assigns new_value to obj and returns the old value.",
+        "de": "Weist obj new_value zu und gibt den alten Wert zurück."
+      }
+    },
+    "std::forward": {
+      "signatures": [
+        "(std::remove_reference_t<T> &t)"
+      ],
+      "summary": {
+        "en": "Forwards an argument keeping its value category (std::forward<T>(t)).",
+        "de": "Leitet ein Argument mit seiner Wertkategorie weiter (std::forward<T>(t))."
+      }
+    },
+    "std::make_pair": {
+      "signatures": [
+        "(T1 &&x, T2 &&y)"
+      ],
+      "summary": {
+        "en": "Creates a std::pair, deducing the types.",
+        "de": "Erzeugt ein std::pair und leitet die Typen ab."
+      }
+    },
+    "std::make_tuple": {
+      "signatures": [
+        "(Types&&... args)"
+      ],
+      "summary": {
+        "en": "Creates a std::tuple, deducing the types.",
+        "de": "Erzeugt ein std::tuple und leitet die Typen ab."
+      }
+    },
+    "std::tie": {
+      "signatures": [
+        "(Types&... args)"
+      ],
+      "summary": {
+        "en": "Creates a tuple of references, e.g. to unpack a tuple.",
+        "de": "Erzeugt ein Tupel aus Referenzen, z. B. zum Entpacken eines Tupels."
+      }
+    },
+    "std::get": {
+      "signatures": [
+        "(tuple_or_variant &t)"
+      ],
+      "summary": {
+        "en": "Accesses an element of a tuple, pair, array or variant (std::get<I>(t)).",
+        "de": "Greift auf ein Element eines Tupels, Paars, Arrays oder Variants zu (std::get<I>(t))."
+      }
+    },
+    "std::make_unique": {
+      "signatures": [
+        "(Args&&... args)"
+      ],
+      "summary": {
+        "en": "Creates an object owned by a std::unique_ptr.",
+        "de": "Erzeugt ein Objekt im Besitz eines std::unique_ptr."
+      }
+    },
+    "std::make_shared": {
+      "signatures": [
+        "(Args&&... args)"
+      ],
+      "summary": {
+        "en": "Creates an object owned by a std::shared_ptr (one allocation).",
+        "de": "Erzeugt ein Objekt im Besitz eines std::shared_ptr (eine Speicheranforderung)."
+      }
+    },
+    "std::allocate_shared": {
+      "signatures": [
+        "(const Alloc &alloc, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Creates an object owned by a std::shared_ptr using an allocator.",
+        "de": "Erzeugt ein Objekt im Besitz eines std::shared_ptr mit einem Allokator."
+      }
+    },
+    "std::dynamic_pointer_cast": {
+      "signatures": [
+        "(const std::shared_ptr<U> &r)"
+      ],
+      "summary": {
+        "en": "Casts a shared_ptr with dynamic_cast.",
+        "de": "Wandelt einen shared_ptr mit dynamic_cast um."
+      }
+    },
+    "std::static_pointer_cast": {
+      "signatures": [
+        "(const std::shared_ptr<U> &r)"
+      ],
+      "summary": {
+        "en": "Casts a shared_ptr with static_cast.",
+        "de": "Wandelt einen shared_ptr mit static_cast um."
+      }
+    },
+    "std::const_pointer_cast": {
+      "signatures": [
+        "(const std::shared_ptr<U> &r)"
+      ],
+      "summary": {
+        "en": "Casts a shared_ptr with const_cast.",
+        "de": "Wandelt einen shared_ptr mit const_cast um."
+      }
+    },
+    "std::addressof": {
+      "signatures": [
+        "(T &arg)"
+      ],
+      "summary": {
+        "en": "Returns the real address of arg, even if operator& is overloaded.",
+        "de": "Gibt die echte Adresse von arg zurück, auch bei überladenem operator&."
+      }
+    },
+    "std::as_const": {
+      "signatures": [
+        "(T &t)"
+      ],
+      "summary": {
+        "en": "Returns a const reference to t.",
+        "de": "Gibt eine const-Referenz auf t zurück."
+      }
+    },
+    "std::to_underlying": {
+      "signatures": [
+        "(Enum e)"
+      ],
+      "summary": {
+        "en": "Converts an enumeration value to its underlying type.",
+        "de": "Wandelt einen Aufzählungswert in seinen zugrunde liegenden Typ um."
+      }
+    },
+    "std::launder": {
+      "signatures": [
+        "(T *p)"
+      ],
+      "summary": {
+        "en": "Returns a pointer to the object now at the address of p.",
+        "de": "Gibt einen Zeiger auf das Objekt zurück, das jetzt an der Adresse von p liegt."
+      }
+    },
+    "std::bit_cast": {
+      "signatures": [
+        "(const From &from)"
+      ],
+      "summary": {
+        "en": "Reinterprets the bytes of an object as another type of the same size.",
+        "de": "Deutet die Bytes eines Objekts als anderen Typ gleicher Größe."
+      }
+    },
+    "std::bind": {
+      "signatures": [
+        "(F &&f, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Binds arguments to a callable (placeholders _1, _2 ...).",
+        "de": "Bindet Argumente an ein aufrufbares Objekt (Platzhalter _1, _2 ...)."
+      }
+    },
+    "std::invoke": {
+      "signatures": [
+        "(F &&f, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Calls any callable, including member pointers, with args.",
+        "de": "Ruft ein beliebiges aufrufbares Objekt, auch Memberzeiger, mit args auf."
+      }
+    },
+    "std::ref": {
+      "signatures": [
+        "(T &t)"
+      ],
+      "summary": {
+        "en": "Wraps t in a std::reference_wrapper.",
+        "de": "Verpackt t in einen std::reference_wrapper."
+      }
+    },
+    "std::cref": {
+      "signatures": [
+        "(const T &t)"
+      ],
+      "summary": {
+        "en": "Wraps t in a const std::reference_wrapper.",
+        "de": "Verpackt t in einen konstanten std::reference_wrapper."
+      }
+    },
+    "std::to_string": {
+      "signatures": [
+        "(int value)"
+      ],
+      "summary": {
+        "en": "Converts a number to a std::string.",
+        "de": "Wandelt eine Zahl in einen std::string um."
+      }
+    },
+    "std::to_wstring": {
+      "signatures": [
+        "(int value)"
+      ],
+      "summary": {
+        "en": "Converts a number to a std::wstring.",
+        "de": "Wandelt eine Zahl in einen std::wstring um."
+      }
+    },
+    "std::stoi": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)",
+        "(const std::string &str, std::size_t *pos, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to int (throws on error).",
+        "de": "Wandelt eine Zeichenkette in int um (wirft bei Fehlern)."
+      }
+    },
+    "std::stol": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)",
+        "(const std::string &str, std::size_t *pos, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to long (throws on error).",
+        "de": "Wandelt eine Zeichenkette in long um (wirft bei Fehlern)."
+      }
+    },
+    "std::stoll": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)",
+        "(const std::string &str, std::size_t *pos, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to long long (throws on error).",
+        "de": "Wandelt eine Zeichenkette in long long um (wirft bei Fehlern)."
+      }
+    },
+    "std::stoul": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)",
+        "(const std::string &str, std::size_t *pos, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to unsigned long (throws on error).",
+        "de": "Wandelt eine Zeichenkette in unsigned long um (wirft bei Fehlern)."
+      }
+    },
+    "std::stoull": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)",
+        "(const std::string &str, std::size_t *pos, int base)"
+      ],
+      "summary": {
+        "en": "Converts a string to unsigned long long (throws on error).",
+        "de": "Wandelt eine Zeichenkette in unsigned long long um (wirft bei Fehlern)."
+      }
+    },
+    "std::stof": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)"
+      ],
+      "summary": {
+        "en": "Converts a string to float (throws on error).",
+        "de": "Wandelt eine Zeichenkette in float um (wirft bei Fehlern)."
+      }
+    },
+    "std::stod": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)"
+      ],
+      "summary": {
+        "en": "Converts a string to double (throws on error).",
+        "de": "Wandelt eine Zeichenkette in double um (wirft bei Fehlern)."
+      }
+    },
+    "std::stold": {
+      "signatures": [
+        "(const std::string &str)",
+        "(const std::string &str, std::size_t *pos)"
+      ],
+      "summary": {
+        "en": "Converts a string to long double (throws on error).",
+        "de": "Wandelt eine Zeichenkette in long double um (wirft bei Fehlern)."
+      }
+    },
+    "std::getline": {
+      "signatures": [
+        "(std::istream &input, std::string &str)",
+        "(std::istream &input, std::string &str, char delim)"
+      ],
+      "summary": {
+        "en": "Reads characters into str up to a newline (or delim).",
+        "de": "Liest Zeichen bis zu einem Zeilenumbruch (oder delim) in str."
+      }
+    },
+    "std::begin": {
+      "signatures": [
+        "(C &c)"
+      ],
+      "summary": {
+        "en": "Returns an iterator to the start of a container or array.",
+        "de": "Gibt einen Iterator auf den Anfang eines Containers oder Arrays zurück."
+      }
+    },
+    "std::end": {
+      "signatures": [
+        "(C &c)"
+      ],
+      "summary": {
+        "en": "Returns an iterator past the end of a container or array.",
+        "de": "Gibt einen Iterator hinter das Ende eines Containers oder Arrays zurück."
+      }
+    },
+    "std::size": {
+      "signatures": [
+        "(const C &c)"
+      ],
+      "summary": {
+        "en": "Returns the number of elements of a container or array.",
+        "de": "Gibt die Anzahl der Elemente eines Containers oder Arrays zurück."
+      }
+    },
+    "std::ssize": {
+      "signatures": [
+        "(const C &c)"
+      ],
+      "summary": {
+        "en": "Returns the number of elements as a signed type.",
+        "de": "Gibt die Anzahl der Elemente als vorzeichenbehafteten Typ zurück."
+      }
+    },
+    "std::data": {
+      "signatures": [
+        "(C &c)"
+      ],
+      "summary": {
+        "en": "Returns a pointer to the elements of a container or array.",
+        "de": "Gibt einen Zeiger auf die Elemente eines Containers oder Arrays zurück."
+      }
+    },
+    "std::empty": {
+      "signatures": [
+        "(const C &c)"
+      ],
+      "summary": {
+        "en": "Checks whether a container is empty.",
+        "de": "Prüft, ob ein Container leer ist."
+      }
+    },
+    "std::advance": {
+      "signatures": [
+        "(InputIt &it, Distance n)"
+      ],
+      "summary": {
+        "en": "Moves an iterator n steps.",
+        "de": "Bewegt einen Iterator um n Schritte."
+      }
+    },
+    "std::next": {
+      "signatures": [
+        "(InputIt it)",
+        "(InputIt it, Distance n)"
+      ],
+      "summary": {
+        "en": "Returns the iterator n steps (default 1) after it.",
+        "de": "Gibt den Iterator n Schritte (Standard 1) nach it zurück."
+      }
+    },
+    "std::prev": {
+      "signatures": [
+        "(BidirIt it)",
+        "(BidirIt it, Distance n)"
+      ],
+      "summary": {
+        "en": "Returns the iterator n steps (default 1) before it.",
+        "de": "Gibt den Iterator n Schritte (Standard 1) vor it zurück."
+      }
+    },
+    "std::distance": {
+      "signatures": [
+        "(InputIt first, InputIt last)"
+      ],
+      "summary": {
+        "en": "Returns the number of steps from first to last.",
+        "de": "Gibt die Anzahl Schritte von first bis last zurück."
+      }
+    },
+    "std::back_inserter": {
+      "signatures": [
+        "(Container &c)"
+      ],
+      "summary": {
+        "en": "Creates an iterator that appends to c with push_back.",
+        "de": "Erzeugt einen Iterator, der mit push_back an c anhängt."
+      }
+    },
+    "std::front_inserter": {
+      "signatures": [
+        "(Container &c)"
+      ],
+      "summary": {
+        "en": "Creates an iterator that inserts at the front of c.",
+        "de": "Erzeugt einen Iterator, der vorn in c einfügt."
+      }
+    },
+    "std::inserter": {
+      "signatures": [
+        "(Container &c, typename Container::iterator i)"
+      ],
+      "summary": {
+        "en": "Creates an iterator that inserts into c at i.",
+        "de": "Erzeugt einen Iterator, der bei i in c einfügt."
+      }
+    },
+    "std::this_thread::sleep_for": {
+      "signatures": [
+        "(const std::chrono::duration<Rep, Period> &sleep_duration)"
+      ],
+      "summary": {
+        "en": "Blocks the current thread for at least the given duration.",
+        "de": "Blockiert den aktuellen Thread mindestens für die angegebene Dauer."
+      }
+    },
+    "std::this_thread::sleep_until": {
+      "signatures": [
+        "(const std::chrono::time_point<Clock, Duration> &sleep_time)"
+      ],
+      "summary": {
+        "en": "Blocks the current thread until the given time point.",
+        "de": "Blockiert den aktuellen Thread bis zum angegebenen Zeitpunkt."
+      }
+    },
+    "std::this_thread::get_id": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the id of the current thread.",
+        "de": "Gibt die ID des aktuellen Threads zurück."
+      }
+    },
+    "std::this_thread::yield": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Lets other threads run.",
+        "de": "Lässt andere Threads laufen."
+      }
+    },
+    "std::chrono::duration_cast": {
+      "signatures": [
+        "(const std::chrono::duration<Rep, Period> &d)"
+      ],
+      "summary": {
+        "en": "Converts a duration to another unit (std::chrono::duration_cast<ToDuration>(d)).",
+        "de": "Wandelt eine Dauer in eine andere Einheit um (std::chrono::duration_cast<ToDuration>(d))."
+      }
+    },
+    "std::chrono::system_clock::now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current wall-clock time.",
+        "de": "Gibt die aktuelle Uhrzeit zurück."
+      }
+    },
+    "std::chrono::steady_clock::now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current time of the monotonic clock (for measuring intervals).",
+        "de": "Gibt die aktuelle Zeit der monotonen Uhr zurück (zum Messen von Zeitspannen)."
+      }
+    },
+    "std::chrono::high_resolution_clock::now": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Returns the current time of the clock with the shortest tick.",
+        "de": "Gibt die aktuelle Zeit der Uhr mit dem kürzesten Takt zurück."
+      }
+    },
+    "std::lock": {
+      "signatures": [
+        "(Lockable1 &lock1, Lockable2 &lock2, LockableN&... lockn)"
+      ],
+      "summary": {
+        "en": "Locks several mutexes without deadlock.",
+        "de": "Sperrt mehrere Mutexe ohne Verklemmung."
+      }
+    },
+    "std::call_once": {
+      "signatures": [
+        "(std::once_flag &flag, Callable &&f, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Calls f exactly once, even from several threads.",
+        "de": "Ruft f genau einmal auf, auch aus mehreren Threads."
+      }
+    },
+    "std::async": {
+      "signatures": [
+        "(F &&f, Args&&... args)",
+        "(std::launch policy, F &&f, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Runs f asynchronously and returns a std::future for the result.",
+        "de": "Führt f asynchron aus und gibt ein std::future für das Ergebnis zurück."
+      }
+    },
+    "std::filesystem::exists": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Checks whether a path exists.",
+        "de": "Prüft, ob ein Pfad existiert."
+      }
+    },
+    "std::filesystem::is_directory": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Checks whether a path is a directory.",
+        "de": "Prüft, ob ein Pfad ein Verzeichnis ist."
+      }
+    },
+    "std::filesystem::is_regular_file": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Checks whether a path is a regular file.",
+        "de": "Prüft, ob ein Pfad eine normale Datei ist."
+      }
+    },
+    "std::filesystem::is_symlink": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Checks whether a path is a symbolic link.",
+        "de": "Prüft, ob ein Pfad ein symbolischer Link ist."
+      }
+    },
+    "std::filesystem::create_directory": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Creates a directory (the parent must exist).",
+        "de": "Erzeugt ein Verzeichnis (das übergeordnete muss existieren)."
+      }
+    },
+    "std::filesystem::create_directories": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Creates a directory and all missing parents.",
+        "de": "Erzeugt ein Verzeichnis und alle fehlenden übergeordneten."
+      }
+    },
+    "std::filesystem::remove": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Deletes a file or an empty directory.",
+        "de": "Löscht eine Datei oder ein leeres Verzeichnis."
+      }
+    },
+    "std::filesystem::remove_all": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Deletes a path and everything below it; returns the number removed.",
+        "de": "Löscht einen Pfad mit allem darunter; gibt die Anzahl zurück."
+      }
+    },
+    "std::filesystem::copy": {
+      "signatures": [
+        "(const std::filesystem::path &from, const std::filesystem::path &to)",
+        "(const std::filesystem::path &from, const std::filesystem::path &to, std::filesystem::copy_options options)"
+      ],
+      "summary": {
+        "en": "Copies files or directories.",
+        "de": "Kopiert Dateien oder Verzeichnisse."
+      }
+    },
+    "std::filesystem::copy_file": {
+      "signatures": [
+        "(const std::filesystem::path &from, const std::filesystem::path &to)",
+        "(const std::filesystem::path &from, const std::filesystem::path &to, std::filesystem::copy_options options)"
+      ],
+      "summary": {
+        "en": "Copies a single file.",
+        "de": "Kopiert eine einzelne Datei."
+      }
+    },
+    "std::filesystem::rename": {
+      "signatures": [
+        "(const std::filesystem::path &old_p, const std::filesystem::path &new_p)",
+        "(const std::filesystem::path &old_p, const std::filesystem::path &new_p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Renames or moves a file or directory.",
+        "de": "Benennt eine Datei oder ein Verzeichnis um oder verschiebt es."
+      }
+    },
+    "std::filesystem::file_size": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Returns the size of a file in bytes.",
+        "de": "Gibt die Größe einer Datei in Bytes zurück."
+      }
+    },
+    "std::filesystem::last_write_time": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::filesystem::file_time_type new_time)"
+      ],
+      "summary": {
+        "en": "Gets or sets the time of the last change.",
+        "de": "Liefert oder setzt den Zeitpunkt der letzten Änderung."
+      }
+    },
+    "std::filesystem::current_path": {
+      "signatures": [
+        "()",
+        "(const std::filesystem::path &p)"
+      ],
+      "summary": {
+        "en": "Gets or sets the current working directory.",
+        "de": "Liefert oder setzt das aktuelle Arbeitsverzeichnis."
+      }
+    },
+    "std::filesystem::absolute": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Returns an absolute path.",
+        "de": "Gibt einen absoluten Pfad zurück."
+      }
+    },
+    "std::filesystem::canonical": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Returns the absolute path without links, . and .. (must exist).",
+        "de": "Gibt den absoluten Pfad ohne Links, . und .. zurück (muss existieren)."
+      }
+    },
+    "std::filesystem::weakly_canonical": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Like canonical, but the path need not exist.",
+        "de": "Wie canonical, aber der Pfad muss nicht existieren."
+      }
+    },
+    "std::filesystem::relative": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, const std::filesystem::path &base)"
+      ],
+      "summary": {
+        "en": "Returns p relative to base (default: the current directory).",
+        "de": "Gibt p relativ zu base zurück (Standard: das aktuelle Verzeichnis)."
+      }
+    },
+    "std::filesystem::temp_directory_path": {
+      "signatures": [
+        "()",
+        "(std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Returns the directory for temporary files.",
+        "de": "Gibt das Verzeichnis für temporäre Dateien zurück."
+      }
+    },
+    "std::filesystem::space": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Returns capacity, free and available space of a file system.",
+        "de": "Gibt Kapazität, freien und verfügbaren Platz eines Dateisystems zurück."
+      }
+    },
+    "std::filesystem::status": {
+      "signatures": [
+        "(const std::filesystem::path &p)",
+        "(const std::filesystem::path &p, std::error_code &ec)"
+      ],
+      "summary": {
+        "en": "Returns the type and permissions of a path.",
+        "de": "Gibt Typ und Berechtigungen eines Pfads zurück."
+      }
+    },
+    "std::format": {
+      "signatures": [
+        "(std::format_string<Args...> fmt, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Formats args into a std::string ({} placeholders).",
+        "de": "Formatiert args in einen std::string ({}-Platzhalter)."
+      }
+    },
+    "std::format_to": {
+      "signatures": [
+        "(OutputIt out, std::format_string<Args...> fmt, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Formats args and writes them to an output iterator.",
+        "de": "Formatiert args und schreibt sie in einen Ausgabeiterator."
+      }
+    },
+    "std::vformat": {
+      "signatures": [
+        "(std::string_view fmt, std::format_args args)"
+      ],
+      "summary": {
+        "en": "Formats type-erased arguments with a run-time format string.",
+        "de": "Formatiert typgelöschte Argumente mit einer Formatzeichenkette zur Laufzeit."
+      }
+    },
+    "std::print": {
+      "signatures": [
+        "(std::format_string<Args...> fmt, Args&&... args)",
+        "(std::FILE *stream, std::format_string<Args...> fmt, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Formats args and writes them to stdout (or a stream).",
+        "de": "Formatiert args und schreibt sie nach stdout (oder in einen Stream)."
+      }
+    },
+    "std::println": {
+      "signatures": [
+        "(std::format_string<Args...> fmt, Args&&... args)",
+        "(std::FILE *stream, std::format_string<Args...> fmt, Args&&... args)"
+      ],
+      "summary": {
+        "en": "Like std::print, followed by a newline.",
+        "de": "Wie std::print, gefolgt von einem Zeilenumbruch."
+      }
+    },
+    "std::abs": {
+      "signatures": [
+        "(int num)"
+      ],
+      "summary": {
+        "en": "Returns the absolute value.",
+        "de": "Gibt den Betrag zurück."
+      }
+    },
+    "std::sqrt": {
+      "signatures": [
+        "(double num)"
+      ],
+      "summary": {
+        "en": "Computes the square root.",
+        "de": "Berechnet die Quadratwurzel."
+      }
+    },
+    "std::pow": {
+      "signatures": [
+        "(double base, double exp)"
+      ],
+      "summary": {
+        "en": "Computes base raised to the power exp.",
+        "de": "Berechnet base hoch exp."
+      }
+    },
+    "std::floor": {
+      "signatures": [
+        "(double num)"
+      ],
+      "summary": {
+        "en": "Rounds down to the nearest integer.",
+        "de": "Rundet auf die nächste ganze Zahl ab."
+      }
+    },
+    "std::ceil": {
+      "signatures": [
+        "(double num)"
+      ],
+      "summary": {
+        "en": "Rounds up to the nearest integer.",
+        "de": "Rundet auf die nächste ganze Zahl auf."
+      }
+    },
+    "std::round": {
+      "signatures": [
+        "(double num)"
+      ],
+      "summary": {
+        "en": "Rounds to the nearest integer, halves away from zero.",
+        "de": "Rundet auf die nächste ganze Zahl, Hälften von null weg."
+      }
+    },
+    "std::lerp": {
+      "signatures": [
+        "(double a, double b, double t)"
+      ],
+      "summary": {
+        "en": "Computes the linear interpolation a + t(b - a).",
+        "de": "Berechnet die lineare Interpolation a + t(b - a)."
+      }
+    },
+    "std::hypot": {
+      "signatures": [
+        "(double x, double y)",
+        "(double x, double y, double z)"
+      ],
+      "summary": {
+        "en": "Computes sqrt(x*x + y*y [+ z*z]) without overflow.",
+        "de": "Berechnet sqrt(x*x + y*y [+ z*z]) ohne Überlauf."
+      }
+    },
+    "std::make_optional": {
+      "signatures": [
+        "(T &&value)",
+        "(Args&&... args)"
+      ],
+      "summary": {
+        "en": "Creates a std::optional holding a value.",
+        "de": "Erzeugt ein std::optional mit einem Wert."
+      }
+    },
+    "std::visit": {
+      "signatures": [
+        "(Visitor &&vis, Variants&&... vars)"
+      ],
+      "summary": {
+        "en": "Calls vis with the values currently held by the variants.",
+        "de": "Ruft vis mit den aktuell gehaltenen Werten der Variants auf."
+      }
+    },
+    "std::holds_alternative": {
+      "signatures": [
+        "(const std::variant<Types...> &v)"
+      ],
+      "summary": {
+        "en": "Checks whether a variant holds type T (std::holds_alternative<T>(v)).",
+        "de": "Prüft, ob ein Variant den Typ T hält (std::holds_alternative<T>(v))."
+      }
+    },
+    "std::get_if": {
+      "signatures": [
+        "(std::variant<Types...> *pv)"
+      ],
+      "summary": {
+        "en": "Returns a pointer to the value of type T in a variant, or nullptr.",
+        "de": "Gibt einen Zeiger auf den Wert vom Typ T in einem Variant zurück oder nullptr."
+      }
+    },
+    "std::any_cast": {
+      "signatures": [
+        "(const std::any &operand)"
+      ],
+      "summary": {
+        "en": "Gets the value of a std::any as type T (throws or returns nullptr if wrong).",
+        "de": "Liefert den Wert eines std::any als Typ T (wirft oder gibt nullptr zurück, wenn falsch)."
+      }
+    },
+    "std::regex_match": {
+      "signatures": [
+        "(const std::string &s, const std::regex &e)",
+        "(const std::string &s, std::smatch &m, const std::regex &e)",
+        "(const std::string &s, std::smatch &m, const std::regex &e, std::regex_constants::match_flag_type flags)"
+      ],
+      "summary": {
+        "en": "Checks whether the whole string matches a regular expression.",
+        "de": "Prüft, ob die ganze Zeichenkette auf einen regulären Ausdruck passt."
+      }
+    },
+    "std::regex_search": {
+      "signatures": [
+        "(const std::string &s, const std::regex &e)",
+        "(const std::string &s, std::smatch &m, const std::regex &e)",
+        "(const std::string &s, std::smatch &m, const std::regex &e, std::regex_constants::match_flag_type flags)"
+      ],
+      "summary": {
+        "en": "Searches a string for a match of a regular expression.",
+        "de": "Sucht in einer Zeichenkette einen Treffer eines regulären Ausdrucks."
+      }
+    },
+    "std::regex_replace": {
+      "signatures": [
+        "(const std::string &s, const std::regex &e, const std::string &fmt)",
+        "(const std::string &s, const std::regex &e, const std::string &fmt, std::regex_constants::match_flag_type flags)"
+      ],
+      "summary": {
+        "en": "Replaces matches of a regular expression ($1, $& in fmt).",
+        "de": "Ersetzt Treffer eines regulären Ausdrucks ($1, $& in fmt)."
+      }
+    },
+    "std::exit": {
+      "signatures": [
+        "(int exit_code)"
+      ],
+      "summary": {
+        "en": "Ends the program normally, running atexit handlers and destructors of static objects.",
+        "de": "Beendet das Programm normal und ruft atexit-Funktionen und Destruktoren statischer Objekte auf."
+      }
+    },
+    "std::getenv": {
+      "signatures": [
+        "(const char *env_var)"
+      ],
+      "summary": {
+        "en": "Returns the value of an environment variable, or nullptr.",
+        "de": "Gibt den Wert einer Umgebungsvariablen zurück oder nullptr."
+      }
+    },
+    "std::system": {
+      "signatures": [
+        "(const char *command)"
+      ],
+      "summary": {
+        "en": "Runs a command in the system shell.",
+        "de": "Führt einen Befehl in der System-Shell aus."
+      }
+    },
+    "std::terminate": {
+      "signatures": [
+        "()"
+      ],
+      "summary": {
+        "en": "Calls the terminate handler (by default abort).",
+        "de": "Ruft die Terminate-Funktion auf (standardmäßig abort)."
+      }
+    }
+  }
+}

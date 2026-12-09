@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.http-headers",
+    "name": "HTTP Headers",
+    "description": "Colors, structure and folding for HTTP headers; long values are broken at ; or , for display.",
+    "context": "wplus::HttpHeadersPlugin",
+    "order": 90
+}

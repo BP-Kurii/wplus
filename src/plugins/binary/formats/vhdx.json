@@ -1,0 +1,80 @@
+{
+  "id": "vhdx",
+  "name": "Virtual hard disk (VHDX)",
+  "extensions": ["vhdx", "avhdx"],
+  "magic": [{"offset": 0, "text": "vhdxfile"}],
+  "byteOrder": "little",
+  "types": {
+    "header": {
+      "section": "Header",
+      "size": 65536,
+      "rest": "Reserved",
+      "category": "header",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Checksum", "type": "u32", "show": "hex"},
+        {"field": "SequenceNumber", "type": "u64"},
+        {"field": "FileWriteGuid", "type": "guid"},
+        {"field": "DataWriteGuid", "type": "guid"},
+        {"field": "LogGuid", "type": "guid"},
+        {"field": "LogVersion", "type": "u16"},
+        {"field": "Version", "type": "u16"},
+        {"field": "LogLength", "type": "u32"},
+        {"field": "LogOffset", "type": "u64"}
+      ]
+    },
+    "regions": {
+      "section": "Region table",
+      "size": 65536,
+      "rest": "Reserved",
+      "category": "index",
+      "items": [
+        {"field": "Signature", "type": "char[4]"},
+        {"field": "Checksum", "type": "u32", "show": "hex"},
+        {"field": "Entries", "type": "u32", "id": "regionCount"},
+        {"field": "Reserved", "type": "u32"},
+        {
+          "repeat": "regionCount",
+          "section": "Region {regionGuid}",
+          "items": [
+            {
+              "field": "Guid",
+              "type": "guid",
+              "id": "regionGuid",
+              "enum": {
+                "2DC27766-F623-4200-9D64-115E9BFD4A08": "block allocation table",
+                "8B7CA206-4790-4B9A-B8FE-575F050F886E": "metadata"
+              }
+            },
+            {"field": "FileOffset", "type": "u64", "id": "regionOffset"},
+            {"field": "Length", "type": "u32", "id": "regionLength"},
+            {"field": "Required", "type": "u32"},
+            {
+              "section": "{regionGuid}",
+              "offset": "regionOffset",
+              "size": "regionLength",
+              "root": true,
+              "category": "index",
+              "return": true,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "section": "File type identifier",
+      "size": 65536,
+      "rest": "Reserved",
+      "category": "signature",
+      "items": [{"field": "Signature", "type": "char[8]"}, {"field": "Creator", "type": "utf16[256]"}]
+    },
+    {"use": "header", "section": "Header 1"},
+    {"use": "header", "section": "Header 2"},
+    {"use": "regions", "section": "Region table 1"},
+    {"use": "regions", "section": "Region table 2", "items": []},
+    {"section": "Log, metadata and data", "size": "rest", "category": "data", "items": []}
+  ]
+}

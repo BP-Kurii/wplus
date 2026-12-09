@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks the UserControl against the real native editor. Run by CTest
+       (csharp_usercontrol) with the native DLLs on PATH; the windows stay hidden. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WPlus.Editor\WPlus.Editor.csproj" />
+  </ItemGroup>
+</Project>

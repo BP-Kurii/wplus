@@ -1,0 +1,48 @@
+{
+  "id": "macho-fat",
+  "name": "Mach-O universal binary",
+  "magic": [{"offset": 0, "hex": "CAFEBABE"}],
+  "when": "peek(4, 4) < 45",
+  "byteOrder": "big",
+  "items": [
+    {
+      "section": "Fat header",
+      "category": "header",
+      "items": [{"field": "Magic", "type": "u32", "show": "hex"}, {"field": "Architectures", "type": "u32", "id": "nfat"}]
+    },
+    {
+      "repeat": "nfat",
+      "section": "Architecture {cpu}",
+      "category": "index",
+      "items": [
+        {
+          "field": "CpuType",
+          "type": "u32",
+          "id": "cpu",
+          "enum": {
+            "7": "x86",
+            "16777223": "x86-64",
+            "12": "ARM",
+            "16777228": "ARM64",
+            "33554444": "ARM64_32",
+            "18": "PowerPC",
+            "16777234": "PowerPC 64"
+          }
+        },
+        {"field": "CpuSubtype", "type": "u32", "show": "hex"},
+        {"field": "Offset", "type": "u32", "id": "archOff"},
+        {"field": "Size", "type": "u32", "id": "archSize"},
+        {"field": "Align", "type": "u32"},
+        {
+          "section": "Mach-O for {cpu}",
+          "offset": "archOff",
+          "size": "archSize",
+          "root": true,
+          "category": "data",
+          "return": true,
+          "items": []
+        }
+      ]
+    }
+  ]
+}

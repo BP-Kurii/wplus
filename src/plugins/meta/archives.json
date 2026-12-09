@@ -1,0 +1,7 @@
+{
+    "id": "org.wplus.archives",
+    "name": "Archive Contents",
+    "description": "Lists the files of archives in a panel beside the hex view: ZIP (also Word, Excel, JAR, APK and save games that are ZIP files), 7z, RAR, CAB, MSI, ISO images (also UDF), ARJ, LZH, TAR (also in GZIP, XZ, BZIP2, Zstandard), GZIP, XZ, BZIP2, Zstandard, OLE files, also inside programs (self-extractors, IExpress, WiX Burn, NSIS installers), recognized by their content, not their name. Files can be opened read-only, extracted and inspected.",
+    "context": "wplus::archives::ArchivesPlugin",
+    "order": 105
+}

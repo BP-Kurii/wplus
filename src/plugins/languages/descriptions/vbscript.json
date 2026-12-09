@@ -1,0 +1,378 @@
+{
+  "id": "vbscript",
+  "syntaxChecks": {"brackets": true, "strings": true, "blocks": true},
+  "name": "VBScript",
+  "extensions": [
+    "vbs"
+  ],
+  "caseSensitive": false,
+  "lineComments": [
+    "'",
+    {
+      "start": "REM",
+      "word": true
+    }
+  ],
+  "strings": [
+    {
+      "open": "\"",
+      "close": "\""
+    }
+  ],
+  "rules": [
+    {
+      "match": "&H[0-9A-F]+&?",
+      "kind": "number"
+    },
+    {
+      "match": "#[^#\\r\\n]{1,40}#",
+      "kind": "number"
+    },
+    {
+      "match": "\\bEnd[ \\t]+(?:Sub|Function|Class|Property|If|Select|With)\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bExit[ \\t]+(?:Sub|Function|Property|For|Do)\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bSelect[ \\t]+Case\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bOn[ \\t]+Error[ \\t]+(?:Resume[ \\t]+Next|GoTo[ \\t]+0)\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bOption[ \\t]+Explicit\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\b(?:Sub|Function) (?=[ \\t]*[A-Za-z_])",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bProperty[ \\t]+(?:Get|Let|Set)\\b",
+      "kind": "keyword"
+    },
+    {
+      "match": "\\bIf (?=(?:\"[^\"]*\"|[^'\"])*?\\bThen[ \\t]*(?:'.*)?\\r?$)",
+      "kind": "keyword"
+    }
+  ],
+  "words": {
+    "keyword": [
+      "And",
+      "As",
+      "ByRef",
+      "ByVal",
+      "Call",
+      "Case",
+      "Class",
+      "Const",
+      "Dim",
+      "Do",
+      "Each",
+      "Else",
+      "ElseIf",
+      "End",
+      "Eqv",
+      "Erase",
+      "Error",
+      "Execute",
+      "Exit",
+      "Explicit",
+      "For",
+      "Function",
+      "Get",
+      "GoTo",
+      "If",
+      "Imp",
+      "In",
+      "Is",
+      "Let",
+      "Loop",
+      "Mod",
+      "New",
+      "Next",
+      "Not",
+      "On",
+      "Option",
+      "Or",
+      "Preserve",
+      "Private",
+      "Property",
+      "Public",
+      "Randomize",
+      "ReDim",
+      "Resume",
+      "Select",
+      "Set",
+      "Step",
+      "Sub",
+      "Then",
+      "To",
+      "Until",
+      "Wend",
+      "While",
+      "With",
+      "Xor",
+      "Default"
+    ],
+    "constant": [
+      "True",
+      "False",
+      "Nothing",
+      "Empty",
+      "Null",
+      "Me",
+      "vbCrLf",
+      "vbCr",
+      "vbLf",
+      "vbTab",
+      "vbNullString",
+      "vbOKOnly",
+      "vbOKCancel",
+      "vbYesNo",
+      "vbYesNoCancel",
+      "vbYes",
+      "vbNo",
+      "vbCancel",
+      "vbOK",
+      "vbInformation",
+      "vbExclamation",
+      "vbCritical",
+      "vbQuestion",
+      "vbTextCompare",
+      "vbBinaryCompare"
+    ],
+    "type": [
+      "Response",
+      "Request",
+      "Server",
+      "Session",
+      "Application",
+      "WScript",
+      "Err",
+      "ObjectContext"
+    ],
+    "builtin": [
+      "Abs",
+      "Array",
+      "Asc",
+      "AscW",
+      "Atn",
+      "CBool",
+      "CByte",
+      "CCur",
+      "CDate",
+      "CDbl",
+      "Chr",
+      "ChrW",
+      "CInt",
+      "CLng",
+      "Cos",
+      "CreateObject",
+      "CSng",
+      "CStr",
+      "Date",
+      "DateAdd",
+      "DateDiff",
+      "DatePart",
+      "DateSerial",
+      "DateValue",
+      "Day",
+      "Escape",
+      "Eval",
+      "Exp",
+      "Filter",
+      "Fix",
+      "FormatCurrency",
+      "FormatDateTime",
+      "FormatNumber",
+      "FormatPercent",
+      "GetObject",
+      "GetRef",
+      "Hex",
+      "Hour",
+      "InputBox",
+      "InStr",
+      "InStrRev",
+      "Int",
+      "IsArray",
+      "IsDate",
+      "IsEmpty",
+      "IsNull",
+      "IsNumeric",
+      "IsObject",
+      "Join",
+      "LBound",
+      "LCase",
+      "Left",
+      "Len",
+      "LoadPicture",
+      "Log",
+      "LTrim",
+      "Mid",
+      "Minute",
+      "Month",
+      "MonthName",
+      "MsgBox",
+      "Now",
+      "Oct",
+      "Replace",
+      "RGB",
+      "Right",
+      "Rnd",
+      "Round",
+      "RTrim",
+      "ScriptEngine",
+      "Second",
+      "Sgn",
+      "Sin",
+      "Space",
+      "Split",
+      "Sqr",
+      "StrComp",
+      "String",
+      "StrReverse",
+      "Tan",
+      "Time",
+      "Timer",
+      "TimeSerial",
+      "TimeValue",
+      "Trim",
+      "TypeName",
+      "UBound",
+      "UCase",
+      "Unescape",
+      "VarType",
+      "Weekday",
+      "WeekdayName",
+      "Year"
+    ]
+  },
+  "brackets": "()",
+  "operators": "+-*/\\^&=<>",
+  "folding": {
+    "brackets": "",
+    "blocks": [
+      {
+        "open": "Class",
+        "close": "End Class",
+        "atLineStart": false
+      },
+      {
+        "open": "Sub ",
+        "close": "End Sub",
+        "atLineStart": false
+      },
+      {
+        "open": "Function ",
+        "close": "End Function",
+        "atLineStart": false
+      },
+      {
+        "open": "Property Get",
+        "close": "End Property",
+        "atLineStart": false
+      },
+      {
+        "open": "Property Let",
+        "close": "End Property",
+        "atLineStart": false
+      },
+      {
+        "open": "Property Set",
+        "close": "End Property",
+        "atLineStart": false
+      },
+      {
+        "open": "If ",
+        "close": "End If",
+        "atLineStart": true,
+        "unless": "(?i)\\bThen\\s+[^\\s']"
+      },
+      {
+        "open": "Select Case",
+        "close": "End Select",
+        "atLineStart": true
+      },
+      {
+        "open": "With",
+        "close": "End With",
+        "atLineStart": true
+      },
+      {
+        "open": "While",
+        "close": "Wend",
+        "atLineStart": true
+      },
+      {
+        "open": "For",
+        "close": "Next",
+        "atLineStart": true
+      },
+      {
+        "open": "Do",
+        "close": "Loop",
+        "atLineStart": true
+      }
+    ]
+  },
+  "variables": {
+    "definitions": [
+      {
+        "match": "^\\s*(?:Dim|ReDim(?:\\s+Preserve)?|Const|Private|Public)\\s+(?!(?:Sub|Function|Property|Class|Const|Default)\\b)(?<names>[^'\\r\\n]*)",
+        "names": "(?:^|,)\\s*(?<name>[A-Za-z_]\\w*)"
+      },
+      {
+        "match": "\\b(?:Sub|Function|Property\\s+(?:Get|Let|Set))\\s+[A-Za-z_]\\w*\\s*\\((?<names>[^)]*)",
+        "names": "(?:^|,)\\s*(?:(?:ByVal|ByRef)\\s+)?(?<name>[A-Za-z_]\\w*)"
+      }
+    ]
+  },
+  "symbols": {
+    "classes": "\\bClass\\s+(?<name>[A-Za-z_]\\w*)",
+    "functions": [
+      {
+        "match": "^\\s*(?:(?:Public|Private|Default)\\s+)*(?:Sub|Function)\\s+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)?",
+        "where": "body"
+      },
+      {
+        "match": "^\\s*(?:(?:Public|Private|Default)\\s+)*Property\\s+(?:Get|Let|Set)\\s+(?<name>[A-Za-z_]\\w*)\\s*(?<params>\\([^)]*\\)?)?",
+        "where": "class"
+      }
+    ]
+  },
+  "signatures": [
+    {
+      "match": "^\\s*(?:(?:Public|Private)\\s+)*Sub\\s+(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret})\n\t\nEnd Sub"
+    },
+    {
+      "match": "^\\s*(?:(?:Public|Private)\\s+)*Function\\s+(?<name>[A-Za-z_]\\w*)$",
+      "where": "body",
+      "text": "(${caret})\n\t\nEnd Function"
+    }
+  ],
+  "spellIgnore": [
+    "vbs",
+    "vbscript",
+    "wscript",
+    "cscript",
+    "msgbox",
+    "asp",
+    "html",
+    "url",
+    "http",
+    "https",
+    "regex",
+    "dll",
+    "exe",
+    "ok",
+    "id"
+  ]
+}

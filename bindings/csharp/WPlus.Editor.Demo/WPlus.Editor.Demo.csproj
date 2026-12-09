@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A small WinForms application with the WPlusEditor control.
+    The native files come from a w+ installation (default: build/install-windows):
+    the DLLs from bin/ and Qt's plugins from plugins/ are copied next to the
+    program. qt.conf is not copied: without it Qt finds the plugins there.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <WPlusInstallDir Condition="'$(WPlusInstallDir)' == ''">$(WPlusRepoRoot)build\install-windows\</WPlusInstallDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WPlus.Editor\WPlus.Editor.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(WPlusInstallDir)bin')">
+    <None Include="$(WPlusInstallDir)bin\*.dll" Link="%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(WPlusInstallDir)plugins\**\*.dll" Link="%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>
