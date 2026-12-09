@@ -77,8 +77,18 @@ QT_QPA_PLATFORM=offscreen ctest --test-dir build/linux -j 8
 ```
 
 Release packages: `create_release.bat` (Windows) and `create_release.sh` (Linux) write ZIPs to
-`dist/`. The graphic view needs the separate LoupeMediaBox library (`-DWPLUS_LOUPEMEDIABOX_DIR`);
-without it w+ is built without that view.
+`dist/`.
+
+The graphic view (pictures and videos, image comparison) comes from
+[LoupeMediaBox](https://github.com/BP-Kurii/LoupeMediaBox), a separate library. Clone it next to
+w+, so that the two folders are `wplus` and `LoupeMediaBox` side by side, and the build finds it
+by itself; elsewhere, give its folder with `-DWPLUS_LOUPEMEDIABOX_DIR=<path>`. Without it w+ is
+built without the graphic view.
+
+```
+git clone https://github.com/BP-Kurii/LoupeMediaBox.git
+git clone https://github.com/BP-Kurii/wplus.git
+```
 
 `plugins-extra/` holds optional plugins with their own CMake projects (speech input with
 whisper.cpp, an AI assistant panel); they are not part of the w+ build.
