@@ -20,6 +20,7 @@
 #include <QMenuBar>
 #include <QProcess>
 #include <QSettings>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -343,6 +344,63 @@ private slots:
         QTest::qWait(600);
         QVERIFY(!window.gitActions()->menu()->menuAction()->isVisible());
         QVERIFY(window.currentEditor()->versionChanges().empty());
+    }
+
+    // Which entries of `git config --show-scope` would start programs.
+    void unsafeConfigEntries()
+    {
+        const QByteArray output = "local\tcore.fsmonitor true\n"
+                                  "global\tfilter.lfs.clean git-lfs clean -- %f\n"
+                                  "local\tfilter.evil.clean sh -c x\n"
+                                  "worktree\tdiff.pdf.textconv pdftotext\n"
+                                  "command\tcore.fsmonitor run-this\n"
+                                  "core.fsmonitor ./hook\n"; // --local of an older git: no scope
+        QCOMPARE(Git::unsafeConfigKeys(output), (QStringList{"filter.evil.clean", "diff.pdf.textconv", "core.fsmonitor"}));
+        QVERIFY(Git::unsafeConfigKeys("").isEmpty());
+    }
+
+    // A repository from elsewhere whose .git/config names a program for core.fsmonitor: git starts
+    // it for `status`, which w+ runs by itself. Protected, nothing runs there.
+    void repositoryConfigurationStartsNothing()
+    {
+        if (Git::executable().isEmpty())
+            QSKIP("git is not installed");
+        QTemporaryDir dir;
+        git(dir.path(), {"init", "-q"});
+        test::writeFile(dir, "a.txt", "one\n");
+        git(dir.path(), {"config", "core.fsmonitor", "echo x > fsmonitor-ran"});
+        const QString marker = dir.filePath("fsmonitor-ran");
+        const auto status = [&](Git::Runner &runner) {
+            std::optional<Git::Result> out;
+            runner.run(dir.path(), {"status", "--porcelain"}, [&](const Git::Result &result) { out = result; });
+            (void)QTest::qWaitFor([&] { return out.has_value(); }, 20000);
+            return out.value_or(Git::Result{});
+        };
+
+        Git::Runner runner;
+        QVERIFY(runner.isProtected());
+        QSignalSpy blocked(&runner, &Git::Runner::blocked);
+        const Git::Result refused = status(runner);
+        QVERIFY(!refused.ok());
+        QVERIFY2(refused.message().contains("core.fsmonitor"), qPrintable(refused.message()));
+        QCOMPARE(blocked.count(), 1);
+        QVERIFY(!QFileInfo::exists(marker));
+        status(runner); // checked once: no second signal
+        QCOMPARE(blocked.count(), 1);
+
+        // Switched off: as before, git starts the program (what the protection is about).
+        runner.setProtected(false);
+        status(runner);
+        QVERIFY(QFileInfo::exists(marker));
+
+        // A clean repository runs normally under protection.
+        QTemporaryDir clean;
+        git(clean.path(), {"init", "-q"});
+        Git::Runner protectedRunner;
+        std::optional<Git::Result> out;
+        protectedRunner.run(clean.path(), {"status", "--porcelain"}, [&](const Git::Result &result) { out = result; });
+        QTRY_VERIFY(out.has_value());
+        QVERIFY2(out->ok(), qPrintable(out->message()));
     }
 };
 

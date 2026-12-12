@@ -29,6 +29,9 @@ const Rule kRules[] = {
     {"api/secretStorage", SettingAccess::ReadOnly, "where API secrets are kept"},
     {"network/asked", SettingAccess::ReadOnly, "the first start's question"},
     {"associations/offered", SettingAccess::ReadOnly, "the first start's question"},
+    // Protections against files from elsewhere: only the user switches them off.
+    {"git/protect", SettingAccess::ReadOnly, "git in repositories whose configuration starts programs"},
+    {"schema/hosts", SettingAccess::ReadOnly, "servers schemas are downloaded from without asking"},
     // Secret values never belong in the settings (SecretStore); should one ever arrive, it stays hidden.
     {"*password*", SettingAccess::Hidden, "a secret"},
     {"*passwd*", SettingAccess::Hidden, "a secret"},

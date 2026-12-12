@@ -41,6 +41,7 @@ public:
         bool changeBar = true; // changes against the last commit
         bool blame = true;     // who changed a line, over its number
         QString issueUrl;      // for keys like ABC-123: an address with %1 (e.g. Jira)
+        bool protect = true;   // no git where the repository's own configuration would start programs
     };
     void setOptions(const Options &options);
 

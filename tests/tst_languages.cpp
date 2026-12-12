@@ -843,6 +843,80 @@ private slots:
         QTRY_VERIFY(caretX() > plain + 10);
     }
 
+    // On every line (the default, like VS Code) or only on the caret's line. Either way a click
+    // never moves the text under the mouse: a selection keeps the names, and on the caret's line
+    // they wait until a double-click could no longer follow, so it selects the word it aimed at.
+    void parameterNamesOnEveryLineOrTheCaretsLine()
+    {
+        QTemporaryDir dir;
+        AppSettings settings(std::make_unique<QSettings>(dir.filePath("settings.ini"), QSettings::IniFormat));
+        AppSettingsValues values = settings.values();
+        values.restoreSession = false;
+        QVERIFY(values.editor.inlayHintsAllLines); // every line by default
+        settings.setValues(values);
+        MainWindow window(&settings);
+        window.resize(900, 500);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        writeFile(dir.filePath("setup.nsi"), kNsisChecks);
+        window.openFiles({dir.filePath("setup.nsi")});
+        EditorView *view = window.currentEditor();
+        QTRY_VERIFY(view->structure()->tree());
+        const QByteArray text(kNsisChecks);
+        const qint64 done = text.indexOf("IntCmp $0 5 done +2 lower") + qint64(strlen("IntCmp $0 5 done +2 "));
+        const auto caretRect = [view] { return static_cast<QWidget *>(view)->inputMethodQuery(Qt::ImCursorRectangle).toRect(); };
+        const auto xOf = [&](qint64 offset) {
+            view->setSelection(offset, offset);
+            return caretRect().left();
+        };
+        const auto setMode = [&](bool show, bool allLines) {
+            AppSettingsValues v = settings.values();
+            v.editor.showInlayHints = show;
+            v.editor.inlayHintsAllLines = allLines;
+            settings.setValues(v); // the window applies it (AppSettings::changed)
+        };
+        setMode(false, true);
+        const int plain = xOf(done);
+        setMode(true, true);
+        QTRY_VERIFY(xOf(done) > plain + 10);
+        // Every line: the names stay where the caret is not, and with a selection.
+        view->setSelection(0, 0);
+        const int shifted = xOf(done);
+        view->setSelection(done, done + 5);
+        QCOMPARE(caretRect().left() > plain + 10, true);
+        view->setSelection(0, 0);
+        QTest::qWait(50);
+        QCOMPARE(xOf(done), shifted);
+        // The caret's line: a selection keeps them too.
+        setMode(true, false);
+        QTRY_VERIFY(xOf(done) > plain + 10);
+        view->setSelection(done, done + 5);
+        QTest::qWait(50);
+        QVERIFY(caretRect().left() > plain + 10);
+        // A double-click from another line selects the word drawn there ("lower", the last one), where the line has no
+        // names yet (at "plain"); without waiting, the first click would show them and move the word.
+        view->setSelection(done, done);
+        const int rowY = caretRect().center().y();
+        view->setSelection(0, 0);
+        QTest::qWait(50);
+        const QPoint target(plain + 3, rowY);
+        // As a person clicks: the event loop runs between the two clicks.
+        QTest::mousePress(view->viewport(), Qt::LeftButton, {}, target);
+        QTest::mouseRelease(view->viewport(), Qt::LeftButton, {}, target);
+        QTest::qWait(60);
+        {
+            QMouseEvent second(QEvent::MouseButtonDblClick, QPointF(target), view->viewport()->mapToGlobal(QPointF(target)),
+                               Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(view->viewport(), &second);
+        }
+        QTest::mouseRelease(view->viewport(), Qt::LeftButton, {}, target);
+        QCOMPARE(view->selectionStart(), done);
+        QCOMPARE(view->caretPosition(), done + 5);
+        // The names come after the double-click time and the word stays selected.
+        QTRY_VERIFY_WITH_TIMEOUT(caretRect().left() > plain + 10, 3000);
+        QCOMPARE(view->selectionStart(), done);
+    }
+
     // ----------------------------------------------------------------
 
     // Languages inside languages: the HTML around PHP with its script and style, ASP's VBScript,

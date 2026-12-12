@@ -3351,6 +3351,24 @@
   ],
   "● Recording macro": "● Optager makro",
   "✔ Matches %1.": "✔ Stemmer med %1.",
-  "✘ Matches none of the calculated checksums.": "✘ Stemmer ikke med nogen af de beregnede kontrolsummer."
+  "✘ Matches none of the calculated checksums.": "✘ Stemmer ikke med nogen af de beregnede kontrolsummer.",
+  "Show the names of parameters in front of arguments": "Vis parameternavne foran argumenter",
+  "On every line": "På alle linjer",
+  "Only on the line with the cursor": "Kun på linjen med markøren",
+  "Where:": "Hvor:",
+  "Images on other computers are not loaded": "Billeder fra andre computere indlæses ikke",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "Repositoryets egen konfiguration ville starte programmer (%1), så w+ kører ikke git i det. Indstillinger > Git kan tillade det.",
+  "Git is not used in %1: its configuration would start programs (%2).": "Git bruges ikke i %1: dets konfiguration ville starte programmer (%2).",
+  "Do not run git in repositories whose own configuration starts programs": "Kør ikke git i repositories, hvis egen konfiguration starter programmer",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "Et repository fra en download eller et arkiv kan angive programmer i sin .git/config (core.fsmonitor, filtre, textconv), som git starter, så snart w+ læser repositoryet, altså blot ved at åbne en fil. Din egen git-konfiguration påvirkes ikke.",
+  "Load": "Indlæs",
+  "Always From This Server": "Altid fra denne server",
+  "Do Not Load": "Indlæs ikke",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "Et dokument angiver et skema på %1. Hvis det indlæses, får serveren at vide, at filen blev åbnet.",
+  "Open Link": "Åbn link",
+  "The link starts the program registered for \"%1:\" links.": "Linket starter det program, der er registreret til \"%1:\"-links.",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Variabler: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (uden filtype), $(PROJECT_DIR), $(SELECTION), $(LINE); hver værdi forbliver ét argument (automatisk i anførselstegn). En tom arbejdsmappe er projektets mappe (ellers filens). Output vises i Makro > Output.",
+  "Download without asking from:": "Hent uden at spørge fra:",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Et skema, som dokumentet selv angiver, hentes kun uden at spørge fra %1 og serverne ovenfor; for andre spørger w+ først, fordi download fortæller serveren, at filen blev åbnet. Skemaer fra kataloget og dine tildelinger indlæses altid."
  }
 }

@@ -40,6 +40,12 @@ public:
     static constexpr int kMaxSide = 2048;                  // larger images are scaled down
     static constexpr qint64 kBudgetBytes = 256 * 1024 * 1024;
 
+    // An SVG without its references to other files: Qt's SVG reader loads <image href="...">
+    // by itself, so a picture from elsewhere could make w+ read \\server\x.png (the Windows
+    // sign-in goes to that server) or any local file. Only references inside the file (#id)
+    // and embedded pictures (data:, but no SVG in an SVG) stay. Scripts are never run by Qt.
+    static QByteArray withoutExternalReferences(const QByteArray &svg);
+
 signals:
     void loaded(const QString &path);
 

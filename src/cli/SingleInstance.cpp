@@ -37,6 +37,63 @@ QString userName()
     return name.isEmpty() ? qEnvironmentVariable("USER") : name;
 }
 
+#ifdef Q_OS_WIN
+// The user (SID) a process token runs as; empty when it cannot be read.
+QByteArray tokenUser(HANDLE token)
+{
+    DWORD size = 0;
+    GetTokenInformation(token, TokenUser, nullptr, 0, &size);
+    QByteArray buffer(qsizetype(size), '\0');
+    if (size == 0 || !GetTokenInformation(token, TokenUser, buffer.data(), size, &size))
+        return {};
+    const auto *user = reinterpret_cast<const TOKEN_USER *>(buffer.constData());
+    const DWORD length = GetLengthSid(user->User.Sid);
+    return QByteArray(static_cast<const char *>(user->User.Sid), qsizetype(length));
+}
+
+// Does the process at the other end of the pipe run as this user?
+bool pipeServerIsThisUser(HANDLE pipe)
+{
+    ULONG pid = 0;
+    if (!GetNamedPipeServerProcessId(pipe, &pid))
+        return false;
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!process)
+        return false;
+    HANDLE theirs = nullptr;
+    HANDLE ours = nullptr;
+    QByteArray theirUser, ourUser;
+    if (OpenProcessToken(process, TOKEN_QUERY, &theirs)) {
+        theirUser = tokenUser(theirs);
+        CloseHandle(theirs);
+    }
+    CloseHandle(process);
+    if (OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &ours)) {
+        ourUser = tokenUser(ours);
+        CloseHandle(ours);
+    }
+    return !ourUser.isEmpty() && theirUser == ourUser;
+}
+#endif
+
+// Connects to w+'s channel. Pipe names on Windows are the same for every user of the computer,
+// so another user (a terminal server) could open the name first and receive files and commands
+// meant for this user's w+: the other end must run as this user. On Unix the socket lies in the
+// user's own runtime folder (defaultName), which nobody else can enter.
+bool connectToOwn(QLocalSocket &socket, const QString &name, int timeoutMs)
+{
+    socket.connectToServer(name);
+    if (!socket.waitForConnected(timeoutMs))
+        return false;
+#ifdef Q_OS_WIN
+    if (!pipeServerIsThisUser(reinterpret_cast<HANDLE>(socket.socketDescriptor()))) {
+        socket.abort();
+        return false;
+    }
+#endif
+    return true;
+}
+
 } // namespace
 
 QString SingleInstance::defaultName(const QString &dataDirectory)
@@ -46,7 +103,15 @@ QString SingleInstance::defaultName(const QString &dataDirectory)
     const QString given = dataDirectory.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) : dataDirectory;
     const QString folder = QDir::cleanPath(QDir(given).absolutePath()).toLower();
     const QByteArray key = (userName() + QLatin1Char('|') + folder).toUtf8();
-    return QStringLiteral("wplus-") + QString::fromLatin1(QCryptographicHash::hash(key, QCryptographicHash::Sha1).toHex().left(16));
+    const QString name = QStringLiteral("wplus-") + QString::fromLatin1(QCryptographicHash::hash(key, QCryptographicHash::Sha1).toHex().left(16));
+#ifdef Q_OS_WIN
+    return name;
+#else
+    // A bare name puts the socket into /tmp, where another user could create it first; the
+    // runtime folder (XDG_RUNTIME_DIR, else one Qt makes with 0700) belongs to this user alone.
+    const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+    return runtime.isEmpty() ? name : QDir(runtime).filePath(name);
+#endif
 }
 
 SingleInstance::SingleInstance(const QString &name, QObject *parent)
@@ -113,8 +178,7 @@ std::optional<QJsonObject> SingleInstance::sendCommand(const QJsonObject &reques
     if (reached)
         *reached = false;
     QLocalSocket socket;
-    socket.connectToServer(name);
-    if (!socket.waitForConnected(500))
+    if (!connectToOwn(socket, name, 500))
         return std::nullopt;
     if (reached)
         *reached = true;
@@ -140,8 +204,7 @@ std::optional<QJsonObject> SingleInstance::streamCommand(const QJsonObject &requ
     if (reached)
         *reached = false;
     QLocalSocket socket;
-    socket.connectToServer(name);
-    if (!socket.waitForConnected(500))
+    if (!connectToOwn(socket, name, 500))
         return std::nullopt;
     if (reached)
         *reached = true;
@@ -166,9 +229,8 @@ bool SingleInstance::sendToRunning(const QStringList &files, const QString &work
                                    int timeoutMs, bool readOnly)
 {
     QLocalSocket socket;
-    socket.connectToServer(name);
-    if (!socket.waitForConnected(std::min(timeoutMs, 500)))
-        return false; // nobody listens: this start becomes the one
+    if (!connectToOwn(socket, name, std::min(timeoutMs, 500)))
+        return false; // nobody (of this user) listens: this start becomes the one
 #ifdef Q_OS_WIN
     // The running w+ may then bring its window to the front (Windows only lets the process
     // the user just started do that).
@@ -200,8 +262,7 @@ bool SingleInstance::listen()
     // the same pipe name would be accepted.
     {
         QLocalSocket probe;
-        probe.connectToServer(m_name);
-        if (probe.waitForConnected(200))
+        if (connectToOwn(probe, m_name, 200))
             return false;
     }
     m_server = new QLocalServer(this);

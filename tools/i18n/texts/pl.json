@@ -3441,6 +3441,24 @@
   ],
   "● Recording macro": "● Nagrywanie makra",
   "✔ Matches %1.": "✔ Zgodna z %1.",
-  "✘ Matches none of the calculated checksums.": "✘ Nie zgadza się z żadną z obliczonych sum."
+  "✘ Matches none of the calculated checksums.": "✘ Nie zgadza się z żadną z obliczonych sum.",
+  "Show the names of parameters in front of arguments": "Pokazuj nazwy parametrów przed argumentami",
+  "On every line": "W każdym wierszu",
+  "Only on the line with the cursor": "Tylko w wierszu z kursorem",
+  "Where:": "Gdzie:",
+  "Images on other computers are not loaded": "Obrazy z innych komputerów nie są wczytywane",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "Własna konfiguracja repozytorium uruchamiałaby programy (%1), dlatego w+ nie uruchamia w nim gita. Można na to zezwolić w Preferencje > Git.",
+  "Git is not used in %1: its configuration would start programs (%2).": "Git nie jest używany w %1: jego konfiguracja uruchamiałaby programy (%2).",
+  "Do not run git in repositories whose own configuration starts programs": "Nie uruchamiaj gita w repozytoriach, których własna konfiguracja uruchamia programy",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "Repozytorium z pobranego pliku lub archiwum może wskazać w swoim .git/config programy (core.fsmonitor, filtry, textconv), które git uruchamia, gdy tylko w+ odczyta repozytorium, czyli już przy otwarciu pliku. Twoja własna konfiguracja gita nie jest objęta.",
+  "Load": "Wczytaj",
+  "Always From This Server": "Zawsze z tego serwera",
+  "Do Not Load": "Nie wczytuj",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "Dokument wskazuje schemat na %1. Wczytanie go zdradzi temu serwerowi, że plik został otwarty.",
+  "Open Link": "Otwórz łącze",
+  "The link starts the program registered for \"%1:\" links.": "Łącze uruchamia program zarejestrowany dla łączy „%1:”.",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Zmienne: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (bez rozszerzenia), $(PROJECT_DIR), $(SELECTION), $(LINE); każda wartość pozostaje jednym argumentem (automatycznie w cudzysłowie). Pusty folder roboczy to folder projektu (w przeciwnym razie folder pliku). Wynik pojawia się w Makro > Wyjście.",
+  "Download without asking from:": "Pobieraj bez pytania z:",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Schemat wskazany przez sam dokument jest pobierany bez pytania tylko z %1 i powyższych serwerów; w przypadku innych w+ najpierw pyta, ponieważ pobranie zdradza serwerowi, że plik został otwarty. Schematy z katalogu i z Twoich przypisań są wczytywane zawsze."
  }
 }

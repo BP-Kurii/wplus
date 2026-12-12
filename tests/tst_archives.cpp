@@ -329,6 +329,38 @@ private slots:
         }
     }
 
+    // A TAR header with a negative size (base-256, all bits set) skipped backwards to the same
+    // header again and again; an old LZ4 block asked for 4 GB. Both are errors now.
+    void damagedSizes()
+    {
+        QByteArray header(512, '\0');
+        std::memcpy(header.data(), "a.txt", 5);
+        std::memcpy(header.data() + 100, "0000644", 7);
+        std::memset(header.data() + 124, '\xFF', 12); // size: base-256, negative
+        header[156] = '0';
+        std::memcpy(header.data() + 257, "ustar\0" "00", 8);
+        std::memset(header.data() + 148, ' ', 8);
+        quint32 sum = 0;
+        for (const char c : header)
+            sum += uchar(c);
+        const QByteArray checksum = QByteArray::number(sum, 8).rightJustified(6, '0') + '\0' + ' ';
+        std::memcpy(header.data() + 148, checksum.constData(), 8);
+        QElapsedTimer timer;
+        timer.start();
+        const ArchiveListing tar = list(header + QByteArray(1024, '\0'), "x.tar");
+        QVERIFY(!tar.error.isEmpty());
+        QVERIFY(timer.elapsed() < 5000);
+
+        const QByteArray legacy = QByteArray("\x02\x21\x4C\x18", 4) + QByteArray("\xF0\xFF\xFF\xFF", 4) + QByteArray(16, 'x');
+        const Reader read = [legacy](qint64 offset, qint64 length) { return legacy.mid(qsizetype(offset), qsizetype(length)); };
+        ByteInput input(read, 0, legacy.size());
+        Lz4FrameDecoder decoder(input);
+        char buffer[64];
+        QVERIFY(decoder.read(buffer, sizeof buffer) < 0);
+        ByteInput small(read, 0, legacy.size());
+        QCOMPARE(small.read(qint64(1) << 32).size(), legacy.size()); // never more than the input holds
+    }
+
     void damagedGzipIsReported()
     {
         const ArchiveListing listing = listFile("archives/damaged.tar.gz");

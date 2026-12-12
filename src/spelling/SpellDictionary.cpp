@@ -578,7 +578,12 @@ bool SpellDictionary::checkCompound(QStringView word, int words) const
         return false;
     if (m_compoundWordMax > 0 && words >= m_compoundWordMax)
         return false;
-    const qsizetype min = m_compoundMin;
+    // Without COMPOUNDWORDMAX a long chain of short words ("aaaa...") went one level deeper per
+    // part, until the stack overflowed, and tried ever more splits: no real compound has more
+    // than 12 parts or 100 letters.
+    if (words >= 12 || word.size() > 100)
+        return false;
+    const qsizetype min = std::max<qsizetype>(m_compoundMin, 1);
     for (qsizetype split = min; split + min <= word.size(); ++split) {
         const QStringView head = word.left(split);
         if (!checkPart(head, words == 0 ? Part::First : Part::Middle))

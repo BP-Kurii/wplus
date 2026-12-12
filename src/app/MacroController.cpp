@@ -478,7 +478,12 @@ void MacroController::startProgram(const MacroStep &step)
         folder = vars.value(QStringLiteral("FILE_DIR"));
     if (folder.isEmpty() || !QFileInfo(folder).isDir())
         folder = QDir::homePath();
-    const QString commandLine = expandMacroVariables(step.text, vars).trimmed();
+#ifdef Q_OS_WIN
+    const MacroQuoting shellQuoting = MacroQuoting::WindowsShell;
+#else
+    const MacroQuoting shellQuoting = MacroQuoting::PosixShell;
+#endif
+    const QString commandLine = expandMacroVariables(step.text, vars, step.shell ? shellQuoting : MacroQuoting::Arguments).trimmed();
 
     auto *process = new QProcess(this);
     process->setWorkingDirectory(folder);

@@ -33,6 +33,35 @@ QString attribute(const QString &text)
     return escape(text).replace(QLatin1String("&amp;amp;"), QLatin1String("&amp;"));
 }
 
+// A link or image address for the page: addresses that run code when clicked (javascript:,
+// vbscript:, data: other than pictures) become "#". Browsers ignore control characters and
+// spaces inside the scheme ("java\tscript:"), so they are left out before comparing.
+QString safeUrl(const QString &url)
+{
+    QString scheme;
+    for (const QChar c : url) {
+        if (c == QLatin1Char(':'))
+            break;
+        if (c.unicode() > 0x20)
+            scheme += c.toLower();
+    }
+    if (scheme == QLatin1String("javascript") || scheme == QLatin1String("vbscript"))
+        return QStringLiteral("#");
+    if (scheme == QLatin1String("data") && !url.simplified().remove(QLatin1Char(' ')).startsWith(QLatin1String("data:image/"), Qt::CaseInsensitive))
+        return QStringLiteral("#");
+    return url;
+}
+
+// GFM's "disallowed raw HTML": these tags are written as text (their '<' as &lt;).
+QString filterTags(const QString &html)
+{
+    static const QRegularExpression disallowed(
+        QStringLiteral(R"(<(?=\s*/?\s*(title|textarea|style|xmp|iframe|noembed|noframes|script|plaintext)\b))"),
+        QRegularExpression::CaseInsensitiveOption);
+    QString out = html;
+    return out.replace(disallowed, QStringLiteral("&lt;"));
+}
+
 int indentOf(QStringView line)
 {
     int n = 0;
@@ -391,7 +420,7 @@ private:
                     }
                 }
                 while (!comment && i < lines.size() && !blank(lines[i]))
-                    out += lines[i++] + QLatin1Char('\n');
+                    out += filterTags(lines[i++]) + QLatin1Char('\n');
                 --i;
                 continue;
             }
@@ -668,7 +697,7 @@ private:
                 static const QRegularExpression mail(QStringLiteral(R"(\G<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*)>)"));
                 static const QRegularExpression tag(QStringLiteral(R"(\G(<\/?[a-zA-Z][a-zA-Z0-9-]*(\s+[a-zA-Z_:][\w.:-]*(\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>|<!--.*?-->))"));
                 if (const auto m = autolink.match(text, i, QRegularExpression::NormalMatch, QRegularExpression::AnchorAtOffsetMatchOption); m.hasMatch()) {
-                    out += QStringLiteral("<a href=\"%1\">%2</a>").arg(attribute(m.captured(1)), escape(m.captured(1)));
+                    out += QStringLiteral("<a href=\"%1\">%2</a>").arg(attribute(safeUrl(m.captured(1))), escape(m.captured(1)));
                     i += m.capturedLength();
                     continue;
                 }
@@ -678,7 +707,7 @@ private:
                     continue;
                 }
                 if (const auto m = tag.match(text, i, QRegularExpression::NormalMatch, QRegularExpression::AnchorAtOffsetMatchOption); m.hasMatch()) {
-                    out += m.captured(0); // raw HTML stays
+                    out += filterTags(m.captured(0)); // raw HTML stays (GFM's disallowed tags as text)
                     i += m.capturedLength();
                     continue;
                 }
@@ -820,7 +849,7 @@ private:
         }
         const QString titleAttribute = title.isEmpty() ? QString() : QStringLiteral(" title=\"%1\"").arg(attribute(title));
         if (image) {
-            QString source = url;
+            QString source = safeUrl(url); // the author's address; an embedded picture replaces it
             if (m_request.imageSource) {
                 const QString resolved = m_request.imageSource(url);
                 if (!resolved.isEmpty())
@@ -831,7 +860,7 @@ private:
             alt.remove(tags);
             out += QStringLiteral("<img src=\"%1\" alt=\"%2\"%3>").arg(attribute(source), alt, titleAttribute);
         } else {
-            out += QStringLiteral("<a href=\"%1\"%2>%3</a>").arg(attribute(url), titleAttribute, inlines(label));
+            out += QStringLiteral("<a href=\"%1\"%2>%3</a>").arg(attribute(safeUrl(url)), titleAttribute, inlines(label));
         }
         return end;
     }

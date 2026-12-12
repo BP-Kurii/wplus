@@ -64,8 +64,19 @@ struct WPLUS_CORE_EXPORT Macro
 WPLUS_CORE_EXPORT QString macroScopeKey(MacroScope scope);       // "global", "project", "folder", "file"
 WPLUS_CORE_EXPORT MacroScope macroScopeFromKey(const QString &key);
 
+// How values go into a command line. A file name like "a&calc.txt" or a selection with
+// "; rm" must stay one argument: each value is quoted for where it stands (bare, or inside
+// quotes the user wrote around the variable).
+enum class MacroQuoting {
+    None,         // as they are (a working folder)
+    PosixShell,   // /bin/sh -c: '...' bare, \-escaped inside "...", '\'' inside '...'
+    WindowsShell, // cmd.exe /c: "..." bare; quotes and line breaks of the value are left out
+    Arguments,    // QProcess::splitCommand: "..." bare, a quote as three quotes
+};
+
 // Replaces $(NAME) by vars["NAME"]; unknown names stay as they are. $$ is a single $.
-WPLUS_CORE_EXPORT QString expandMacroVariables(const QString &text, const QHash<QString, QString> &vars);
+WPLUS_CORE_EXPORT QString expandMacroVariables(const QString &text, const QHash<QString, QString> &vars,
+                                               MacroQuoting quoting = MacroQuoting::None);
 
 // The user's macros in the data folder (`<data>/macros`), never in the projects themselves:
 // global.json, folders/<path>.json (project and folder macros of one folder) and

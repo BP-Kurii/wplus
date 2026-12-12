@@ -104,6 +104,11 @@ GitActions::GitActions(MainWindow *window, QMenuBar *menuBar, QAction *before)
     m_menu->setObjectName(QStringLiteral("gitMenu"));
     menuBar->insertMenu(before, m_menu);
     m_menu->menuAction()->setVisible(false); // until a document in a repository is active
+    connect(m_runner, &Git::Runner::blocked, this, [this](const QString &root, const QStringList &keys) {
+        m_window->statusBar()->showMessage(tr("Git is not used in %1: its configuration would start programs (%2).")
+                                               .arg(QDir::toNativeSeparators(root), keys.join(QStringLiteral(", "))),
+                                           15000);
+    });
     const auto make = [this](const char *name, const QString &text, const char *icon, auto slot) {
         QAction *action = m_menu->addAction(text);
         action->setObjectName(QString::fromLatin1(name));
@@ -166,8 +171,10 @@ GitActions::~GitActions()
 
 void GitActions::setOptions(const Options &options)
 {
-    const bool changeBarChanged = options.changeBar != m_options.changeBar || options.blame != m_options.blame;
+    const bool changeBarChanged = options.changeBar != m_options.changeBar || options.blame != m_options.blame
+                                  || (m_options.protect && !options.protect);
     m_options = options;
+    m_runner->setProtected(options.protect);
     updateMenu();
     if (changeBarChanged) {
         for (const QPointer<EditorView> &view : m_views)

@@ -3265,6 +3265,24 @@
   ],
   "● Recording macro": "● 正在錄製巨集",
   "✔ Matches %1.": "✔ 與 %1 相符。",
-  "✘ Matches none of the calculated checksums.": "✘ 與計算出的任何總和檢查碼都不相符。"
+  "✘ Matches none of the calculated checksums.": "✘ 與計算出的任何總和檢查碼都不相符。",
+  "Show the names of parameters in front of arguments": "在引數前顯示參數名稱",
+  "On every line": "所有行",
+  "Only on the line with the cursor": "僅游標所在行",
+  "Where:": "位置:",
+  "Images on other computers are not loaded": "不載入其他電腦上的影像",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "儲存庫本身的設定會啟動程式 (%1)，因此 w+ 不在其中執行 git。可在「偏好設定 > Git」中允許。",
+  "Git is not used in %1: its configuration would start programs (%2).": "不在 %1 中使用 Git：其設定會啟動程式 (%2)。",
+  "Do not run git in repositories whose own configuration starts programs": "不在自身設定會啟動程式的儲存庫中執行 git",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "來自下載或壓縮檔的儲存庫可以在其 .git/config 中指定程式（core.fsmonitor、篩選器、textconv），w+ 一讀取該儲存庫（僅開啟一個檔案時）git 就會啟動它們。你自己的 git 設定不受影響。",
+  "Load": "載入",
+  "Always From This Server": "一律從此伺服器",
+  "Do Not Load": "不載入",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "文件指定了 %1 上的結構描述。載入它會讓該伺服器得知檔案已被開啟。",
+  "Open Link": "開啟連結",
+  "The link starts the program registered for \"%1:\" links.": "此連結會啟動為「%1:」連結註冊的程式。",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "變數：$(FILE)、$(FILE_DIR)、$(FILE_NAME)、$(FILE_BASE)（不含副檔名）、$(PROJECT_DIR)、$(SELECTION)、$(LINE)；每個值都維持為一個引數（自動加上引號）。工作資料夾為空時使用專案資料夾（否則使用檔案所在資料夾）。輸出顯示在「巨集 > 輸出」中。",
+  "Download without asking from:": "無需詢問即從以下伺服器下載：",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "文件自身指定的結構描述僅從 %1 和上方的伺服器無需詢問即下載；對於其他伺服器，w+ 會先詢問，因為下載會讓伺服器得知檔案已被開啟。目錄和你自己指派的結構描述一律會載入。"
  }
 }

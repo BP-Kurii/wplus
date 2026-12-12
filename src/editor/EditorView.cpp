@@ -12,6 +12,7 @@
 
 #include <wplus/ColorLiteral.h>
 #include "ImageCache.h"
+#include "core/NetworkPath.h"
 #include "InlineSuggestionProviders.h"
 #include "MinimapView.h"
 #include "OccurrenceCounter.h"
@@ -42,7 +43,9 @@
 #include <QRegularExpression>
 #include <QScrollBar>
 #include <QStyleHints>
+#include <QTimer>
 #include <QTextBoundaryFinder>
+#include <QTextDocument>
 #include <QToolTip>
 
 #include <algorithm>
@@ -1306,9 +1309,12 @@ EditorView::LineLayout EditorView::layoutLineUncached(qint64 start, qint64 next,
     }
 
     // Names of parameters take room in front of their arguments.
-    if (start == m_inlayLineStart && !m_inlays.empty()) {
+    const std::vector<InlayHint> lineHints = inlayHintsOnAllLines() ? lineInlayHints(start, layout.bytes)
+                                             : start == m_inlayLineStart ? m_inlays
+                                                                         : std::vector<InlayHint>{};
+    if (!lineHints.empty()) {
         const QFontMetricsF metrics(inlayFont());
-        for (const InlayHint &hint : m_inlays) {
+        for (const InlayHint &hint : lineHints) {
             if (hint.offset < 0 || hint.offset > layout.bytes.size())
                 continue;
             const int unit = unitIndexAt(layout, start + hint.offset);
@@ -1807,8 +1813,13 @@ void EditorView::applyRendering(LineLayout &layout, const std::vector<Token> &to
                 layout.concealed[size_t(i)] = 1;
             if (object.kind == InlineObject::Kind::Contents)
                 placed.entries = contentsEntries();
-            else if (object.kind == InlineObject::Kind::Image && QUrl(object.source).scheme().size() <= 1) // a local file (not http:, data:, ...)
-                placed.path = resolvePath(object.source);
+            else if (object.kind == InlineObject::Kind::Image && QUrl(object.source).scheme().size() <= 1) { // a local file (not http:, data:, ...)
+                // Not from another computer (\\server\x.png): reading it would hand the user's
+                // Windows sign-in to that server, just by showing the file.
+                const QString path = resolvePath(object.source);
+                if (mayReadBySelf(path, m_document->filePath()))
+                    placed.path = path;
+            }
         } else {
             for (int i = first; i < last; ++i)
                 layout.concealed[size_t(i)] = 3;
@@ -3785,6 +3796,7 @@ void EditorView::mousePressEvent(QMouseEvent *event)
 {
     if (event->button() != Qt::LeftButton)
         return QAbstractScrollArea::mousePressEvent(event);
+    m_inlayMousePressed = true;
     hideCompletions();
     const QPoint point = event->position().toPoint();
     // Alt+click adds a cursor, Alt+drag makes a column selection.
@@ -4043,6 +4055,11 @@ void EditorView::selectLinesTo(const QPoint &point)
 
 void EditorView::mouseReleaseEvent(QMouseEvent *event)
 {
+    if (event->button() == Qt::LeftButton && m_inlayMousePressed) {
+        m_inlayMousePressed = false;
+        m_inlayReleasedAt = QDateTime::currentMSecsSinceEpoch();
+        updateInlayHints(); // after the double-click time
+    }
     if (m_dragPending && event->button() == Qt::LeftButton) { // a click in the selection, no drag
         m_dragPending = false;
         moveCaret(offsetAtPoint(event->position().toPoint()), false);
@@ -4099,12 +4116,63 @@ QFont EditorView::inlayFont() const
     return small;
 }
 
+bool EditorView::inlayHintsOnAllLines() const
+{
+    return m_settings.showInlayHints && m_settings.inlayHintsAllLines && !isLargeFile();
+}
+
+std::vector<InlayHint> EditorView::lineInlayHints(qint64 start, const QByteArray &bytes) const
+{
+    const QByteArray line = bytes.left(4096);
+    FormatPlugin *format = line.isEmpty() ? nullptr : formatAt(start + 1); // the line's first character
+    if (!format)
+        return {};
+    const std::shared_ptr<const StructureTree> tree = m_structure->tree();
+    InlayRequest request;
+    request.tree = tree.get();
+    request.lineStart = start;
+    request.line = line;
+    // Formats name the arguments of the call around the caret: ask once at the end of the line
+    // and once inside each bracket, so every call of the line gets its names.
+    std::vector<InlayHint> hints;
+    const auto ask = [&](qsizetype caret) {
+        request.caret = caret;
+        for (InlayHint &hint : format->inlayHints(request))
+            if (std::none_of(hints.begin(), hints.end(), [&](const InlayHint &h) { return h.offset == hint.offset; }))
+                hints.push_back(std::move(hint));
+    };
+    ask(line.size());
+    for (qsizetype open = line.indexOf('('); open >= 0; open = line.indexOf('(', open + 1))
+        ask(open + 1);
+    std::sort(hints.begin(), hints.end(), [](const InlayHint &a, const InlayHint &b) { return a.offset < b.offset; });
+    return hints;
+}
+
 void EditorView::updateInlayHints()
 {
+    // While the mouse clicks (and a double-click can still follow) the line keeps its look:
+    // a name appearing would move the word under the mouse before the second click.
+    const qint64 sinceRelease = QDateTime::currentMSecsSinceEpoch() - m_inlayReleasedAt;
+    const int clickTime = QGuiApplication::styleHints()->mouseDoubleClickInterval();
+    if (!inlayHintsOnAllLines() && (m_inlayMousePressed || sinceRelease < clickTime)) {
+        if (!m_inlayUpdateQueued) {
+            m_inlayUpdateQueued = true;
+            QTimer::singleShot(int(std::max<qint64>(20, clickTime - sinceRelease)), this, [this] {
+                m_inlayUpdateQueued = false;
+                // A release that never came (a drag and drop takes it) must not stop them for good.
+                if (m_inlayMousePressed && !(QGuiApplication::mouseButtons() & Qt::LeftButton))
+                    m_inlayMousePressed = false;
+                updateInlayHints();
+            });
+        }
+        return;
+    }
     std::vector<InlayHint> hints;
     qint64 lineStart = -1;
     FormatPlugin *format = formatAt(m_caret);
-    if (format && m_settings.showInlayHints && !hasSelection()) {
+    // On every line the names are part of each line's layout; here only the caret's line.
+    // A selection keeps them: hiding them would move the text under the mouse.
+    if (format && m_settings.showInlayHints && !inlayHintsOnAllLines()) {
         const LineLayout layout = layoutAt(m_caret);
         lineStart = layout.start;
         const QByteArray line = m_document->read(layout.start, std::min<qint64>(layout.contentEnd - layout.start, 4096));
@@ -5796,7 +5864,9 @@ bool EditorView::viewportEvent(QEvent *event)
                                                          && hit->second.object.kind == InlineObject::Kind::Image) {
             const LayoutObject &image = hit->second;
             messages << image.object.source;
-            if (image.path.isEmpty())
+            if (image.path.isEmpty() && !networkHost(resolvePath(image.object.source)).isEmpty())
+                messages << tr("Images on other computers are not loaded");
+            else if (image.path.isEmpty())
                 messages << tr("Images from the web are not loaded");
             else if (ImageCache::instance().lookup(image.path).state == ImageCache::State::Failed)
                 messages << tr("The image could not be loaded");
@@ -5878,7 +5948,10 @@ bool EditorView::viewportEvent(QEvent *event)
                                QStringLiteral("<p style=\"white-space:pre-wrap\">") + escaped.join(QStringLiteral("<br>")) + QStringLiteral("</p>"),
                                viewport());
         } else {
-            QToolTip::showText(help->globalPos(), messages.join(QLatin1Char('\n')), viewport());
+            // Text from the document (a link, an image's source) that looks like HTML would be
+            // shown as rich text, which loads <img src> by itself: then as plain text.
+            const QString text = messages.join(QLatin1Char('\n'));
+            QToolTip::showText(help->globalPos(), Qt::mightBeRichText(text) ? Qt::convertFromPlainText(text) : text, viewport());
         }
         return true;
     }

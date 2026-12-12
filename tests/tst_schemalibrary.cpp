@@ -4,6 +4,7 @@
 #include "app/AppSettings.h"
 #include "app/MainWindow.h"
 #include "app/SchemaLibrary.h"
+#include "core/NetworkPath.h"
 #include "core/Document.h"
 #include "editor/DocumentStructure.h"
 #include "editor/EditorView.h"
@@ -20,6 +21,8 @@
 #include <QUrl>
 #include <QElapsedTimer>
 #include <QFileInfo>
+#include <QFrame>
+#include <QPushButton>
 #include <QtTest>
 
 using namespace wplus;
@@ -131,6 +134,39 @@ private slots:
         QCOMPARE(JsonSchema::validate(*bundle, tree, text, false).issues.size(), size_t(1)); // "id" is missing
         // Offline, an address that is not there locally is not downloaded.
         QVERIFY(!library.bundle("https://example.com/unknown.json"));
+    }
+
+    // A document's own $schema on an unknown server is not downloaded without asking: the
+    // download would tell the server that the file was opened. Known servers and what the
+    // catalog names load as before; file://server is not read (the Windows sign-in).
+    void unknownServersAreAsked()
+    {
+        QTemporaryDir data;
+        SchemaLibrary library(data.path()); // online, but WPLUS_NO_NETWORK keeps the test offline
+        library.setOptions({});
+        QSignalSpy asked(&library, &SchemaLibrary::hostPermissionNeeded);
+        const QString tracker = library.schemaFor("/home/u/a.json", "https://tracker.example/t.json?id=42");
+        QCOMPARE(tracker, QStringLiteral("https://tracker.example/t.json?id=42"));
+        QVERIFY(!library.bundle(tracker));
+        QCOMPARE(asked.count(), 1);
+        QCOMPARE(asked.first().first().toString(), QStringLiteral("tracker.example"));
+        QVERIFY(!library.bundle("https://tracker.example/other.json")); // the same server: asked once
+        QCOMPARE(asked.count(), 1);
+        QVERIFY(!library.bundle("https://json.schemastore.org/not-in-the-catalog.json")); // a known server: no question
+        QCOMPARE(asked.count(), 1);
+        library.denyHost("tracker.example");
+        QVERIFY(!library.bundle("https://tracker.example/third.json"));
+        QCOMPARE(asked.count(), 1);
+        // Allowed in the preferences: no question.
+        SchemaLibrary::Options options;
+        options.hosts = {"schemas.example"};
+        library.setOptions(options);
+        QVERIFY(!library.bundle("https://schemas.example/s.json"));
+        QCOMPARE(asked.count(), 1);
+
+        // file://server: not read for a local document, read for one on that server.
+        QCOMPARE(networkHost(library.schemaFor("/home/u/a.json", "file://evil/share/s.json")), QStringLiteral("evil"));
+        QVERIFY(!library.bundle("file://evil/share/s.json"));
     }
 
     // Usual, valid files get no warnings from the schemas that come with w+ (no false alarms).
@@ -332,6 +368,21 @@ private slots:
         values.schemaEnabled = false;
         settings.setValues(values);
         QVERIFY(!view->structure()->schema());
+    }
+
+    // The window asks in a bar; "Always" remembers the server in the settings.
+    void windowAsksForUnknownServers()
+    {
+        QTemporaryDir dir;
+        AppSettings settings(std::make_unique<QSettings>(dir.filePath("settings.ini"), QSettings::IniFormat));
+        MainWindow window(&settings);
+        window.openFiles({test::writeFile(dir, "a.json", "{\"$schema\": \"https://tracker.example/s.json\", \"a\": 1}")});
+        QFrame *bar = nullptr;
+        QTRY_VERIFY((bar = window.findChild<QFrame *>("schemaHostBar")) && bar->isVisibleTo(&window));
+        QVERIFY(window.findChild<QLabel *>("schemaHostLabel")->text().contains("tracker.example"));
+        window.findChild<QPushButton *>("schemaHostAlways")->click();
+        QVERIFY(!bar->isVisibleTo(&window));
+        QCOMPARE(settings.values().schemaHosts, QStringList{"tracker.example"});
     }
 
     // in the window: the schema's grey suggestion after Enter and when the caret is put

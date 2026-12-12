@@ -2,6 +2,7 @@
 
 #include <QByteArray>
 #include <QDateTime>
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -33,6 +34,14 @@ struct Result
     // The message to show for a failure: git's own text, or why it did not run.
     QString message() const;
 };
+
+// The entries of `git config --show-scope --includes --get-regexp` output (kUnsafeConfigPattern)
+// that come from the repository's own configuration (scopes local and worktree) and would
+// start a program while w+ only reads (status, diff, show, blame, log). A core.fsmonitor that
+// is only true/false uses git's own monitor and starts nothing. Lines without a scope (older
+// git with --local) count as the repository's own.
+extern const char kUnsafeConfigPattern[];
+QStringList unsafeConfigKeys(const QByteArray &output);
 
 // One file of `git status --porcelain=v1 -z`.
 struct StatusEntry
@@ -113,11 +122,25 @@ public:
     bool waitForAll(int timeoutMs);
     int running() const { return m_running; }
 
+    // Protection against a repository's own configuration: a folder with .git from a download
+    // or an archive can name programs that git starts while it only reads (core.fsmonitor,
+    // filters, textconv), and w+ runs git by itself when such a file is opened. On (the
+    // default), the configuration of each repository is checked before its first command;
+    // with such entries nothing runs there and the commands fail with a message.
+    void setProtected(bool on);
+    bool isProtected() const { return m_protected; }
+
 signals:
     void busyChanged(bool busy);
+    // A command did not run in `root` because of these entries of its configuration (once per root).
+    void blocked(const QString &root, const QStringList &keys);
 
 private:
+    void start(const QString &root, const QStringList &arguments, Done done, const QByteArray &input);
     int m_running = 0;
+    bool m_protected = true;
+    QHash<QString, QStringList> m_unsafe; // checked roots: the entries found (empty: none)
+    QHash<QString, std::vector<std::function<void()>>> m_waiting; // roots being checked: their commands
 };
 
 } // namespace Git

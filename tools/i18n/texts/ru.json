@@ -3441,6 +3441,24 @@
   ],
   "● Recording macro": "● Запись макроса",
   "✔ Matches %1.": "✔ Совпадает с %1.",
-  "✘ Matches none of the calculated checksums.": "✘ Не совпадает ни с одной из вычисленных сумм."
+  "✘ Matches none of the calculated checksums.": "✘ Не совпадает ни с одной из вычисленных сумм.",
+  "Show the names of parameters in front of arguments": "Показывать имена параметров перед аргументами",
+  "On every line": "Во всех строках",
+  "Only on the line with the cursor": "Только в строке с курсором",
+  "Where:": "Где:",
+  "Images on other computers are not loaded": "Изображения с других компьютеров не загружаются",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "Собственная конфигурация репозитория запустила бы программы (%1), поэтому w+ не запускает в нём git. Это можно разрешить в Настройки > Git.",
+  "Git is not used in %1: its configuration would start programs (%2).": "Git не используется в %1: его конфигурация запустила бы программы (%2).",
+  "Do not run git in repositories whose own configuration starts programs": "Не запускать git в репозиториях, собственная конфигурация которых запускает программы",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "Репозиторий из загрузки или архива может указать в своём .git/config программы (core.fsmonitor, фильтры, textconv), которые git запускает, как только w+ читает репозиторий, то есть уже при открытии файла. Ваша собственная конфигурация git не затрагивается.",
+  "Load": "Загрузить",
+  "Always From This Server": "Всегда с этого сервера",
+  "Do Not Load": "Не загружать",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "Документ указывает схему на %1. Её загрузка сообщит этому серверу, что файл был открыт.",
+  "Open Link": "Открыть ссылку",
+  "The link starts the program registered for \"%1:\" links.": "Ссылка запускает программу, зарегистрированную для ссылок «%1:».",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Переменные: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (без расширения), $(PROJECT_DIR), $(SELECTION), $(LINE); каждое значение остаётся одним аргументом (кавычки ставятся автоматически). Пустая рабочая папка — это папка проекта (иначе папка файла). Вывод появляется в Макрос > Вывод.",
+  "Download without asking from:": "Загружать без запроса с:",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Схема, которую указывает сам документ, загружается без запроса только с %1 и серверов выше; для остальных w+ сначала спрашивает, так как загрузка сообщает серверу, что файл был открыт. Схемы каталога и ваших назначений загружаются всегда."
  }
 }

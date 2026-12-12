@@ -3355,6 +3355,24 @@
   ],
   "● Recording macro": "● Registrazione macro",
   "✔ Matches %1.": "✔ Corrisponde a %1.",
-  "✘ Matches none of the calculated checksums.": "✘ Non corrisponde a nessuno dei checksum calcolati."
+  "✘ Matches none of the calculated checksums.": "✘ Non corrisponde a nessuno dei checksum calcolati.",
+  "Show the names of parameters in front of arguments": "Mostra i nomi dei parametri davanti agli argomenti",
+  "On every line": "Su tutte le righe",
+  "Only on the line with the cursor": "Solo sulla riga del cursore",
+  "Where:": "Dove:",
+  "Images on other computers are not loaded": "Le immagini di altri computer non vengono caricate",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "La configurazione del repository avvierebbe dei programmi (%1), quindi w+ non vi esegue git. Preferenze > Git può consentirlo.",
+  "Git is not used in %1: its configuration would start programs (%2).": "Git non viene usato in %1: la sua configurazione avvierebbe dei programmi (%2).",
+  "Do not run git in repositories whose own configuration starts programs": "Non eseguire git nei repository la cui configurazione avvia programmi",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "Un repository proveniente da un download o da un archivio può indicare nel suo .git/config programmi (core.fsmonitor, filtri, textconv) che git avvia non appena w+ legge il repository, semplicemente aprendo un file. La tua configurazione di git non è interessata.",
+  "Load": "Carica",
+  "Always From This Server": "Sempre da questo server",
+  "Do Not Load": "Non caricare",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "Un documento indica uno schema su %1. Caricarlo comunica a quel server che il file è stato aperto.",
+  "Open Link": "Apri collegamento",
+  "The link starts the program registered for \"%1:\" links.": "Il collegamento avvia il programma registrato per i collegamenti \"%1:\".",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Variabili: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (senza estensione), $(PROJECT_DIR), $(SELECTION), $(LINE); ogni valore resta un solo argomento (tra virgolette automaticamente). Una cartella di lavoro vuota è la cartella del progetto (altrimenti quella del file). L’output appare in Macro > Output.",
+  "Download without asking from:": "Scarica senza chiedere da:",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Uno schema indicato dal documento stesso viene scaricato senza chiedere solo da %1 e dai server sopra; per gli altri w+ chiede prima, perché il download comunica al server che il file è stato aperto. Gli schemi del catalogo e delle tue assegnazioni vengono sempre caricati."
  }
 }

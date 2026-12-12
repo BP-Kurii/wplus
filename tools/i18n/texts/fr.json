@@ -3355,6 +3355,24 @@
   ],
   "● Recording macro": "● Enregistrement de la macro",
   "✔ Matches %1.": "✔ Correspond à %1.",
-  "✘ Matches none of the calculated checksums.": "✘ Ne correspond à aucune des sommes calculées."
+  "✘ Matches none of the calculated checksums.": "✘ Ne correspond à aucune des sommes calculées.",
+  "Show the names of parameters in front of arguments": "Afficher les noms des paramètres devant les arguments",
+  "On every line": "Sur toutes les lignes",
+  "Only on the line with the cursor": "Seulement sur la ligne du curseur",
+  "Where:": "Où :",
+  "Images on other computers are not loaded": "Les images d’autres ordinateurs ne sont pas chargées",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "La configuration propre du dépôt lancerait des programmes (%1), w+ n’y exécute donc pas git. Préférences > Git peut l’autoriser.",
+  "Git is not used in %1: its configuration would start programs (%2).": "Git n’est pas utilisé dans %1 : sa configuration lancerait des programmes (%2).",
+  "Do not run git in repositories whose own configuration starts programs": "Ne pas exécuter git dans les dépôts dont la configuration propre lance des programmes",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "Un dépôt provenant d’un téléchargement ou d’une archive peut indiquer dans son .git/config des programmes (core.fsmonitor, filtres, textconv) que git lance dès que w+ lit le dépôt, simplement en ouvrant un fichier. Votre propre configuration git n’est pas concernée.",
+  "Load": "Charger",
+  "Always From This Server": "Toujours depuis ce serveur",
+  "Do Not Load": "Ne pas charger",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "Un document indique un schéma sur %1. Le charger indique à ce serveur que le fichier a été ouvert.",
+  "Open Link": "Ouvrir le lien",
+  "The link starts the program registered for \"%1:\" links.": "Le lien lance le programme enregistré pour les liens « %1: ».",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Variables : $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (sans extension), $(PROJECT_DIR), $(SELECTION), $(LINE) ; chaque valeur reste un seul argument (mise entre guillemets automatiquement). Un dossier de travail vide est le dossier du projet (sinon celui du fichier). La sortie apparaît dans Macro > Sortie.",
+  "Download without asking from:": "Télécharger sans demander depuis :",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Un schéma indiqué par le document lui-même n’est téléchargé sans demander que depuis %1 et les serveurs ci-dessus ; pour les autres, w+ demande d’abord, car le téléchargement indique au serveur que le fichier a été ouvert. Les schémas du catalogue et de vos attributions sont toujours chargés."
  }
 }

@@ -292,6 +292,7 @@ private:
     void createReadOnlyBar();
     // Colors of the notice bars for the light or dark palette; an icon on their left.
     void styleNoticeBars();
+    void askSchemaHost(const QString &host);
     // Write-protects a newly loaded document if it is large (setting).
     void protectIfLarge(EditorView *view);
     void setWriteProtected(EditorView *view, bool on);
@@ -488,6 +489,9 @@ private:
     QPushButton *m_closeTabButton = nullptr;
     QPushButton *m_reloadAllButton = nullptr;
     QFrame *m_readOnlyBar = nullptr; // "large file, opened read-only"
+    QFrame *m_schemaHostBar = nullptr; // "load the schema from this server?" (made when first needed)
+    QLabel *m_schemaHostLabel = nullptr;
+    QStringList m_schemaHosts; // servers waiting for an answer, the first one shown
     QLabel *m_readOnlyLabel = nullptr;
     QAction *m_readOnlyAction = nullptr;
     QAction *m_autoSignAction = nullptr;
@@ -620,6 +624,8 @@ public:
     // Web pages w+ opens (links, Search on the Internet); tests replace it so no browser opens.
     static void setUrlOpener(std::function<void(const QUrl &)> opener);
     static void openUrl(const QUrl &url);
+    // A link in a document: http(s) and mailto at once, other schemes after asking.
+    bool mayOpenLink(const QUrl &url);
     class SpellService *spellChecker() const { return m_spell; } // nullptr until wplus_spelling is loaded
     const EditorTheme &editorTheme() const { return m_editorTheme; }
 private:

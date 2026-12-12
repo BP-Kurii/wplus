@@ -1,5 +1,6 @@
 #include "HtmlPage.h"
 
+#include "core/NetworkPath.h"
 #include "editor/EditorTheme.h"
 #include "editor/FormatRegistry.h"
 
@@ -171,10 +172,16 @@ QString dataUri(const QString &source, const QString &directory)
     if (!url.isRelative() && url.scheme() != QLatin1String("file"))
         return {}; // http(s), data: ... stay
     const QString path = url.isLocalFile() ? url.toLocalFile() : QDir(directory).absoluteFilePath(QUrl::fromPercentEncoding(source.toUtf8()));
+    // Only pictures, and none from another computer: the page is passed on, and a file from
+    // elsewhere must not put ~/.ssh/id_rsa or the user's Windows sign-in into it.
+    if (!mayReadBySelf(path, directory))
+        return {};
     QFile file(path);
     if (file.size() > kMaxImage || !file.open(QIODevice::ReadOnly))
         return {};
-    const QString mime = QMimeDatabase().mimeTypeForFile(path).name();
+    const QString mime = QMimeDatabase().mimeTypeForFile(path, QMimeDatabase::MatchContent).name();
+    if (!mime.startsWith(QLatin1String("image/")))
+        return {};
     return QStringLiteral("data:%1;base64,%2").arg(mime, QString::fromLatin1(file.readAll().toBase64()));
 }
 

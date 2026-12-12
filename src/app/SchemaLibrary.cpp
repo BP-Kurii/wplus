@@ -1,5 +1,7 @@
 #include "SchemaLibrary.h"
 
+#include "core/NetworkPath.h"
+
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -46,6 +48,62 @@ bool isRemote(const QString &uri)
 }
 
 } // namespace
+
+const QStringList SchemaLibrary::kTrustedHosts{QStringLiteral("json.schemastore.org"), QStringLiteral("www.schemastore.org"),
+                                               QStringLiteral("schemastore.org"),      QStringLiteral("json-schema.org"),
+                                               QStringLiteral("www.w3.org"),           QStringLiteral("hl7.org")};
+
+bool SchemaLibrary::isTrustedSource(const QString &uri) const
+{
+    const QString url = normalized(uri);
+    if (url == kCatalogUrl || m_bundledFiles.contains(url))
+        return true;
+    for (const std::vector<CatalogEntry> *catalog : {&m_bundledCatalog, &m_onlineCatalog})
+        for (const CatalogEntry &entry : *catalog)
+            if (entry.url == url)
+                return true;
+    for (const XsdEntry &entry : m_xsdCatalog)
+        if (entry.root == uri)
+            return true;
+    for (const QString &mapping : m_options.mappings) { // the user's assignments
+        const QString schema = mapping.section(QLatin1Char('\t'), 1).trimmed();
+        if (schema.isEmpty())
+            continue;
+        const QString mapped = isRemote(schema) || schema.startsWith(QLatin1String("file:"))
+                                   ? normalized(schema)
+                                   : QUrl::fromLocalFile(QDir(m_dataDirectory + QStringLiteral("/schemas")).absoluteFilePath(schema)).toString();
+        if (mapped == url || mapped == uri)
+            return true;
+    }
+    const QString host = QUrl(url).host().toLower();
+    return isRemote(url)
+           && (kTrustedHosts.contains(host) || m_options.hosts.contains(host, Qt::CaseInsensitive) || m_sessionHosts.contains(host));
+}
+
+bool SchemaLibrary::mayDownload(const QString &uri) const
+{
+    if (isTrustedSource(uri))
+        return true;
+    // What a trusted schema refers to ($ref, xs:include) was chosen by its author.
+    for (const QHash<QString, QSet<QString>> *waiting : {&m_waiting, &m_xmlWaiting})
+        for (const QString &root : waiting->value(uri))
+            if (root != uri && isTrustedSource(root))
+                return true;
+    return false;
+}
+
+void SchemaLibrary::allowHost(const QString &host)
+{
+    m_sessionHosts.insert(host.toLower());
+    for (const QString &uri : m_blocked.take(host.toLower()))
+        download(uri);
+}
+
+void SchemaLibrary::denyHost(const QString &host)
+{
+    m_askedHosts.insert(host.toLower());
+    m_blocked.remove(host.toLower());
+}
 
 SchemaLibrary::SchemaLibrary(const QString &dataDirectory, QObject *parent)
     : QObject(parent)
@@ -205,6 +263,8 @@ QString SchemaLibrary::schemaFor(const QString &filePath, const QString &declare
 {
     if (!m_options.enabled)
         return {};
+    if (const QString host = networkHost(filePath); !host.isEmpty())
+        m_documentHosts.insert(host);
     const auto toUri = [](const QString &value, const QString &folder) -> QString {
         if (isRemote(value) || value.startsWith(QLatin1String("file:")))
             return normalized(value);
@@ -251,6 +311,8 @@ QString SchemaLibrary::xmlSchemaFor(const QString &filePath, const QString &decl
 {
     if (!m_options.enabled)
         return {};
+    if (const QString host = networkHost(filePath); !host.isEmpty())
+        m_documentHosts.insert(host);
     if (!declared.isEmpty()) {
         if (isRemote(declared) || declared.startsWith(QLatin1String("file:")))
             return normalized(declared);
@@ -382,6 +444,9 @@ std::optional<QByteArray> SchemaLibrary::localContent(const QString &uri) const
         path = QUrl(uri).toLocalFile();
     else if (isRemote(uri))
         path = cachePath(uri);
+    // Another computer only where a document lies, or by the user's own assignment.
+    if (const QString host = networkHost(path); !host.isEmpty() && !m_documentHosts.contains(host) && !isTrustedSource(uri))
+        return std::nullopt;
     QFile file(path);
     if (path.isEmpty() || !file.open(QIODevice::ReadOnly))
         return std::nullopt;
@@ -455,7 +520,20 @@ void SchemaLibrary::download(const QString &uri)
 {
     const QString url = normalized(uri);
     // WPLUS_NO_NETWORK: the tests never go to the Internet.
-    if (m_options.offline || qEnvironmentVariableIsSet("WPLUS_NO_NETWORK") || m_downloading.contains(url) || m_failed.contains(url))
+    if (m_options.offline || m_downloading.contains(url) || m_failed.contains(url))
+        return;
+    if (!mayDownload(uri)) {
+        const QString host = QUrl(url).host().toLower();
+        if (host.isEmpty() || m_askedHosts.contains(host))
+            return;
+        QStringList &blocked = m_blocked[host];
+        if (!blocked.contains(uri))
+            blocked << uri;
+        if (blocked.size() == 1)
+            emit hostPermissionNeeded(host);
+        return;
+    }
+    if (qEnvironmentVariableIsSet("WPLUS_NO_NETWORK"))
         return;
     m_downloading.insert(url);
     if (!m_network)

@@ -150,7 +150,7 @@ struct FileTar : TarSource
     qint64 read(char *out, qint64 n) override { return in.read(out, n); }
     bool skip(qint64 n) override
     {
-        if (in.position() + n > in.end())
+        if (n < 0 || in.position() + n > in.end()) // backwards would read the same headers forever
             return false;
         in.seek(in.position() + n);
         return true;
@@ -182,7 +182,7 @@ struct DecoderTar : TarSource
         return done;
     }
     bool finish() override { return decoder->skip(std::numeric_limits<qint64>::max(), [] { return false; }) >= 0; }
-    bool skip(qint64 n) override { return decoder->skip(n, [] { return false; }) == n; }
+    bool skip(qint64 n) override { return n >= 0 && decoder->skip(n, [] { return false; }) == n; }
     qint64 offset() const override { return -1; }
     qint64 consumed() const override { return position(); }
     QString error() const override { return decoder->error(); }
@@ -265,6 +265,11 @@ void listTar(TarSource &source, ArchiveListing &listing, const std::atomic_bool 
         }
         const char type = header[156];
         const qint64 size = qint64(tarNumber(header + 124, 12));
+        constexpr qint64 kLargest = std::numeric_limits<qint64>::max() / 2; // padded sizes cannot overflow
+        if (size < 0 || size > kLargest) { // base-256 sizes can be negative or overflow
+            listing.error = tr("A header of the TAR archive is damaged.");
+            break;
+        }
         const qint64 padded = (size + 511) / 512 * 512;
         if (type == 'L' || type == 'K' || type == 'x' || type == 'g') { // names and attributes of the next entry
             QByteArray bytes(qsizetype(std::min<qint64>(size, 1 << 20)), Qt::Uninitialized);
@@ -292,7 +297,11 @@ void listTar(TarSource &source, ArchiveListing &listing, const std::atomic_bool 
         entry.directory = type == '5' || type == 'D' || entry.path.endsWith(QLatin1Char('/'));
         entry.path = cleanPath(entry.path, false);
         bool sizeOk = false;
-        const qint64 paxSize = pax.value(QStringLiteral("size")).toLongLong(&sizeOk);
+        qint64 paxSize = pax.value(QStringLiteral("size")).toLongLong(&sizeOk);
+        if (sizeOk && (paxSize < 0 || paxSize > kLargest)) {
+            sizeOk = false;
+            paxSize = 0;
+        }
         entry.size = entry.directory ? -1 : sizeOk ? paxSize : size;
         const double paxTime = pax.value(QStringLiteral("mtime")).toDouble(&sizeOk);
         entry.modified = unixTime(sizeOk ? qint64(paxTime) : qint64(tarNumber(header + 136, 12)));

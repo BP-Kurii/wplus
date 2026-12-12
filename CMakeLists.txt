@@ -49,6 +49,30 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+# Hardening: an unknown memory error ends the program instead of running foreign code. It fixes
+# no bug and costs about 1-2 % speed. Windows: Control Flow Guard (indirect calls only to real
+# functions) and CET shadow stacks; /GS, ASLR and DEP are MSVC's defaults. Elsewhere: stack
+# canaries, stack clash checks, checked memcpy/sprintf (needs optimization, so not in Debug),
+# CET on x86 and read-only relocations. Ubuntu's GCC already does most of it; this makes it
+# independent of the compiler's defaults.
+if(MSVC)
+    add_compile_options(/guard:cf)
+    add_link_options(/GUARD:CF)
+    if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+        add_link_options(/CETCOMPAT)
+    endif()
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-fstack-protector-strong
+                        "$<$<NOT:$<CONFIG:Debug>>:-U_FORTIFY_SOURCE;-D_FORTIFY_SOURCE=3>")
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        add_compile_options(-fstack-clash-protection)
+        add_link_options(-Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack)
+    endif()
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64|i.86")
+        add_compile_options(-fcf-protection)
+    endif()
+endif()
+
 enable_testing()
 
 # Windows: no build while this configuration's wplus.exe runs (its files are locked; a half

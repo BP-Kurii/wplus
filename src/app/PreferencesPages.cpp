@@ -8,6 +8,7 @@
 #include "FileAssociationsUi.h"
 #include "ShortcutMap.h"
 #include "SpellDictionaries.h"
+#include "SchemaLibrary.h"
 #include "SpellDownloads.h"
 #include "Themes.h"
 #include "MainWindow.h"
@@ -558,6 +559,8 @@ public:
         , m_enabled(checkBox(QStringLiteral("gitEnabled"), tr("Show the Git menu for documents in a Git repository"), this))
         , m_changeBar(checkBox(QStringLiteral("gitChangeBar"), tr("Change bar: mark the changes since the last commit"), this))
         , m_blame(checkBox(QStringLiteral("gitBlame"), tr("Over a line number: who changed the line last (blame)"), this))
+        , m_protect(checkBox(QStringLiteral("gitProtect"),
+                             tr("Do not run git in repositories whose own configuration starts programs"), this))
         , m_issueUrl(new QLineEdit(this))
     {
         m_issueUrl->setObjectName(QStringLiteral("gitIssueUrl"));
@@ -567,6 +570,11 @@ public:
         form->addRow(m_enabled);
         form->addRow(m_changeBar);
         form->addRow(m_blame);
+        form->addRow(m_protect);
+        form->addRow(note(tr("A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, "
+                             "filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. "
+                             "Your own git configuration is not affected."),
+                          box));
         form->addRow(tr("Address of issue keys:"), m_issueUrl);
         form->addRow(note(tr("Keys like ABC-123 in commit messages link to this address, %1 is the key (e.g. Jira). "
                              "#123 links to the issues of the repository's server (GitHub, GitLab, Gitea)."),
@@ -584,6 +592,7 @@ public:
         m_enabled->setChecked(values.gitEnabled);
         m_changeBar->setChecked(values.gitChangeBar);
         m_blame->setChecked(values.gitBlame);
+        m_protect->setChecked(values.gitProtect);
         m_issueUrl->setText(values.gitIssueUrl);
     }
     void store(AppSettingsValues &values) const override
@@ -591,6 +600,7 @@ public:
         values.gitEnabled = m_enabled->isChecked();
         values.gitChangeBar = m_changeBar->isChecked();
         values.gitBlame = m_blame->isChecked();
+        values.gitProtect = m_protect->isChecked();
         values.gitIssueUrl = m_issueUrl->text().trimmed();
     }
 
@@ -598,6 +608,7 @@ private:
     QCheckBox *m_enabled;
     QCheckBox *m_changeBar;
     QCheckBox *m_blame;
+    QCheckBox *m_protect;
     QLineEdit *m_issueUrl;
 };
 
@@ -1193,8 +1204,8 @@ public:
                               tr("Auto-Sign: close brackets and quotes, indent and add commas while typing"), this))
         , m_hints(checkBox(QStringLiteral("showHints"),
                            tr("Show hints with a dotted underline (e.g. unknown variables in scripts)"), this))
-        , m_inlayHints(checkBox(QStringLiteral("showInlayHints"),
-                                tr("Show the names of parameters in front of arguments on the line with the cursor"), this))
+        , m_inlayHints(checkBox(QStringLiteral("showInlayHints"), tr("Show the names of parameters in front of arguments"), this))
+        , m_inlayWhere(new QComboBox(this))
         , m_autoFormat(checkBox(QStringLiteral("autoFormat"),
                                 tr("Format structured files for display (e.g. minified JSON); the file is not changed"),
                                 this))
@@ -1216,11 +1227,23 @@ public:
         m_wrapMode->addItem(tr("At the window width"), int(WrapMode::WindowWidth));
         m_wrapMode->addItem(tr("At the page width"), int(WrapMode::PageWidth));
         connect(m_pageGuide, &QCheckBox::toggled, m_pageWidth, &QWidget::setEnabled);
+        m_inlayWhere->setObjectName(QStringLiteral("inlayHintsWhere"));
+        m_inlayWhere->addItem(tr("On every line"), true);
+        m_inlayWhere->addItem(tr("Only on the line with the cursor"), false);
+        connect(m_inlayHints, &QCheckBox::toggled, m_inlayWhere, &QWidget::setEnabled);
 
         auto *editor = new QGroupBox(tr("Editor"), this);
         auto *editorLayout = new QVBoxLayout(editor);
         for (QWidget *widget : {m_lineNumbers, m_changeBar, m_currentLine, m_occurrences, m_autoSign, m_hints, m_inlayHints})
             editorLayout->addWidget(widget);
+        auto *inlayRow = new QHBoxLayout;
+        inlayRow->setContentsMargins(24, 0, 0, 0); // belongs to the box above
+        auto *inlayLabel = new QLabel(tr("Where:"), editor);
+        inlayLabel->setBuddy(m_inlayWhere);
+        inlayRow->addWidget(inlayLabel);
+        inlayRow->addWidget(m_inlayWhere);
+        inlayRow->addStretch(1);
+        editorLayout->addLayout(inlayRow);
 
         auto *caret = new QGroupBox(tr("Cursor"), this);
         auto *caretForm = new QFormLayout(caret);
@@ -1262,6 +1285,8 @@ public:
         m_autoSign->setChecked(e.autoSign);
         m_hints->setChecked(e.showHints);
         m_inlayHints->setChecked(e.showInlayHints);
+        m_inlayWhere->setCurrentIndex(m_inlayWhere->findData(e.inlayHintsAllLines));
+        m_inlayWhere->setEnabled(e.showInlayHints);
         m_whitespace->setChecked(e.showWhitespace);
         m_lineEndings->setChecked(e.showLineEndings);
         m_controlCharacters->setChecked(e.showControlCharacters);
@@ -1283,6 +1308,7 @@ public:
         e.autoSign = m_autoSign->isChecked();
         e.showHints = m_hints->isChecked();
         e.showInlayHints = m_inlayHints->isChecked();
+        e.inlayHintsAllLines = m_inlayWhere->currentData().toBool();
         e.showWhitespace = m_whitespace->isChecked();
         e.showLineEndings = m_lineEndings->isChecked();
         e.showControlCharacters = m_controlCharacters->isChecked();
@@ -1302,6 +1328,7 @@ private:
     QCheckBox *m_autoSign;
     QCheckBox *m_hints;
     QCheckBox *m_inlayHints;
+    QComboBox *m_inlayWhere;
     QCheckBox *m_autoFormat;
     QCheckBox *m_whitespace;
     QCheckBox *m_lineEndings;
@@ -2159,8 +2186,11 @@ public:
         , m_catalog(checkBox(QStringLiteral("schemaCatalog"),
                              tr("Find the schema by the file name (e.g. package.json, composer.json, docker-compose.yml, pom.xml, .csproj)"), this))
         , m_mappings(new QPlainTextEdit(this))
+        , m_hosts(new QLineEdit(this))
     {
         m_mappings->setObjectName(QStringLiteral("schemaMappings"));
+        m_hosts->setObjectName(QStringLiteral("schemaHosts"));
+        m_hosts->setPlaceholderText(QStringLiteral("schemas.example.com, intranet"));
         m_mappings->setPlaceholderText(QStringLiteral("config/*.json = my-config.schema.json\n**/deploy/*.yaml = https://example.com/deploy.json\n*.app.xml = app.xsd"));
         auto *assigned = new QGroupBox(tr("Own assignments (before the catalog)"), this);
         auto *assignedLayout = new QVBoxLayout(assigned);
@@ -2176,6 +2206,14 @@ public:
         layout->addWidget(m_enabled);
         layout->addWidget(m_catalog);
         layout->addWidget(assigned, 1);
+        auto *hosts = new QFormLayout;
+        hosts->addRow(tr("Download without asking from:"), m_hosts);
+        layout->addLayout(hosts);
+        layout->addWidget(note(tr("A schema that a document names itself is downloaded without asking only from %1 and the "
+                                  "servers above; for others w+ asks first, because the download tells the server that the "
+                                  "file was opened. The schemas of the catalog and of your assignments are always loaded.")
+                                   .arg(SchemaLibrary::kTrustedHosts.join(QStringLiteral(", "))),
+                               this));
         layout->addWidget(note(tr("Mismatches are marked as warnings; keys and values of the schema are offered first when "
                                   "completing, and the mouse over a key shows its description. Common schemas come with "
                                   "w+; online, others are downloaded when a document needs them and kept, in offline mode "
@@ -2184,6 +2222,7 @@ public:
         connect(m_enabled, &QCheckBox::toggled, this, [this](bool on) {
             m_catalog->setEnabled(on);
             m_mappings->setEnabled(on);
+            m_hosts->setEnabled(on);
         });
     }
 
@@ -2197,6 +2236,8 @@ public:
         m_mappings->setPlainText(lines.join(QLatin1Char('\n')));
         m_catalog->setEnabled(values.schemaEnabled);
         m_mappings->setEnabled(values.schemaEnabled);
+        m_hosts->setText(values.schemaHosts.join(QStringLiteral(", ")));
+        m_hosts->setEnabled(values.schemaEnabled);
     }
     void store(AppSettingsValues &values) const override
     {
@@ -2210,12 +2251,16 @@ public:
             if (equals > 0 && !pattern.isEmpty() && !schema.isEmpty())
                 values.schemaMappings << pattern + QLatin1Char('\t') + schema;
         }
+        values.schemaHosts.clear();
+        for (const QString &host : m_hosts->text().split(QRegularExpression(QStringLiteral("[,;\\s]+")), Qt::SkipEmptyParts))
+            values.schemaHosts << host.trimmed().toLower();
     }
 
 private:
     QCheckBox *m_enabled;
     QCheckBox *m_catalog;
     QPlainTextEdit *m_mappings;
+    QLineEdit *m_hosts;
 };
 
 // Design > Colors: the color preview in the text and how the color picker starts.

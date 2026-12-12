@@ -2022,17 +2022,17 @@
 <context>
     <name>wplus::ApiPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1641" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1668" />
         <source>Secret variables (tokens, passwords, keys)</source>
         <translation>Geheime variabelen (tokens, wachtwoorden, sleutels)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1643" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1670" />
         <source>&amp;Keep them in:</source>
         <translation>&amp;Bewaren in:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1644" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1671" />
         <source>They never go into the API files or an export. Changing this moves the stored secrets. The own vault is encrypted with a master password (Argon2id, XChaCha20-Poly1305); it is asked once per session and cannot be recovered. Change it or lock the vault under API → Environment.</source>
         <translation>Ze komen nooit in de API-bestanden of een export. Als je dit wijzigt, worden de opgeslagen geheimen verplaatst. De eigen kluis is versleuteld met een hoofdwachtwoord (Argon2id, XChaCha20-Poly1305); het wordt eenmaal per sessie gevraagd en kan niet worden hersteld. Wijzig het of vergrendel de kluis onder API → Omgeving.</translation>
     </message>
@@ -2353,57 +2353,57 @@
 <context>
     <name>wplus::AppearancePage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="895" />
+        <location filename="../src/app/PreferencesPages.cpp" line="906" />
         <source>Use the default fixed-width font</source>
         <translation>Het standaardlettertype met vaste breedte gebruiken</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="900" />
+        <location filename="../src/app/PreferencesPages.cpp" line="911" />
         <source>Fugue (colored, 16 px)</source>
         <translation>Fugue (gekleurd, 16 px)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="901" />
+        <location filename="../src/app/PreferencesPages.cpp" line="912" />
         <source>Tango (colored, 16/32 px)</source>
         <translation>Tango (gekleurd, 16/32 px)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="909" />
+        <location filename="../src/app/PreferencesPages.cpp" line="920" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="912" />
+        <location filename="../src/app/PreferencesPages.cpp" line="923" />
         <source>Icons</source>
         <translation>Pictogrammen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="914" />
+        <location filename="../src/app/PreferencesPages.cpp" line="925" />
         <source>Icon theme:</source>
         <translation>Pictogramthema:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="916" />
+        <location filename="../src/app/PreferencesPages.cpp" line="927" />
         <source>Font of the text and the hex view</source>
         <translation>Lettertype van de tekst- en hexweergave</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="919" />
+        <location filename="../src/app/PreferencesPages.cpp" line="930" />
         <source>Font:</source>
         <translation>Lettertype:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="920" />
+        <location filename="../src/app/PreferencesPages.cpp" line="931" />
         <source>Size:</source>
         <translation>Grootte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="921" />
+        <location filename="../src/app/PreferencesPages.cpp" line="932" />
         <source>The hex view can have a font of its own (View &gt; Hex View).</source>
         <translation>De hexweergave kan een eigen lettertype hebben (Beeld &gt; Hexweergave).</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="926" />
+        <location filename="../src/app/PreferencesPages.cpp" line="937" />
         <source>Color themes, user-defined themes and dark mode will follow.</source>
         <translation>Kleurthema's, eigen thema's en donkere modus volgen later.</translation>
     </message>
@@ -3603,72 +3603,72 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::ColorsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2229" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2274" />
         <source>Show a swatch in front of color values (#FF8800, rgb(), hsl())</source>
         <translation>Een kleurstaal tonen vóór kleurwaarden (#FF8800, rgb(), hsl())</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2231" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2276" />
         <source>CSS, HTML and JavaScript: show the colors of a line next to its number (a click edits them)</source>
         <translation>CSS, HTML en JavaScript: de kleuren van een regel naast het regelnummer tonen (een klik bewerkt ze)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2232" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2277" />
         <source>Show the alpha channel (transparency) in the color picker</source>
         <translation>Het alfakanaal (transparantie) in de kleurkiezer tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
         <source>Hue (H)</source>
         <translation>Tint (H)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
         <source>Saturation (S)</source>
         <translation>Verzadiging (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
         <source>Brightness (B)</source>
         <translation>Helderheid (B)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
         <source>Red (R)</source>
         <translation>Rood (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
         <source>Green (G)</source>
         <translation>Groen (G)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
         <source>Blue (B)</source>
         <translation>Blauw (B)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2241" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2286" />
         <source>Color picker</source>
         <translation>Kleurkiezer</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2243" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2288" />
         <source>Bar shows:</source>
         <translation>Balk toont:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2245" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2290" />
         <source>The field shows the other two channels, as in image editors. The picker is used for the theme colors, by Tools &gt; Pick Color and by plugins.</source>
         <translation>Het veld toont de andere twee kanalen, zoals in beeldbewerkers. De kiezer wordt gebruikt voor de themakleuren, door Extra &gt; Kleur kiezen en door plug-ins.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2250" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2295" />
         <source>Try the color picker</source>
         <translation>De kleurkiezer uitproberen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2251" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2296" />
         <source>Try it:</source>
         <translation>Uitproberen:</translation>
     </message>
@@ -5298,108 +5298,108 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::DocumentTypesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2887" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2932" />
         <source>&amp;Reset This Type</source>
         <translation>Dit type &amp;herstellen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2945" />
         <source>Plain text</source>
         <translation>Platte tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2905" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2950" />
         <source>Like the general setting</source>
         <translation>Zoals de algemene instelling</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2908" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2940" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2953" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2985" />
         <source>Off</source>
         <translation>Uit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2909" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2954" />
         <source>At the window width</source>
         <translation>Op de vensterbreedte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2910" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2955" />
         <source>At the page width</source>
         <translation>Op de paginabreedte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2916" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2961" />
         <source>A tab character</source>
         <translation>Een tabteken</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2917" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2962" />
         <source>The document's indentation</source>
         <translation>De inspringing van het document</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2918" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2963" />
         <source>Spaces up to the next tab stop</source>
         <translation>Spaties tot de volgende tabstop</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2922" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
         <source> columns</source>
         <translation> kolommen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2925" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
         <source>Word wrap:</source>
         <translation>Terugloop:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2926" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
         <source>Tab width:</source>
         <translation>Tabbreedte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2927" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2972" />
         <source>The Tab key inserts:</source>
         <translation>De Tab-toets voegt in:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2928" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2973" />
         <source>Page width:</source>
         <translation>Paginabreedte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2930" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2975" />
         <source>Format automatically:</source>
         <translation>Automatisch opmaken:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2931" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2976" />
         <source>Auto-Sign:</source>
         <translation>Auto-Sign:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2932" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2977" />
         <source>Suggestions while typing:</source>
         <translation>Suggesties tijdens het typen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2933" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2978" />
         <source>Show spaces and tabs:</source>
         <translation>Spaties en tabs tonen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2939" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2984" />
         <source>On</source>
         <translation>Aan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2948" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2993" />
         <source>Editor behavior</source>
         <translation>Editorgedrag</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2956" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3001" />
         <source>A .editorconfig file of the document's folder still decides the indentation and tab width. The View menu changes a type's own setting while a document of that type is shown.</source>
         <translation>Een .editorconfig-bestand in de map van het document bepaalt nog steeds de inspringing en tabbreedte. Het menu Beeld wijzigt de eigen instelling van een type terwijl een document van dat type wordt getoond.</translation>
     </message>
@@ -5407,117 +5407,117 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::EditorBehaviorPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1053" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1064" />
         <source>Close brackets:</source>
         <translation>Haakjes sluiten:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1053" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1064" />
         <source>Close brackets: { [ (</source>
         <translation>Haakjes sluiten: { [ (</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1055" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1066" />
         <source>Close quotes:</source>
         <translation>Aanhalingstekens sluiten:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1055" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1066" />
         <source>Close quotes: " and '</source>
         <translation>Aanhalingstekens sluiten: " en '</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1057" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1068" />
         <source>Close tags:</source>
         <translation>Tags sluiten:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1057" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1068" />
         <source>Close tags in XML and HTML: &lt;a&gt; gets &lt;/a&gt;</source>
         <translation>Tags sluiten in XML en HTML: &lt;a&gt; krijgt &lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1059" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1070" />
         <source>Type over closing characters:</source>
         <translation>Over sluitende tekens typen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1059" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1070" />
         <source>Type over closing characters: typing " ) ] } in front of the same one steps over it</source>
         <translation>Over sluitende tekens typen: " ) ] } typen vóór hetzelfde teken stapt eroverheen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1061" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1072" />
         <source>Enter leaves the value:</source>
         <translation>Enter verlaat de waarde:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1061" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1072" />
         <source>Enter in front of the closing quote at the end of the line steps out of the value (JSON)</source>
         <translation>Enter vóór het sluitende aanhalingsteken aan het eind van de regel stapt uit de waarde (JSON)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1063" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1074" />
         <source>Add commas:</source>
         <translation>Komma's toevoegen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1063" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1074" />
         <source>Enter after a value adds the comma for the next entry</source>
         <translation>Enter na een waarde voegt de komma voor het volgende item toe</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1065" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1076" />
         <source>Enter opens blocks:</source>
         <translation>Enter opent blokken:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1065" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1076" />
         <source>Enter between brackets opens an indented block</source>
         <translation>Enter tussen haakjes opent een ingesprongen blok</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1067" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1078" />
         <source>Spaces at : and =:</source>
         <translation>Spaties bij : en =:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1067" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1078" />
         <source>Add the space after ":" and around "="</source>
         <translation>De spatie na ":" en rond "=" toevoegen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1069" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1080" />
         <source>Backspace removes pairs:</source>
         <translation>Backspace verwijdert paren:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1069" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1080" />
         <source>Backspace in an empty pair such as {} or "" removes both</source>
         <translation>Backspace in een leeg paar zoals {} of "" verwijdert beide</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1071" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1082" />
         <source>Smart Home:</source>
         <translation>Slimme Home:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1071" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1082" />
         <source>Home goes to the first character of the line first, then to its start</source>
         <translation>Home gaat eerst naar het eerste teken van de regel, dan naar het begin</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1084" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1095" />
         <source>While typing (with Auto-Sign switched on)</source>
         <translation>Tijdens het typen (met Auto-Sign ingeschakeld)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1086" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1097" />
         <source>Keys</source>
         <translation>Toetsen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1096" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1107" />
         <source>Auto-Sign itself is switched in the toolbar and the Edit menu. Formatting &gt; Document Types can change each switch for one type of document.</source>
         <translation>Auto-Sign zelf wordt in de werkbalk en het menu Bewerken geschakeld. Opmaak &gt; Documenttypen kan elke schakelaar voor één documenttype wijzigen.</translation>
     </message>
@@ -5525,13 +5525,13 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::EditorView</name>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="1932" />
-        <location filename="../src/editor/EditorView.cpp" line="5322" />
+        <location filename="../src/editor/EditorView.cpp" line="1942" />
+        <location filename="../src/editor/EditorView.cpp" line="5389" />
         <source>No headings</source>
         <translation>Geen koppen</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/editor/EditorView.cpp" line="2864" />
+        <location filename="../src/editor/EditorView.cpp" line="2874" />
         <source>⏎ +%n line(s)</source>
         <translation>
             <numerusform>⏎ +%n regel</numerusform>
@@ -5539,57 +5539,62 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         </translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3278" />
+        <location filename="../src/editor/EditorView.cpp" line="3288" />
         <source>Cu&amp;t</source>
         <translation>K&amp;nippen</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3279" />
+        <location filename="../src/editor/EditorView.cpp" line="3289" />
         <source>&amp;Copy</source>
         <translation>&amp;Kopiëren</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3280" />
+        <location filename="../src/editor/EditorView.cpp" line="3290" />
         <source>&amp;Paste</source>
         <translation>&amp;Plakken</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3281" />
+        <location filename="../src/editor/EditorView.cpp" line="3291" />
         <source>&amp;Delete</source>
         <translation>Ver&amp;wijderen</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3283" />
+        <location filename="../src/editor/EditorView.cpp" line="3293" />
         <source>Select &amp;All</source>
         <translation>&amp;Alles selecteren</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5681" />
+        <location filename="../src/editor/EditorView.cpp" line="5748" />
         <source>Edit Color</source>
         <translation>Kleur bewerken</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5791" />
+        <location filename="../src/editor/EditorView.cpp" line="5858" />
         <source>Address 0x%1</source>
         <translation>Adres 0x%1</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5791" />
+        <location filename="../src/editor/EditorView.cpp" line="5858" />
         <source>Ctrl+Click shows it in the open program</source>
         <translation>Ctrl+klik toont het in het geopende programma</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5793" />
+        <location filename="../src/editor/EditorView.cpp" line="5860" />
         <source>Ctrl+Click to open</source>
         <translation>Ctrl+klik om te openen</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5800" />
+        <location filename="../src/editor/EditorView.cpp" line="5867" />
+        <source>Images on other computers are not loaded</source>
+        <translation>Afbeeldingen van andere computers worden niet geladen</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/EditorView.cpp" line="5869" />
         <source>Images from the web are not loaded</source>
         <translation>Afbeeldingen van het web worden niet geladen</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5802" />
+        <location filename="../src/editor/EditorView.cpp" line="5871" />
         <source>The image could not be loaded</source>
         <translation>De afbeelding kon niet worden geladen</translation>
     </message>
@@ -6351,77 +6356,77 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::FormattingPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="963" />
+        <location filename="../src/app/PreferencesPages.cpp" line="974" />
         <source>Show suggestions while typing (Ctrl+Space shows them at any time)</source>
         <translation>Suggesties tonen tijdens het typen (Ctrl+spatie toont ze altijd)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="965" />
+        <location filename="../src/app/PreferencesPages.cpp" line="976" />
         <source>Show inline suggestions in grey (Tab accepts them)</source>
         <translation>Inline-suggesties in grijs tonen (Tab accepteert ze)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="967" />
+        <location filename="../src/app/PreferencesPages.cpp" line="978" />
         <source>Highlight the block around the cursor and its brackets</source>
         <translation>Het blok rond de cursor en de haakjes ervan markeren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="968" />
+        <location filename="../src/app/PreferencesPages.cpp" line="979" />
         <source>Open links with Ctrl+Click</source>
         <translation>Koppelingen openen met Ctrl+klik</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="970" />
+        <location filename="../src/app/PreferencesPages.cpp" line="981" />
         <source>Recognize web addresses in every text (http, https, ftp, mailto, file)</source>
         <translation>Webadressen in elke tekst herkennen (http, https, ftp, mailto, file)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="975" />
+        <location filename="../src/app/PreferencesPages.cpp" line="986" />
         <source>A tab character</source>
         <translation>Een tabteken</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="976" />
+        <location filename="../src/app/PreferencesPages.cpp" line="987" />
         <source>The document's indentation</source>
         <translation>De inspringing van het document</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="977" />
+        <location filename="../src/app/PreferencesPages.cpp" line="988" />
         <source>Spaces up to the next tab stop</source>
         <translation>Spaties tot de volgende tabstop</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="978" />
+        <location filename="../src/app/PreferencesPages.cpp" line="989" />
         <source>The document's indentation: as its indented lines (tabs or a number of spaces), otherwise as its format or with spaces</source>
         <translation>De inspringing van het document: zoals de ingesprongen regels (tabs of een aantal spaties), anders zoals het formaat of met spaties</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="982" />
+        <location filename="../src/app/PreferencesPages.cpp" line="993" />
         <source>Indentation</source>
         <translation>Inspringing</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="984" />
+        <location filename="../src/app/PreferencesPages.cpp" line="995" />
         <source>Tab width:</source>
         <translation>Tabbreedte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="985" />
+        <location filename="../src/app/PreferencesPages.cpp" line="996" />
         <source>The Tab key inserts:</source>
         <translation>De Tab-toets voegt in:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="987" />
+        <location filename="../src/app/PreferencesPages.cpp" line="998" />
         <source>Suggestions</source>
         <translation>Suggesties</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="992" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1003" />
         <source>Structure and links</source>
         <translation>Structuur en koppelingen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1002" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1013" />
         <source>Auto-Sign (closing brackets and quotes while typing) is on the View page and in the toolbar; what it does in detail on the Editor Behavior page.</source>
         <translation>Auto-Sign (haakjes en aanhalingstekens sluiten tijdens het typen) staat op de pagina Beeld en in de werkbalk; wat het precies doet op de pagina Editorgedrag.</translation>
     </message>
@@ -6429,92 +6434,92 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::GeneralPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="188" />
+        <location filename="../src/app/PreferencesPages.cpp" line="189" />
         <source>Detect the encoding of opened files</source>
         <translation>De codering van geopende bestanden herkennen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="190" />
+        <location filename="../src/app/PreferencesPages.cpp" line="191" />
         <source>Reload them automatically if they have no unsaved changes in w+</source>
         <translation>Ze automatisch opnieuw laden als ze in w+ geen niet-opgeslagen wijzigingen hebben</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="192" />
+        <location filename="../src/app/PreferencesPages.cpp" line="193" />
         <source>Open files in the running w+ instead of starting another one</source>
         <translation>Bestanden openen in de draaiende w+ in plaats van een nieuwe te starten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="194" />
+        <location filename="../src/app/PreferencesPages.cpp" line="195" />
         <source>Allow control from the command line (scripts, AI tools such as Claude Code)</source>
         <translation>Besturing vanaf de opdrachtregel toestaan (scripts, AI-hulpmiddelen zoals Claude Code)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="196" />
+        <location filename="../src/app/PreferencesPages.cpp" line="197" />
         <source>Mask passwords and words hidden by the BadWord filter in what they read</source>
         <translation>Wachtwoorden en woorden die door het BadWord-filter verborgen zijn maskeren in wat ze lezen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="199" />
+        <location filename="../src/app/PreferencesPages.cpp" line="200" />
         <source>System language</source>
         <translation>Systeemtaal</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="203" />
+        <location filename="../src/app/PreferencesPages.cpp" line="204" />
         <source>Language</source>
         <translation>Taal</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="206" />
         <source>User interface:</source>
         <translation>Gebruikersinterface:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="207" />
         <source>Takes effect after restarting w+.</source>
         <translation>Wordt van kracht na een herstart van w+.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="211" />
+        <location filename="../src/app/PreferencesPages.cpp" line="212" />
         <source>Own translations: put wplus_&lt;code&gt;.ts (or .qm) into your translation folder; the .ts files in the "translations" folder of w+ are a starting point.</source>
         <translation>Eigen vertalingen: zet wplus_&lt;code&gt;.ts (of .qm) in je vertaalmap; de .ts-bestanden in de map "translations" van w+ zijn een beginpunt.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="215" />
+        <location filename="../src/app/PreferencesPages.cpp" line="216" />
         <source>Open &amp;Folder</source>
         <translation>&amp;Map openen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="225" />
+        <location filename="../src/app/PreferencesPages.cpp" line="226" />
         <source>Opening files</source>
         <translation>Bestanden openen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="228" />
+        <location filename="../src/app/PreferencesPages.cpp" line="229" />
         <source>Start w+ with --new-window for another window anyway.</source>
         <translation>Start w+ met --new-window voor toch een ander venster.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="230" />
+        <location filename="../src/app/PreferencesPages.cpp" line="231" />
         <source>If the encoding cannot be detected, or detection is off, UTF-8 is used. A byte order mark (BOM) is always recognized.</source>
         <translation>Als de codering niet kan worden herkend of herkenning uit staat, wordt UTF-8 gebruikt. Een byte order mark (BOM) wordt altijd herkend.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="234" />
+        <location filename="../src/app/PreferencesPages.cpp" line="235" />
         <source>Files changed by other programs</source>
         <translation>Bestanden die door andere programma's zijn gewijzigd</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="238" />
         <source>Otherwise a bar above the document asks what to do. If only lines were appended (e.g. to a log file), only those are loaded.</source>
         <translation>Anders vraagt een balk boven het document wat er moet gebeuren. Als er alleen regels zijn toegevoegd (bijv. aan een logbestand), worden alleen die geladen.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="241" />
+        <location filename="../src/app/PreferencesPages.cpp" line="242" />
         <source>Command line</source>
         <translation>Opdrachtregel</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="245" />
+        <location filename="../src/app/PreferencesPages.cpp" line="246" />
         <source>"wplus help" lists the commands (wplus.com on Windows). Only programs of your own user account reach w+; there is no network port. Off: the command line only opens files.</source>
         <translation>"wplus help" toont de opdrachten (wplus.com op Windows). Alleen programma's van je eigen gebruikersaccount bereiken w+; er is geen netwerkpoort. Uit: de opdrachtregel opent alleen bestanden.</translation>
     </message>
@@ -6532,7 +6537,12 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         <translation>git eindigde met code %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/Git.cpp" line="266" />
+        <location filename="../src/app/Git.cpp" line="310" />
+        <source>The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences &gt; Git can allow it.</source>
+        <translation>De eigen configuratie van de repository zou programma’s starten (%1), dus w+ voert er geen git in uit. Voorkeuren &gt; Git kan het toestaan.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Git.cpp" line="355" />
         <source>git was not found.</source>
         <translation>git is niet gevonden.</translation>
     </message>
@@ -6590,88 +6600,93 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         <translation>&amp;Git</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="115" />
+        <location filename="../src/app/GitActions.cpp" line="108" />
+        <source>Git is not used in %1: its configuration would start programs (%2).</source>
+        <translation>Git wordt niet gebruikt in %1: de configuratie ervan zou programma’s starten (%2).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/GitActions.cpp" line="120" />
         <source>&amp;Status...</source>
         <translation>&amp;Status...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="116" />
+        <location filename="../src/app/GitActions.cpp" line="121" />
         <source>&amp;Commit...</source>
         <translation>&amp;Commit...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="118" />
+        <location filename="../src/app/GitActions.cpp" line="123" />
         <source>&amp;Pull</source>
         <translation>&amp;Pull</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="119" />
+        <location filename="../src/app/GitActions.cpp" line="124" />
         <source>&amp;Fetch</source>
         <translation>&amp;Fetch</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="120" />
+        <location filename="../src/app/GitActions.cpp" line="125" />
         <source>P&amp;ush</source>
         <translation>P&amp;ush</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="122" />
+        <location filename="../src/app/GitActions.cpp" line="127" />
         <source>Switch &amp;Branch...</source>
         <translation>&amp;Branch wisselen...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="124" />
+        <location filename="../src/app/GitActions.cpp" line="129" />
         <source>Compare with &amp;Last Commit</source>
         <translation>Vergelijken met &amp;laatste commit</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="128" />
+        <location filename="../src/app/GitActions.cpp" line="133" />
         <source>File &amp;History...</source>
         <translation>&amp;Geschiedenis van het bestand...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="129" />
+        <location filename="../src/app/GitActions.cpp" line="134" />
         <source>Bl&amp;ame (Who Changed Which Line)</source>
         <translation>Bl&amp;ame (wie wijzigde welke regel)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="130" />
+        <location filename="../src/app/GitActions.cpp" line="135" />
         <source>Show &amp;Annotations (Blame Column)</source>
         <translation>&amp;Annotaties tonen (blame-kolom)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="141" />
+        <location filename="../src/app/GitActions.cpp" line="146" />
         <source>S&amp;tage File</source>
         <translation>Bestand s&amp;tagen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="145" />
+        <location filename="../src/app/GitActions.cpp" line="150" />
         <source>U&amp;nstage File</source>
         <translation>Bestand u&amp;nstagen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="149" />
+        <location filename="../src/app/GitActions.cpp" line="154" />
         <source>&amp;Discard Changes to File...</source>
         <translation>Wijzigingen in bestand &amp;verwerpen...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="153" />
-        <location filename="../src/app/GitActions.cpp" line="788" />
+        <location filename="../src/app/GitActions.cpp" line="158" />
+        <location filename="../src/app/GitActions.cpp" line="795" />
         <source>Discard Changes</source>
         <translation>Wijzigingen verwerpen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="154" />
+        <location filename="../src/app/GitActions.cpp" line="159" />
         <source>Set %1 back to the last commit? All changes since then are lost, also unsaved ones.</source>
         <translation>%1 terugzetten naar de laatste commit? Alle wijzigingen sindsdien gaan verloren, ook niet-opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="343" />
+        <location filename="../src/app/GitActions.cpp" line="350" />
         <source>Git reported a problem:</source>
         <translation>Git meldde een probleem:</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/GitActions.cpp" line="364" />
+        <location filename="../src/app/GitActions.cpp" line="371" />
         <source>%n document(s) in the repository have unsaved changes. Save them first?</source>
         <translation>
             <numerusform>%n document in de repository heeft niet-opgeslagen wijzigingen. Eerst opslaan?</numerusform>
@@ -6679,32 +6694,32 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         </translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="493" />
+        <location filename="../src/app/GitActions.cpp" line="500" />
         <source>&lt;b&gt;Not committed yet&lt;/b&gt;&lt;br&gt;The file is not in the last commit.</source>
         <translation>&lt;b&gt;Nog niet gecommit&lt;/b&gt;&lt;br&gt;Het bestand zit niet in de laatste commit.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="499" />
+        <location filename="../src/app/GitActions.cpp" line="506" />
         <source>&lt;b&gt;Not committed yet&lt;/b&gt;&lt;br&gt;The line changed since the last commit.</source>
         <translation>&lt;b&gt;Nog niet gecommit&lt;/b&gt;&lt;br&gt;De regel is gewijzigd sinds de laatste commit.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="506" />
+        <location filename="../src/app/GitActions.cpp" line="513" />
         <source>&lt;i&gt;Git blame is loading…&lt;/i&gt;</source>
         <translation>&lt;i&gt;Git blame wordt geladen…&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="529" />
+        <location filename="../src/app/GitActions.cpp" line="536" />
         <source>today</source>
         <translation>vandaag</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="529" />
+        <location filename="../src/app/GitActions.cpp" line="536" />
         <source>yesterday</source>
         <translation>gisteren</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/GitActions.cpp" line="529" />
+        <location filename="../src/app/GitActions.cpp" line="536" />
         <source>%n day(s) ago</source>
         <translation>
             <numerusform>%n dag geleden</numerusform>
@@ -6712,316 +6727,316 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         </translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="534" />
+        <location filename="../src/app/GitActions.cpp" line="541" />
         <source>Commit %1</source>
         <translation>Commit %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="545" />
-        <location filename="../src/app/GitActions.cpp" line="1168" />
+        <location filename="../src/app/GitActions.cpp" line="552" />
+        <location filename="../src/app/GitActions.cpp" line="1175" />
         <source>Issues: %1</source>
         <translation>Issues: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="595" />
-        <location filename="../src/app/GitActions.cpp" line="1299" />
+        <location filename="../src/app/GitActions.cpp" line="602" />
+        <location filename="../src/app/GitActions.cpp" line="1306" />
         <source>not committed</source>
         <translation>niet gecommit</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="650" />
+        <location filename="../src/app/GitActions.cpp" line="657" />
         <source>Git Status</source>
         <translation>Git-status</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="668" />
-        <location filename="../src/app/GitActions.cpp" line="681" />
-        <location filename="../src/app/GitActions.cpp" line="979" />
-        <location filename="../src/app/GitActions.cpp" line="983" />
-        <location filename="../src/app/GitActions.cpp" line="988" />
-        <location filename="../src/app/GitActions.cpp" line="1015" />
-        <location filename="../src/app/GitActions.cpp" line="1039" />
-        <location filename="../src/app/GitActions.cpp" line="1160" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="675" />
+        <location filename="../src/app/GitActions.cpp" line="688" />
+        <location filename="../src/app/GitActions.cpp" line="986" />
+        <location filename="../src/app/GitActions.cpp" line="990" />
+        <location filename="../src/app/GitActions.cpp" line="995" />
+        <location filename="../src/app/GitActions.cpp" line="1022" />
+        <location filename="../src/app/GitActions.cpp" line="1046" />
+        <location filename="../src/app/GitActions.cpp" line="1167" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Commit</source>
         <translation>Commit</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="678" />
+        <location filename="../src/app/GitActions.cpp" line="685" />
         <source>Committed: %1</source>
         <translation>Gecommit: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="685" />
+        <location filename="../src/app/GitActions.cpp" line="692" />
         <source>Git: committing</source>
         <translation>Git: committen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="695" />
+        <location filename="../src/app/GitActions.cpp" line="702" />
         <source>Git: pulling</source>
         <translation>Git: pullen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="696" />
-        <location filename="../src/app/GitActions.cpp" line="714" />
+        <location filename="../src/app/GitActions.cpp" line="703" />
+        <location filename="../src/app/GitActions.cpp" line="721" />
         <source>Git: pushing</source>
         <translation>Git: pushen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="697" />
+        <location filename="../src/app/GitActions.cpp" line="704" />
         <source>Git: fetching</source>
         <translation>Git: fetchen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="701" />
+        <location filename="../src/app/GitActions.cpp" line="708" />
         <source>Git %1: done</source>
         <translation>Git %1: klaar</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="706" />
-        <location filename="../src/app/GitActions.cpp" line="711" />
+        <location filename="../src/app/GitActions.cpp" line="713" />
+        <location filename="../src/app/GitActions.cpp" line="718" />
         <source>Push</source>
         <translation>Push</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="706" />
+        <location filename="../src/app/GitActions.cpp" line="713" />
         <source>The branch is not on the server yet. Push it to "origin" and track it there?</source>
         <translation>De branch staat nog niet op de server. Naar "origin" pushen en daar volgen?</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="713" />
+        <location filename="../src/app/GitActions.cpp" line="720" />
         <source>Git push: done</source>
         <translation>Git push: klaar</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="716" />
+        <location filename="../src/app/GitActions.cpp" line="723" />
         <source>Git %1</source>
         <translation>Git %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="730" />
+        <location filename="../src/app/GitActions.cpp" line="737" />
         <source>Branches</source>
         <translation>Branches</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="746" />
+        <location filename="../src/app/GitActions.cpp" line="753" />
         <source>Switched to branch %1</source>
         <translation>Overgeschakeld naar branch %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="749" />
-        <location filename="../src/app/GitActions.cpp" line="1048" />
-        <location filename="../src/app/GitActions.cpp" line="1053" />
+        <location filename="../src/app/GitActions.cpp" line="756" />
+        <location filename="../src/app/GitActions.cpp" line="1055" />
+        <location filename="../src/app/GitActions.cpp" line="1060" />
         <source>Switch Branch</source>
         <translation>Branch wisselen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="763" />
+        <location filename="../src/app/GitActions.cpp" line="770" />
         <source>Staged %1</source>
         <translation>%1 gestaged</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="763" />
+        <location filename="../src/app/GitActions.cpp" line="770" />
         <source>Unstaged %1</source>
         <translation>%1 ge-unstaged</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="765" />
+        <location filename="../src/app/GitActions.cpp" line="772" />
         <source>Stage File</source>
         <translation>Bestand stagen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="765" />
+        <location filename="../src/app/GitActions.cpp" line="772" />
         <source>Unstage File</source>
         <translation>Bestand unstagen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="785" />
+        <location filename="../src/app/GitActions.cpp" line="792" />
         <source>Discarded the changes to %1</source>
         <translation>Wijzigingen in %1 verworpen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="803" />
+        <location filename="../src/app/GitActions.cpp" line="810" />
         <source>File History</source>
         <translation>Geschiedenis van het bestand</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="816" />
+        <location filename="../src/app/GitActions.cpp" line="823" />
         <source>Blame</source>
         <translation>Blame</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="820" />
+        <location filename="../src/app/GitActions.cpp" line="827" />
         <source>Git: blame</source>
         <translation>Git: blame</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="841" />
+        <location filename="../src/app/GitActions.cpp" line="848" />
         <source>Compare</source>
         <translation>Vergelijken</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="841" />
+        <location filename="../src/app/GitActions.cpp" line="848" />
         <source>%1 is not in %2 yet.</source>
         <translation>%1 zit nog niet in %2.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="848" />
-        <location filename="../src/app/GitActions.cpp" line="899" />
-        <location filename="../src/app/GitActions.cpp" line="900" />
+        <location filename="../src/app/GitActions.cpp" line="855" />
+        <location filename="../src/app/GitActions.cpp" line="906" />
+        <location filename="../src/app/GitActions.cpp" line="907" />
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="899" />
+        <location filename="../src/app/GitActions.cpp" line="906" />
         <source>not there yet</source>
         <translation>nog niet aanwezig</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="938" />
+        <location filename="../src/app/GitActions.cpp" line="945" />
         <source>Git Status – %1</source>
         <translation>Git-status – %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="941" />
+        <location filename="../src/app/GitActions.cpp" line="948" />
         <source>Branch: %1</source>
         <translation>Branch: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="944" />
+        <location filename="../src/app/GitActions.cpp" line="951" />
         <source>File</source>
         <translation>Bestand</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="944" />
+        <location filename="../src/app/GitActions.cpp" line="951" />
         <source>State</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="950" />
+        <location filename="../src/app/GitActions.cpp" line="957" />
         <source>No changes: the working folder matches the last commit.</source>
         <translation>Geen wijzigingen: de werkmap komt overeen met de laatste commit.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="953" />
+        <location filename="../src/app/GitActions.cpp" line="960" />
         <source>Double-click a file to open it.</source>
         <translation>Dubbelklik op een bestand om het te openen.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="962" />
+        <location filename="../src/app/GitActions.cpp" line="969" />
         <source>Commit...</source>
         <translation>Commit...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="983" />
+        <location filename="../src/app/GitActions.cpp" line="990" />
         <source>There is nothing to commit: no file differs from the last commit.</source>
         <translation>Er is niets te committen: geen bestand verschilt van de laatste commit.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="990" />
+        <location filename="../src/app/GitActions.cpp" line="997" />
         <source>&amp;Message:</source>
         <translation>&amp;Bericht:</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="993" />
+        <location filename="../src/app/GitActions.cpp" line="1000" />
         <source>What changed and why (the first line is the summary)</source>
         <translation>Wat er veranderde en waarom (de eerste regel is de samenvatting)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="997" />
+        <location filename="../src/app/GitActions.cpp" line="1004" />
         <source>&amp;Files:</source>
         <translation>&amp;Bestanden:</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1008" />
+        <location filename="../src/app/GitActions.cpp" line="1015" />
         <source>&amp;Amend the last commit</source>
         <translation>Laatste commit &amp;aanvullen (amend)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1010" />
+        <location filename="../src/app/GitActions.cpp" line="1017" />
         <source>&amp;Push afterwards</source>
         <translation>Daarna &amp;pushen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1074" />
+        <location filename="../src/app/GitActions.cpp" line="1081" />
         <source>Name of a new branch (from the current one)</source>
         <translation>Naam van een nieuwe branch (vanaf de huidige)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1077" />
+        <location filename="../src/app/GitActions.cpp" line="1084" />
         <source>Switch</source>
         <translation>Wisselen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1108" />
+        <location filename="../src/app/GitActions.cpp" line="1115" />
         <source>History of %1</source>
         <translation>Geschiedenis van %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1115" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1122" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Date</source>
         <translation>Datum</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1115" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1122" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Author</source>
         <translation>Auteur</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1115" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1122" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Message</source>
         <translation>Bericht</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1136" />
+        <location filename="../src/app/GitActions.cpp" line="1143" />
         <source>The version of this commit; the change bar shows what the commit changed.</source>
         <translation>De versie van deze commit; de wijzigingsbalk toont wat de commit wijzigde.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1240" />
+        <location filename="../src/app/GitActions.cpp" line="1247" />
         <source>&amp;Compare with Current</source>
         <translation>&amp;Vergelijken met huidige</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1242" />
+        <location filename="../src/app/GitActions.cpp" line="1249" />
         <source>Compare with &amp;Previous Version</source>
         <translation>Vergelijken met &amp;vorige versie</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1244" />
+        <location filename="../src/app/GitActions.cpp" line="1251" />
         <source>What this commit changed in the file, side by side</source>
         <translation>Wat deze commit in het bestand wijzigde, naast elkaar</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1245" />
+        <location filename="../src/app/GitActions.cpp" line="1252" />
         <source>&amp;Open This Version</source>
         <translation>Deze versie &amp;openen</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1262" />
+        <location filename="../src/app/GitActions.cpp" line="1269" />
         <source>Double-click a commit to see what it changed, side by side.</source>
         <translation>Dubbelklik op een commit om naast elkaar te zien wat deze wijzigde.</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1288" />
+        <location filename="../src/app/GitActions.cpp" line="1295" />
         <source>Blame of %1 (saved version)</source>
         <translation>Blame van %1 (opgeslagen versie)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Line</source>
         <translation>Regel</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Text</source>
         <translation>Tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1310" />
+        <location filename="../src/app/GitActions.cpp" line="1317" />
         <source>Double-click a line to go there.</source>
         <translation>Dubbelklik op een regel om erheen te gaan.</translation>
     </message>
@@ -7029,37 +7044,47 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::GitPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="558" />
+        <location filename="../src/app/PreferencesPages.cpp" line="559" />
         <source>Show the Git menu for documents in a Git repository</source>
         <translation>Het Git-menu tonen voor documenten in een Git-repository</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="559" />
+        <location filename="../src/app/PreferencesPages.cpp" line="560" />
         <source>Change bar: mark the changes since the last commit</source>
         <translation>Wijzigingsbalk: de wijzigingen sinds de laatste commit markeren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="560" />
+        <location filename="../src/app/PreferencesPages.cpp" line="561" />
         <source>Over a line number: who changed the line last (blame)</source>
         <translation>Boven een regelnummer: wie de regel het laatst wijzigde (blame)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="565" />
+        <location filename="../src/app/PreferencesPages.cpp" line="563" />
+        <source>Do not run git in repositories whose own configuration starts programs</source>
+        <translation>Geen git uitvoeren in repository’s waarvan de eigen configuratie programma’s start</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="568" />
         <source>Git</source>
         <translation>Git</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="570" />
+        <location filename="../src/app/PreferencesPages.cpp" line="574" />
+        <source>A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.</source>
+        <translation>Een repository uit een download of archief kan in zijn .git/config programma’s noemen (core.fsmonitor, filters, textconv) die git start zodra w+ de repository leest, dus al bij het openen van een bestand. Je eigen git-configuratie wordt niet beïnvloed.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="578" />
         <source>Address of issue keys:</source>
         <translation>Adres voor issuesleutels:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="571" />
+        <location filename="../src/app/PreferencesPages.cpp" line="579" />
         <source>Keys like ABC-123 in commit messages link to this address, %1 is the key (e.g. Jira). #123 links to the issues of the repository's server (GitHub, GitLab, Gitea).</source>
         <translation>Sleutels zoals ABC-123 in commitberichten verwijzen naar dit adres, %1 is de sleutel (bijv. Jira). #123 verwijst naar de issues op de server van de repository (GitHub, GitLab, Gitea).</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="574" />
+        <location filename="../src/app/PreferencesPages.cpp" line="582" />
         <source>w+ uses the installed git program; without it, or outside a repository, there is no Git menu. Added lines are green, changed ones blue, a red wedge marks deleted lines; lines not saved yet stay orange. Passwords stay with git's credential manager.</source>
         <translation>w+ gebruikt het geïnstalleerde git-programma; zonder git, of buiten een repository, is er geen Git-menu. Toegevoegde regels zijn groen, gewijzigde blauw, een rode wig markeert verwijderde regels; nog niet opgeslagen regels blijven oranje. Wachtwoorden blijven bij de credential manager van git.</translation>
     </message>
@@ -7581,202 +7606,202 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::GraphicPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1322" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1349" />
         <source>Open pictures and videos in the graphic view (the text and hex views stay available)</source>
         <translation>Afbeeldingen en video's openen in de grafische weergave (de tekst- en hexweergave blijven beschikbaar)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1326" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1353" />
         <source>On layers: the second picture above the first, with an opacity</source>
         <translation>Op lagen: de tweede afbeelding boven de eerste, met een dekking</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1327" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1354" />
         <source>Side by side: linked views (zoom, position and markers follow)</source>
         <translation>Naast elkaar: gekoppelde weergaven (zoom, positie en markeringen volgen)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1328" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1355" />
         <source>Comparing pictures</source>
         <translation>Afbeeldingen vergelijken</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1330" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1357" />
         <source>Show two pictures:</source>
         <translation>Twee afbeeldingen tonen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1331" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1358" />
         <source>The image toolbar switches between both while comparing; it also shows the difference as a gray picture and the differing pixels in red.</source>
         <translation>De afbeeldingswerkbalk wisselt tijdens het vergelijken tussen beide; hij toont ook het verschil als grijze afbeelding en de afwijkende pixels in rood.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1342" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1369" />
         <source>Automatic: smooth when reduced, sharp edges when enlarged</source>
         <translation>Automatisch: vloeiend bij verkleinen, scherpe randen bij vergroten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1343" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1370" />
         <source>Always smooth</source>
         <translation>Altijd vloeiend</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1344" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1371" />
         <source>Pixel-exact: hard pixels at every zoom, no smoothing (also on the image toolbar)</source>
         <translation>Pixelexact: harde pixels bij elke zoom, geen afvlakking (ook in de afbeeldingswerkbalk)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1345" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1372" />
         <source>Enlarged pictures: sharp-edged upscaling (else hard pixels)</source>
         <translation>Vergrote afbeeldingen: opschalen met scherpe randen (anders harde pixels)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1346" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1373" />
         <source>Fast</source>
         <translation>Snel</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1347" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1374" />
         <source>Blended: no jumps while zooming</source>
         <translation>Overvloeiend: geen sprongen tijdens het zoomen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1348" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1375" />
         <source>Sharp (Lanczos, slower)</source>
         <translation>Scherp (Lanczos, langzamer)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1349" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1376" />
         <source>Checkerboard behind transparent pixels (else white)</source>
         <translation>Dambordpatroon achter transparante pixels (anders wit)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1350" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
         <source>A double click fits the picture to the window</source>
         <translation>Een dubbelklik past de afbeelding aan het venster aan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1351" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1378" />
         <source>Decode videos on the graphics card where possible</source>
         <translation>Video's waar mogelijk op de grafische kaart decoderen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1352" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1379" />
         <source>Quality</source>
         <translation>Kwaliteit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1354" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
         <source>Smoothing:</source>
         <translation>Afvlakking:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1357" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1384" />
         <source>Reduced pictures:</source>
         <translation>Verkleinde afbeeldingen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1367" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1394" />
         <source>While the picture is larger than the view</source>
         <translation>Zolang de afbeelding groter is dan de weergave</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1368" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1395" />
         <source>Always</source>
         <translation>Altijd</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1369" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1396" />
         <source>Never</source>
         <translation>Nooit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1370" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1397" />
         <source>Top right</source>
         <translation>Rechtsboven</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1371" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1398" />
         <source>Top left</source>
         <translation>Linksboven</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1372" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1399" />
         <source>Bottom right</source>
         <translation>Rechtsonder</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1373" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1400" />
         <source>Bottom left</source>
         <translation>Linksonder</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1404" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1378" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1405" />
         <source>Minimap</source>
         <translation>Minimap</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1380" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1407" />
         <source>Show:</source>
         <translation>Tonen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1408" />
         <source>Corner:</source>
         <translation>Hoek:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1382" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1409" />
         <source>Size:</source>
         <translation>Grootte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1385" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1412" />
         <source>Crosshair</source>
         <translation>Dradenkruis</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1386" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1413" />
         <source>Cross</source>
         <translation>Kruis</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1387" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1414" />
         <source>Ring</source>
         <translation>Ring</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1388" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1415" />
         <source>Dot</source>
         <translation>Punt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1389" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1416" />
         <source>Numbered</source>
         <translation>Genummerd</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1390" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1417" />
         <source>Each marker in its own color</source>
         <translation>Elke markering in een eigen kleur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1391" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1418" />
         <source>Markers</source>
         <translation>Markeringen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1393" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1420" />
         <source>Style:</source>
         <translation>Stijl:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1396" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1423" />
         <source>Ctrl+click places a marker, Ctrl+right click removes the nearest one; in marker mode (image toolbar) without Ctrl.</source>
         <translation>Ctrl+klik plaatst een markering, Ctrl+rechtsklik verwijdert de dichtstbijzijnde; in markeringsmodus (afbeeldingswerkbalk) zonder Ctrl.</translation>
     </message>
@@ -7784,77 +7809,77 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::HexPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1478" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1505" />
         <source>Hex digits in upper case (A-F)</source>
         <translation>Hexcijfers in hoofdletters (A-F)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1479" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1506" />
         <source>Offsets in decimal instead of hex</source>
         <translation>Offsets decimaal in plaats van hex</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1480" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1507" />
         <source>Show the text column</source>
         <translation>De tekstkolom tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1482" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1509" />
         <source>Typing replaces bytes (overwrite mode; Insert switches)</source>
         <translation>Typen vervangt bytes (overschrijfmodus; Insert schakelt)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1484" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1511" />
         <source>Show the entropy bar (packed or encrypted parts in red)</source>
         <translation>De entropiebalk tonen (ingepakte of versleutelde delen in rood)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1485" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1512" />
         <source>Show the data inspector with the hex view</source>
         <translation>De data-inspector tonen bij de hexweergave</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1487" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1514" />
         <source>Use a font of its own (otherwise the editor's font)</source>
         <translation>Een eigen lettertype gebruiken (anders dat van de editor)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1491" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1518" />
         <source>Open binary files (with NUL bytes) in the hex view</source>
         <translation>Binaire bestanden (met NUL-bytes) openen in de hexweergave</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1493" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1520" />
         <source>Color the sections of known binary formats (JPEG, PNG, EXE, ...)</source>
         <translation>De secties van bekende binaire formaten kleuren (JPEG, PNG, EXE, ...)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1495" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1522" />
         <source>Apply 010 Editor templates from the structures folder by their File Mask and ID Bytes</source>
         <translation>010 Editor-sjablonen uit de structuurmap toepassen op basis van hun File Mask en ID Bytes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1498" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
         <source>As many as the window width allows</source>
         <translation>Zoveel als de vensterbreedte toelaat</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1499" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1526" />
         <source>As many as the page width allows</source>
         <translation>Zoveel als de paginabreedte toelaat</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1500" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1527" />
         <source>A fixed number</source>
         <translation>Een vast aantal</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1503" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
         <source> bytes</source>
         <translation> bytes</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/PreferencesPages.cpp" line="1506" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1533" />
         <source>%n byte(s)</source>
         <translation>
             <numerusform>%n byte</numerusform>
@@ -7862,82 +7887,82 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         </translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1510" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1537" />
         <source>Bytes per row</source>
         <translation>Bytes per rij</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1512" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1539" />
         <source>Bytes per row:</source>
         <translation>Bytes per rij:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1513" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1540" />
         <source>Fixed number:</source>
         <translation>Vast aantal:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1514" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1541" />
         <source>Group bytes:</source>
         <translation>Bytes groeperen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1515" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1542" />
         <source>The page width is set under View.</source>
         <translation>De paginabreedte wordt ingesteld onder Beeld.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1517" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1544" />
         <source>Display</source>
         <translation>Weergave</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1552" />
         <source>Characters in the text column:</source>
         <translation>Tekens in de tekstkolom:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1528" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1555" />
         <source>Automatic (from the file format)</source>
         <translation>Automatisch (uit het bestandsformaat)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1529" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1556" />
         <source>Little endian (Intel)</source>
         <translation>Little endian (Intel)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1557" />
         <source>Big endian (Motorola, network)</source>
         <translation>Big endian (Motorola, netwerk)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1536" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1563" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1539" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1566" />
         <source>Font</source>
         <translation>Lettertype</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1542" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1569" />
         <source>Font:</source>
         <translation>Lettertype:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1543" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1570" />
         <source>Size:</source>
         <translation>Grootte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1544" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1571" />
         <source>Data inspector</source>
         <translation>Data-inspector</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1547" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1574" />
         <source>Byte order:</source>
         <translation>Bytevolgorde:</translation>
     </message>
@@ -8816,38 +8841,38 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
 <context>
     <name>wplus::LogFilesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2300" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2345" />
         <source>Where an entry starts</source>
         <translation>Waar een item begint</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2302" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2347" />
         <source>Lines after the first line of an entry belong to it, e.g. stack traces: the log filter and the statistics show and count them with their entry. Automatically, an entry starts with a time stamp when the file starts with one and many lines do; otherwise indented lines, "Caused by:" and Python tracebacks belong to the entry before.</source>
         <translation>Regels na de eerste regel van een item horen erbij, bijv. stacktraces: het logfilter en de statistieken tonen en tellen ze met hun item. Automatisch begint een item met een tijdstempel als het bestand met een tijdstempel begint en veel regels dat doen; anders horen ingesprongen regels, "Caused by:" en Python-tracebacks bij het item ervoor.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2308" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2353" />
         <source>Own rules, one per line: file pattern = regular expression. A line where the expression matches at its start begins a new entry; the first matching pattern counts. Files without a rule are handled automatically.</source>
         <translation>Eigen regels, één per regel: bestandspatroon = reguliere expressie. Een regel waar de expressie aan het begin overeenkomt, begint een nieuw item; het eerste overeenkomende patroon telt. Bestanden zonder regel worden automatisch behandeld.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2315" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2360" />
         <source>Variable parts (statistics)</source>
         <translation>Variabele delen (statistieken)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2317" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2362" />
         <source>The statistics group entries that differ only in variable parts. Always variable: the time stamp, numbers, IDs and GUIDs, IP and hex addresses; words that differ between otherwise equal entries become &lt;*&gt;.</source>
         <translation>De statistieken groeperen items die alleen in variabele delen verschillen. Altijd variabel: de tijdstempel, getallen, ID's en GUID's, IP- en hexadressen; woorden die verschillen tussen verder gelijke items worden &lt;*&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2322" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2367" />
         <source>Further variable parts, one regular expression per line: what it matches counts as &lt;*&gt;.</source>
         <translation>Verdere variabele delen, één reguliere expressie per regel: wat ermee overeenkomt telt als &lt;*&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2376" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2381" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2421" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2426" />
         <source>%1: %2 (the rule is not used)</source>
         <translation>%1: %2 (de regel wordt niet gebruikt)</translation>
     </message>
@@ -9130,32 +9155,32 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         <translation>De macro is gestopt: niet alle documenten konden worden opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="498" />
+        <location filename="../src/app/MacroController.cpp" line="503" />
         <source>The macro stopped: the program step has no command.</source>
         <translation>De macro is gestopt: de programmastap heeft geen opdracht.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="518" />
+        <location filename="../src/app/MacroController.cpp" line="523" />
         <source>The program could not be started: %1</source>
         <translation>Het programma kon niet worden gestart: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="522" />
+        <location filename="../src/app/MacroController.cpp" line="527" />
         <source>The macro stopped: the program could not be started.</source>
         <translation>De macro is gestopt: het programma kon niet worden gestart.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="540" />
+        <location filename="../src/app/MacroController.cpp" line="545" />
         <source>The program crashed (%1 s).</source>
         <translation>Het programma is gecrasht (%1 s).</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="541" />
+        <location filename="../src/app/MacroController.cpp" line="546" />
         <source>Exit code %1 (%2 s).</source>
         <translation>Afsluitcode %1 (%2 s).</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="551" />
+        <location filename="../src/app/MacroController.cpp" line="556" />
         <source>The macro stopped: the program ended with exit code %1.</source>
         <translation>De macro is gestopt: het programma eindigde met afsluitcode %1.</translation>
     </message>
@@ -9223,118 +9248,118 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
         <translation>Uitvoeren: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="153" />
+        <location filename="../src/app/MacroDialogs.cpp" line="154" />
         <source>Browse...</source>
         <translation>Bladeren...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="157" />
+        <location filename="../src/app/MacroDialogs.cpp" line="158" />
         <source>&amp;Edit...</source>
         <translation>&amp;Bewerken...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="158" />
+        <location filename="../src/app/MacroDialogs.cpp" line="159" />
         <source>&amp;Remove</source>
         <translation>&amp;Verwijderen</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="159" />
+        <location filename="../src/app/MacroDialogs.cpp" line="160" />
         <source>Move &amp;Up</source>
         <translation>Omhoog &amp;verplaatsen</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="160" />
+        <location filename="../src/app/MacroDialogs.cpp" line="161" />
         <source>Move &amp;Down</source>
         <translation>Omlaag ver&amp;plaatsen</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="162" />
+        <location filename="../src/app/MacroDialogs.cpp" line="163" />
         <source>Save Macro</source>
         <translation>Macro opslaan</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="162" />
+        <location filename="../src/app/MacroDialogs.cpp" line="163" />
         <source>Edit Macro</source>
         <translation>Macro bewerken</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="185" />
+        <location filename="../src/app/MacroDialogs.cpp" line="186" />
         <source>Folder of the Macro</source>
         <translation>Map van de macro</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="194" />
+        <location filename="../src/app/MacroDialogs.cpp" line="195" />
         <source>&amp;Name:</source>
         <translation>&amp;Naam:</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="195" />
+        <location filename="../src/app/MacroDialogs.cpp" line="196" />
         <source>&amp;Available in:</source>
         <translation>&amp;Beschikbaar in:</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="196" />
+        <location filename="../src/app/MacroDialogs.cpp" line="197" />
         <source>Folder or file:</source>
         <translation>Map of bestand:</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="198" />
+        <location filename="../src/app/MacroDialogs.cpp" line="199" />
         <source>&amp;Shortcut:</source>
         <translation>&amp;Sneltoets:</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="200" />
+        <location filename="../src/app/MacroDialogs.cpp" line="201" />
         <source>Add &amp;Program...</source>
         <translation>&amp;Programma toevoegen...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="213" />
+        <location filename="../src/app/MacroDialogs.cpp" line="214" />
         <source>Steps</source>
         <translation>Stappen</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="237" />
+        <location filename="../src/app/MacroDialogs.cpp" line="238" />
         <source>Available in every document.</source>
         <translation>Beschikbaar in elk document.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="241" />
+        <location filename="../src/app/MacroDialogs.cpp" line="242" />
         <source>No project folder was found (.git, *.sln, CMakeLists.txt ...); the file's folder is taken.</source>
         <translation>Er is geen projectmap gevonden (.git, *.sln, CMakeLists.txt ...); de map van het bestand wordt gebruikt.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="243" />
-        <location filename="../src/app/MacroDialogs.cpp" line="247" />
+        <location filename="../src/app/MacroDialogs.cpp" line="244" />
+        <location filename="../src/app/MacroDialogs.cpp" line="248" />
         <source>In all files of this folder and its subfolders.</source>
         <translation>In alle bestanden van deze map en de submappen.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="251" />
+        <location filename="../src/app/MacroDialogs.cpp" line="252" />
         <source>Only in this file.</source>
         <translation>Alleen in dit bestand.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="348" />
+        <location filename="../src/app/MacroDialogs.cpp" line="349" />
         <source>Please give the macro a name.</source>
         <translation>Geef de macro een naam.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="350" />
+        <location filename="../src/app/MacroDialogs.cpp" line="351" />
         <source>The name cannot contain ":".</source>
         <translation>De naam mag geen ":" bevatten.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="352" />
+        <location filename="../src/app/MacroDialogs.cpp" line="353" />
         <source>The macro has no steps. Record one first or add a program.</source>
         <translation>De macro heeft geen stappen. Neem er eerst een op of voeg een programma toe.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="354" />
+        <location filename="../src/app/MacroDialogs.cpp" line="355" />
         <source>The folder %1 does not exist.</source>
         <translation>De map %1 bestaat niet.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="356" />
+        <location filename="../src/app/MacroDialogs.cpp" line="357" />
         <source>An unsaved document has no file: save it first, or make the macro global.</source>
         <translation>Een niet-opgeslagen document heeft geen bestand: sla het eerst op, of maak de macro globaal.</translation>
     </message>
@@ -9348,13 +9373,13 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="244" />
-        <location filename="../src/app/MainWindow.cpp" line="6306" />
+        <location filename="../src/app/MainWindow.cpp" line="6367" />
         <source>&amp;Detect Automatically</source>
         <translation>&amp;Automatisch herkennen</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="247" />
-        <location filename="../src/app/MainWindow.cpp" line="6309" />
+        <location filename="../src/app/MainWindow.cpp" line="6370" />
         <source>&amp;Normal Text</source>
         <translation>&amp;Normale tekst</translation>
     </message>
@@ -10185,7 +10210,7 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1177" />
-        <location filename="../src/app/MainWindow.cpp" line="7166" />
+        <location filename="../src/app/MainWindow.cpp" line="7245" />
         <source>Remove Structures</source>
         <translation>Structuren verwijderen</translation>
     </message>
@@ -10551,7 +10576,7 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1612" />
-        <location filename="../src/app/MainWindow.cpp" line="5119" />
+        <location filename="../src/app/MainWindow.cpp" line="5122" />
         <source>Line endings: click to convert</source>
         <translation>Regeleinden: klik om te converteren</translation>
     </message>
@@ -10641,7 +10666,7 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="2343" />
-        <location filename="../src/app/MainWindow.cpp" line="6448" />
+        <location filename="../src/app/MainWindow.cpp" line="6509" />
         <source>Open File</source>
         <translation>Bestand openen</translation>
     </message>
@@ -10721,8 +10746,8 @@ Enter bewaart het resultaat; Omhoog/Omlaag bladeren door de geschiedenis.</trans
     <message>
         <location filename="../src/app/MainWindow.cpp" line="2486" />
         <location filename="../src/app/MainWindow.cpp" line="3054" />
-        <location filename="../src/app/MainWindow.cpp" line="5919" />
-        <location filename="../src/app/MainWindow.cpp" line="5982" />
+        <location filename="../src/app/MainWindow.cpp" line="5980" />
+        <location filename="../src/app/MainWindow.cpp" line="6043" />
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
@@ -10951,9 +10976,9 @@ Je kunt dit later wijzigen onder Voorkeuren &gt; Netwerk.</translation>
         <location filename="../src/app/MainWindow.cpp" line="3138" />
         <location filename="../src/app/MainWindow.cpp" line="3179" />
         <location filename="../src/app/MainWindow.cpp" line="3257" />
-        <location filename="../src/app/MainWindow.cpp" line="5386" />
-        <location filename="../src/app/MainWindow.cpp" line="5650" />
-        <location filename="../src/app/MainWindow.cpp" line="5910" />
+        <location filename="../src/app/MainWindow.cpp" line="5447" />
+        <location filename="../src/app/MainWindow.cpp" line="5711" />
+        <location filename="../src/app/MainWindow.cpp" line="5971" />
         <source>The document is read-only.</source>
         <translation>Het document is alleen-lezen.</translation>
     </message>
@@ -11058,15 +11083,15 @@ Je kunt dit later wijzigen onder Voorkeuren &gt; Netwerk.</translation>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="3633" />
         <location filename="../src/app/MainWindow.cpp" line="3704" />
-        <location filename="../src/app/MainWindow.cpp" line="4480" />
-        <location filename="../src/app/MainWindow.cpp" line="5457" />
+        <location filename="../src/app/MainWindow.cpp" line="4483" />
+        <location filename="../src/app/MainWindow.cpp" line="5518" />
         <source>Compare</source>
         <translation>Vergelijken</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="3633" />
         <location filename="../src/app/MainWindow.cpp" line="3704" />
-        <location filename="../src/app/MainWindow.cpp" line="5457" />
+        <location filename="../src/app/MainWindow.cpp" line="5518" />
         <source>%1 could not be read: %2</source>
         <translation>%1 kon niet worden gelezen: %2</translation>
     </message>
@@ -11245,142 +11270,142 @@ Opslaan voordat er wordt afgesloten?</translation>
         <translation>Afsluiten annuleren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4395" />
+        <location filename="../src/app/MainWindow.cpp" line="4398" />
         <source>Allow Editing</source>
         <translation>Bewerken toestaan</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4446" />
+        <location filename="../src/app/MainWindow.cpp" line="4449" />
         <source>%1 is large (%2), so it was opened read-only. Saving changes rewrites the whole file and needs %2 of free space on the drive (%3 free).</source>
         <translation>%1 is groot (%2) en is daarom alleen-lezen geopend. Wijzigingen opslaan herschrijft het hele bestand en vereist %2 vrije ruimte op het station (%3 vrij).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4449" />
+        <location filename="../src/app/MainWindow.cpp" line="4452" />
         <source>unknown</source>
         <translation>onbekend</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4451" />
+        <location filename="../src/app/MainWindow.cpp" line="4454" />
         <source>There is not enough free space to save changes.</source>
         <translation>Er is niet genoeg vrije ruimte om wijzigingen op te slaan.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4476" />
+        <location filename="../src/app/MainWindow.cpp" line="4479" />
         <source>Close Tab</source>
         <translation>Tabblad sluiten</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4482" />
+        <location filename="../src/app/MainWindow.cpp" line="4485" />
         <source>Shows your version and the one on disk side by side; the disk side follows further changes</source>
         <translation>Toont je versie en die op schijf naast elkaar; de schijfkant volgt verdere wijzigingen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4497" />
+        <location filename="../src/app/MainWindow.cpp" line="4500" />
         <source>Hide this notice (it comes back when the file changes again)</source>
         <translation>Deze melding verbergen (ze komt terug als het bestand weer verandert)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4664" />
+        <location filename="../src/app/MainWindow.cpp" line="4667" />
         <source>%1 was reloaded because another program changed it.</source>
         <translation>%1 is opnieuw geladen omdat een ander programma het heeft gewijzigd.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4684" />
-        <location filename="../src/app/MainWindow.cpp" line="4770" />
+        <location filename="../src/app/MainWindow.cpp" line="4687" />
+        <location filename="../src/app/MainWindow.cpp" line="4773" />
         <source>Reload</source>
         <translation>Opnieuw laden</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4684" />
+        <location filename="../src/app/MainWindow.cpp" line="4687" />
         <source>Cannot reload %1:
 %2</source>
         <translation>%1 kan niet opnieuw worden geladen:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4758" />
+        <location filename="../src/app/MainWindow.cpp" line="4761" />
         <source>%1 was deleted or renamed by another program.</source>
         <translation>%1 is door een ander programma verwijderd of hernoemd.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4759" />
+        <location filename="../src/app/MainWindow.cpp" line="4762" />
         <source>Keep Content</source>
         <translation>Inhoud behouden</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4760" />
+        <location filename="../src/app/MainWindow.cpp" line="4763" />
         <source>Keeps the text as an unsaved document; saving creates the file again.</source>
         <translation>Houdt de tekst als niet-opgeslagen document; opslaan maakt het bestand opnieuw aan.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4762" />
+        <location filename="../src/app/MainWindow.cpp" line="4765" />
         <source>%1 was changed by another program, and you have unsaved changes too.</source>
         <translation>%1 is door een ander programma gewijzigd, en jij hebt ook niet-opgeslagen wijzigingen.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4763" />
+        <location filename="../src/app/MainWindow.cpp" line="4766" />
         <source>Reload (discard my changes)</source>
         <translation>Opnieuw laden (mijn wijzigingen verwerpen)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4764" />
+        <location filename="../src/app/MainWindow.cpp" line="4767" />
         <source>Keep My Version</source>
         <translation>Mijn versie behouden</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4765" />
-        <location filename="../src/app/MainWindow.cpp" line="4772" />
+        <location filename="../src/app/MainWindow.cpp" line="4768" />
+        <location filename="../src/app/MainWindow.cpp" line="4775" />
         <source>Saving it overwrites the changes of the other program.</source>
         <translation>Opslaan overschrijft de wijzigingen van het andere programma.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4768" />
+        <location filename="../src/app/MainWindow.cpp" line="4771" />
         <source>Another program appended to %1.</source>
         <translation>Een ander programma heeft iets aan %1 toegevoegd.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4769" />
+        <location filename="../src/app/MainWindow.cpp" line="4772" />
         <source>%1 was changed by another program.</source>
         <translation>%1 is door een ander programma gewijzigd.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4771" />
+        <location filename="../src/app/MainWindow.cpp" line="4774" />
         <source>Keep This Version</source>
         <translation>Deze versie behouden</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4777" />
+        <location filename="../src/app/MainWindow.cpp" line="4780" />
         <source>Reload All Unchanged (%1)</source>
         <translation>Alle ongewijzigde opnieuw laden (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4991" />
+        <location filename="../src/app/MainWindow.cpp" line="4994" />
         <source>Cannot reload %1: %2</source>
         <translation>%1 kan niet opnieuw worden geladen: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4994" />
+        <location filename="../src/app/MainWindow.cpp" line="4997" />
         <source>%1 was replaced by a new file and loaded again.</source>
         <translation>%1 is vervangen door een nieuw bestand en opnieuw geladen.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5043" />
+        <location filename="../src/app/MainWindow.cpp" line="5046" />
         <source>Indexing... %1 lines so far (read-only until finished)</source>
         <translation>Indexeren... tot nu toe %1 regels (alleen-lezen tot het klaar is)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5046" />
         <location filename="../src/app/MainWindow.cpp" line="5049" />
+        <location filename="../src/app/MainWindow.cpp" line="5052" />
         <source>%1 lines</source>
         <translation>%1 regels</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5053" />
+        <location filename="../src/app/MainWindow.cpp" line="5056" />
         <source>Ln %1, Col %2</source>
         <translation>Rg %1, kol %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5059" />
+        <location filename="../src/app/MainWindow.cpp" line="5062" />
         <source>%n cursor(s)</source>
         <translation>
             <numerusform>%n cursor</numerusform>
@@ -11388,27 +11413,27 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5067" />
+        <location filename="../src/app/MainWindow.cpp" line="5070" />
         <source>%1 chars</source>
         <translation>%1 tekens</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5071" />
+        <location filename="../src/app/MainWindow.cpp" line="5074" />
         <source>%1 bytes</source>
         <translation>%1 bytes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5072" />
+        <location filename="../src/app/MainWindow.cpp" line="5075" />
         <source>Sel %1 | %2 lines</source>
         <translation>Sel. %1 | %2 regels</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5077" />
+        <location filename="../src/app/MainWindow.cpp" line="5080" />
         <source>%1+ matches</source>
         <translation>%1+ treffers</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5078" />
+        <location filename="../src/app/MainWindow.cpp" line="5081" />
         <source>%n match(es)</source>
         <translation>
             <numerusform>%n treffer</numerusform>
@@ -11416,92 +11441,112 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5088" />
+        <location filename="../src/app/MainWindow.cpp" line="5091" />
         <source>Offset 0x%1 (%2)</source>
         <translation>Offset 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5092" />
+        <location filename="../src/app/MainWindow.cpp" line="5095" />
         <source>Sel %1 bytes</source>
         <translation>Sel. %1 bytes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5094" />
-        <location filename="../src/app/MainWindow.cpp" line="5099" />
+        <location filename="../src/app/MainWindow.cpp" line="5097" />
+        <location filename="../src/app/MainWindow.cpp" line="5102" />
         <source>OVR</source>
         <translation>OVR</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5094" />
-        <location filename="../src/app/MainWindow.cpp" line="5099" />
+        <location filename="../src/app/MainWindow.cpp" line="5097" />
+        <location filename="../src/app/MainWindow.cpp" line="5102" />
         <source>INS</source>
         <translation>INS</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5095" />
-        <location filename="../src/app/MainWindow.cpp" line="5100" />
+        <location filename="../src/app/MainWindow.cpp" line="5098" />
+        <location filename="../src/app/MainWindow.cpp" line="5103" />
         <source>Overwrite mode (Insert switches)</source>
         <translation>Overschrijfmodus (Insert schakelt)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5096" />
-        <location filename="../src/app/MainWindow.cpp" line="5101" />
+        <location filename="../src/app/MainWindow.cpp" line="5099" />
+        <location filename="../src/app/MainWindow.cpp" line="5104" />
         <source>Insert mode (Insert switches)</source>
         <translation>Invoegmodus (Insert schakelt)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5110" />
+        <location filename="../src/app/MainWindow.cpp" line="5113" />
         <source>Windows (CR LF)</source>
         <translation>Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5111" />
+        <location filename="../src/app/MainWindow.cpp" line="5114" />
         <source>Macintosh (CR)</source>
         <translation>Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5112" />
+        <location filename="../src/app/MainWindow.cpp" line="5115" />
         <source>Unix (LF)</source>
         <translation>Unix (LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5114" />
+        <location filename="../src/app/MainWindow.cpp" line="5117" />
         <source>Mixed (%1)</source>
         <translation>Gemengd (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5116" />
+        <location filename="../src/app/MainWindow.cpp" line="5119" />
         <source>The text has CR LF and LF line breaks; new lines get %1. Click to convert all line breaks to one kind.</source>
         <translation>De tekst heeft CR LF- en LF-regeleinden; nieuwe regels krijgen %1. Klik om alle regeleinden naar één soort te converteren.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5127" />
+        <location filename="../src/app/MainWindow.cpp" line="5130" />
         <source>Plain text</source>
         <translation>Platte tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5129" />
-        <location filename="../src/app/MainWindow.cpp" line="5131" />
+        <location filename="../src/app/MainWindow.cpp" line="5132" />
+        <location filename="../src/app/MainWindow.cpp" line="5134" />
         <source>%1 · Schema: %2</source>
         <translation>%1 · Schema: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5147" />
+        <location filename="../src/app/MainWindow.cpp" line="5150" />
         <source>(Index %1 of %2)</source>
         <translation>(index %1 van %2)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5157" />
+        <location filename="../src/app/MainWindow.cpp" line="5160" />
         <source>Indexing %1</source>
         <translation>%1 indexeren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5178" />
+        <location filename="../src/app/MainWindow.cpp" line="5181" />
         <source>Saving %1</source>
         <translation>%1 opslaan</translation>
     </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5294" />
+        <source>Load</source>
+        <translation>Laden</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5295" />
+        <source>Always From This Server</source>
+        <translation>Altijd van deze server</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5302" />
+        <source>Do Not Load</source>
+        <translation>Niet laden</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5319" />
+        <source>A document names a schema on %1. Loading it tells that server that the file was opened.</source>
+        <translation>Een document noemt een schema op %1. Laden vertelt die server dat het bestand is geopend.</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5392" />
+        <location filename="../src/app/MainWindow.cpp" line="5453" />
         <source>%n character(s) cannot be written in %1 and became "?".</source>
         <translation>
             <numerusform>%n teken kan niet in %1 worden geschreven en werd "?".</numerusform>
@@ -11509,98 +11554,98 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5412" />
+        <location filename="../src/app/MainWindow.cpp" line="5473" />
         <source>Folder Comparison</source>
         <translation>Mappenvergelijking</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5485" />
+        <location filename="../src/app/MainWindow.cpp" line="5546" />
         <source>Spelling and Grammar</source>
         <translation>Spelling en grammatica</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5485" />
+        <location filename="../src/app/MainWindow.cpp" line="5546" />
         <source>Syntax Errors</source>
         <translation>Syntaxfouten</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5574" />
+        <location filename="../src/app/MainWindow.cpp" line="5635" />
         <source>Strings</source>
         <translation>Strings</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5592" />
+        <location filename="../src/app/MainWindow.cpp" line="5653" />
         <source>Disassembly</source>
         <translation>Disassembly</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5645" />
+        <location filename="../src/app/MainWindow.cpp" line="5706" />
         <source>Byte operations work in the hex view.</source>
         <translation>Bytebewerkingen werken in de hexweergave.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5670" />
-        <location filename="../src/app/MainWindow.cpp" line="5676" />
+        <location filename="../src/app/MainWindow.cpp" line="5731" />
+        <location filename="../src/app/MainWindow.cpp" line="5737" />
         <source>Byte Operations</source>
         <translation>Bytebewerkingen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5670" />
+        <location filename="../src/app/MainWindow.cpp" line="5731" />
         <source>More than %L1 MB cannot be changed at once; select a part.</source>
         <translation>Meer dan %L1 MB kan niet in één keer worden gewijzigd; selecteer een deel.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5691" />
+        <location filename="../src/app/MainWindow.cpp" line="5752" />
         <source>Find Values</source>
         <translation>Waarden zoeken</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5743" />
+        <location filename="../src/app/MainWindow.cpp" line="5804" />
         <source>YARA Rules</source>
         <translation>YARA-regels</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5769" />
+        <location filename="../src/app/MainWindow.cpp" line="5830" />
         <source>%L1 matches highlighted.</source>
         <translation>%L1 treffers gemarkeerd.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5792" />
+        <location filename="../src/app/MainWindow.cpp" line="5853" />
         <source>Calculator</source>
         <translation>Rekenmachine</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5798" />
+        <location filename="../src/app/MainWindow.cpp" line="5859" />
         <source>0x%1 is beyond the end of the document.</source>
         <translation>0x%1 ligt voorbij het einde van het document.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5906" />
+        <location filename="../src/app/MainWindow.cpp" line="5967" />
         <source>Select an expression in the text, e.g. 0x400 * 3.</source>
         <translation>Selecteer een expressie in de tekst, bijv. 0x400 * 3.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5924" />
+        <location filename="../src/app/MainWindow.cpp" line="5985" />
         <source>%1 = %2</source>
         <translation>%1 = %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5933" />
+        <location filename="../src/app/MainWindow.cpp" line="5994" />
         <source>Histogram</source>
         <translation>Histogram</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5956" />
+        <location filename="../src/app/MainWindow.cpp" line="6017" />
         <source>Apply Structure</source>
         <translation>Structuur toepassen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5981" />
+        <location filename="../src/app/MainWindow.cpp" line="6042" />
         <source>%1: line %2: %3</source>
         <translation>%1: regel %2: %3</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5985" />
+        <location filename="../src/app/MainWindow.cpp" line="6046" />
         <source>%1: %n part(s)</source>
         <translation>
             <numerusform>%1: %n deel</numerusform>
@@ -11608,17 +11653,17 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6021" />
+        <location filename="../src/app/MainWindow.cpp" line="6082" />
         <source>The file cannot be read: %1</source>
         <translation>Het bestand kan niet worden gelezen: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6028" />
+        <location filename="../src/app/MainWindow.cpp" line="6089" />
         <source>No names found. Supported: .map files of IDA and the Microsoft linker, IDA .lst listings, Ghidra's symbol table as CSV, and lines of "address name".</source>
         <translation>Geen namen gevonden. Ondersteund: .map-bestanden van IDA en de Microsoft-linker, IDA .lst-listings, de symbooltabel van Ghidra als CSV en regels "adres naam".</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6045" />
+        <location filename="../src/app/MainWindow.cpp" line="6106" />
         <source>None of the %n name(s) lies in this file: is it the program the export belongs to?</source>
         <translation>
             <numerusform>De %n naam ligt niet in dit bestand: is dit het programma waar de export bij hoort?</numerusform>
@@ -11626,7 +11671,7 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6053" />
+        <location filename="../src/app/MainWindow.cpp" line="6114" />
         <source>%n label(s) loaded</source>
         <translation>
             <numerusform>%n label geladen</numerusform>
@@ -11634,7 +11679,7 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6055" />
+        <location filename="../src/app/MainWindow.cpp" line="6116" />
         <source>(%n outside the file)</source>
         <translation>
             <numerusform>(%n buiten het bestand)</numerusform>
@@ -11642,132 +11687,132 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6089" />
+        <location filename="../src/app/MainWindow.cpp" line="6150" />
         <source>No open program contains the address 0x%1. Open the program (EXE, DLL, ELF) as well.</source>
         <translation>Geen geopend programma bevat het adres 0x%1. Open ook het programma (EXE, DLL, ELF).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6108" />
+        <location filename="../src/app/MainWindow.cpp" line="6169" />
         <source>Patches</source>
         <translation>Patches</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6126" />
+        <location filename="../src/app/MainWindow.cpp" line="6187" />
         <source>Select the text to check first.</source>
         <translation>Selecteer eerst de te controleren tekst.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6131" />
+        <location filename="../src/app/MainWindow.cpp" line="6192" />
         <source>No dictionary is installed (Preferences &gt; Spelling).</source>
         <translation>Er is geen woordenboek geïnstalleerd (Voorkeuren &gt; Spelling).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6132" />
+        <location filename="../src/app/MainWindow.cpp" line="6193" />
         <source>Spelling is still loading.</source>
         <translation>De spellingcontrole wordt nog geladen.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6145" />
+        <location filename="../src/app/MainWindow.cpp" line="6206" />
         <source>The selection is checked in %1.</source>
         <translation>De selectie wordt gecontroleerd in %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6167" />
+        <location filename="../src/app/MainWindow.cpp" line="6228" />
         <source>Folder</source>
         <translation>Map</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6196" />
+        <location filename="../src/app/MainWindow.cpp" line="6257" />
         <source>Outline</source>
         <translation>Overzicht</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6217" />
+        <location filename="../src/app/MainWindow.cpp" line="6278" />
         <source>Character Table</source>
         <translation>Tekentabel</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6238" />
+        <location filename="../src/app/MainWindow.cpp" line="6299" />
         <source>Clipboard History</source>
         <translation>Klembordgeschiedenis</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6259" />
+        <location filename="../src/app/MainWindow.cpp" line="6320" />
         <source>The clipboard history is empty.</source>
         <translation>De klembordgeschiedenis is leeg.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6335" />
-        <location filename="../src/app/MainWindow.cpp" line="6372" />
-        <location filename="../src/app/MainWindow.cpp" line="6382" />
+        <location filename="../src/app/MainWindow.cpp" line="6396" />
+        <location filename="../src/app/MainWindow.cpp" line="6433" />
+        <location filename="../src/app/MainWindow.cpp" line="6443" />
         <source>Convert To</source>
         <translation>Converteren naar</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6348" />
+        <location filename="../src/app/MainWindow.cpp" line="6409" />
         <source>Only for documents in a data format such as JSON, YAML, XML or INI.</source>
         <translation>Alleen voor documenten in een gegevensformaat zoals JSON, YAML, XML of INI.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6362" />
+        <location filename="../src/app/MainWindow.cpp" line="6423" />
         <source>The document is too large to be converted (at most %1 MB).</source>
         <translation>Het document is te groot om te converteren (hoogstens %1 MB).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6372" />
+        <location filename="../src/app/MainWindow.cpp" line="6433" />
         <source>The %1 text cannot be read: %2</source>
         <translation>De %1-tekst kan niet worden gelezen: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6382" />
+        <location filename="../src/app/MainWindow.cpp" line="6443" />
         <source>The data cannot be written as %1: %2</source>
         <translation>De gegevens kunnen niet als %1 worden geschreven: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6386" />
+        <location filename="../src/app/MainWindow.cpp" line="6447" />
         <source>Converted</source>
         <translation>Geconverteerd</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6389" />
+        <location filename="../src/app/MainWindow.cpp" line="6450" />
         <source>Converted to %1.</source>
         <translation>Geconverteerd naar %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6390" />
+        <location filename="../src/app/MainWindow.cpp" line="6451" />
         <source>Converted to %1. %2</source>
         <translation>Geconverteerd naar %1. %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6420" />
+        <location filename="../src/app/MainWindow.cpp" line="6481" />
         <source>Copied %1</source>
         <translation>%1 gekopieerd</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6472" />
-        <location filename="../src/app/MainWindow.cpp" line="6478" />
-        <location filename="../src/app/MainWindow.cpp" line="6490" />
+        <location filename="../src/app/MainWindow.cpp" line="6533" />
+        <location filename="../src/app/MainWindow.cpp" line="6539" />
+        <location filename="../src/app/MainWindow.cpp" line="6551" />
         <source>Encoding</source>
         <translation>Codering</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6473" />
+        <location filename="../src/app/MainWindow.cpp" line="6534" />
         <source>This document has not been saved yet. Use "Convert To" to change its encoding.</source>
         <translation>Dit document is nog niet opgeslagen. Gebruik "Converteren naar" om de codering te wijzigen.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6479" />
+        <location filename="../src/app/MainWindow.cpp" line="6540" />
         <source>To show %1 as %2 it must be read again from disk. Unsaved changes will be lost. Continue?</source>
         <translation>Om %1 als %2 te tonen, moet het opnieuw van schijf worden gelezen. Niet-opgeslagen wijzigingen gaan verloren. Doorgaan?</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6504" />
-        <location filename="../src/app/MainWindow.cpp" line="6514" />
+        <location filename="../src/app/MainWindow.cpp" line="6565" />
+        <location filename="../src/app/MainWindow.cpp" line="6575" />
         <source>Convert</source>
         <translation>Converteren</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6505" />
+        <location filename="../src/app/MainWindow.cpp" line="6566" />
         <source>%n character(s) cannot be represented in %1 and will be replaced by "?". Convert anyway?</source>
         <translation>
             <numerusform>%n teken kan niet in %1 worden weergegeven en wordt vervangen door "?". Toch converteren?</numerusform>
@@ -11775,163 +11820,173 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6716" />
+        <location filename="../src/app/MainWindow.cpp" line="6777" />
         <source>Tabs: %1</source>
         <translation>Tabs: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6717" />
+        <location filename="../src/app/MainWindow.cpp" line="6778" />
         <source>Spaces: %1</source>
         <translation>Spaties: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6722" />
+        <location filename="../src/app/MainWindow.cpp" line="6783" />
         <source>Indentation from .editorconfig</source>
         <translation>Inspringing uit .editorconfig</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6723" />
+        <location filename="../src/app/MainWindow.cpp" line="6784" />
         <source>Indentation chosen by you</source>
         <translation>Inspringing door jou gekozen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6726" />
+        <location filename="../src/app/MainWindow.cpp" line="6787" />
         <source>Indentation detected from the text</source>
         <translation>Inspringing herkend uit de tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6729" />
+        <location filename="../src/app/MainWindow.cpp" line="6790" />
         <source>Indentation from the settings (nothing indented yet)</source>
         <translation>Inspringing uit de instellingen (nog niets ingesprongen)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6732" />
+        <location filename="../src/app/MainWindow.cpp" line="6793" />
         <source>%1: click to change or convert</source>
         <translation>%1: klik om te wijzigen of te converteren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6752" />
+        <location filename="../src/app/MainWindow.cpp" line="6813" />
         <source>Indent Using &amp;Spaces</source>
         <translation>Inspringen met &amp;spaties</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6756" />
+        <location filename="../src/app/MainWindow.cpp" line="6817" />
         <source>Indent Using &amp;Tabs</source>
         <translation>Inspringen met &amp;tabs</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6760" />
+        <location filename="../src/app/MainWindow.cpp" line="6821" />
         <source>&amp;Width</source>
         <translation>&amp;Breedte</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6769" />
+        <location filename="../src/app/MainWindow.cpp" line="6830" />
         <source>&amp;Detect from Content</source>
         <translation>Uit de &amp;inhoud herkennen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6779" />
+        <location filename="../src/app/MainWindow.cpp" line="6840" />
         <source>Convert Indentation to S&amp;paces</source>
         <translation>Inspringing naar s&amp;paties converteren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6785" />
+        <location filename="../src/app/MainWindow.cpp" line="6846" />
         <source>Convert Indentation to T&amp;abs</source>
         <translation>Inspringing naar t&amp;abs converteren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6909" />
+        <location filename="../src/app/MainWindow.cpp" line="6896" />
+        <source>Open Link</source>
+        <translation>Link openen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="6897" />
+        <source>The link starts the program registered for "%1:" links.</source>
+        <translation>De link start het programma dat voor "%1:"-links is geregistreerd.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="6988" />
         <source>Spelling: %1</source>
         <translation>Spelling: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6924" />
+        <location filename="../src/app/MainWindow.cpp" line="7003" />
         <source>(no suggestions)</source>
         <translation>(geen suggesties)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6926" />
+        <location filename="../src/app/MainWindow.cpp" line="7005" />
         <source>&amp;Add to Dictionary</source>
         <translation>&amp;Toevoegen aan woordenboek</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6931" />
+        <location filename="../src/app/MainWindow.cpp" line="7010" />
         <source>&amp;Ignore</source>
         <translation>&amp;Negeren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6933" />
+        <location filename="../src/app/MainWindow.cpp" line="7012" />
         <source>Until w+ is closed</source>
         <translation>Tot w+ wordt gesloten</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6943" />
+        <location filename="../src/app/MainWindow.cpp" line="7022" />
         <source>Grammar: %1</source>
         <translation>Grammatica: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6963" />
+        <location filename="../src/app/MainWindow.cpp" line="7042" />
         <source>Check Spelling &amp;In</source>
         <translation>Spelling controleren &amp;in</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6965" />
+        <location filename="../src/app/MainWindow.cpp" line="7044" />
         <source>Checks the selection as text in this language, also words the format normally skips</source>
         <translation>Controleert de selectie als tekst in deze taal, ook woorden die het formaat normaal overslaat</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6976" />
+        <location filename="../src/app/MainWindow.cpp" line="7055" />
         <source>Stop Checking the Selections</source>
         <translation>Controle van de selecties stoppen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7137" />
+        <location filename="../src/app/MainWindow.cpp" line="7216" />
         <source>Text Column Characters</source>
         <translation>Tekens van de tekstkolom</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7154" />
+        <location filename="../src/app/MainWindow.cpp" line="7233" />
         <source>Disassemble &amp;Here</source>
         <translation>&amp;Hier disassembleren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7160" />
+        <location filename="../src/app/MainWindow.cpp" line="7239" />
         <source>Apply Structure Here...</source>
         <translation>Structuur hier toepassen...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7227" />
+        <location filename="../src/app/MainWindow.cpp" line="7306" />
         <source>About w+</source>
         <translation>Over w+</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7228" />
+        <location filename="../src/app/MainWindow.cpp" line="7307" />
         <source>&lt;h3&gt;w+ %1&lt;/h3&gt;&lt;p&gt;A fast, clear editor for structured plain-text files.&lt;/p&gt;&lt;p&gt;&amp;copy; 2026 Patrick Baumgartner&lt;/p&gt;&lt;p&gt;Built with Qt %2, used under the GNU LGPL v3.&lt;/p&gt;&lt;p&gt;Plugin API %3 (loads plugins built for %4 to %3).&lt;/p&gt;&lt;p&gt;Icons: &lt;a href="https://github.com/nodiscc/fugue-icons"&gt;Fugue Icons&lt;/a&gt; &amp;copy; Yusuke Kamiyamane, licensed under &lt;a href="https://creativecommons.org/licenses/by/3.0/"&gt;CC BY 3.0&lt;/a&gt;; &lt;a href="http://tango.freedesktop.org/"&gt;Tango Icon Theme&lt;/a&gt; (Public Domain).&lt;/p&gt;&lt;p&gt;Encryption: &lt;a href="https://monocypher.org/"&gt;Monocypher&lt;/a&gt; 4.0.2 &amp;copy; Loup Vaillant, Michael Savage, Fabio Scotoni, licensed under the &lt;a href="https://opensource.org/license/bsd-2-clause"&gt;BSD 2-Clause License&lt;/a&gt; (or CC0).&lt;/p&gt;&lt;p&gt;Dictionaries (separate files in the dictionaries folder, under their own licenses): German from &lt;a href="https://www.j3e.de/ispell/igerman98/"&gt;igerman98&lt;/a&gt; &amp;copy; Bj&amp;ouml;rn Jacke, GNU GPL v2 or v3; English from &lt;a href="http://wordlist.aspell.net/"&gt;SCOWL&lt;/a&gt; &amp;copy; Kevin Atkinson and others, MIT/BSD-style licenses.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;w+ %1&lt;/h3&gt;&lt;p&gt;Een snelle, overzichtelijke editor voor gestructureerde platte-tekstbestanden.&lt;/p&gt;&lt;p&gt;&amp;copy; 2026 Patrick Baumgartner&lt;/p&gt;&lt;p&gt;Gebouwd met Qt %2, gebruikt onder de GNU LGPL v3.&lt;/p&gt;&lt;p&gt;Plug-in-API %3 (laadt plug-ins die voor %4 tot %3 zijn gebouwd).&lt;/p&gt;&lt;p&gt;Pictogrammen: &lt;a href="https://github.com/nodiscc/fugue-icons"&gt;Fugue Icons&lt;/a&gt; &amp;copy; Yusuke Kamiyamane, gelicentieerd onder &lt;a href="https://creativecommons.org/licenses/by/3.0/"&gt;CC BY 3.0&lt;/a&gt;; &lt;a href="http://tango.freedesktop.org/"&gt;Tango Icon Theme&lt;/a&gt; (publiek domein).&lt;/p&gt;&lt;p&gt;Versleuteling: &lt;a href="https://monocypher.org/"&gt;Monocypher&lt;/a&gt; 4.0.2 &amp;copy; Loup Vaillant, Michael Savage, Fabio Scotoni, gelicentieerd onder de &lt;a href="https://opensource.org/license/bsd-2-clause"&gt;BSD 2-Clause License&lt;/a&gt; (of CC0).&lt;/p&gt;&lt;p&gt;Woordenboeken (aparte bestanden in de map dictionaries, onder hun eigen licenties): Duits van &lt;a href="https://www.j3e.de/ispell/igerman98/"&gt;igerman98&lt;/a&gt; &amp;copy; Bj&amp;ouml;rn Jacke, GNU GPL v2 of v3; Engels van &lt;a href="http://wordlist.aspell.net/"&gt;SCOWL&lt;/a&gt; &amp;copy; Kevin Atkinson en anderen, MIT/BSD-achtige licenties.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7247" />
+        <location filename="../src/app/MainWindow.cpp" line="7326" />
         <source>&lt;p&gt;Also from other projects: emoji shortcodes from &lt;a href="https://github.com/github/gemoji"&gt;gemoji&lt;/a&gt; &amp;copy; GitHub, Inc. (MIT License); the TLSH and ssdeep hashes follow &lt;a href="https://github.com/trendmicro/tlsh"&gt;TLSH&lt;/a&gt; &amp;copy; Trend Micro and &lt;a href="https://github.com/elceef/ppdeep"&gt;ppdeep&lt;/a&gt; &amp;copy; Marcin Ulikowski (both Apache License 2.0); imphash and the Rich header hash as in &lt;a href="https://github.com/erocarrera/pefile"&gt;pefile&lt;/a&gt; &amp;copy; Ero Carrera (MIT License); JSON and XML schemas from SchemaStore, the W3C and others (licenses in the schemas folder).&lt;/p&gt;&lt;p&gt;w+ is licensed under the &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;Apache License 2.0&lt;/a&gt;. All licenses: THIRD-PARTY-NOTICES.md and the licenses folder next to the program (Linux: share/doc/wplus).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ook uit andere projecten: emoji-shortcodes van &lt;a href="https://github.com/github/gemoji"&gt;gemoji&lt;/a&gt; &amp;copy; GitHub, Inc. (MIT-licentie); de TLSH- en ssdeep-hashes volgen &lt;a href="https://github.com/trendmicro/tlsh"&gt;TLSH&lt;/a&gt; &amp;copy; Trend Micro en &lt;a href="https://github.com/elceef/ppdeep"&gt;ppdeep&lt;/a&gt; &amp;copy; Marcin Ulikowski (beide Apache License 2.0); imphash en de Rich-headerhash zoals in &lt;a href="https://github.com/erocarrera/pefile"&gt;pefile&lt;/a&gt; &amp;copy; Ero Carrera (MIT-licentie); JSON- en XML-schema's van SchemaStore, het W3C en anderen (licenties in de map schemas).&lt;/p&gt;&lt;p&gt;w+ is gelicentieerd onder de &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;Apache License 2.0&lt;/a&gt;. Alle licenties: THIRD-PARTY-NOTICES.md en de map licenses naast het programma (Linux: share/doc/wplus).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7314" />
+        <location filename="../src/app/MainWindow.cpp" line="7393" />
         <source>Stop &amp;Recording</source>
         <translation>&amp;Opname stoppen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7314" />
-        <location filename="../src/app/MainWindow.cpp" line="7332" />
+        <location filename="../src/app/MainWindow.cpp" line="7393" />
+        <location filename="../src/app/MainWindow.cpp" line="7411" />
         <source>Start &amp;Recording</source>
         <translation>&amp;Opname starten</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7316" />
+        <location filename="../src/app/MainWindow.cpp" line="7395" />
         <source>● Recording macro</source>
         <translation>● Macro wordt opgenomen</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="7323" />
+        <location filename="../src/app/MainWindow.cpp" line="7402" />
         <source>Macro recorded: %n step(s). Macro &gt; Play Back runs it, Save Recorded Macro keeps it.</source>
         <translation>
             <numerusform>Macro opgenomen: %n stap. Macro &gt; Afspelen voert hem uit, Opgenomen macro opslaan bewaart hem.</numerusform>
@@ -11939,118 +11994,118 @@ Opslaan voordat er wordt afgesloten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7330" />
+        <location filename="../src/app/MainWindow.cpp" line="7409" />
         <source>&amp;Macro</source>
         <translation>&amp;Macro</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7336" />
+        <location filename="../src/app/MainWindow.cpp" line="7415" />
         <source>Records keys, typed text, commands and searches in the editor until you stop</source>
         <translation>Neemt toetsen, getypte tekst, opdrachten en zoekacties in de editor op tot je stopt</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7343" />
+        <location filename="../src/app/MainWindow.cpp" line="7422" />
         <source>&amp;Play Back</source>
         <translation>&amp;Afspelen</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7346" />
+        <location filename="../src/app/MainWindow.cpp" line="7425" />
         <source>Plays the macro recorded last</source>
         <translation>Speelt de laatst opgenomen macro af</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7349" />
-        <location filename="../src/app/MainWindow.cpp" line="7523" />
+        <location filename="../src/app/MainWindow.cpp" line="7428" />
+        <location filename="../src/app/MainWindow.cpp" line="7602" />
         <source>Recorded macro</source>
         <translation>Opgenomen macro</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7353" />
+        <location filename="../src/app/MainWindow.cpp" line="7432" />
         <source>&amp;Save Recorded Macro...</source>
         <translation>Opgenomen macro &amp;opslaan...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7355" />
+        <location filename="../src/app/MainWindow.cpp" line="7434" />
         <source>Run a Macro &amp;Multiple Times...</source>
         <translation>Een macro &amp;meerdere keren uitvoeren...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7358" />
+        <location filename="../src/app/MainWindow.cpp" line="7437" />
         <source>New P&amp;rogram Macro...</source>
         <translation>Nieuwe p&amp;rogrammamacro...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7360" />
+        <location filename="../src/app/MainWindow.cpp" line="7439" />
         <source>A macro that runs a program, e.g. a build, with its output in Macro &gt; Output</source>
         <translation>Een macro die een programma uitvoert, bijv. een build, met de uitvoer in Macro &gt; Uitvoer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7361" />
+        <location filename="../src/app/MainWindow.cpp" line="7440" />
         <source>Ma&amp;nage Macros...</source>
         <translation>Macro's &amp;beheren...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7363" />
+        <location filename="../src/app/MainWindow.cpp" line="7442" />
         <source>&amp;Output</source>
         <translation>&amp;Uitvoer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7365" />
+        <location filename="../src/app/MainWindow.cpp" line="7444" />
         <source>Shows what the programs of macros wrote</source>
         <translation>Toont wat de programma's van macro's hebben geschreven</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7401" />
+        <location filename="../src/app/MainWindow.cpp" line="7480" />
         <source>Global</source>
         <translation>Globaal</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7402" />
+        <location filename="../src/app/MainWindow.cpp" line="7481" />
         <source>Project %1</source>
         <translation>Project %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7403" />
+        <location filename="../src/app/MainWindow.cpp" line="7482" />
         <source>Folder %1</source>
         <translation>Map %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7404" />
+        <location filename="../src/app/MainWindow.cpp" line="7483" />
         <source>This file</source>
         <translation>Dit bestand</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7415" />
+        <location filename="../src/app/MainWindow.cpp" line="7494" />
         <source>Global macro</source>
         <translation>Globale macro</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7429" />
+        <location filename="../src/app/MainWindow.cpp" line="7508" />
         <source>The macro could not be started.</source>
         <translation>De macro kon niet worden gestart.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7455" />
+        <location filename="../src/app/MainWindow.cpp" line="7534" />
         <source>Save Macro</source>
         <translation>Macro opslaan</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7467" />
+        <location filename="../src/app/MainWindow.cpp" line="7546" />
         <source>Macro "%1" saved.</source>
         <translation>Macro "%1" opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7531" />
+        <location filename="../src/app/MainWindow.cpp" line="7610" />
         <source>Run Macro Multiple Times</source>
         <translation>Macro meerdere keren uitvoeren</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7531" />
+        <location filename="../src/app/MainWindow.cpp" line="7610" />
         <source>There is no macro yet: record one first.</source>
         <translation>Er is nog geen macro: neem er eerst een op.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7546" />
+        <location filename="../src/app/MainWindow.cpp" line="7625" />
         <source>Output</source>
         <translation>Uitvoer</translation>
     </message>
@@ -12058,68 +12113,68 @@ Opslaan voordat er wordt afgesloten?</translation>
 <context>
     <name>wplus::ManageMacrosDialog</name>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="370" />
+        <location filename="../src/app/MacroDialogs.cpp" line="371" />
         <source>&amp;Edit...</source>
         <translation>&amp;Bewerken...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="371" />
+        <location filename="../src/app/MacroDialogs.cpp" line="372" />
         <source>&amp;Delete</source>
         <translation>Ver&amp;wijderen</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="372" />
+        <location filename="../src/app/MacroDialogs.cpp" line="373" />
         <source>&amp;Run</source>
         <translation>&amp;Uitvoeren</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="374" />
+        <location filename="../src/app/MacroDialogs.cpp" line="375" />
         <source>Manage Macros</source>
         <translation>Macro's beheren</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="376" />
+        <location filename="../src/app/MacroDialogs.cpp" line="377" />
         <source>Macro</source>
         <translation>Macro</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="376" />
+        <location filename="../src/app/MacroDialogs.cpp" line="377" />
         <source>Steps</source>
         <translation>Stappen</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="380" />
+        <location filename="../src/app/MacroDialogs.cpp" line="381" />
         <source>Runs the macro on the current document</source>
         <translation>Voert de macro uit op het huidige document</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="406" />
+        <location filename="../src/app/MacroDialogs.cpp" line="407" />
         <source>Macros are kept in w+'s data folder, not in the projects. A folder that was moved or deleted is marked; edit its macros to give them a new folder.</source>
         <translation>Macro's worden bewaard in de gegevensmap van w+, niet in de projecten. Een map die is verplaatst of verwijderd wordt gemarkeerd; bewerk de macro's ervan om ze een nieuwe map te geven.</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="425" />
+        <location filename="../src/app/MacroDialogs.cpp" line="426" />
         <source>Global</source>
         <translation>Globaal</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="437" />
+        <location filename="../src/app/MacroDialogs.cpp" line="438" />
         <source>(missing)</source>
         <translation>(ontbreekt)</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="448" />
+        <location filename="../src/app/MacroDialogs.cpp" line="449" />
         <source>[project]</source>
         <translation>[project]</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="471" />
-        <location filename="../src/app/MacroDialogs.cpp" line="476" />
+        <location filename="../src/app/MacroDialogs.cpp" line="472" />
+        <location filename="../src/app/MacroDialogs.cpp" line="477" />
         <source>Delete Macro</source>
         <translation>Macro verwijderen</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="471" />
+        <location filename="../src/app/MacroDialogs.cpp" line="472" />
         <source>Delete the macro "%1"?</source>
         <translation>De macro "%1" verwijderen?</translation>
     </message>
@@ -12785,37 +12840,37 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
 <context>
     <name>wplus::NetworkPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2401" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2446" />
         <source>Online</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2402" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2447" />
         <source>Offline mode</source>
         <translation>Offlinemodus</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2406" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2451" />
         <source>Internet access</source>
         <translation>Internettoegang</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2410" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2455" />
         <source>w+ connects to the Internet only when you ask for it, e.g. to download a spelling dictionary.</source>
         <translation>w+ maakt alleen verbinding met internet als je daarom vraagt, bijv. om een spellingwoordenboek te downloaden.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2414" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2459" />
         <source>For computers without Internet access: w+ never connects to the Internet by itself. Dictionaries are not downloaded (German and English come with w+, more can be copied into the dictionary folders) and "Search on the Internet" is hidden.</source>
         <translation>Voor computers zonder internettoegang: w+ maakt nooit uit zichzelf verbinding met internet. Woordenboeken worden niet gedownload (Duits en Engels worden met w+ meegeleverd, meer kunnen in de woordenboekmappen worden gekopieerd) en "Zoeken op internet" is verborgen.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2424" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2469" />
         <source>Set by the administrator (wplus-defaults.ini next to the program).</source>
         <translation>Ingesteld door de beheerder (wplus-defaults.ini naast het programma).</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2428" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2473" />
         <source>API requests are not affected: they go to the addresses you enter, also to servers in the local network.</source>
         <translation>API-verzoeken worden niet beïnvloed: ze gaan naar de adressen die je invoert, ook naar servers in het lokale netwerk.</translation>
     </message>
@@ -12823,37 +12878,37 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
 <context>
     <name>wplus::NewDocumentsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="302" />
+        <location filename="../src/app/PreferencesPages.cpp" line="303" />
         <source>Windows (CR LF)</source>
         <translation>Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="303" />
+        <location filename="../src/app/PreferencesPages.cpp" line="304" />
         <source>Unix (LF)</source>
         <translation>Unix (LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="304" />
+        <location filename="../src/app/PreferencesPages.cpp" line="305" />
         <source>Macintosh (CR)</source>
         <translation>Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="306" />
+        <location filename="../src/app/PreferencesPages.cpp" line="307" />
         <source>New documents</source>
         <translation>Nieuwe documenten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="308" />
+        <location filename="../src/app/PreferencesPages.cpp" line="309" />
         <source>Line ending:</source>
         <translation>Regeleinde:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="309" />
+        <location filename="../src/app/PreferencesPages.cpp" line="310" />
         <source>Encoding:</source>
         <translation>Codering:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="310" />
+        <location filename="../src/app/PreferencesPages.cpp" line="311" />
         <source>Opened files keep their own line ending and encoding; the Encoding menu and the status bar change them for one document.</source>
         <translation>Geopende bestanden houden hun eigen regeleinde en codering; het menu Codering en de statusbalk wijzigen ze voor één document.</translation>
     </message>
@@ -12966,82 +13021,82 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
 <context>
     <name>wplus::NotesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="658" />
+        <location filename="../src/app/PreferencesPages.cpp" line="669" />
         <source>Show the notes column beside the minimap</source>
         <translation>De notitiekolom naast de minimap tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="666" />
+        <location filename="../src/app/PreferencesPages.cpp" line="677" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="668" />
+        <location filename="../src/app/PreferencesPages.cpp" line="679" />
         <source>In my notes folder</source>
         <translation>In mijn notitiemap</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="669" />
+        <location filename="../src/app/PreferencesPages.cpp" line="680" />
         <source>In a .notes.wplus beside the file</source>
         <translation>In een .notes.wplus naast het bestand</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="671" />
+        <location filename="../src/app/PreferencesPages.cpp" line="682" />
         <source>The notes folder in w+'s data folder</source>
         <translation>De notitiemap in de gegevensmap van w+</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="674" />
+        <location filename="../src/app/PreferencesPages.cpp" line="685" />
         <source>Browse...</source>
         <translation>Bladeren...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="676" />
+        <location filename="../src/app/PreferencesPages.cpp" line="687" />
         <source>Notes Folder</source>
         <translation>Notitiemap</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="684" />
+        <location filename="../src/app/PreferencesPages.cpp" line="695" />
         <source>Notes column</source>
         <translation>Notitiekolom</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="687" />
+        <location filename="../src/app/PreferencesPages.cpp" line="698" />
         <source>Width:</source>
         <translation>Breedte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="688" />
+        <location filename="../src/app/PreferencesPages.cpp" line="699" />
         <source>Lines with notes get a blue stripe at the line numbers, also while the column is hidden (View &gt; Show Notes Column).</source>
         <translation>Regels met notities krijgen een blauwe streep bij de regelnummers, ook als de kolom verborgen is (Beeld &gt; Notitiekolom tonen).</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="691" />
+        <location filename="../src/app/PreferencesPages.cpp" line="702" />
         <source>Notes files</source>
         <translation>Notitiebestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="693" />
+        <location filename="../src/app/PreferencesPages.cpp" line="704" />
         <source>Save new notes:</source>
         <translation>Nieuwe notities opslaan:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="694" />
+        <location filename="../src/app/PreferencesPages.cpp" line="705" />
         <source>Notes folder:</source>
         <translation>Notitiemap:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="695" />
+        <location filename="../src/app/PreferencesPages.cpp" line="706" />
         <source>Author:</source>
         <translation>Auteur:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="696" />
+        <location filename="../src/app/PreferencesPages.cpp" line="707" />
         <source>Notes are never written into the file itself. They are read from your notes folder and from the nearest .notes.wplus in the file's folder or above it (one such file holds the notes of several files); a changed note goes back where it came from. With each note its line, column and marked text are kept, and with each file its size and SHA-256, so a changed file is noticed and the notes are found again by their text.</source>
         <translation>Notities worden nooit in het bestand zelf geschreven. Ze worden gelezen uit je notitiemap en uit de dichtstbijzijnde .notes.wplus in de map van het bestand of daarboven (één zo'n bestand bevat de notities van meerdere bestanden); een gewijzigde notitie gaat terug naar waar ze vandaan kwam. Bij elke notitie worden de regel, kolom en gemarkeerde tekst bewaard, en bij elk bestand de grootte en SHA-256, zodat een gewijzigd bestand wordt opgemerkt en de notities via hun tekst worden teruggevonden.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="703" />
+        <location filename="../src/app/PreferencesPages.cpp" line="714" />
         <source>Markers (Edit &gt; Markers) are kept the same way, in .marker.wplus files and the same folder. Markers are printed, notes are not.</source>
         <translation>Markeringen (Bewerken &gt; Markeringen) worden op dezelfde manier bewaard, in .marker.wplus-bestanden en dezelfde map. Markeringen worden afgedrukt, notities niet.</translation>
     </message>
@@ -13349,73 +13404,73 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
 <context>
     <name>wplus::PerformancePage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3071" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3116" />
         <source>Structure: folding, outline, block highlighting, path in the status bar</source>
         <translation>Structuur: invouwen, overzicht, blokmarkering, pad in de statusbalk</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3072" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3117" />
         <source>Spelling and grammar</source>
         <translation>Spelling en grammatica</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3073" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3118" />
         <source>Text in the minimap (marks stay)</source>
         <translation>Tekst in de minimap (markeringen blijven)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3075" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3120" />
         <source>Counting the selected text in the whole document</source>
         <translation>De geselecteerde tekst in het hele document tellen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3076" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3121" />
         <source>Open large files read-only</source>
         <translation>Grote bestanden alleen-lezen openen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3081" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3085" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3126" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3130" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3082" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3127" />
         <source>Never</source>
         <translation>Nooit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3092" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3137" />
         <source>Large-file mode</source>
         <translation>Modus voor grote bestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3095" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3140" />
         <source>For documents larger than:</source>
         <translation>Voor documenten groter dan:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3097" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3142" />
         <source>Turned off in them:</source>
         <translation>Daarin uitgeschakeld:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3100" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3145" />
         <source>Highlighting, search and editing always work. Structure can be analyzed up to 256 MB at most: the analysis needs the whole text in memory.</source>
         <translation>Markering, zoeken en bewerken werken altijd. Structuur kan tot hoogstens 256 MB worden geanalyseerd: de analyse heeft de hele tekst in het geheugen nodig.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3104" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3149" />
         <source>Read-only</source>
         <translation>Alleen-lezen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3108" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3153" />
         <source>Large means more than:</source>
         <translation>Groot betekent meer dan:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3110" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3155" />
         <source>Saving rewrites the whole file; the bar above such a document says how much free space that needs. "Allow Editing" lifts the protection.</source>
         <translation>Opslaan herschrijft het hele bestand; de balk boven zo'n document zegt hoeveel vrije ruimte dat vereist. "Bewerken toestaan" heft de bescherming op.</translation>
     </message>
@@ -13441,22 +13496,22 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
 <context>
     <name>wplus::PluginsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="103" />
+        <location filename="../src/app/PreferencesPages.cpp" line="104" />
         <source>Plugin</source>
         <translation>Plug-in</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="103" />
+        <location filename="../src/app/PreferencesPages.cpp" line="104" />
         <source>Description</source>
         <translation>Beschrijving</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="108" />
+        <location filename="../src/app/PreferencesPages.cpp" line="109" />
         <source>Error: %1</source>
         <translation>Fout: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="120" />
+        <location filename="../src/app/PreferencesPages.cpp" line="121" />
         <source>Plugins are switched on or off when you press OK or Apply. They are loaded from the "plugins" folder next to w+ and from your user data folder.</source>
         <translation>Plug-ins worden in- of uitgeschakeld als je op OK of Toepassen drukt. Ze worden geladen uit de map "plugins" naast w+ en uit je gebruikersgegevensmap.</translation>
     </message>
@@ -13465,36 +13520,36 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
     <name>wplus::PreferencesDialog</name>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3207" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3208" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3209" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3252" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3253" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3254" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3255" />
         <source>View</source>
         <translation>Beeld</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3255" />
         <source>Graphic View</source>
         <translation>Grafische weergave</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1330" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3171" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3216" />
         <source>Keyboard Shortcuts</source>
         <translation>Sneltoetsen</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1467" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3180" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3186" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3193" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3225" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3231" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3238" />
         <source>Plugins</source>
         <translation>Plug-ins</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1639" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3216" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3261" />
         <source>Spelling</source>
         <translation>Spelling</translation>
     </message>
@@ -13504,134 +13559,134 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
         <translation>Voorkeuren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3159" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3223" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3204" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3268" />
         <source>General</source>
         <translation>Algemeen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3164" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3209" />
         <source>Profiles</source>
         <translation>Profielen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3165" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3210" />
         <source>New Documents</source>
         <translation>Nieuwe documenten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3166" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3211" />
         <source>Session</source>
         <translation>Sessie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3167" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3212" />
         <source>File Associations</source>
         <translation>Bestandskoppelingen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3168" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3213" />
         <source>Toolbar</source>
         <translation>Werkbalk</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3172" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3176" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3217" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3221" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3251" />
         <source>Appearance</source>
         <translation>Uiterlijk</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3176" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3221" />
         <source>Themes</source>
         <translation>Thema's</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3194" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3239" />
         <source>Plugins for more file types will be listed here.</source>
         <translation>Plug-ins voor meer bestandstypen worden hier vermeld.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3196" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3197" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3200" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3203" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3241" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3242" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3245" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3248" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3250" />
         <source>Formatting</source>
         <translation>Opmaak</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3197" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3242" />
         <source>Editor Behavior</source>
         <translation>Editorgedrag</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3200" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3245" />
         <source>Document Types</source>
         <translation>Documenttypen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3203" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3248" />
         <source>Schemas</source>
         <translation>Schema's</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3250" />
         <source>Log Files</source>
         <translation>Logbestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3251" />
         <source>Colors</source>
         <translation>Kleuren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3208" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3253" />
         <source>Text Editor</source>
         <translation>Teksteditor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3209" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3254" />
         <source>Hex View</source>
         <translation>Hexweergave</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3211" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3256" />
         <source>Search</source>
         <translation>Zoeken</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3212" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3257" />
         <source>Projects</source>
         <translation>Projecten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3213" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3258" />
         <source>Notes and Markers</source>
         <translation>Notities en markeringen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3214" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3259" />
         <source>Git</source>
         <translation>Git</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3217" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3262" />
         <source>Print</source>
         <translation>Afdrukken</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3218" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3263" />
         <source>API</source>
         <translation>API</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3220" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3265" />
         <source>Network</source>
         <translation>Netwerk</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3222" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3267" />
         <source>Performance</source>
         <translation>Prestaties</translation>
     </message>
@@ -13639,117 +13694,117 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
 <context>
     <name>wplus::PrintPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="423" />
+        <location filename="../src/app/PreferencesPages.cpp" line="424" />
         <source>Line numbers</source>
         <translation>Regelnummers</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="424" />
+        <location filename="../src/app/PreferencesPages.cpp" line="425" />
         <source>Syntax colors (otherwise black text)</source>
         <translation>Syntaxkleuren (anders zwarte tekst)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="425" />
+        <location filename="../src/app/PreferencesPages.cpp" line="426" />
         <source>Highlights (Edit &gt; Highlight)</source>
         <translation>Markeringen (Bewerken &gt; Markeren)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="426" />
+        <location filename="../src/app/PreferencesPages.cpp" line="427" />
         <source>A mark in front of bookmarked lines</source>
         <translation>Een markering vóór regels met bladwijzer</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="427" />
+        <location filename="../src/app/PreferencesPages.cpp" line="428" />
         <source>A form feed character starts a new page</source>
         <translation>Een paginaovergangsteken (form feed) begint een nieuwe pagina</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="436" />
+        <location filename="../src/app/PreferencesPages.cpp" line="437" />
         <source> mm</source>
         <translation> mm</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="447" />
+        <location filename="../src/app/PreferencesPages.cpp" line="448" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="452" />
+        <location filename="../src/app/PreferencesPages.cpp" line="453" />
         <source>Margins</source>
         <translation>Marges</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="454" />
+        <location filename="../src/app/PreferencesPages.cpp" line="455" />
         <source>Top:</source>
         <translation>Boven:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="456" />
+        <location filename="../src/app/PreferencesPages.cpp" line="457" />
         <source>Bottom:</source>
         <translation>Onder:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="458" />
+        <location filename="../src/app/PreferencesPages.cpp" line="459" />
         <source>Left:</source>
         <translation>Links:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="460" />
+        <location filename="../src/app/PreferencesPages.cpp" line="461" />
         <source>Right:</source>
         <translation>Rechts:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="463" />
+        <location filename="../src/app/PreferencesPages.cpp" line="464" />
         <source>Header and footer</source>
         <translation>Kop- en voettekst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="465" />
+        <location filename="../src/app/PreferencesPages.cpp" line="466" />
         <source>Left</source>
         <translation>Links</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="466" />
+        <location filename="../src/app/PreferencesPages.cpp" line="467" />
         <source>Center</source>
         <translation>Midden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="467" />
+        <location filename="../src/app/PreferencesPages.cpp" line="468" />
         <source>Right</source>
         <translation>Rechts</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="468" />
+        <location filename="../src/app/PreferencesPages.cpp" line="469" />
         <source>Header:</source>
         <translation>Koptekst:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="469" />
+        <location filename="../src/app/PreferencesPages.cpp" line="470" />
         <source>Footer:</source>
         <translation>Voettekst:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="473" />
+        <location filename="../src/app/PreferencesPages.cpp" line="474" />
         <source>&amp;f file name, &amp;F full path, &amp;p page, &amp;P number of pages, &amp;d date, &amp;t time, &amp;&amp; an ampersand. Empty parts print nothing.</source>
         <translation>&amp;f bestandsnaam, &amp;F volledig pad, &amp;p pagina, &amp;P aantal pagina's, &amp;d datum, &amp;t tijd, &amp;&amp; een ampersand. Lege delen drukken niets af.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="480" />
+        <location filename="../src/app/PreferencesPages.cpp" line="481" />
         <source>Printed with the text</source>
         <translation>Met de tekst afgedrukt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="485" />
+        <location filename="../src/app/PreferencesPages.cpp" line="486" />
         <source>Font size:</source>
         <translation>Lettergrootte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="486" />
+        <location filename="../src/app/PreferencesPages.cpp" line="487" />
         <source>Paper of the PDF export:</source>
         <translation>Papier van de PDF-export:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="488" />
+        <location filename="../src/app/PreferencesPages.cpp" line="489" />
         <source>The editor's font is used. Long lines are wrapped. The paper for printing is chosen in the print dialog.</source>
         <translation>Het lettertype van de editor wordt gebruikt. Lange regels worden afgebroken. Het papier voor het afdrukken wordt in het afdrukvenster gekozen.</translation>
     </message>
@@ -13757,22 +13812,22 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
 <context>
     <name>wplus::ProjectsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="620" />
+        <location filename="../src/app/PreferencesPages.cpp" line="631" />
         <source>Project folder</source>
         <translation>Projectmap</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="622" />
+        <location filename="../src/app/PreferencesPages.cpp" line="633" />
         <source>Always a project:</source>
         <translation>Altijd een project:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="623" />
+        <location filename="../src/app/PreferencesPages.cpp" line="634" />
         <source>A project without the above:</source>
         <translation>Een project zonder het bovenstaande:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="624" />
+        <location filename="../src/app/PreferencesPages.cpp" line="635" />
         <source>From a file's folder upward, the nearest folder with one of the first names is the project (version control, IDE folders, solutions). Without one, the topmost folder of an unbroken chain with one of the second names (build files) is taken. Names separated by ';', with * and ? as wildcards; empty: the names shown. Your home folder is never a project. Used by project macros (Macro menu) and the folder tree.</source>
         <translation>Vanaf de map van een bestand naar boven is de dichtstbijzijnde map met een van de eerste namen het project (versiebeheer, IDE-mappen, solutions). Zonder zo'n map wordt de bovenste map van een ononderbroken keten met een van de tweede namen (buildbestanden) genomen. Namen gescheiden door ';', met * en ? als jokertekens; leeg: de getoonde namen. Je thuismap is nooit een project. Gebruikt door projectmacro's (menu Macro) en de mappenstructuur.</translation>
     </message>
@@ -13855,22 +13910,22 @@ Voorbeeld: {**Table}: {Rows}, {Result}, {Time}</translation>
         <translation>Voorstel</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControlSession.cpp" line="435" />
+        <location filename="../src/app/RemoteControlSession.cpp" line="438" />
         <source>A program on the command line wants to end w+. Allow it?</source>
         <translation>Een programma op de opdrachtregel wil w+ afsluiten. Toestaan?</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="182" />
+        <location filename="../src/app/RemoteControl.cpp" line="184" />
         <source>Command line: %1</source>
         <translation>Opdrachtregel: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="281" />
+        <location filename="../src/app/RemoteControl.cpp" line="283" />
         <source>Command Line</source>
         <translation>Opdrachtregel</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="566" />
+        <location filename="../src/app/RemoteControl.cpp" line="568" />
         <source>A program wants to save "%1" over the existing file
 %2.
 
@@ -13881,7 +13936,7 @@ Replace that file?</source>
 Dat bestand vervangen?</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="978" />
+        <location filename="../src/app/RemoteControl.cpp" line="980" />
         <source>A program wants to delete the settings profile "%1".
 
 Delete it?</source>
@@ -13890,7 +13945,7 @@ Delete it?</source>
 Verwijderen?</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="1025" />
+        <location filename="../src/app/RemoteControl.cpp" line="1027" />
         <source>A program wants to delete the settings restore point "%1".
 
 Delete it?</source>
@@ -13902,27 +13957,27 @@ Verwijderen?</translation>
 <context>
     <name>wplus::RunMultipleDialog</name>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="496" />
+        <location filename="../src/app/MacroDialogs.cpp" line="497" />
         <source>Run</source>
         <translation>Uitvoeren</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="497" />
+        <location filename="../src/app/MacroDialogs.cpp" line="498" />
         <source>Run until the end of the file</source>
         <translation>Uitvoeren tot het einde van het bestand</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="500" />
+        <location filename="../src/app/MacroDialogs.cpp" line="501" />
         <source>Run Macro Multiple Times</source>
         <translation>Macro meerdere keren uitvoeren</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="507" />
+        <location filename="../src/app/MacroDialogs.cpp" line="508" />
         <source> times</source>
         <translation> keer</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="515" />
+        <location filename="../src/app/MacroDialogs.cpp" line="516" />
         <source>&amp;Macro:</source>
         <translation>&amp;Macro:</translation>
     </message>
@@ -13961,29 +14016,33 @@ Verwijderen?</translation>
     </message>
     <message>
         <location filename="../src/app/MacroDialogs.cpp" line="124" />
+        <source>Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro &gt; Output.</source>
+        <translation>Variabelen: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (zonder extensie), $(PROJECT_DIR), $(SELECTION), $(LINE); elke waarde blijft één argument (automatisch tussen aanhalingstekens). Een lege werkmap is de map van het project (anders die van het bestand). De uitvoer verschijnt in Macro &gt; Uitvoer.</translation>
+    </message>
+    <message>
         <source>Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE). An empty working folder is the project's folder (else the file's). The output appears in Macro &gt; Output.</source>
-        <translation>Variabelen: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (zonder extensie), $(PROJECT_DIR), $(SELECTION), $(LINE). Een lege werkmap is de map van het project (anders die van het bestand). De uitvoer verschijnt in Macro &gt; Uitvoer.</translation>
+        <translation type="vanished">Variabelen: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (zonder extensie), $(PROJECT_DIR), $(SELECTION), $(LINE). Een lege werkmap is de map van het project (anders die van het bestand). De uitvoer verschijnt in Macro &gt; Uitvoer.</translation>
     </message>
 </context>
 <context>
     <name>wplus::SchemaLibrary</name>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="324" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="386" />
         <source>The schema %1 is no valid XML Schema: %2</source>
         <translation>Het schema %1 is geen geldig XML Schema: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="415" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="480" />
         <source>The schema %1 is no valid JSON.</source>
         <translation>Het schema %1 is geen geldige JSON.</translation>
     </message>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="483" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="561" />
         <source>The schema %1 could not be loaded: %2</source>
         <translation>Het schema %1 kon niet worden geladen: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="484" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="562" />
         <source>no valid JSON</source>
         <translation>geen geldige JSON</translation>
     </message>
@@ -13991,27 +14050,37 @@ Verwijderen?</translation>
 <context>
     <name>wplus::SchemaPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2158" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2185" />
         <source>Check JSON, YAML and XML files against their schema (JSON Schema, XSD)</source>
         <translation>JSON-, YAML- en XML-bestanden controleren tegen hun schema (JSON Schema, XSD)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2160" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2187" />
         <source>Find the schema by the file name (e.g. package.json, composer.json, docker-compose.yml, pom.xml, .csproj)</source>
         <translation>Het schema vinden aan de hand van de bestandsnaam (bijv. package.json, composer.json, docker-compose.yml, pom.xml, .csproj)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2165" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2195" />
         <source>Own assignments (before the catalog)</source>
         <translation>Eigen toewijzingen (vóór de catalogus)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2168" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2198" />
         <source>One per line: file pattern = schema. The schema is a file (relative paths: in %1) or an address; a .xsd is an XML Schema for XML files. What the document names itself comes first: "$schema" (JSON), "# yaml-language-server: $schema=..." (YAML), xsi:schemaLocation (XML).</source>
         <translation>Eén per regel: bestandspatroon = schema. Het schema is een bestand (relatieve paden: in %1) of een adres; een .xsd is een XML Schema voor XML-bestanden. Wat het document zelf noemt, gaat voor: "$schema" (JSON), "# yaml-language-server: $schema=..." (YAML), xsi:schemaLocation (XML).</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2179" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2210" />
+        <source>Download without asking from:</source>
+        <translation>Zonder vragen downloaden van:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="2212" />
+        <source>A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.</source>
+        <translation>Een schema dat een document zelf noemt, wordt alleen zonder vragen gedownload van %1 en de servers hierboven; bij andere vraagt w+ eerst, omdat de download de server vertelt dat het bestand is geopend. De schema’s van de catalogus en van je toewijzingen worden altijd geladen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="2217" />
         <source>Mismatches are marked as warnings; keys and values of the schema are offered first when completing, and the mouse over a key shows its description. Common schemas come with w+; online, others are downloaded when a document needs them and kept, in offline mode never.</source>
         <translation>Afwijkingen worden als waarschuwingen gemarkeerd; sleutels en waarden van het schema worden bij het aanvullen eerst aangeboden, en de muis boven een sleutel toont de beschrijving. Gangbare schema's worden met w+ meegeleverd; online worden andere gedownload als een document ze nodig heeft en bewaard, in offlinemodus nooit.</translation>
     </message>
@@ -14213,122 +14282,122 @@ Documenten die in w+ open zijn, worden daar gewijzigd (ongedaan maken is mogelij
 <context>
     <name>wplus::SearchPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="743" />
+        <location filename="../src/app/PreferencesPages.cpp" line="754" />
         <source>Start with the options used last</source>
         <translation>Beginnen met de laatst gebruikte opties</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="745" />
+        <location filename="../src/app/PreferencesPages.cpp" line="756" />
         <source>Match case</source>
         <translation>Hoofdlettergevoelig</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="746" />
+        <location filename="../src/app/PreferencesPages.cpp" line="757" />
         <source>Whole words only</source>
         <translation>Alleen hele woorden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="747" />
+        <location filename="../src/app/PreferencesPages.cpp" line="758" />
         <source>Wrap around</source>
         <translation>Doorgaan aan het begin</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="757" />
+        <location filename="../src/app/PreferencesPages.cpp" line="768" />
         <source>Normal</source>
         <translation>Normaal</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="758" />
+        <location filename="../src/app/PreferencesPages.cpp" line="769" />
         <source>Extended (\n, \t, \0, \x..)</source>
         <translation>Uitgebreid (\n, \t, \0, \x..)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="759" />
+        <location filename="../src/app/PreferencesPages.cpp" line="770" />
         <source>Regular expression</source>
         <translation>Reguliere expressie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="761" />
+        <location filename="../src/app/PreferencesPages.cpp" line="772" />
         <source>The selected text</source>
         <translation>De geselecteerde tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="762" />
+        <location filename="../src/app/PreferencesPages.cpp" line="773" />
         <source>The selected text, or the word at the cursor</source>
         <translation>De geselecteerde tekst, of het woord bij de cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="763" />
+        <location filename="../src/app/PreferencesPages.cpp" line="774" />
         <source>Nothing (the last search)</source>
         <translation>Niets (de laatste zoekopdracht)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="767" />
+        <location filename="../src/app/PreferencesPages.cpp" line="778" />
         <source>e.g. .git; node_modules; build*</source>
         <translation>bijv. .git; node_modules; build*</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="770" />
+        <location filename="../src/app/PreferencesPages.cpp" line="781" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="771" />
+        <location filename="../src/app/PreferencesPages.cpp" line="782" />
         <source>No limit</source>
         <translation>Geen limiet</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="777" />
+        <location filename="../src/app/PreferencesPages.cpp" line="788" />
         <source>Find and replace</source>
         <translation>Zoeken en vervangen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="780" />
+        <location filename="../src/app/PreferencesPages.cpp" line="791" />
         <source>Otherwise search mode:</source>
         <translation>Anders zoekmodus:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="784" />
+        <location filename="../src/app/PreferencesPages.cpp" line="795" />
         <source>Search text when opening:</source>
         <translation>Zoektekst bij het openen:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="785" />
+        <location filename="../src/app/PreferencesPages.cpp" line="796" />
         <source>Entries in the history lists:</source>
         <translation>Items in de geschiedenislijsten:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="787" />
+        <location filename="../src/app/PreferencesPages.cpp" line="798" />
         <source>Find in Files</source>
         <translation>Zoeken in bestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="789" />
+        <location filename="../src/app/PreferencesPages.cpp" line="800" />
         <source>Skip folders:</source>
         <translation>Mappen overslaan:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="790" />
+        <location filename="../src/app/PreferencesPages.cpp" line="801" />
         <source>Skip files larger than:</source>
         <translation>Bestanden overslaan groter dan:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="791" />
+        <location filename="../src/app/PreferencesPages.cpp" line="802" />
         <source>Folder names separated by ';', with * and ? as wildcards. Open documents are always searched in their current text.</source>
         <translation>Mapnamen gescheiden door ';', met * en ? als jokertekens. Geopende documenten worden altijd in hun huidige tekst doorzocht.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="795" />
+        <location filename="../src/app/PreferencesPages.cpp" line="806" />
         <source>Search on the Internet</source>
         <translation>Zoeken op internet</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="797" />
+        <location filename="../src/app/PreferencesPages.cpp" line="808" />
         <source>Address:</source>
         <translation>Adres:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="798" />
+        <location filename="../src/app/PreferencesPages.cpp" line="809" />
         <source>%s stands for the selected text or the word at the cursor.</source>
         <translation>%s staat voor de geselecteerde tekst of het woord bij de cursor.</translation>
     </message>
@@ -14466,62 +14535,62 @@ Documenten die in w+ open zijn, worden daar gewijzigd (ongedaan maken is mogelij
 <context>
     <name>wplus::SessionPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="342" />
+        <location filename="../src/app/PreferencesPages.cpp" line="343" />
         <source>Reopen the files of the last session</source>
         <translation>De bestanden van de vorige sessie heropenen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="344" />
+        <location filename="../src/app/PreferencesPages.cpp" line="345" />
         <source>Keep unsaved changes when closing w+ (no question)</source>
         <translation>Niet-opgeslagen wijzigingen bewaren bij het sluiten van w+ (zonder vraag)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="347" />
+        <location filename="../src/app/PreferencesPages.cpp" line="348" />
         <source>Keep bookmarks and highlights</source>
         <translation>Bladwijzers en markeringen bewaren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="352" />
+        <location filename="../src/app/PreferencesPages.cpp" line="353" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="355" />
+        <location filename="../src/app/PreferencesPages.cpp" line="356" />
         <source> s</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="358" />
+        <location filename="../src/app/PreferencesPages.cpp" line="359" />
         <source>No list</source>
         <translation>Geen lijst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="362" />
+        <location filename="../src/app/PreferencesPages.cpp" line="363" />
         <source>Session</source>
         <translation>Sessie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="368" />
+        <location filename="../src/app/PreferencesPages.cpp" line="369" />
         <source>Back up unsaved documents up to:</source>
         <translation>Niet-opgeslagen documenten back-uppen tot:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="369" />
+        <location filename="../src/app/PreferencesPages.cpp" line="370" />
         <source>Back up after the last change:</source>
         <translation>Back-up na de laatste wijziging:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="371" />
+        <location filename="../src/app/PreferencesPages.cpp" line="372" />
         <source>Unsaved changes are backed up shortly after each change, so they also survive a crash or a Windows shutdown. For larger documents w+ asks before closing, and can stop a shutdown until you decide.</source>
         <translation>Niet-opgeslagen wijzigingen worden kort na elke wijziging geback-upt, zodat ze ook een crash of het afsluiten van Windows overleven. Bij grotere documenten vraagt w+ het voor het sluiten en kan het afsluiten tegenhouden tot je beslist.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="376" />
+        <location filename="../src/app/PreferencesPages.cpp" line="377" />
         <source>Recent files</source>
         <translation>Recente bestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="378" />
+        <location filename="../src/app/PreferencesPages.cpp" line="379" />
         <source>Files in File &gt; Recent Files:</source>
         <translation>Bestanden in Bestand &gt; Recente bestanden:</translation>
     </message>
@@ -14628,47 +14697,47 @@ Documenten die in w+ open zijn, worden daar gewijzigd (ongedaan maken is mogelij
 <context>
     <name>wplus::ShortcutsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1687" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1714" />
         <source>Filter by command or key</source>
         <translation>Filteren op opdracht of toets</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1692" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
         <source>Command</source>
         <translation>Opdracht</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1692" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
         <source>Shortcut</source>
         <translation>Sneltoets</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1698" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1725" />
         <source>&amp;None</source>
         <translation>&amp;Geen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1700" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1727" />
         <source>&amp;Default</source>
         <translation>&amp;Standaard</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1702" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1729" />
         <source>Reset &amp;All</source>
         <translation>&amp;Alles herstellen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1708" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1735" />
         <source>Shortcut:</source>
         <translation>Sneltoets:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1720" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1747" />
         <source>Select a command and press the keys. Commands of formats, plugins and API requests are listed while they are in a menu.</source>
         <translation>Kies een opdracht en druk op de toetsen. Opdrachten van formaten, plug-ins en API-verzoeken worden getoond zolang ze in een menu staan.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1846" />
         <source>%1 was removed from: %2</source>
         <translation>%1 is verwijderd bij: %2</translation>
     </message>
@@ -14707,140 +14776,140 @@ Documenten die in w+ open zijn, worden daar gewijzigd (ongedaan maken is mogelij
 <context>
     <name>wplus::SpellingPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1894" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1921" />
         <source>Check spelling while typing</source>
         <translation>Spelling controleren tijdens het typen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1896" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1923" />
         <source>Check grammar (repeated words, spaces around punctuation, capitals after a sentence)</source>
         <translation>Grammatica controleren (herhaalde woorden, spaties rond leestekens, hoofdletters na een zin)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1898" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2124" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1925" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2151" />
         <source>&amp;Download</source>
         <translation>&amp;Downloaden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1899" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1926" />
         <source>&amp;Remove</source>
         <translation>&amp;Verwijderen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1901" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1928" />
         <source>Text in strings (only strings with text, not names such as "user_id")</source>
         <translation>Tekst in strings (alleen strings met tekst, geen namen zoals "user_id")</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1902" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1929" />
         <source>Comments</source>
         <translation>Commentaar</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1903" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1930" />
         <source>Skip words in capitals (HTTP, TODO)</source>
         <translation>Woorden in hoofdletters overslaan (HTTP, TODO)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1910" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1937" />
         <source>Language</source>
         <translation>Taal</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1910" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1937" />
         <source>Dictionary</source>
         <translation>Woordenboek</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1920" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1947" />
         <source>One word per line</source>
         <translation>Eén woord per regel</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1925" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1952" />
         <source>Languages</source>
         <translation>Talen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1934" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1961" />
         <source>Ticked languages are checked; a word is right if one of them knows it. None ticked: the system's language and English. Chinese has no dictionary and is not checked.</source>
         <translation>Aangevinkte talen worden gecontroleerd; een woord is goed als een van hen het kent. Geen aangevinkt: de systeemtaal en Engels. Chinees heeft geen woordenboek en wordt niet gecontroleerd.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1939" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1966" />
         <source>In program code and data files</source>
         <translation>In programmacode en gegevensbestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1945" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1972" />
         <source>Own words</source>
         <translation>Eigen woorden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1955" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1982" />
         <source>Download</source>
         <translation>Downloaden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1958" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1985" />
         <source>Address:</source>
         <translation>Adres:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1959" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1986" />
         <source>%1 stands for the language. The dictionaries are Hunspell files from LibreOffice and others; their licenses differ (GPL, LGPL, MPL, BSD ...) and are kept next to each dictionary. Only the dictionary is fetched; nothing is sent.</source>
         <translation>%1 staat voor de taal. De woordenboeken zijn Hunspell-bestanden van LibreOffice en anderen; hun licenties verschillen (GPL, LGPL, MPL, BSD ...) en worden bij elk woordenboek bewaard. Alleen het woordenboek wordt opgehaald; er wordt niets verzonden.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1981" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2008" />
         <source>Downloading %1 ...</source>
         <translation>%1 wordt gedownload ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1988" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2015" />
         <source>%1 removed.</source>
         <translation>%1 verwijderd.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1992" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2019" />
         <source>%1 is installed.</source>
         <translation>%1 is geïnstalleerd.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1993" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2020" />
         <source>%1 could not be downloaded: %2</source>
         <translation>%1 kon niet worden gedownload: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2060" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2087" />
         <source>Offline mode: dictionaries are not downloaded. More languages can be copied into one of these folders (a folder per language with index.aff and index.dic):
 %1</source>
         <translation>Offlinemodus: woordenboeken worden niet gedownload. Meer talen kunnen in een van deze mappen worden gekopieerd (een map per taal met index.aff en index.dic):
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2102" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2129" />
         <source>Downloading ...</source>
         <translation>Downloaden ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2103" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2130" />
         <source>Not installed</source>
         <translation>Niet geïnstalleerd</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2104" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2131" />
         <source>Installed</source>
         <translation>Geïnstalleerd</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2105" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2132" />
         <source>Comes with w+</source>
         <translation>Meegeleverd met w+</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2124" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2151" />
         <source>Download &amp;Again</source>
         <translation>&amp;Opnieuw downloaden</translation>
     </message>
@@ -15094,137 +15163,156 @@ struct HEADER {
 <context>
     <name>wplus::TextEditorPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1183" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1194" />
         <source>Show line numbers</source>
         <translation>Regelnummers tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1184" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1195" />
         <source>Show the change bar</source>
         <translation>De wijzigingsbalk tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1185" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1196" />
         <source>Highlight the current line</source>
         <translation>De huidige regel markeren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1187" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1198" />
         <source>Highlight other occurrences of the selected text</source>
         <translation>Andere vindplaatsen van de geselecteerde tekst markeren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1188" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1199" />
         <source>Show the page width guide</source>
         <translation>De paginabreedtelijn tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1191" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1202" />
         <source>Mark continued lines in the gutter</source>
         <translation>Vervolgregels in de marge markeren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1193" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1204" />
         <source>Auto-Sign: close brackets and quotes, indent and add commas while typing</source>
         <translation>Auto-Sign: haakjes en aanhalingstekens sluiten, inspringen en komma's toevoegen tijdens het typen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1195" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1206" />
         <source>Show hints with a dotted underline (e.g. unknown variables in scripts)</source>
         <translation>Hints tonen met een stippellijn eronder (bijv. onbekende variabelen in scripts)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1197" />
         <source>Show the names of parameters in front of arguments on the line with the cursor</source>
-        <translation>De namen van parameters vóór argumenten tonen op de regel met de cursor</translation>
+        <translation type="vanished">De namen van parameters vóór argumenten tonen op de regel met de cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1199" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1207" />
+        <source>Show the names of parameters in front of arguments</source>
+        <translation>De namen van parameters vóór argumenten tonen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1210" />
         <source>Format structured files for display (e.g. minified JSON); the file is not changed</source>
         <translation>Gestructureerde bestanden opmaken voor weergave (bijv. geminificeerde JSON); het bestand wordt niet gewijzigd</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1201" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1212" />
         <source>Show spaces and tabs</source>
         <translation>Spaties en tabs tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1202" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1213" />
         <source>Show line endings</source>
         <translation>Regeleinden tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1204" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1215" />
         <source>Show control characters (NUL, ESC, ...)</source>
         <translation>Stuurtekens tonen (NUL, ESC, ...)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1216" />
         <source>Blinking cursor</source>
         <translation>Knipperende cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1221" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1213" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1224" />
         <source> columns</source>
         <translation> kolommen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1215" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1226" />
         <source>Off</source>
         <translation>Uit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1216" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1227" />
         <source>At the window width</source>
         <translation>Op de vensterbreedte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1217" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1228" />
         <source>At the page width</source>
         <translation>Op de paginabreedte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1220" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1231" />
+        <source>On every line</source>
+        <translation>Op elke regel</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1232" />
+        <source>Only on the line with the cursor</source>
+        <translation>Alleen op de regel met de cursor</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1235" />
         <source>Editor</source>
         <translation>Editor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1225" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1241" />
+        <source>Where:</source>
+        <translation>Waar:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1248" />
         <source>Cursor</source>
         <translation>Cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1228" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1251" />
         <source>Width:</source>
         <translation>Breedte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1230" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1253" />
         <source>Page width and word wrap</source>
         <translation>Paginabreedte en terugloop</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1233" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1256" />
         <source>Page width:</source>
         <translation>Paginabreedte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1234" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1257" />
         <source>Word wrap:</source>
         <translation>Terugloop:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1261" />
         <source>Invisible characters</source>
         <translation>Onzichtbare tekens</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1242" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1265" />
         <source>Bytes that are not valid in the encoding are always shown.</source>
         <translation>Bytes die in de codering ongeldig zijn, worden altijd getoond.</translation>
     </message>
@@ -15270,666 +15358,666 @@ struct HEADER {
 <context>
     <name>wplus::ThemesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2466" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
         <source>Color</source>
         <translation>Kleur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2466" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
         <source>Value</source>
         <translation>Waarde</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2471" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2516" />
         <source>&amp;New</source>
         <translation>&amp;Nieuw</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2473" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2518" />
         <source>A new theme as a copy of the selected one</source>
         <translation>Een nieuw thema als kopie van het geselecteerde</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2474" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2519" />
         <source>&amp;Delete</source>
         <translation>Ver&amp;wijderen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2476" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2521" />
         <source>&amp;Import...</source>
         <translation>&amp;Importeren...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2477" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2522" />
         <source>E&amp;xport...</source>
         <translation>E&amp;xporteren...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2478" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2523" />
         <source>&amp;Choose Color...</source>
         <translation>Kleur &amp;kiezen...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2506" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2551" />
         <source>Name:</source>
         <translation>Naam:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2507" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2552" />
         <source>Based on:</source>
         <translation>Gebaseerd op:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2521" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2566" />
         <source>The ticked theme is used. Built-in themes cannot be changed: make a copy with New. A color is changed by double-clicking its value or with Choose Color.</source>
         <translation>Het aangevinkte thema wordt gebruikt. Ingebouwde thema's kunnen niet worden gewijzigd: maak een kopie met Nieuw. Een kleur wijzig je door op de waarde te dubbelklikken of met Kleur kiezen.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2577" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2582" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2627" />
         <source>Import Theme</source>
         <translation>Thema importeren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2577" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2594" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2639" />
         <source>Themes (*.json)</source>
         <translation>Thema's (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2582" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2627" />
         <source>%1 is not a w+ theme.</source>
         <translation>%1 is geen w+-thema.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2593" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2638" />
         <source>Export Theme</source>
         <translation>Thema exporteren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2663" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2708" />
         <source>System (light or dark)</source>
         <translation>Zoals het systeem (licht of donker)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2665" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2727" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2710" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
         <source>Dark</source>
         <translation>Donker</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2666" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2727" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2711" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
         <source>Light</source>
         <translation>Licht</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2690" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2735" />
         <source>My Theme %1</source>
         <translation>Mijn thema %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2754" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
         <source>Background</source>
         <translation>Achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2754" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2755" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2756" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2757" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2758" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2759" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2760" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2761" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2762" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2763" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2764" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2765" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2766" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2767" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2768" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2769" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2770" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
         <source>Editor</source>
         <translation>Editor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2755" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
         <source>Text</source>
         <translation>Tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2756" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
         <source>Line number area</source>
         <translation>Regelnummergebied</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2757" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
         <source>Line numbers</source>
         <translation>Regelnummers</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2758" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
         <source>Number of the current line</source>
         <translation>Nummer van de huidige regel</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2759" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
         <source>Current line</source>
         <translation>Huidige regel</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2760" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
         <source>Selection</source>
         <translation>Selectie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2761" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
         <source>Same text as the selection</source>
         <translation>Dezelfde tekst als de selectie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2762" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
         <source>Cursor</source>
         <translation>Cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2763" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
         <source>Page width line</source>
         <translation>Paginabreedtelijn</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2764" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
         <source>Change bar: not saved</source>
         <translation>Wijzigingsbalk: niet opgeslagen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2765" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
         <source>Change bar: saved</source>
         <translation>Wijzigingsbalk: opgeslagen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2766" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
         <source>Change bar: added since the last commit</source>
         <translation>Wijzigingsbalk: toegevoegd sinds de laatste commit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2767" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
         <source>Change bar: changed since the last commit</source>
         <translation>Wijzigingsbalk: gewijzigd sinds de laatste commit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2768" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
         <source>Change bar: deleted since the last commit</source>
         <translation>Wijzigingsbalk: verwijderd sinds de laatste commit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2769" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
         <source>Blame column: newest changes</source>
         <translation>Blame-kolom: nieuwste wijzigingen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2770" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
         <source>Invisible characters</source>
         <translation>Onzichtbare tekens</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
         <source>Control characters: background</source>
         <translation>Stuurtekens: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
         <source>Control characters: text</source>
         <translation>Stuurtekens: tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2773" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
         <source>Keys</source>
         <translation>Toetsen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2773" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2774" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2775" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2777" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2778" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2779" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2780" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2781" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2782" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2783" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2784" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2785" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2786" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2787" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2788" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2789" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2790" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2791" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
         <source>Syntax</source>
         <translation>Syntaxis</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2774" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
         <source>Strings</source>
         <translation>Strings</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2775" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
         <source>Numbers</source>
         <translation>Getallen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
         <source>true / false</source>
         <translation>true / false</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2777" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2778" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
         <source>Punctuation</source>
         <translation>Leestekens</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2779" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
         <source>Comments</source>
         <translation>Commentaar</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2780" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
         <source>INI sections</source>
         <translation>INI-secties</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2781" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
         <source>XML/HTML tags</source>
         <translation>XML/HTML-tags</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2782" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
         <source>XML/HTML attributes</source>
         <translation>XML/HTML-attributen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2783" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
         <source>Invalid text</source>
         <translation>Ongeldige tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2784" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
         <source>Keywords</source>
         <translation>Sleutelwoorden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2785" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
         <source>Types</source>
         <translation>Typen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2786" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
         <source>Built-in commands</source>
         <translation>Ingebouwde opdrachten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2787" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
         <source>Program calls</source>
         <translation>Programma-aanroepen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2788" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
         <source>Variables</source>
         <translation>Variabelen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2789" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
         <source>Directives</source>
         <translation>Directieven</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2790" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
         <source>Labels</source>
         <translation>Labels</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2791" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
         <source>Operators</source>
         <translation>Operatoren</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2792" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2865" />
         <source>Errors</source>
         <translation>Fouten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2792" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2793" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2794" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2795" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2796" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2797" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2798" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2838" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2839" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2840" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2841" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2842" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2843" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2844" />
         <source>Log files</source>
         <translation>Logbestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2793" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2838" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2866" />
         <source>Warnings</source>
         <translation>Waarschuwingen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2794" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2839" />
         <source>Information</source>
         <translation>Informatie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2795" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2840" />
         <source>Debug</source>
         <translation>Debug</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2796" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2841" />
         <source>Trace</source>
         <translation>Trace</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2797" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2842" />
         <source>Time stamps</source>
         <translation>Tijdstempels</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2798" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2843" />
         <source>Error lines: background</source>
         <translation>Foutregels: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2844" />
         <source>Warning lines: background</source>
         <translation>Waarschuwingsregels: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2845" />
         <source>Headings</source>
         <translation>Koppen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2845" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2846" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2847" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2848" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2850" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2852" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
         <source>Markdown and links</source>
         <translation>Markdown en koppelingen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2846" />
         <source>Links</source>
         <translation>Koppelingen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2847" />
         <source>Link under the mouse</source>
         <translation>Koppeling onder de muis</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2848" />
         <source>Link under the mouse: background</source>
         <translation>Koppeling onder de muis: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
         <source>Markup (** # &gt;)</source>
         <translation>Opmaakcode (** # &gt;)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2850" />
         <source>Quotes</source>
         <translation>Citaten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
         <source>Code</source>
         <translation>Code</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2852" />
         <source>Code: background</source>
         <translation>Code: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
         <source>Rules</source>
         <translation>Scheidingslijnen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2854" />
         <source>Bytes 00</source>
         <translation>Bytes 00</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2854" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2858" />
         <source>Hex view</source>
         <translation>Hexweergave</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
         <source>Control bytes</source>
         <translation>Stuurbytes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
         <source>Bytes 80-FF</source>
         <translation>Bytes 80-FF</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
         <source>Byte at the cursor</source>
         <translation>Byte bij de cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2858" />
         <source>Changed bytes</source>
         <translation>Gewijzigde bytes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
         <source>Brackets</source>
         <translation>Haakjes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2861" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2862" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2863" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2864" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2894" />
         <source>Brackets and folding</source>
         <translation>Haakjes en invouwen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
         <source>Block around the cursor</source>
         <translation>Blok rond de cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2861" />
         <source>Brackets of that block</source>
         <translation>Haakjes van dat blok</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2862" />
         <source>Fold markers</source>
         <translation>Vouwmarkeringen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2863" />
         <source>Folded text: background</source>
         <translation>Ingevouwen tekst: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2864" />
         <source>Folded text</source>
         <translation>Ingevouwen tekst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2865" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2866" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2867" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2868" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2869" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2870" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2871" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2896" />
         <source>Marks</source>
         <translation>Markeringen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2867" />
         <source>Hints</source>
         <translation>Hints</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2868" />
         <source>Spelling mistakes</source>
         <translation>Spelfouten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2869" />
         <source>Grammar mistakes</source>
         <translation>Grammaticafouten</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2870" />
         <source>Lines a tooltip points at</source>
         <translation>Regels waar een tooltip naar wijst</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2871" />
         <source>Bookmarks</source>
         <translation>Bladwijzers</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2872" />
         <source>Notes: stripe and frame</source>
         <translation>Notities: streep en kader</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2872" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2873" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2874" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2875" />
         <source>Notes</source>
         <translation>Notities</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2873" />
         <source>Noted text: background</source>
         <translation>Genoteerde tekst: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2874" />
         <source>Notes column</source>
         <translation>Notitiekolom</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2875" />
         <source>Note: background</source>
         <translation>Notitie: achtergrond</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2876" />
         <source>Changed lines</source>
         <translation>Gewijzigde regels</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2876" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2877" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2878" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2879" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2880" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2881" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2882" />
         <source>Compare</source>
         <translation>Vergelijken</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2877" />
         <source>Changed words</source>
         <translation>Gewijzigde woorden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2878" />
         <source>Lines only on the left</source>
         <translation>Regels alleen links</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2879" />
         <source>Lines only on the right</source>
         <translation>Regels alleen rechts</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2880" />
         <source>Filler rows</source>
         <translation>Opvulregels</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2881" />
         <source>Filler rows: hatching</source>
         <translation>Opvulregels: arcering</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2882" />
         <source>Current difference</source>
         <translation>Huidig verschil</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2894" />
         <source>Brackets, depth %1</source>
         <translation>Haakjes, diepte %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2896" />
         <source>Highlight color %1</source>
         <translation>Markeringskleur %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2898" />
         <source>Section %1</source>
         <translation>Sectie %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2898" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
         <source>Binary files</source>
         <translation>Binaire bestanden</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
         <source>Field %1 at the cursor</source>
         <translation>Veld %1 bij de cursor</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2901" />
         <source>Other</source>
         <translation>Overige</translation>
     </message>
@@ -16097,22 +16185,22 @@ struct HEADER {
 <context>
     <name>wplus::ToolbarPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="856" />
+        <location filename="../src/app/PreferencesPages.cpp" line="867" />
         <source>Show the toolbar</source>
         <translation>De werkbalk tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="861" />
+        <location filename="../src/app/PreferencesPages.cpp" line="872" />
         <source>%1 px</source>
         <translation>%1 px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="865" />
+        <location filename="../src/app/PreferencesPages.cpp" line="876" />
         <source>Icon size:</source>
         <translation>Pictogramgrootte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="868" />
+        <location filename="../src/app/PreferencesPages.cpp" line="879" />
         <source>Choosing which buttons are shown will follow.</source>
         <translation>Kiezen welke knoppen worden getoond, volgt later.</translation>
     </message>
@@ -16360,47 +16448,47 @@ struct HEADER {
 <context>
     <name>wplus::ViewPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1125" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1136" />
         <source>Show the minimap</source>
         <translation>De minimap tonen</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1131" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1142" />
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1134" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1145" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1137" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1148" />
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1139" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1150" />
         <source>Zoom:</source>
         <translation>Zoom:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1140" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1151" />
         <source>For the text and the hex view; Ctrl+mouse wheel and Ctrl+Plus/Minus change it too.</source>
         <translation>Voor de tekst- en hexweergave; Ctrl+muiswiel en Ctrl+plus/min wijzigen het ook.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1142" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1153" />
         <source>Minimap</source>
         <translation>Minimap</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1145" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1156" />
         <source>Width:</source>
         <translation>Breedte:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1150" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1161" />
         <source>The text editor and the hex view have pages of their own below View; the font is under Appearance.</source>
         <translation>De teksteditor en de hexweergave hebben eigen pagina's onder Beeld; het lettertype staat onder Uiterlijk.</translation>
     </message>
@@ -17608,7 +17696,7 @@ struct HEADER {
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveInfo.cpp" line="106" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="305" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="314" />
         <source>Link</source>
         <translation>Koppeling</translation>
     </message>
@@ -17748,46 +17836,47 @@ struct HEADER {
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveList.cpp" line="257" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="272" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="319" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="535" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="541" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="789" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="277" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="328" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="544" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="550" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="798" />
         <source>The archive ends in the middle of an entry.</source>
         <translation>Het archief eindigt midden in een item.</translation>
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveList.cpp" line="263" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="270" />
         <source>A header of the TAR archive is damaged.</source>
         <translation>Een header van het TAR-archief is beschadigd.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="303" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="312" />
         <source>Hard link</source>
         <translation>Harde koppeling</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="337" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="502" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="768" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="346" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="511" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="777" />
         <source>Store</source>
         <translation>Opslaan</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="347" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="768" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="356" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="777" />
         <source>Method %1</source>
         <translation>Methode %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="364" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="373" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="566" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="572" />
         <source>The archive's directory is missing: the file is incomplete or damaged.</source>
         <translation>De map van het archief ontbreekt: het bestand is onvolledig of beschadigd.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="392" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="401" />
         <location filename="../src/plugins/archives/CompoundFile.cpp" line="22" />
         <location filename="../src/plugins/archives/CompoundFile.cpp" line="553" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="475" />
@@ -17805,72 +17894,72 @@ struct HEADER {
         <translation>De map van het archief is beschadigd.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="507" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="516" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="405" />
         <source>The file names are encrypted: they can only be listed with the password.</source>
         <translation>De bestandsnamen zijn versleuteld: ze kunnen alleen met het wachtwoord worden getoond.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="557" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="689" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="566" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="698" />
         <source>This is one part of an archive in several files; only the files of this part are listed.</source>
         <translation>Dit is één deel van een archief in meerdere bestanden; alleen de bestanden van dit deel worden getoond.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="613" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="679" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="622" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="688" />
         <location filename="../src/plugins/archives/LhaArj.cpp" line="18" />
         <source>A header of the archive is damaged.</source>
         <translation>Een header van het archief is beschadigd.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="804" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="813" />
         <source>Some files continue in the cabinet before or after this one.</source>
         <translation>Sommige bestanden lopen door in het cabinet voor of na dit.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="820" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="829" />
         <source>Content</source>
         <translation>Inhoud</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1250" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1259" />
         <source>The installer's header is damaged.</source>
         <translation>De header van het installatieprogramma is beschadigd.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1252" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1261" />
         <source>The installer is compressed with %1; listing its files is not supported yet.</source>
         <translation>Het installatieprogramma is gecomprimeerd met %1; het tonen van de bestanden wordt nog niet ondersteund.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1353" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1364" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1362" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1373" />
         <source>The installer's data ends early.</source>
         <translation>De gegevens van het installatieprogramma eindigen te vroeg.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1422" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1431" />
         <source>This is an Inno Setup installer; listing its files is not supported yet.</source>
         <translation>Dit is een Inno Setup-installatieprogramma; het tonen van de bestanden wordt nog niet ondersteund.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1464" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1473" />
         <source>Inside the program, at offset %1.</source>
         <translation>In het programma, op offset %1.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1466" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1475" />
         <source>Inside the program.</source>
         <translation>In het programma.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1473" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1482" />
         <source>%1 at offset %2</source>
         <translation>%1 op offset %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1583" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1592" />
         <source>Program</source>
         <translation>Programma</translation>
     </message>

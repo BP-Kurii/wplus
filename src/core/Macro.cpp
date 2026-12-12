@@ -193,10 +193,46 @@ std::optional<Macro> Macro::fromJson(const QJsonObject &o)
     return macro;
 }
 
-QString expandMacroVariables(const QString &text, const QHash<QString, QString> &vars)
+namespace {
+
+enum class Quote { None, Single, Double };
+
+QString quoted(QString value, MacroQuoting quoting, Quote inside)
+{
+    switch (quoting) {
+    case MacroQuoting::None:
+        return value;
+    case MacroQuoting::PosixShell:
+        if (inside == Quote::Double) {
+            QString out;
+            for (const QChar c : value) {
+                if (c == QLatin1Char('\\') || c == QLatin1Char('"') || c == QLatin1Char('$') || c == QLatin1Char('`'))
+                    out += QLatin1Char('\\');
+                out += c;
+            }
+            return out;
+        }
+        value.replace(QLatin1Char('\''), QLatin1String("'\\''"));
+        return inside == Quote::Single ? value : QLatin1Char('\'') + value + QLatin1Char('\'');
+    case MacroQuoting::WindowsShell:
+        // cmd.exe has no escape for a quote inside quotes; file names cannot hold one anyway.
+        value.remove(QLatin1Char('"'));
+        value.replace(QLatin1Char('\r'), QLatin1Char(' ')).replace(QLatin1Char('\n'), QLatin1Char(' '));
+        return inside == Quote::Double ? value : QLatin1Char('"') + value + QLatin1Char('"');
+    case MacroQuoting::Arguments:
+        value.replace(QLatin1Char('"'), QLatin1String("\"\"\""));
+        return inside == Quote::Double ? value : QLatin1Char('"') + value + QLatin1Char('"');
+    }
+    return value;
+}
+
+} // namespace
+
+QString expandMacroVariables(const QString &text, const QHash<QString, QString> &vars, MacroQuoting quoting)
 {
     QString out;
     out.reserve(text.size());
+    Quote inside = Quote::None; // the quotes the user wrote around this spot
     for (qsizetype i = 0; i < text.size(); ++i) {
         if (text[i] == QLatin1Char('$') && i + 1 < text.size() && text[i + 1] == QLatin1Char('$')) {
             out += QLatin1Char('$');
@@ -209,13 +245,27 @@ QString expandMacroVariables(const QString &text, const QHash<QString, QString> 
                 const QString name = text.mid(i + 2, close - i - 2);
                 const auto it = vars.constFind(name);
                 if (it != vars.constEnd()) {
-                    out += *it;
+                    out += quoted(*it, quoting, inside);
                     i = close;
                     continue;
                 }
             }
         }
-        out += text[i];
+        const QChar c = text[i];
+        if (quoting == MacroQuoting::PosixShell) {
+            if (c == QLatin1Char('\\') && inside != Quote::Single && i + 1 < text.size()) { // an escaped character
+                out += c;
+                out += text[++i];
+                continue;
+            }
+            if (c == QLatin1Char('\'') && inside != Quote::Double)
+                inside = inside == Quote::Single ? Quote::None : Quote::Single;
+            else if (c == QLatin1Char('"') && inside != Quote::Single)
+                inside = inside == Quote::Double ? Quote::None : Quote::Double;
+        } else if (quoting != MacroQuoting::None && c == QLatin1Char('"')) {
+            inside = inside == Quote::Double ? Quote::None : Quote::Double;
+        }
+        out += c;
     }
     return out;
 }

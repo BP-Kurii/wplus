@@ -36,8 +36,18 @@ private slots:
     {
         const QString name = SingleInstance::defaultName();
         QCOMPARE(name, SingleInstance::defaultName());
-        QVERIFY(name.startsWith("wplus-"));
-        QVERIFY(name.size() <= 24); // Unix socket paths are limited
+        QVERIFY(QFileInfo(name).fileName().startsWith("wplus-"));
+#ifdef Q_OS_WIN
+        QVERIFY(name.size() <= 24);
+#else
+        // In the user's own runtime folder, not in /tmp where another user could take the name first.
+        QVERIFY(name.size() < 100); // Unix socket paths are limited (108 bytes)
+        const QFileInfo folder(QFileInfo(name).absolutePath());
+        QVERIFY2(!name.startsWith(QDir::tempPath() + "/wplus-"), qPrintable(name));
+        QCOMPARE(folder.ownerId(), QFileInfo(QDir::homePath()).ownerId());
+        QCOMPARE(folder.permissions() & (QFile::ReadGroup | QFile::WriteGroup | QFile::ExeGroup | QFile::ReadOther | QFile::WriteOther | QFile::ExeOther),
+                 QFile::Permissions());
+#endif
     }
 
     void nobodyListening()

@@ -47,9 +47,12 @@ public:
         }
         return done;
     }
+    // Never more than is left: a damaged size field (an old LZ4 block of 4 GB) must not
+    // allocate more than the input holds.
     QByteArray read(qint64 n)
     {
-        QByteArray bytes(qsizetype(std::max<qint64>(n, 0)), Qt::Uninitialized);
+        n = std::clamp<qint64>(n, 0, std::max<qint64>(m_end - position(), 0));
+        QByteArray bytes(qsizetype(n), Qt::Uninitialized);
         bytes.truncate(qsizetype(read(bytes.data(), bytes.size())));
         return bytes;
     }

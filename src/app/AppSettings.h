@@ -95,7 +95,9 @@ struct AppSettingsValues
     bool gitChangeBar = true;   // the change bar against the last commit
     bool gitBlame = true;       // who changed a line, over its number
     QString gitIssueUrl;        // issue keys like ABC-123 -> this address with %1
+    bool gitProtect = true;     // no git where a repository's own configuration would start programs
     QStringList schemaMappings; // "pattern\tschema" (a path or URL)
+    QStringList schemaHosts;    // servers schemas named by documents are downloaded from without asking
     // Log files: "file pattern\tregular expression" for where an entry starts; files
     // without a rule: automatic (time stamps, else indented lines and stack traces).
     QStringList logEntryRules;

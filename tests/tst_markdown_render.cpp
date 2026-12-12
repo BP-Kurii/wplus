@@ -5,6 +5,7 @@
 #include "TestUtil.h"
 #include "editor/DocumentStructure.h"
 #include "editor/EditorView.h"
+#include "editor/ImageCache.h"
 #include "plugins/MarkdownPlugin.h"
 
 #include <QImage>
@@ -420,6 +421,29 @@ private slots:
         editor.view->setSelection(1, 1); // in the line: its markup shows instead
         QCOMPARE(editor.shown(0), QString::fromUtf8(text.left(text.indexOf('\n'))));
         QCOMPARE(editor.height(0), editor.height(5));
+    }
+
+    // An SVG in a Markdown file must not make w+ read the files it refers to (\\server\x.png
+    // sends the Windows sign-in there): Qt's SVG reader would load them by itself.
+    void svgReferencesAreNotFollowed()
+    {
+        QCOMPARE(ImageCache::withoutExternalReferences(
+                     "<image href='file:///etc/x.png'/><image xlink:href=\"\\\\server\\x.png\"/><use href='#a'/>"
+                     "<image href='data:image/png;base64,AA'/><image href='data:image/svg+xml;base64,AA'/>"),
+                 QByteArray("<image href=''/><image xlink:href=\"\"/><use href='#a'/>"
+                            "<image href='data:image/png;base64,AA'/><image href=''/>"));
+        QTemporaryDir dir;
+        const QString red = writeImage(dir, "red.png", 20, 20);
+        QImage fill(20, 20, QImage::Format_RGB32);
+        fill.fill(Qt::red);
+        fill.save(red);
+        const QString svg = test::writeFile(dir, "pic.svg",
+                                            "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' "
+                                            "width='20' height='20'><image width='20' height='20' xlink:href='" + red.toUtf8() + "'/></svg>");
+        const ImageCache::Entry *entry = &ImageCache::instance().lookup(svg);
+        QTRY_VERIFY((entry = &ImageCache::instance().lookup(svg))->state != ImageCache::State::Loading);
+        QCOMPARE(entry->state, ImageCache::State::Ready);
+        QVERIFY(qRed(entry->image.pixel(10, 10)) < 128); // the referenced red picture is not drawn
     }
 
     void imagesResizeWithTheMouse()

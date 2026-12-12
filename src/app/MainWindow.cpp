@@ -1745,7 +1745,7 @@ void MainWindow::applySettings()
     applyNotesOptions();
     if (m_git)
         m_git->setOptions({m_settings->values().gitEnabled, m_settings->values().gitChangeBar, m_settings->values().gitBlame,
-                           m_settings->values().gitIssueUrl});
+                           m_settings->values().gitIssueUrl, m_settings->values().gitProtect});
     { // the color picker starts with what was chosen last
         const AppSettingsValues &values = m_settings->values();
         ColorDialog::Defaults colors;
@@ -1783,7 +1783,7 @@ void MainWindow::applySettings()
     if (m_searchInternetAction) // offline mode: not in the menus at all
         m_searchInternetAction->setVisible(!values.offline);
     if (m_schemas) { // JSON Schema: other assignments, offline mode
-        m_schemas->setOptions({values.schemaEnabled, values.schemaCatalog, values.schemaMappings, values.offline});
+        m_schemas->setOptions({values.schemaEnabled, values.schemaCatalog, values.schemaMappings, values.offline, values.schemaHosts});
         for (EditorView *view : findChildren<EditorView *>())
             updateSchema(view);
     }
@@ -2261,7 +2261,7 @@ void MainWindow::connectViewSignals(EditorView *view)
         }
         if (url.isLocalFile())
             openFiles({url.toLocalFile()});
-        else
+        else if (mayOpenLink(url))
             openUrl(url);
     });
     connect(view, &EditorView::zoomRequested, this,
@@ -4380,6 +4380,9 @@ void MainWindow::styleNoticeBars()
                                       : sheet(QStringLiteral("externalChangeBar"), "#FFF2C2", "#E0A800", "#3A2C00"));
     m_readOnlyBar->setStyleSheet(dark ? sheet(QStringLiteral("readOnlyBar"), "#1D3550", "#3E6A9E", "#D8E7F8")
                                       : sheet(QStringLiteral("readOnlyBar"), "#E8F1FB", "#9DBEE8", "#1D2B3A"));
+    if (m_schemaHostBar)
+        m_schemaHostBar->setStyleSheet(dark ? sheet(QStringLiteral("schemaHostBar"), "#4A3A0A", "#B58B12", "#FFE8A3")
+                                            : sheet(QStringLiteral("schemaHostBar"), "#FFF2C2", "#E0A800", "#3A2C00"));
 }
 
 void MainWindow::createReadOnlyBar()
@@ -5246,7 +5249,7 @@ SchemaLibrary *MainWindow::schemaLibrary()
     if (!m_schemas) {
         m_schemas = new SchemaLibrary(m_settings->dataDirectory(), this);
         const AppSettingsValues &values = m_settings->values();
-        m_schemas->setOptions({values.schemaEnabled, values.schemaCatalog, values.schemaMappings, values.offline});
+        m_schemas->setOptions({values.schemaEnabled, values.schemaCatalog, values.schemaMappings, values.offline, values.schemaHosts});
         connect(m_schemas, &SchemaLibrary::bundleChanged, this, [this](const QString &root) {
             for (EditorView *view : findChildren<EditorView *>()) {
                 const auto schema = view->structure()->schema();
@@ -5256,8 +5259,66 @@ SchemaLibrary *MainWindow::schemaLibrary()
             }
         });
         connect(m_schemas, &SchemaLibrary::message, this, [this](const QString &text) { statusBar()->showMessage(text, 10000); });
+        connect(m_schemas, &SchemaLibrary::hostPermissionNeeded, this, &MainWindow::askSchemaHost);
     }
     return m_schemas;
+}
+
+// A document names a schema on a server w+ does not know: a bar above the editor asks.
+// One server at a time; the others wait for their turn.
+void MainWindow::askSchemaHost(const QString &host)
+{
+    if (!m_schemaHostBar) {
+        m_schemaHostBar = new QFrame(this);
+        m_schemaHostBar->setObjectName(QStringLiteral("schemaHostBar"));
+        auto *icon = new QLabel(m_schemaHostBar);
+        icon->setObjectName(QStringLiteral("noticeIcon"));
+        icon->setPixmap(style()->standardIcon(QStyle::SP_MessageBoxQuestion).pixmap(24, 24));
+        m_schemaHostLabel = new QLabel(m_schemaHostBar);
+        m_schemaHostLabel->setObjectName(QStringLiteral("schemaHostLabel"));
+        m_schemaHostLabel->setWordWrap(true);
+        const auto button = [this](const char *name, const QString &text, auto answer) {
+            auto *b = new QPushButton(text, m_schemaHostBar);
+            b->setObjectName(QString::fromLatin1(name));
+            connect(b, &QPushButton::clicked, this, [this, answer] {
+                const QString host = m_schemaHosts.isEmpty() ? QString() : m_schemaHosts.takeFirst();
+                if (!host.isEmpty())
+                    answer(host);
+                if (m_schemaHosts.isEmpty())
+                    m_schemaHostBar->hide();
+                else
+                    askSchemaHost({});
+            });
+            return b;
+        };
+        auto *once = button("schemaHostLoad", tr("Load"), [this](const QString &host) { m_schemas->allowHost(host); });
+        auto *always = button("schemaHostAlways", tr("Always From This Server"), [this](const QString &host) {
+            AppSettingsValues values = m_settings->values();
+            if (!values.schemaHosts.contains(host))
+                values.schemaHosts << host;
+            m_settings->setValues(values);
+            m_schemas->allowHost(host);
+        });
+        auto *no = button("schemaHostDeny", tr("Do Not Load"), [this](const QString &host) { m_schemas->denyHost(host); });
+        auto *layout = new QHBoxLayout(m_schemaHostBar);
+        layout->setContentsMargins(8, 5, 8, 5);
+        layout->setSpacing(8);
+        layout->addWidget(icon);
+        layout->addWidget(m_schemaHostLabel, 1);
+        layout->addWidget(once);
+        layout->addWidget(always);
+        layout->addWidget(no);
+        if (auto *central = qobject_cast<QVBoxLayout *>(centralWidget()->layout()))
+            central->insertWidget(central->indexOf(m_readOnlyBar) + 1, m_schemaHostBar);
+        styleNoticeBars();
+    }
+    if (!host.isEmpty() && !m_schemaHosts.contains(host))
+        m_schemaHosts << host;
+    if (m_schemaHosts.isEmpty())
+        return;
+    m_schemaHostLabel->setText(tr("A document names a schema on %1. Loading it tells that server that the file was opened.")
+                                   .arg(m_schemaHosts.first()));
+    m_schemaHostBar->show();
 }
 
 void MainWindow::updateSchema(EditorView *view)
@@ -6822,6 +6883,24 @@ void MainWindow::setUrlOpener(std::function<void(const QUrl &)> opener)
 void MainWindow::openUrl(const QUrl &url)
 {
     urlOpener()(url);
+}
+
+// Links in documents open web pages and e-mail at once. Any other scheme hands the address
+// to whatever program registered it (ms-msdt:, search-ms:, a game launcher ...), which a file
+// from elsewhere could misuse: those ask first.
+bool MainWindow::mayOpenLink(const QUrl &url)
+{
+    static const QStringList kPlain{QStringLiteral("http"), QStringLiteral("https"), QStringLiteral("mailto")};
+    if (kPlain.contains(url.scheme().toLower()))
+        return true;
+    QMessageBox box(QMessageBox::Question, tr("Open Link"),
+                    tr("The link starts the program registered for \"%1:\" links.").arg(url.scheme().toHtmlEscaped()),
+                    QMessageBox::Open | QMessageBox::Cancel, this);
+    box.setObjectName(QStringLiteral("unusualLinkQuestion"));
+    box.setTextFormat(Qt::PlainText);
+    box.setInformativeText(url.toString().left(500));
+    box.setDefaultButton(QMessageBox::Cancel);
+    return box.exec() == QMessageBox::Open;
 }
 
 void MainWindow::searchOnTheInternet()

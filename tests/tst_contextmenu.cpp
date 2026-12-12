@@ -16,6 +16,8 @@
 #include <QMenu>
 #include <QToolButton>
 #include <QTemporaryDir>
+#include <QMessageBox>
+#include <QTimer>
 #include <QtTest>
 
 using namespace wplus;
@@ -315,6 +317,34 @@ private slots:
         action("searchInternet")->trigger();
         QCOMPARE(opened.size(), 2);
         QVERIFY(opened[1].toString().endsWith(QStringLiteral("q=hello")));
+    }
+
+    // Links in a document: web pages at once, other schemes (ms-msdt:, search-ms:) only after a
+    // question, anchors inside the document never leave it.
+    void linkSchemes()
+    {
+        QList<QUrl> opened;
+        MainWindow::setUrlOpener([&opened](const QUrl &url) { opened << url; });
+        EditorView *view = open("links.md", "# Top\n\n[web](https://example.com) [odd](ms-msdt:/id x) [up](#top)\n");
+        view->openLink(QStringLiteral("https://example.com"));
+        QCOMPARE(opened.size(), 1);
+        const auto answer = [&](QMessageBox::StandardButton button) {
+            QTimer::singleShot(0, m_window.get(), [this, button] {
+                if (auto *box = m_window->findChild<QMessageBox *>("unusualLinkQuestion"))
+                    box->button(button)->click();
+            });
+        };
+        answer(QMessageBox::Cancel);
+        view->openLink(QStringLiteral("ms-msdt:/id x"));
+        QCOMPARE(opened.size(), 1);
+        answer(QMessageBox::Open);
+        view->openLink(QStringLiteral("ms-msdt:/id x"));
+        QCOMPARE(opened.size(), 2);
+        QCOMPARE(opened[1].scheme(), QStringLiteral("ms-msdt"));
+        view->setSelection(view->document()->size(), view->document()->size());
+        view->openLink(QStringLiteral("#top"));
+        QCOMPARE(opened.size(), 2);
+        QCOMPARE(view->caretPosition(), qint64(0));
     }
 
     void compareTabsCanCopyDifferences()

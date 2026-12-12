@@ -1,6 +1,7 @@
 #include "TestUtil.h"
 #include "app/AppSettings.h"
 #include "app/HtmlPage.h"
+#include "core/NetworkPath.h"
 #include "app/MainWindow.h"
 #include "core/Document.h"
 #include "editor/EditorView.h"
@@ -76,6 +77,54 @@ private slots:
         embed.imageSource = [](const QString &source) { return QStringLiteral("data:x;") + source; };
         QCOMPARE(html("![x](p.png)", embed), QStringLiteral("<p><img src=\"data:x;p.png\" alt=\"x\"></p>\n"));
         QCOMPARE(html("[not a link] and [also](not a url)"), QStringLiteral("<p>[not a link] and [also](not a url)</p>\n"));
+    }
+
+    // A file from elsewhere must not put code into the page: no javascript:/vbscript:/data:
+    // links, GFM's disallowed tags as text.
+    void linksThatRunCode()
+    {
+        QCOMPARE(html("[a](javascript:alert(1)) [b](JaVaScript:x) <vbscript:x> ![c](data:text/html,x) ![d](data:image/png;base64,AA)"),
+                 QStringLiteral("<p><a href=\"#\">a</a> <a href=\"#\">b</a> <a href=\"#\">vbscript:x</a> <img src=\"#\" alt=\"c\"> "
+                                "<img src=\"data:image/png;base64,AA\" alt=\"d\"></p>\n"));
+        QCOMPARE(html("x <script>alert(1)</script> <b>y</b>"), QStringLiteral("<p>x &lt;script>alert(1)&lt;/script> <b>y</b></p>\n"));
+        QCOMPARE(html("<script>\nalert(1)\n</script>\n"), QStringLiteral("&lt;script>\nalert(1)\n&lt;/script>\n"));
+        QVERIFY(html("a <iframe src=\"x\"> b").contains("&lt;iframe src=\"x\">"));
+        QCOMPARE(html("[f](#fn-1) [h](#setup)"), QStringLiteral("<p><a href=\"#fn-1\">f</a> <a href=\"#setup\">h</a></p>\n"));
+    }
+
+    // Paths on other computers: w+ reads them by itself only for a document on the same one.
+    void networkPaths()
+    {
+        QCOMPARE(networkHost("\\\\Server\\share\\a.png"), QStringLiteral("server"));
+        QCOMPARE(networkHost("\\\\?\\UNC\\server\\share\\a.png"), QStringLiteral("server"));
+        QCOMPARE(networkHost("file://server/share/a.png"), QStringLiteral("server"));
+        QCOMPARE(networkHost("file:///home/a.png"), QString());
+        QCOMPARE(networkHost("\\\\?\\C:\\a.png"), QString());
+        QCOMPARE(networkHost("\\\\localhost\\c$\\a.png"), QString());
+        QCOMPARE(networkHost("/home/user/a.png"), QString());
+        QCOMPARE(networkHost("C:/Users/a.png"), QString());
+        QCOMPARE(networkHost("img/a.png"), QString());
+#ifdef Q_OS_WIN
+        QCOMPARE(networkHost("//server/share/a.png"), QStringLiteral("server")); // Qt's own spelling of \\server
+#endif
+        QVERIFY(mayReadBySelf("/home/user/a.png", "/home/user/notes.md"));
+        QVERIFY(!mayReadBySelf("\\\\attacker\\x\\a.png", "/home/user/notes.md"));
+        QVERIFY(!mayReadBySelf("\\\\attacker\\x\\a.png", ""));
+        QVERIFY(mayReadBySelf("\\\\fileserver\\docs\\a.png", "\\\\FileServer\\docs\\notes.md"));
+        QVERIFY(!mayReadBySelf("\\\\attacker\\x\\a.png", "\\\\fileserver\\docs\\notes.md"));
+    }
+
+    // Embedded are only pictures on this computer: no other files (keys, passwords) and nothing
+    // from another computer (its server would get the user's Windows sign-in).
+    void embedsOnlyLocalPictures()
+    {
+        const QString key = test::writeFile(*m_dir, "id_rsa", "-----BEGIN OPENSSH PRIVATE KEY-----\nsecret\n");
+        QVERIFY(HtmlPage::dataUri("id_rsa", m_dir->path()).isEmpty());
+        QVERIFY(HtmlPage::dataUri(QUrl::fromLocalFile(key).toString(), m_dir->path()).isEmpty());
+        QVERIFY(HtmlPage::dataUri("file://server/share/pic.png", m_dir->path()).isEmpty());
+        QVERIFY(HtmlPage::dataUri("\\\\server\\share\\pic.png", m_dir->path()).isEmpty());
+        QFile::copy(QStringLiteral(WPLUS_SOURCE_DIR "/assets-test/samples/binary/gradient.png"), m_dir->filePath("pic.png"));
+        QVERIFY(HtmlPage::dataUri("pic.png", m_dir->path()).startsWith("data:image/png;base64,"));
     }
 
     void lists()

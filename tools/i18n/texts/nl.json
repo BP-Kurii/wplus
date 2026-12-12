@@ -3351,6 +3351,24 @@
   ],
   "● Recording macro": "● Macro wordt opgenomen",
   "✔ Matches %1.": "✔ Komt overeen met %1.",
-  "✘ Matches none of the calculated checksums.": "✘ Komt met geen van de berekende controlesommen overeen."
+  "✘ Matches none of the calculated checksums.": "✘ Komt met geen van de berekende controlesommen overeen.",
+  "Show the names of parameters in front of arguments": "De namen van parameters vóór argumenten tonen",
+  "On every line": "Op elke regel",
+  "Only on the line with the cursor": "Alleen op de regel met de cursor",
+  "Where:": "Waar:",
+  "Images on other computers are not loaded": "Afbeeldingen van andere computers worden niet geladen",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "De eigen configuratie van de repository zou programma’s starten (%1), dus w+ voert er geen git in uit. Voorkeuren > Git kan het toestaan.",
+  "Git is not used in %1: its configuration would start programs (%2).": "Git wordt niet gebruikt in %1: de configuratie ervan zou programma’s starten (%2).",
+  "Do not run git in repositories whose own configuration starts programs": "Geen git uitvoeren in repository’s waarvan de eigen configuratie programma’s start",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "Een repository uit een download of archief kan in zijn .git/config programma’s noemen (core.fsmonitor, filters, textconv) die git start zodra w+ de repository leest, dus al bij het openen van een bestand. Je eigen git-configuratie wordt niet beïnvloed.",
+  "Load": "Laden",
+  "Always From This Server": "Altijd van deze server",
+  "Do Not Load": "Niet laden",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "Een document noemt een schema op %1. Laden vertelt die server dat het bestand is geopend.",
+  "Open Link": "Link openen",
+  "The link starts the program registered for \"%1:\" links.": "De link start het programma dat voor \"%1:\"-links is geregistreerd.",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Variabelen: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (zonder extensie), $(PROJECT_DIR), $(SELECTION), $(LINE); elke waarde blijft één argument (automatisch tussen aanhalingstekens). Een lege werkmap is de map van het project (anders die van het bestand). De uitvoer verschijnt in Macro > Uitvoer.",
+  "Download without asking from:": "Zonder vragen downloaden van:",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Een schema dat een document zelf noemt, wordt alleen zonder vragen gedownload van %1 en de servers hierboven; bij andere vraagt w+ eerst, omdat de download de server vertelt dat het bestand is geopend. De schema’s van de catalogus en van je toewijzingen worden altijd geladen."
  }
 }

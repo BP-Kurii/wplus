@@ -5,6 +5,7 @@
 #include <QDir>
 #include <QFile>
 #include <QJsonDocument>
+#include <QProcess>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -210,6 +211,28 @@ void MacrosTest::variablesAreExpanded()
     QCOMPARE(expandMacroVariables(QStringLiteral("g++ $(FILE) -o $(PROJECT_DIR)/a"), vars), QStringLiteral("g++ /p/a.cpp -o /p/a"));
     QCOMPARE(expandMacroVariables(QStringLiteral("$(UNKNOWN) $(EMPTY)x $$(FILE) $"), vars), QStringLiteral("$(UNKNOWN) x $(FILE) $"));
     QCOMPARE(expandMacroVariables(QStringLiteral("$(FILE"), vars), QStringLiteral("$(FILE"));
+
+    // A file name or selection from elsewhere stays one argument, wherever the variable stands.
+    const QHash<QString, QString> evil{{"FILE", "a&calc.txt"}, {"SEL", "x'; rm -rf ~; echo \"$HOME` "}, {"DIR", "/p q"}};
+    QCOMPARE(expandMacroVariables("cat $(FILE) $(DIR)/b", evil, MacroQuoting::PosixShell), QStringLiteral("cat 'a&calc.txt' '/p q'/b"));
+    QCOMPARE(expandMacroVariables("echo $(SEL)", evil, MacroQuoting::PosixShell),
+             QStringLiteral("echo 'x'\\''; rm -rf ~; echo \"$HOME` '"));
+    QCOMPARE(expandMacroVariables("echo \"$(SEL)\" '$(SEL)' \\\"$(FILE)", evil, MacroQuoting::PosixShell),
+             QStringLiteral("echo \"x'; rm -rf ~; echo \\\"\\$HOME\\` \" 'x'\\''; rm -rf ~; echo \"$HOME` ' \\\"'a&calc.txt'"));
+    QCOMPARE(expandMacroVariables("type $(FILE) \"$(DIR)\\x\"", evil, MacroQuoting::WindowsShell),
+             QStringLiteral("type \"a&calc.txt\" \"/p q\\x\""));
+    QCOMPARE(expandMacroVariables("echo $(SEL)", {{"SEL", "a\"b\r\nc"}}, MacroQuoting::WindowsShell), QStringLiteral("echo \"ab  c\""));
+    const QString args = expandMacroVariables("tool $(SEL) \"$(FILE)\" $(DIR)/b", evil, MacroQuoting::Arguments);
+    QCOMPARE(QProcess::splitCommand(args), (QStringList{"tool", evil["SEL"], evil["FILE"], "/p q/b"}));
+#ifndef Q_OS_WIN
+    // What /bin/sh makes of it: the same words, nothing run.
+    for (const char *line : {"printf '%s|' $(SEL) $(FILE)", "printf '%s|' \"$(SEL)\" '$(FILE)'"}) {
+        QProcess sh;
+        sh.start("/bin/sh", {"-c", expandMacroVariables(QString::fromLatin1(line), evil, MacroQuoting::PosixShell)});
+        QVERIFY(sh.waitForFinished(5000));
+        QCOMPARE(QString::fromUtf8(sh.readAllStandardOutput()), evil["SEL"] + "|" + evil["FILE"] + "|");
+    }
+#endif
 }
 
 void MacrosTest::storeKeepsScopes()

@@ -3265,6 +3265,24 @@
   ],
   "● Recording macro": "● 正在录制宏",
   "✔ Matches %1.": "✔ 与 %1 一致。",
-  "✘ Matches none of the calculated checksums.": "✘ 与计算出的任何校验和都不一致。"
+  "✘ Matches none of the calculated checksums.": "✘ 与计算出的任何校验和都不一致。",
+  "Show the names of parameters in front of arguments": "在参数前显示参数名称",
+  "On every line": "所有行",
+  "Only on the line with the cursor": "仅光标所在行",
+  "Where:": "位置:",
+  "Images on other computers are not loaded": "不加载其他计算机上的图像",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "仓库自身的配置会启动程序 (%1)，因此 w+ 不在其中运行 git。可在“首选项 > Git”中允许。",
+  "Git is not used in %1: its configuration would start programs (%2).": "不在 %1 中使用 Git：其配置会启动程序 (%2)。",
+  "Do not run git in repositories whose own configuration starts programs": "不在自身配置会启动程序的仓库中运行 git",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "来自下载或压缩包的仓库可以在其 .git/config 中指定程序（core.fsmonitor、过滤器、textconv），w+ 一读取该仓库（仅打开一个文件时）git 就会启动它们。你自己的 git 配置不受影响。",
+  "Load": "加载",
+  "Always From This Server": "始终从此服务器",
+  "Do Not Load": "不加载",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "文档指定了 %1 上的架构。加载它会让该服务器得知文件已被打开。",
+  "Open Link": "打开链接",
+  "The link starts the program registered for \"%1:\" links.": "此链接会启动为“%1:”链接注册的程序。",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "变量：$(FILE)、$(FILE_DIR)、$(FILE_NAME)、$(FILE_BASE)（不含扩展名）、$(PROJECT_DIR)、$(SELECTION)、$(LINE)；每个值都保持为一个参数（自动加引号）。工作文件夹为空时使用项目文件夹（否则使用文件所在文件夹）。输出显示在“宏 > 输出”中。",
+  "Download without asking from:": "无需询问即从以下服务器下载：",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "文档自身指定的架构仅从 %1 和上面的服务器无需询问即下载；对于其他服务器，w+ 会先询问，因为下载会让服务器得知文件已被打开。目录和你自己分配的架构始终会加载。"
  }
 }

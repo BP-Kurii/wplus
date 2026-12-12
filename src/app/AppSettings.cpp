@@ -312,6 +312,7 @@ AppSettings::Values AppSettings::readFrom(QSettings &s, NetworkLock *lock) const
     e.caretWidth = std::clamp(s.value(QStringLiteral("view/caretWidth"), d.caretWidth).toInt(), 1, 4);
     e.showHints = s.value(QStringLiteral("view/showHints"), d.showHints).toBool();
     e.showInlayHints = s.value(QStringLiteral("view/showInlayHints"), d.showInlayHints).toBool();
+    e.inlayHintsAllLines = s.value(QStringLiteral("view/inlayHintsAllLines"), d.inlayHintsAllLines).toBool();
     e.showWhitespace = s.value(QStringLiteral("view/showWhitespace"), d.showWhitespace).toBool();
     e.showLineEndings = s.value(QStringLiteral("view/showLineEndings"), d.showLineEndings).toBool();
     e.showControlCharacters = s.value(QStringLiteral("view/showControlCharacters"), d.showControlCharacters).toBool();
@@ -454,7 +455,9 @@ AppSettings::Values AppSettings::readFrom(QSettings &s, NetworkLock *lock) const
     v.gitChangeBar = s.value(QStringLiteral("git/changeBar"), defaults.gitChangeBar).toBool();
     v.gitBlame = s.value(QStringLiteral("git/blame"), defaults.gitBlame).toBool();
     v.gitIssueUrl = s.value(QStringLiteral("git/issueUrl"), defaults.gitIssueUrl).toString();
+    v.gitProtect = s.value(QStringLiteral("git/protect"), defaults.gitProtect).toBool();
     v.schemaMappings = s.value(QStringLiteral("schema/mappings")).toStringList();
+    v.schemaHosts = s.value(QStringLiteral("schema/hosts")).toStringList();
     v.logEntryRules = s.value(QStringLiteral("log/entryRules")).toStringList();
     v.logVariableParts = s.value(QStringLiteral("log/variableParts")).toStringList();
     v.colorChannel = s.value(QStringLiteral("color/channel"), defaults.colorChannel).toString();
@@ -565,6 +568,7 @@ void AppSettings::writeTo(QSettings &s, const Values &v, bool storage) const
     s.setValue(QStringLiteral("view/caretWidth"), e.caretWidth);
     s.setValue(QStringLiteral("view/showHints"), e.showHints);
     s.setValue(QStringLiteral("view/showInlayHints"), e.showInlayHints);
+    s.setValue(QStringLiteral("view/inlayHintsAllLines"), e.inlayHintsAllLines);
     s.setValue(QStringLiteral("view/showWhitespace"), e.showWhitespace);
     s.setValue(QStringLiteral("view/showLineEndings"), e.showLineEndings);
     s.setValue(QStringLiteral("view/showControlCharacters"), e.showControlCharacters);
@@ -673,7 +677,9 @@ void AppSettings::writeTo(QSettings &s, const Values &v, bool storage) const
     s.setValue(QStringLiteral("git/changeBar"), v.gitChangeBar);
     s.setValue(QStringLiteral("git/blame"), v.gitBlame);
     s.setValue(QStringLiteral("git/issueUrl"), v.gitIssueUrl);
+    s.setValue(QStringLiteral("git/protect"), v.gitProtect);
     s.setValue(QStringLiteral("schema/mappings"), v.schemaMappings);
+    s.setValue(QStringLiteral("schema/hosts"), v.schemaHosts);
     s.setValue(QStringLiteral("log/entryRules"), v.logEntryRules);
     s.setValue(QStringLiteral("log/variableParts"), v.logVariableParts);
     s.setValue(QStringLiteral("color/channel"), v.colorChannel);

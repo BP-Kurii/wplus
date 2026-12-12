@@ -2014,17 +2014,17 @@
 <context>
     <name>wplus::ApiPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1641" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1668" />
         <source>Secret variables (tokens, passwords, keys)</source>
         <translation>機密變數（權杖、密碼、金鑰）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1643" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1670" />
         <source>&amp;Keep them in:</source>
         <translation>儲存位置(&amp;K)：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1644" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1671" />
         <source>They never go into the API files or an export. Changing this moves the stored secrets. The own vault is encrypted with a master password (Argon2id, XChaCha20-Poly1305); it is asked once per session and cannot be recovered. Change it or lock the vault under API → Environment.</source>
         <translation>它們絕不會進入 API 檔案或匯出。變更此項會移動已儲存的機密。自有保險庫使用主密碼加密（Argon2id、XChaCha20-Poly1305）；每個工作階段詢問一次，且無法找回。可在「API → 環境」中變更它或鎖定保險庫。</translation>
     </message>
@@ -2341,57 +2341,57 @@
 <context>
     <name>wplus::AppearancePage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="895" />
+        <location filename="../src/app/PreferencesPages.cpp" line="906" />
         <source>Use the default fixed-width font</source>
         <translation>使用預設等寬字型</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="900" />
+        <location filename="../src/app/PreferencesPages.cpp" line="911" />
         <source>Fugue (colored, 16 px)</source>
         <translation>Fugue（彩色，16 px）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="901" />
+        <location filename="../src/app/PreferencesPages.cpp" line="912" />
         <source>Tango (colored, 16/32 px)</source>
         <translation>Tango（彩色，16/32 px）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="909" />
+        <location filename="../src/app/PreferencesPages.cpp" line="920" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="912" />
+        <location filename="../src/app/PreferencesPages.cpp" line="923" />
         <source>Icons</source>
         <translation>圖示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="914" />
+        <location filename="../src/app/PreferencesPages.cpp" line="925" />
         <source>Icon theme:</source>
         <translation>圖示主題：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="916" />
+        <location filename="../src/app/PreferencesPages.cpp" line="927" />
         <source>Font of the text and the hex view</source>
         <translation>文字檢視和十六進位檢視的字型</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="919" />
+        <location filename="../src/app/PreferencesPages.cpp" line="930" />
         <source>Font:</source>
         <translation>字型：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="920" />
+        <location filename="../src/app/PreferencesPages.cpp" line="931" />
         <source>Size:</source>
         <translation>大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="921" />
+        <location filename="../src/app/PreferencesPages.cpp" line="932" />
         <source>The hex view can have a font of its own (View &gt; Hex View).</source>
         <translation>十六進位檢視可以有自己的字型（檢視 &gt; 十六進位檢視）。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="926" />
+        <location filename="../src/app/PreferencesPages.cpp" line="937" />
         <source>Color themes, user-defined themes and dark mode will follow.</source>
         <translation>色彩主題、使用者自訂主題和深色模式即將推出。</translation>
     </message>
@@ -3586,72 +3586,72 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::ColorsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2229" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2274" />
         <source>Show a swatch in front of color values (#FF8800, rgb(), hsl())</source>
         <translation>在色彩值前顯示色塊（#FF8800、rgb()、hsl()）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2231" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2276" />
         <source>CSS, HTML and JavaScript: show the colors of a line next to its number (a click edits them)</source>
         <translation>CSS、HTML 和 JavaScript：在行號旁顯示該行的色彩（按一下可編輯）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2232" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2277" />
         <source>Show the alpha channel (transparency) in the color picker</source>
         <translation>在色彩選擇器中顯示 Alpha 色版（透明度）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
         <source>Hue (H)</source>
         <translation>色相 (H)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
         <source>Saturation (S)</source>
         <translation>飽和度 (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
         <source>Brightness (B)</source>
         <translation>亮度 (B)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
         <source>Red (R)</source>
         <translation>紅 (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
         <source>Green (G)</source>
         <translation>綠 (G)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
         <source>Blue (B)</source>
         <translation>藍 (B)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2241" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2286" />
         <source>Color picker</source>
         <translation>色彩選擇器</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2243" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2288" />
         <source>Bar shows:</source>
         <translation>色條顯示：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2245" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2290" />
         <source>The field shows the other two channels, as in image editors. The picker is used for the theme colors, by Tools &gt; Pick Color and by plugins.</source>
         <translation>與影像編輯器一樣，色域顯示另外兩個色版。色彩選擇器用於主題色彩、工具 &gt; 選取色彩以及外掛程式。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2250" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2295" />
         <source>Try the color picker</source>
         <translation>試用色彩選擇器</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2251" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2296" />
         <source>Try it:</source>
         <translation>試用：</translation>
     </message>
@@ -5274,108 +5274,108 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::DocumentTypesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2887" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2932" />
         <source>&amp;Reset This Type</source>
         <translation>重設此類型(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2945" />
         <source>Plain text</source>
         <translation>純文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2905" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2950" />
         <source>Like the general setting</source>
         <translation>與一般設定相同</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2908" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2940" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2953" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2985" />
         <source>Off</source>
         <translation>關</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2909" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2954" />
         <source>At the window width</source>
         <translation>依視窗寬度</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2910" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2955" />
         <source>At the page width</source>
         <translation>依頁面寬度</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2916" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2961" />
         <source>A tab character</source>
         <translation>定位字元</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2917" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2962" />
         <source>The document's indentation</source>
         <translation>文件的縮排</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2918" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2963" />
         <source>Spaces up to the next tab stop</source>
         <translation>空格補齊到下一個定位停駐點</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2922" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
         <source> columns</source>
         <translation> 欄</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2925" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
         <source>Word wrap:</source>
         <translation>自動換行：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2926" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
         <source>Tab width:</source>
         <translation>定位字元寬度：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2927" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2972" />
         <source>The Tab key inserts:</source>
         <translation>Tab 鍵插入：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2928" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2973" />
         <source>Page width:</source>
         <translation>頁面寬度：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2930" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2975" />
         <source>Format automatically:</source>
         <translation>自動格式化：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2931" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2976" />
         <source>Auto-Sign:</source>
         <translation>Auto-Sign：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2932" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2977" />
         <source>Suggestions while typing:</source>
         <translation>輸入時的建議：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2933" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2978" />
         <source>Show spaces and tabs:</source>
         <translation>顯示空格和定位字元：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2939" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2984" />
         <source>On</source>
         <translation>開</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2948" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2993" />
         <source>Editor behavior</source>
         <translation>編輯器行為</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2956" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3001" />
         <source>A .editorconfig file of the document's folder still decides the indentation and tab width. The View menu changes a type's own setting while a document of that type is shown.</source>
         <translation>文件所在資料夾中的 .editorconfig 檔案仍決定縮排和定位字元寬度。顯示某類型文件時，「檢視」選單會變更該類型自己的設定。</translation>
     </message>
@@ -5383,117 +5383,117 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::EditorBehaviorPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1053" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1064" />
         <source>Close brackets:</source>
         <translation>關閉括號：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1053" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1064" />
         <source>Close brackets: { [ (</source>
         <translation>關閉括號：{ [ (</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1055" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1066" />
         <source>Close quotes:</source>
         <translation>關閉引號：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1055" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1066" />
         <source>Close quotes: " and '</source>
         <translation>關閉引號：" 和 '</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1057" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1068" />
         <source>Close tags:</source>
         <translation>關閉標籤：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1057" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1068" />
         <source>Close tags in XML and HTML: &lt;a&gt; gets &lt;/a&gt;</source>
         <translation>關閉 XML 和 HTML 中的標籤：&lt;a&gt; 得到 &lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1059" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1070" />
         <source>Type over closing characters:</source>
         <translation>覆寫輸入關閉字元：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1059" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1070" />
         <source>Type over closing characters: typing " ) ] } in front of the same one steps over it</source>
         <translation>覆寫輸入關閉字元：在相同字元前輸入 " ) ] } 時直接跳過它</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1061" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1072" />
         <source>Enter leaves the value:</source>
         <translation>Enter 離開值：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1061" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1072" />
         <source>Enter in front of the closing quote at the end of the line steps out of the value (JSON)</source>
         <translation>在行尾的關閉引號前按 Enter 會跳出該值（JSON）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1063" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1074" />
         <source>Add commas:</source>
         <translation>加入逗號：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1063" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1074" />
         <source>Enter after a value adds the comma for the next entry</source>
         <translation>值後按 Enter 會為下一個項目加入逗號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1065" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1076" />
         <source>Enter opens blocks:</source>
         <translation>Enter 展開區塊：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1065" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1076" />
         <source>Enter between brackets opens an indented block</source>
         <translation>在括號之間按 Enter 會展開一個縮排的區塊</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1067" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1078" />
         <source>Spaces at : and =:</source>
         <translation>: 和 = 處的空格：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1067" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1078" />
         <source>Add the space after ":" and around "="</source>
         <translation>在「:」後和「=」兩側加入空格</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1069" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1080" />
         <source>Backspace removes pairs:</source>
         <translation>退格刪除成對字元：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1069" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1080" />
         <source>Backspace in an empty pair such as {} or "" removes both</source>
         <translation>在空的成對字元（如 {} 或 ""）中按退格會同時刪除兩者</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1071" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1082" />
         <source>Smart Home:</source>
         <translation>智慧型 Home：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1071" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1082" />
         <source>Home goes to the first character of the line first, then to its start</source>
         <translation>Home 先跳到行的第一個字元，再跳到行首</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1084" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1095" />
         <source>While typing (with Auto-Sign switched on)</source>
         <translation>輸入時（開啟 Auto-Sign 時）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1086" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1097" />
         <source>Keys</source>
         <translation>按鍵</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1096" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1107" />
         <source>Auto-Sign itself is switched in the toolbar and the Edit menu. Formatting &gt; Document Types can change each switch for one type of document.</source>
         <translation>Auto-Sign 本身在工具列和「編輯」選單中切換。「格式 &gt; 文件類型」可以為某一種文件變更每個開關。</translation>
     </message>
@@ -5501,70 +5501,75 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::EditorView</name>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="1932" />
-        <location filename="../src/editor/EditorView.cpp" line="5322" />
+        <location filename="../src/editor/EditorView.cpp" line="1942" />
+        <location filename="../src/editor/EditorView.cpp" line="5389" />
         <source>No headings</source>
         <translation>沒有標題</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/editor/EditorView.cpp" line="2864" />
+        <location filename="../src/editor/EditorView.cpp" line="2874" />
         <source>⏎ +%n line(s)</source>
         <translation>
             <numerusform>⏎ +%n 行</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3278" />
+        <location filename="../src/editor/EditorView.cpp" line="3288" />
         <source>Cu&amp;t</source>
         <translation>剪下(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3279" />
+        <location filename="../src/editor/EditorView.cpp" line="3289" />
         <source>&amp;Copy</source>
         <translation>複製(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3280" />
+        <location filename="../src/editor/EditorView.cpp" line="3290" />
         <source>&amp;Paste</source>
         <translation>貼上(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3281" />
+        <location filename="../src/editor/EditorView.cpp" line="3291" />
         <source>&amp;Delete</source>
         <translation>刪除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3283" />
+        <location filename="../src/editor/EditorView.cpp" line="3293" />
         <source>Select &amp;All</source>
         <translation>全選(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5681" />
+        <location filename="../src/editor/EditorView.cpp" line="5748" />
         <source>Edit Color</source>
         <translation>編輯色彩</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5791" />
+        <location filename="../src/editor/EditorView.cpp" line="5858" />
         <source>Address 0x%1</source>
         <translation>位址 0x%1</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5791" />
+        <location filename="../src/editor/EditorView.cpp" line="5858" />
         <source>Ctrl+Click shows it in the open program</source>
         <translation>Ctrl+按一下在開啟的程式中顯示它</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5793" />
+        <location filename="../src/editor/EditorView.cpp" line="5860" />
         <source>Ctrl+Click to open</source>
         <translation>Ctrl+按一下開啟</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5800" />
+        <location filename="../src/editor/EditorView.cpp" line="5867" />
+        <source>Images on other computers are not loaded</source>
+        <translation>不載入其他電腦上的影像</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/EditorView.cpp" line="5869" />
         <source>Images from the web are not loaded</source>
         <translation>不載入來自網路的圖片</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5802" />
+        <location filename="../src/editor/EditorView.cpp" line="5871" />
         <source>The image could not be loaded</source>
         <translation>無法載入此圖片</translation>
     </message>
@@ -6318,77 +6323,77 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::FormattingPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="963" />
+        <location filename="../src/app/PreferencesPages.cpp" line="974" />
         <source>Show suggestions while typing (Ctrl+Space shows them at any time)</source>
         <translation>輸入時顯示建議（Ctrl+空白鍵隨時顯示）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="965" />
+        <location filename="../src/app/PreferencesPages.cpp" line="976" />
         <source>Show inline suggestions in grey (Tab accepts them)</source>
         <translation>以灰色顯示內嵌建議（Tab 接受）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="967" />
+        <location filename="../src/app/PreferencesPages.cpp" line="978" />
         <source>Highlight the block around the cursor and its brackets</source>
         <translation>醒目提示游標周圍的區塊及其括號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="968" />
+        <location filename="../src/app/PreferencesPages.cpp" line="979" />
         <source>Open links with Ctrl+Click</source>
         <translation>用 Ctrl+按一下開啟連結</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="970" />
+        <location filename="../src/app/PreferencesPages.cpp" line="981" />
         <source>Recognize web addresses in every text (http, https, ftp, mailto, file)</source>
         <translation>在所有文字中辨識網址（http、https、ftp、mailto、file）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="975" />
+        <location filename="../src/app/PreferencesPages.cpp" line="986" />
         <source>A tab character</source>
         <translation>定位字元</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="976" />
+        <location filename="../src/app/PreferencesPages.cpp" line="987" />
         <source>The document's indentation</source>
         <translation>文件的縮排</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="977" />
+        <location filename="../src/app/PreferencesPages.cpp" line="988" />
         <source>Spaces up to the next tab stop</source>
         <translation>空格補齊到下一個定位停駐點</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="978" />
+        <location filename="../src/app/PreferencesPages.cpp" line="989" />
         <source>The document's indentation: as its indented lines (tabs or a number of spaces), otherwise as its format or with spaces</source>
         <translation>文件的縮排：依其縮排行（定位字元或若干空格），否則依其格式或使用空格</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="982" />
+        <location filename="../src/app/PreferencesPages.cpp" line="993" />
         <source>Indentation</source>
         <translation>縮排</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="984" />
+        <location filename="../src/app/PreferencesPages.cpp" line="995" />
         <source>Tab width:</source>
         <translation>定位字元寬度：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="985" />
+        <location filename="../src/app/PreferencesPages.cpp" line="996" />
         <source>The Tab key inserts:</source>
         <translation>Tab 鍵插入：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="987" />
+        <location filename="../src/app/PreferencesPages.cpp" line="998" />
         <source>Suggestions</source>
         <translation>建議</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="992" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1003" />
         <source>Structure and links</source>
         <translation>結構和連結</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1002" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1013" />
         <source>Auto-Sign (closing brackets and quotes while typing) is on the View page and in the toolbar; what it does in detail on the Editor Behavior page.</source>
         <translation>Auto-Sign（輸入時自動關閉括號和引號）位於「檢視」頁和工具列中；其詳細行為在「編輯器行為」頁中設定。</translation>
     </message>
@@ -6396,92 +6401,92 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::GeneralPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="188" />
+        <location filename="../src/app/PreferencesPages.cpp" line="189" />
         <source>Detect the encoding of opened files</source>
         <translation>偵測開啟檔案的編碼</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="190" />
+        <location filename="../src/app/PreferencesPages.cpp" line="191" />
         <source>Reload them automatically if they have no unsaved changes in w+</source>
         <translation>如果它們在 w+ 中沒有未儲存的變更，則自動重新載入</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="192" />
+        <location filename="../src/app/PreferencesPages.cpp" line="193" />
         <source>Open files in the running w+ instead of starting another one</source>
         <translation>在執行中的 w+ 中開啟檔案，而不是再啟動一個</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="194" />
+        <location filename="../src/app/PreferencesPages.cpp" line="195" />
         <source>Allow control from the command line (scripts, AI tools such as Claude Code)</source>
         <translation>允許從命令列控制（指令碼、Claude Code 等 AI 工具）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="196" />
+        <location filename="../src/app/PreferencesPages.cpp" line="197" />
         <source>Mask passwords and words hidden by the BadWord filter in what they read</source>
         <translation>在它們讀取的內容中遮蔽密碼和被 BadWord 篩選器隱藏的字詞</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="199" />
+        <location filename="../src/app/PreferencesPages.cpp" line="200" />
         <source>System language</source>
         <translation>系統語言</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="203" />
+        <location filename="../src/app/PreferencesPages.cpp" line="204" />
         <source>Language</source>
         <translation>語言</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="206" />
         <source>User interface:</source>
         <translation>使用者介面：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="207" />
         <source>Takes effect after restarting w+.</source>
         <translation>重新啟動 w+ 後生效。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="211" />
+        <location filename="../src/app/PreferencesPages.cpp" line="212" />
         <source>Own translations: put wplus_&lt;code&gt;.ts (or .qm) into your translation folder; the .ts files in the "translations" folder of w+ are a starting point.</source>
         <translation>自己的翻譯：將 wplus_&lt;code&gt;.ts（或 .qm）放入您的翻譯資料夾；w+ 的「translations」資料夾中的 .ts 檔案可作為起點。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="215" />
+        <location filename="../src/app/PreferencesPages.cpp" line="216" />
         <source>Open &amp;Folder</source>
         <translation>開啟資料夾(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="225" />
+        <location filename="../src/app/PreferencesPages.cpp" line="226" />
         <source>Opening files</source>
         <translation>開啟檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="228" />
+        <location filename="../src/app/PreferencesPages.cpp" line="229" />
         <source>Start w+ with --new-window for another window anyway.</source>
         <translation>若仍要另開視窗，請使用 --new-window 啟動 w+。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="230" />
+        <location filename="../src/app/PreferencesPages.cpp" line="231" />
         <source>If the encoding cannot be detected, or detection is off, UTF-8 is used. A byte order mark (BOM) is always recognized.</source>
         <translation>如果無法偵測編碼或偵測已關閉，則使用 UTF-8。位元組順序標記（BOM）一律會被辨識。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="234" />
+        <location filename="../src/app/PreferencesPages.cpp" line="235" />
         <source>Files changed by other programs</source>
         <translation>被其他程式變更的檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="237" />
+        <location filename="../src/app/PreferencesPages.cpp" line="238" />
         <source>Otherwise a bar above the document asks what to do. If only lines were appended (e.g. to a log file), only those are loaded.</source>
         <translation>否則，文件上方會出現一個提示列詢問如何處理。如果只是附加了行（例如記錄檔），則只載入這些行。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="241" />
+        <location filename="../src/app/PreferencesPages.cpp" line="242" />
         <source>Command line</source>
         <translation>命令列</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="245" />
+        <location filename="../src/app/PreferencesPages.cpp" line="246" />
         <source>"wplus help" lists the commands (wplus.com on Windows). Only programs of your own user account reach w+; there is no network port. Off: the command line only opens files.</source>
         <translation>「wplus help」列出命令（Windows 上為 wplus.com）。只有您自己使用者帳戶下的程式才能存取 w+；沒有網路連接埠。關閉：命令列只能開啟檔案。</translation>
     </message>
@@ -6499,7 +6504,12 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
         <translation>git 以代碼 %1 結束。</translation>
     </message>
     <message>
-        <location filename="../src/app/Git.cpp" line="266" />
+        <location filename="../src/app/Git.cpp" line="310" />
+        <source>The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences &gt; Git can allow it.</source>
+        <translation>儲存庫本身的設定會啟動程式 (%1)，因此 w+ 不在其中執行 git。可在「偏好設定 &gt; Git」中允許。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Git.cpp" line="355" />
         <source>git was not found.</source>
         <translation>找不到 git。</translation>
     </message>
@@ -6557,436 +6567,441 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
         <translation>Git(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="115" />
+        <location filename="../src/app/GitActions.cpp" line="108" />
+        <source>Git is not used in %1: its configuration would start programs (%2).</source>
+        <translation>不在 %1 中使用 Git：其設定會啟動程式 (%2)。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/GitActions.cpp" line="120" />
         <source>&amp;Status...</source>
         <translation>狀態(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="116" />
+        <location filename="../src/app/GitActions.cpp" line="121" />
         <source>&amp;Commit...</source>
         <translation>提交(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="118" />
+        <location filename="../src/app/GitActions.cpp" line="123" />
         <source>&amp;Pull</source>
         <translation>拉取(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="119" />
+        <location filename="../src/app/GitActions.cpp" line="124" />
         <source>&amp;Fetch</source>
         <translation>擷取(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="120" />
+        <location filename="../src/app/GitActions.cpp" line="125" />
         <source>P&amp;ush</source>
         <translation>推送(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="122" />
+        <location filename="../src/app/GitActions.cpp" line="127" />
         <source>Switch &amp;Branch...</source>
         <translation>切換分支(&amp;B)...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="124" />
+        <location filename="../src/app/GitActions.cpp" line="129" />
         <source>Compare with &amp;Last Commit</source>
         <translation>與上次提交比較(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="128" />
+        <location filename="../src/app/GitActions.cpp" line="133" />
         <source>File &amp;History...</source>
         <translation>檔案歷程記錄(&amp;H)...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="129" />
+        <location filename="../src/app/GitActions.cpp" line="134" />
         <source>Bl&amp;ame (Who Changed Which Line)</source>
         <translation>追溯(&amp;A)（誰變更了哪一行）</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="130" />
+        <location filename="../src/app/GitActions.cpp" line="135" />
         <source>Show &amp;Annotations (Blame Column)</source>
         <translation>顯示註解(&amp;A)（追溯欄）</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="141" />
+        <location filename="../src/app/GitActions.cpp" line="146" />
         <source>S&amp;tage File</source>
         <translation>暫存檔案(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="145" />
+        <location filename="../src/app/GitActions.cpp" line="150" />
         <source>U&amp;nstage File</source>
         <translation>取消暫存檔案(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="149" />
+        <location filename="../src/app/GitActions.cpp" line="154" />
         <source>&amp;Discard Changes to File...</source>
         <translation>捨棄檔案的變更(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="153" />
-        <location filename="../src/app/GitActions.cpp" line="788" />
+        <location filename="../src/app/GitActions.cpp" line="158" />
+        <location filename="../src/app/GitActions.cpp" line="795" />
         <source>Discard Changes</source>
         <translation>捨棄變更</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="154" />
+        <location filename="../src/app/GitActions.cpp" line="159" />
         <source>Set %1 back to the last commit? All changes since then are lost, also unsaved ones.</source>
         <translation>將 %1 還原到上次提交嗎？此後的所有變更都將遺失，包括未儲存的變更。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="343" />
+        <location filename="../src/app/GitActions.cpp" line="350" />
         <source>Git reported a problem:</source>
         <translation>Git 回報了一個問題：</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/GitActions.cpp" line="364" />
+        <location filename="../src/app/GitActions.cpp" line="371" />
         <source>%n document(s) in the repository have unsaved changes. Save them first?</source>
         <translation>
             <numerusform>存放庫中有 %n 個文件有未儲存的變更。先儲存它們嗎？</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="493" />
+        <location filename="../src/app/GitActions.cpp" line="500" />
         <source>&lt;b&gt;Not committed yet&lt;/b&gt;&lt;br&gt;The file is not in the last commit.</source>
         <translation>&lt;b&gt;尚未提交&lt;/b&gt;&lt;br&gt;此檔案不在上次提交中。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="499" />
+        <location filename="../src/app/GitActions.cpp" line="506" />
         <source>&lt;b&gt;Not committed yet&lt;/b&gt;&lt;br&gt;The line changed since the last commit.</source>
         <translation>&lt;b&gt;尚未提交&lt;/b&gt;&lt;br&gt;此行自上次提交後已變更。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="506" />
+        <location filename="../src/app/GitActions.cpp" line="513" />
         <source>&lt;i&gt;Git blame is loading…&lt;/i&gt;</source>
         <translation>&lt;i&gt;正在載入 Git 追溯…&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="529" />
+        <location filename="../src/app/GitActions.cpp" line="536" />
         <source>today</source>
         <translation>今天</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="529" />
+        <location filename="../src/app/GitActions.cpp" line="536" />
         <source>yesterday</source>
         <translation>昨天</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/GitActions.cpp" line="529" />
+        <location filename="../src/app/GitActions.cpp" line="536" />
         <source>%n day(s) ago</source>
         <translation>
             <numerusform>%n 天前</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="534" />
+        <location filename="../src/app/GitActions.cpp" line="541" />
         <source>Commit %1</source>
         <translation>提交 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="545" />
-        <location filename="../src/app/GitActions.cpp" line="1168" />
+        <location filename="../src/app/GitActions.cpp" line="552" />
+        <location filename="../src/app/GitActions.cpp" line="1175" />
         <source>Issues: %1</source>
         <translation>問題：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="595" />
-        <location filename="../src/app/GitActions.cpp" line="1299" />
+        <location filename="../src/app/GitActions.cpp" line="602" />
+        <location filename="../src/app/GitActions.cpp" line="1306" />
         <source>not committed</source>
         <translation>未提交</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="650" />
+        <location filename="../src/app/GitActions.cpp" line="657" />
         <source>Git Status</source>
         <translation>Git 狀態</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="668" />
-        <location filename="../src/app/GitActions.cpp" line="681" />
-        <location filename="../src/app/GitActions.cpp" line="979" />
-        <location filename="../src/app/GitActions.cpp" line="983" />
-        <location filename="../src/app/GitActions.cpp" line="988" />
-        <location filename="../src/app/GitActions.cpp" line="1015" />
-        <location filename="../src/app/GitActions.cpp" line="1039" />
-        <location filename="../src/app/GitActions.cpp" line="1160" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="675" />
+        <location filename="../src/app/GitActions.cpp" line="688" />
+        <location filename="../src/app/GitActions.cpp" line="986" />
+        <location filename="../src/app/GitActions.cpp" line="990" />
+        <location filename="../src/app/GitActions.cpp" line="995" />
+        <location filename="../src/app/GitActions.cpp" line="1022" />
+        <location filename="../src/app/GitActions.cpp" line="1046" />
+        <location filename="../src/app/GitActions.cpp" line="1167" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Commit</source>
         <translation>提交</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="678" />
+        <location filename="../src/app/GitActions.cpp" line="685" />
         <source>Committed: %1</source>
         <translation>已提交：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="685" />
+        <location filename="../src/app/GitActions.cpp" line="692" />
         <source>Git: committing</source>
         <translation>Git：正在提交</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="695" />
+        <location filename="../src/app/GitActions.cpp" line="702" />
         <source>Git: pulling</source>
         <translation>Git：正在拉取</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="696" />
-        <location filename="../src/app/GitActions.cpp" line="714" />
+        <location filename="../src/app/GitActions.cpp" line="703" />
+        <location filename="../src/app/GitActions.cpp" line="721" />
         <source>Git: pushing</source>
         <translation>Git：正在推送</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="697" />
+        <location filename="../src/app/GitActions.cpp" line="704" />
         <source>Git: fetching</source>
         <translation>Git：正在擷取</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="701" />
+        <location filename="../src/app/GitActions.cpp" line="708" />
         <source>Git %1: done</source>
         <translation>Git %1：完成</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="706" />
-        <location filename="../src/app/GitActions.cpp" line="711" />
+        <location filename="../src/app/GitActions.cpp" line="713" />
+        <location filename="../src/app/GitActions.cpp" line="718" />
         <source>Push</source>
         <translation>推送</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="706" />
+        <location filename="../src/app/GitActions.cpp" line="713" />
         <source>The branch is not on the server yet. Push it to "origin" and track it there?</source>
         <translation>此分支尚未在伺服器上。將其推送到「origin」並在那裡追蹤嗎？</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="713" />
+        <location filename="../src/app/GitActions.cpp" line="720" />
         <source>Git push: done</source>
         <translation>Git 推送：完成</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="716" />
+        <location filename="../src/app/GitActions.cpp" line="723" />
         <source>Git %1</source>
         <translation>Git %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="730" />
+        <location filename="../src/app/GitActions.cpp" line="737" />
         <source>Branches</source>
         <translation>分支</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="746" />
+        <location filename="../src/app/GitActions.cpp" line="753" />
         <source>Switched to branch %1</source>
         <translation>已切換到分支 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="749" />
-        <location filename="../src/app/GitActions.cpp" line="1048" />
-        <location filename="../src/app/GitActions.cpp" line="1053" />
+        <location filename="../src/app/GitActions.cpp" line="756" />
+        <location filename="../src/app/GitActions.cpp" line="1055" />
+        <location filename="../src/app/GitActions.cpp" line="1060" />
         <source>Switch Branch</source>
         <translation>切換分支</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="763" />
+        <location filename="../src/app/GitActions.cpp" line="770" />
         <source>Staged %1</source>
         <translation>已暫存 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="763" />
+        <location filename="../src/app/GitActions.cpp" line="770" />
         <source>Unstaged %1</source>
         <translation>已取消暫存 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="765" />
+        <location filename="../src/app/GitActions.cpp" line="772" />
         <source>Stage File</source>
         <translation>暫存檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="765" />
+        <location filename="../src/app/GitActions.cpp" line="772" />
         <source>Unstage File</source>
         <translation>取消暫存檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="785" />
+        <location filename="../src/app/GitActions.cpp" line="792" />
         <source>Discarded the changes to %1</source>
         <translation>已捨棄對 %1 的變更</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="803" />
+        <location filename="../src/app/GitActions.cpp" line="810" />
         <source>File History</source>
         <translation>檔案歷程記錄</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="816" />
+        <location filename="../src/app/GitActions.cpp" line="823" />
         <source>Blame</source>
         <translation>追溯</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="820" />
+        <location filename="../src/app/GitActions.cpp" line="827" />
         <source>Git: blame</source>
         <translation>Git：追溯</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="841" />
+        <location filename="../src/app/GitActions.cpp" line="848" />
         <source>Compare</source>
         <translation>比較</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="841" />
+        <location filename="../src/app/GitActions.cpp" line="848" />
         <source>%1 is not in %2 yet.</source>
         <translation>%1 尚未包含在 %2 中。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="848" />
-        <location filename="../src/app/GitActions.cpp" line="899" />
-        <location filename="../src/app/GitActions.cpp" line="900" />
+        <location filename="../src/app/GitActions.cpp" line="855" />
+        <location filename="../src/app/GitActions.cpp" line="906" />
+        <location filename="../src/app/GitActions.cpp" line="907" />
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="899" />
+        <location filename="../src/app/GitActions.cpp" line="906" />
         <source>not there yet</source>
         <translation>尚不存在</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="938" />
+        <location filename="../src/app/GitActions.cpp" line="945" />
         <source>Git Status – %1</source>
         <translation>Git 狀態 – %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="941" />
+        <location filename="../src/app/GitActions.cpp" line="948" />
         <source>Branch: %1</source>
         <translation>分支：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="944" />
+        <location filename="../src/app/GitActions.cpp" line="951" />
         <source>File</source>
         <translation>檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="944" />
+        <location filename="../src/app/GitActions.cpp" line="951" />
         <source>State</source>
         <translation>狀態</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="950" />
+        <location filename="../src/app/GitActions.cpp" line="957" />
         <source>No changes: the working folder matches the last commit.</source>
         <translation>沒有變更：工作資料夾與上次提交一致。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="953" />
+        <location filename="../src/app/GitActions.cpp" line="960" />
         <source>Double-click a file to open it.</source>
         <translation>按兩下檔案可開啟它。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="962" />
+        <location filename="../src/app/GitActions.cpp" line="969" />
         <source>Commit...</source>
         <translation>提交...</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="983" />
+        <location filename="../src/app/GitActions.cpp" line="990" />
         <source>There is nothing to commit: no file differs from the last commit.</source>
         <translation>沒有可提交的內容：沒有檔案與上次提交不同。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="990" />
+        <location filename="../src/app/GitActions.cpp" line="997" />
         <source>&amp;Message:</source>
         <translation>訊息(&amp;M)：</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="993" />
+        <location filename="../src/app/GitActions.cpp" line="1000" />
         <source>What changed and why (the first line is the summary)</source>
         <translation>變更了什麼以及原因（第一行是摘要）</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="997" />
+        <location filename="../src/app/GitActions.cpp" line="1004" />
         <source>&amp;Files:</source>
         <translation>檔案(&amp;F)：</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1008" />
+        <location filename="../src/app/GitActions.cpp" line="1015" />
         <source>&amp;Amend the last commit</source>
         <translation>修改上次提交(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1010" />
+        <location filename="../src/app/GitActions.cpp" line="1017" />
         <source>&amp;Push afterwards</source>
         <translation>之後推送(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1074" />
+        <location filename="../src/app/GitActions.cpp" line="1081" />
         <source>Name of a new branch (from the current one)</source>
         <translation>新分支的名稱（基於目前分支）</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1077" />
+        <location filename="../src/app/GitActions.cpp" line="1084" />
         <source>Switch</source>
         <translation>切換</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1108" />
+        <location filename="../src/app/GitActions.cpp" line="1115" />
         <source>History of %1</source>
         <translation>%1 的歷程記錄</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1115" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1122" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Date</source>
         <translation>日期</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1115" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1122" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Author</source>
         <translation>作者</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1115" />
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1122" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Message</source>
         <translation>訊息</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1136" />
+        <location filename="../src/app/GitActions.cpp" line="1143" />
         <source>The version of this commit; the change bar shows what the commit changed.</source>
         <translation>此提交的版本；變更列顯示該提交變更了什麼。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1240" />
+        <location filename="../src/app/GitActions.cpp" line="1247" />
         <source>&amp;Compare with Current</source>
         <translation>與目前比較(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1242" />
+        <location filename="../src/app/GitActions.cpp" line="1249" />
         <source>Compare with &amp;Previous Version</source>
         <translation>與上一版本比較(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1244" />
+        <location filename="../src/app/GitActions.cpp" line="1251" />
         <source>What this commit changed in the file, side by side</source>
         <translation>並排顯示此提交對檔案的變更</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1245" />
+        <location filename="../src/app/GitActions.cpp" line="1252" />
         <source>&amp;Open This Version</source>
         <translation>開啟此版本(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1262" />
+        <location filename="../src/app/GitActions.cpp" line="1269" />
         <source>Double-click a commit to see what it changed, side by side.</source>
         <translation>按兩下某個提交可並排檢視它變更了什麼。</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1288" />
+        <location filename="../src/app/GitActions.cpp" line="1295" />
         <source>Blame of %1 (saved version)</source>
         <translation>%1 的追溯（已儲存版本）</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Line</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1293" />
+        <location filename="../src/app/GitActions.cpp" line="1300" />
         <source>Text</source>
         <translation>文字</translation>
     </message>
     <message>
-        <location filename="../src/app/GitActions.cpp" line="1310" />
+        <location filename="../src/app/GitActions.cpp" line="1317" />
         <source>Double-click a line to go there.</source>
         <translation>按兩下某行可跳到該處。</translation>
     </message>
@@ -6994,37 +7009,47 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::GitPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="558" />
+        <location filename="../src/app/PreferencesPages.cpp" line="559" />
         <source>Show the Git menu for documents in a Git repository</source>
         <translation>為 Git 存放庫中的文件顯示 Git 選單</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="559" />
+        <location filename="../src/app/PreferencesPages.cpp" line="560" />
         <source>Change bar: mark the changes since the last commit</source>
         <translation>變更列：標記自上次提交以來的變更</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="560" />
+        <location filename="../src/app/PreferencesPages.cpp" line="561" />
         <source>Over a line number: who changed the line last (blame)</source>
         <translation>在行號上：最後變更該行的人（追溯）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="565" />
+        <location filename="../src/app/PreferencesPages.cpp" line="563" />
+        <source>Do not run git in repositories whose own configuration starts programs</source>
+        <translation>不在自身設定會啟動程式的儲存庫中執行 git</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="568" />
         <source>Git</source>
         <translation>Git</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="570" />
+        <location filename="../src/app/PreferencesPages.cpp" line="574" />
+        <source>A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.</source>
+        <translation>來自下載或壓縮檔的儲存庫可以在其 .git/config 中指定程式（core.fsmonitor、篩選器、textconv），w+ 一讀取該儲存庫（僅開啟一個檔案時）git 就會啟動它們。你自己的 git 設定不受影響。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="578" />
         <source>Address of issue keys:</source>
         <translation>問題鍵的位址：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="571" />
+        <location filename="../src/app/PreferencesPages.cpp" line="579" />
         <source>Keys like ABC-123 in commit messages link to this address, %1 is the key (e.g. Jira). #123 links to the issues of the repository's server (GitHub, GitLab, Gitea).</source>
         <translation>提交訊息中類似 ABC-123 的鍵會連結到此位址，%1 為該鍵（例如 Jira）。#123 連結到存放庫伺服器的問題（GitHub、GitLab、Gitea）。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="574" />
+        <location filename="../src/app/PreferencesPages.cpp" line="582" />
         <source>w+ uses the installed git program; without it, or outside a repository, there is no Git menu. Added lines are green, changed ones blue, a red wedge marks deleted lines; lines not saved yet stay orange. Passwords stay with git's credential manager.</source>
         <translation>w+ 使用已安裝的 git 程式；沒有它或在存放庫之外時，就沒有 Git 選單。新增的行為綠色，變更的行為藍色，紅色楔形標記刪除的行；尚未儲存的行保持橘色。密碼保留在 git 的認證管理員中。</translation>
     </message>
@@ -7546,202 +7571,202 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::GraphicPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1322" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1349" />
         <source>Open pictures and videos in the graphic view (the text and hex views stay available)</source>
         <translation>在圖形檢視中開啟圖片和影片（文字和十六進位檢視仍可使用）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1326" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1353" />
         <source>On layers: the second picture above the first, with an opacity</source>
         <translation>圖層：第二張圖片疊在第一張之上，帶不透明度</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1327" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1354" />
         <source>Side by side: linked views (zoom, position and markers follow)</source>
         <translation>並排：連動檢視（縮放、位置和標記相互跟隨）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1328" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1355" />
         <source>Comparing pictures</source>
         <translation>比較圖片</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1330" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1357" />
         <source>Show two pictures:</source>
         <translation>顯示兩張圖片：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1331" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1358" />
         <source>The image toolbar switches between both while comparing; it also shows the difference as a gray picture and the differing pixels in red.</source>
         <translation>比較時，影像工具列可在兩者之間切換；它還能以灰階圖片顯示差異，並以紅色顯示不同的像素。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1342" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1369" />
         <source>Automatic: smooth when reduced, sharp edges when enlarged</source>
         <translation>自動：縮小時平滑，放大時邊緣銳利</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1343" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1370" />
         <source>Always smooth</source>
         <translation>一律平滑</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1344" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1371" />
         <source>Pixel-exact: hard pixels at every zoom, no smoothing (also on the image toolbar)</source>
         <translation>像素精確：任何縮放下都顯示硬像素，不平滑（也可在影像工具列中切換）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1345" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1372" />
         <source>Enlarged pictures: sharp-edged upscaling (else hard pixels)</source>
         <translation>放大的圖片：邊緣銳利的放大（否則為硬像素）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1346" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1373" />
         <source>Fast</source>
         <translation>快速</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1347" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1374" />
         <source>Blended: no jumps while zooming</source>
         <translation>混合：縮放時不跳變</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1348" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1375" />
         <source>Sharp (Lanczos, slower)</source>
         <translation>銳利（Lanczos，較慢）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1349" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1376" />
         <source>Checkerboard behind transparent pixels (else white)</source>
         <translation>透明像素後顯示棋盤格（否則為白色）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1350" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
         <source>A double click fits the picture to the window</source>
         <translation>按兩下使圖片符合視窗</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1351" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1378" />
         <source>Decode videos on the graphics card where possible</source>
         <translation>盡可能在顯示卡上解碼影片</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1352" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1379" />
         <source>Quality</source>
         <translation>品質</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1354" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
         <source>Smoothing:</source>
         <translation>平滑：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1357" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1384" />
         <source>Reduced pictures:</source>
         <translation>縮小的圖片：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1367" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1394" />
         <source>While the picture is larger than the view</source>
         <translation>圖片大於檢視時</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1368" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1395" />
         <source>Always</source>
         <translation>一律</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1369" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1396" />
         <source>Never</source>
         <translation>永不</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1370" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1397" />
         <source>Top right</source>
         <translation>右上</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1371" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1398" />
         <source>Top left</source>
         <translation>左上</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1372" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1399" />
         <source>Bottom right</source>
         <translation>右下</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1373" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1400" />
         <source>Bottom left</source>
         <translation>左下</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1404" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1378" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1405" />
         <source>Minimap</source>
         <translation>迷你地圖</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1380" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1407" />
         <source>Show:</source>
         <translation>顯示：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1408" />
         <source>Corner:</source>
         <translation>角落：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1382" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1409" />
         <source>Size:</source>
         <translation>大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1385" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1412" />
         <source>Crosshair</source>
         <translation>十字準線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1386" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1413" />
         <source>Cross</source>
         <translation>十字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1387" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1414" />
         <source>Ring</source>
         <translation>圓環</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1388" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1415" />
         <source>Dot</source>
         <translation>圓點</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1389" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1416" />
         <source>Numbered</source>
         <translation>編號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1390" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1417" />
         <source>Each marker in its own color</source>
         <translation>每個標記使用各自的色彩</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1391" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1418" />
         <source>Markers</source>
         <translation>標記</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1393" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1420" />
         <source>Style:</source>
         <translation>樣式：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1396" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1423" />
         <source>Ctrl+click places a marker, Ctrl+right click removes the nearest one; in marker mode (image toolbar) without Ctrl.</source>
         <translation>Ctrl+按一下放置標記，Ctrl+按右鍵刪除最近的標記；在標記模式（影像工具列）中無需 Ctrl。</translation>
     </message>
@@ -7749,159 +7774,159 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::HexPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1478" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1505" />
         <source>Hex digits in upper case (A-F)</source>
         <translation>十六進位數字大寫 (A-F)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1479" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1506" />
         <source>Offsets in decimal instead of hex</source>
         <translation>位移以十進位而非十六進位顯示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1480" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1507" />
         <source>Show the text column</source>
         <translation>顯示文字欄</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1482" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1509" />
         <source>Typing replaces bytes (overwrite mode; Insert switches)</source>
         <translation>輸入時取代位元組（覆寫模式；Insert 鍵切換）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1484" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1511" />
         <source>Show the entropy bar (packed or encrypted parts in red)</source>
         <translation>顯示熵列（壓縮或加密的部分為紅色）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1485" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1512" />
         <source>Show the data inspector with the hex view</source>
         <translation>與十六進位檢視一起顯示資料檢查器</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1487" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1514" />
         <source>Use a font of its own (otherwise the editor's font)</source>
         <translation>使用獨立的字型（否則使用編輯器字型）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1491" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1518" />
         <source>Open binary files (with NUL bytes) in the hex view</source>
         <translation>在十六進位檢視中開啟二進位檔案（含 NUL 位元組）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1493" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1520" />
         <source>Color the sections of known binary formats (JPEG, PNG, EXE, ...)</source>
         <translation>為已知二進位格式（JPEG、PNG、EXE 等）的各區段著色</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1495" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1522" />
         <source>Apply 010 Editor templates from the structures folder by their File Mask and ID Bytes</source>
         <translation>依 File Mask 和 ID Bytes 套用結構資料夾中的 010 Editor 範本</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1498" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
         <source>As many as the window width allows</source>
         <translation>視窗寬度允許的最大數量</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1499" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1526" />
         <source>As many as the page width allows</source>
         <translation>頁面寬度允許的最大數量</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1500" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1527" />
         <source>A fixed number</source>
         <translation>固定數量</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1503" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
         <source> bytes</source>
         <translation> 位元組</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/PreferencesPages.cpp" line="1506" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1533" />
         <source>%n byte(s)</source>
         <translation>
             <numerusform>%n 位元組</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1510" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1537" />
         <source>Bytes per row</source>
         <translation>每列位元組數</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1512" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1539" />
         <source>Bytes per row:</source>
         <translation>每列位元組數：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1513" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1540" />
         <source>Fixed number:</source>
         <translation>固定數量：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1514" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1541" />
         <source>Group bytes:</source>
         <translation>位元組分組：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1515" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1542" />
         <source>The page width is set under View.</source>
         <translation>頁面寬度在「檢視」下設定。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1517" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1544" />
         <source>Display</source>
         <translation>顯示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1552" />
         <source>Characters in the text column:</source>
         <translation>文字欄中的字元：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1528" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1555" />
         <source>Automatic (from the file format)</source>
         <translation>自動（依檔案格式）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1529" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1556" />
         <source>Little endian (Intel)</source>
         <translation>Little Endian（Intel）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1557" />
         <source>Big endian (Motorola, network)</source>
         <translation>Big Endian（Motorola、網路）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1536" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1563" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1539" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1566" />
         <source>Font</source>
         <translation>字型</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1542" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1569" />
         <source>Font:</source>
         <translation>字型：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1543" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1570" />
         <source>Size:</source>
         <translation>大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1544" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1571" />
         <source>Data inspector</source>
         <translation>資料檢查器</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1547" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1574" />
         <source>Byte order:</source>
         <translation>位元組順序：</translation>
     </message>
@@ -8770,38 +8795,38 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
 <context>
     <name>wplus::LogFilesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2300" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2345" />
         <source>Where an entry starts</source>
         <translation>項目的起始位置</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2302" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2347" />
         <source>Lines after the first line of an entry belong to it, e.g. stack traces: the log filter and the statistics show and count them with their entry. Automatically, an entry starts with a time stamp when the file starts with one and many lines do; otherwise indented lines, "Caused by:" and Python tracebacks belong to the entry before.</source>
         <translation>項目第一行之後的行屬於該項目，例如堆疊追蹤：記錄篩選器和統計會將它們與其項目一起顯示和計數。自動模式下，如果檔案以時間戳記開頭且許多行也是如此，則項目以時間戳記開頭；否則縮排的行、「Caused by:」和 Python traceback 屬於前一個項目。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2308" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2353" />
         <source>Own rules, one per line: file pattern = regular expression. A line where the expression matches at its start begins a new entry; the first matching pattern counts. Files without a rule are handled automatically.</source>
         <translation>自己的規則，每行一條：檔案模式 = 規則運算式。運算式在行首相符的行開始一個新項目；以第一個相符的模式為準。沒有規則的檔案將自動處理。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2315" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2360" />
         <source>Variable parts (statistics)</source>
         <translation>可變部分（統計）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2317" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2362" />
         <source>The statistics group entries that differ only in variable parts. Always variable: the time stamp, numbers, IDs and GUIDs, IP and hex addresses; words that differ between otherwise equal entries become &lt;*&gt;.</source>
         <translation>統計會將僅在可變部分不同的項目分為一組。一律可變：時間戳記、數字、ID 和 GUID、IP 和十六進位位址；在其他方面相同的項目之間不同的字詞會變成 &lt;*&gt;。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2322" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2367" />
         <source>Further variable parts, one regular expression per line: what it matches counts as &lt;*&gt;.</source>
         <translation>更多可變部分，每行一個規則運算式：其相符的內容計為 &lt;*&gt;。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2376" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2381" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2421" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2426" />
         <source>%1: %2 (the rule is not used)</source>
         <translation>%1：%2（不使用該規則）</translation>
     </message>
@@ -9081,32 +9106,32 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
         <translation>巨集已停止：並非所有文件都能儲存。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="498" />
+        <location filename="../src/app/MacroController.cpp" line="503" />
         <source>The macro stopped: the program step has no command.</source>
         <translation>巨集已停止：程式步驟沒有命令。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="518" />
+        <location filename="../src/app/MacroController.cpp" line="523" />
         <source>The program could not be started: %1</source>
         <translation>無法啟動程式：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="522" />
+        <location filename="../src/app/MacroController.cpp" line="527" />
         <source>The macro stopped: the program could not be started.</source>
         <translation>巨集已停止：無法啟動程式。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="540" />
+        <location filename="../src/app/MacroController.cpp" line="545" />
         <source>The program crashed (%1 s).</source>
         <translation>程式當機（%1 秒）。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="541" />
+        <location filename="../src/app/MacroController.cpp" line="546" />
         <source>Exit code %1 (%2 s).</source>
         <translation>結束代碼 %1（%2 秒）。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroController.cpp" line="551" />
+        <location filename="../src/app/MacroController.cpp" line="556" />
         <source>The macro stopped: the program ended with exit code %1.</source>
         <translation>巨集已停止：程式以結束代碼 %1 結束。</translation>
     </message>
@@ -9174,118 +9199,118 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
         <translation>執行：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="153" />
+        <location filename="../src/app/MacroDialogs.cpp" line="154" />
         <source>Browse...</source>
         <translation>瀏覽...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="157" />
+        <location filename="../src/app/MacroDialogs.cpp" line="158" />
         <source>&amp;Edit...</source>
         <translation>編輯(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="158" />
+        <location filename="../src/app/MacroDialogs.cpp" line="159" />
         <source>&amp;Remove</source>
         <translation>移除(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="159" />
+        <location filename="../src/app/MacroDialogs.cpp" line="160" />
         <source>Move &amp;Up</source>
         <translation>上移(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="160" />
+        <location filename="../src/app/MacroDialogs.cpp" line="161" />
         <source>Move &amp;Down</source>
         <translation>下移(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="162" />
+        <location filename="../src/app/MacroDialogs.cpp" line="163" />
         <source>Save Macro</source>
         <translation>儲存巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="162" />
+        <location filename="../src/app/MacroDialogs.cpp" line="163" />
         <source>Edit Macro</source>
         <translation>編輯巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="185" />
+        <location filename="../src/app/MacroDialogs.cpp" line="186" />
         <source>Folder of the Macro</source>
         <translation>巨集的資料夾</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="194" />
+        <location filename="../src/app/MacroDialogs.cpp" line="195" />
         <source>&amp;Name:</source>
         <translation>名稱(&amp;N)：</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="195" />
+        <location filename="../src/app/MacroDialogs.cpp" line="196" />
         <source>&amp;Available in:</source>
         <translation>可用範圍(&amp;A)：</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="196" />
+        <location filename="../src/app/MacroDialogs.cpp" line="197" />
         <source>Folder or file:</source>
         <translation>資料夾或檔案：</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="198" />
+        <location filename="../src/app/MacroDialogs.cpp" line="199" />
         <source>&amp;Shortcut:</source>
         <translation>快速鍵(&amp;S)：</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="200" />
+        <location filename="../src/app/MacroDialogs.cpp" line="201" />
         <source>Add &amp;Program...</source>
         <translation>新增程式(&amp;P)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="213" />
+        <location filename="../src/app/MacroDialogs.cpp" line="214" />
         <source>Steps</source>
         <translation>步驟</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="237" />
+        <location filename="../src/app/MacroDialogs.cpp" line="238" />
         <source>Available in every document.</source>
         <translation>在每個文件中可用。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="241" />
+        <location filename="../src/app/MacroDialogs.cpp" line="242" />
         <source>No project folder was found (.git, *.sln, CMakeLists.txt ...); the file's folder is taken.</source>
         <translation>找不到專案資料夾（.git、*.sln、CMakeLists.txt ...）；使用檔案所在的資料夾。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="243" />
-        <location filename="../src/app/MacroDialogs.cpp" line="247" />
+        <location filename="../src/app/MacroDialogs.cpp" line="244" />
+        <location filename="../src/app/MacroDialogs.cpp" line="248" />
         <source>In all files of this folder and its subfolders.</source>
         <translation>在此資料夾及其子資料夾的所有檔案中。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="251" />
+        <location filename="../src/app/MacroDialogs.cpp" line="252" />
         <source>Only in this file.</source>
         <translation>僅在此檔案中。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="348" />
+        <location filename="../src/app/MacroDialogs.cpp" line="349" />
         <source>Please give the macro a name.</source>
         <translation>請為巨集指定一個名稱。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="350" />
+        <location filename="../src/app/MacroDialogs.cpp" line="351" />
         <source>The name cannot contain ":".</source>
         <translation>名稱不能包含「:」。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="352" />
+        <location filename="../src/app/MacroDialogs.cpp" line="353" />
         <source>The macro has no steps. Record one first or add a program.</source>
         <translation>此巨集沒有步驟。請先錄製一個或新增一個程式。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="354" />
+        <location filename="../src/app/MacroDialogs.cpp" line="355" />
         <source>The folder %1 does not exist.</source>
         <translation>資料夾 %1 不存在。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="356" />
+        <location filename="../src/app/MacroDialogs.cpp" line="357" />
         <source>An unsaved document has no file: save it first, or make the macro global.</source>
         <translation>未儲存的文件沒有檔案：請先儲存，或將巨集設為全域。</translation>
     </message>
@@ -9299,13 +9324,13 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="244" />
-        <location filename="../src/app/MainWindow.cpp" line="6306" />
+        <location filename="../src/app/MainWindow.cpp" line="6367" />
         <source>&amp;Detect Automatically</source>
         <translation>自動偵測(&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="247" />
-        <location filename="../src/app/MainWindow.cpp" line="6309" />
+        <location filename="../src/app/MainWindow.cpp" line="6370" />
         <source>&amp;Normal Text</source>
         <translation>一般文字(&amp;N)</translation>
     </message>
@@ -10134,7 +10159,7 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1177" />
-        <location filename="../src/app/MainWindow.cpp" line="7166" />
+        <location filename="../src/app/MainWindow.cpp" line="7245" />
         <source>Remove Structures</source>
         <translation>移除結構</translation>
     </message>
@@ -10500,7 +10525,7 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1612" />
-        <location filename="../src/app/MainWindow.cpp" line="5119" />
+        <location filename="../src/app/MainWindow.cpp" line="5122" />
         <source>Line endings: click to convert</source>
         <translation>行尾符號：按一下可轉換</translation>
     </message>
@@ -10590,7 +10615,7 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="2343" />
-        <location filename="../src/app/MainWindow.cpp" line="6448" />
+        <location filename="../src/app/MainWindow.cpp" line="6509" />
         <source>Open File</source>
         <translation>開啟檔案</translation>
     </message>
@@ -10670,8 +10695,8 @@ Enter 保留結果；上/下鍵瀏覽歷程記錄。</translation>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="2486" />
         <location filename="../src/app/MainWindow.cpp" line="3054" />
-        <location filename="../src/app/MainWindow.cpp" line="5919" />
-        <location filename="../src/app/MainWindow.cpp" line="5982" />
+        <location filename="../src/app/MainWindow.cpp" line="5980" />
+        <location filename="../src/app/MainWindow.cpp" line="6043" />
         <source>%1: %2</source>
         <translation>%1：%2</translation>
     </message>
@@ -10900,9 +10925,9 @@ You can change this later in Preferences &gt; Network.</source>
         <location filename="../src/app/MainWindow.cpp" line="3138" />
         <location filename="../src/app/MainWindow.cpp" line="3179" />
         <location filename="../src/app/MainWindow.cpp" line="3257" />
-        <location filename="../src/app/MainWindow.cpp" line="5386" />
-        <location filename="../src/app/MainWindow.cpp" line="5650" />
-        <location filename="../src/app/MainWindow.cpp" line="5910" />
+        <location filename="../src/app/MainWindow.cpp" line="5447" />
+        <location filename="../src/app/MainWindow.cpp" line="5711" />
+        <location filename="../src/app/MainWindow.cpp" line="5971" />
         <source>The document is read-only.</source>
         <translation>此文件為唯讀。</translation>
     </message>
@@ -11006,15 +11031,15 @@ You can change this later in Preferences &gt; Network.</source>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="3633" />
         <location filename="../src/app/MainWindow.cpp" line="3704" />
-        <location filename="../src/app/MainWindow.cpp" line="4480" />
-        <location filename="../src/app/MainWindow.cpp" line="5457" />
+        <location filename="../src/app/MainWindow.cpp" line="4483" />
+        <location filename="../src/app/MainWindow.cpp" line="5518" />
         <source>Compare</source>
         <translation>比較</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="3633" />
         <location filename="../src/app/MainWindow.cpp" line="3704" />
-        <location filename="../src/app/MainWindow.cpp" line="5457" />
+        <location filename="../src/app/MainWindow.cpp" line="5518" />
         <source>%1 could not be read: %2</source>
         <translation>無法讀取 %1：%2</translation>
     </message>
@@ -11193,803 +11218,833 @@ Save them before shutting down?</source>
         <translation>取消關機</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4395" />
+        <location filename="../src/app/MainWindow.cpp" line="4398" />
         <source>Allow Editing</source>
         <translation>允許編輯</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4446" />
+        <location filename="../src/app/MainWindow.cpp" line="4449" />
         <source>%1 is large (%2), so it was opened read-only. Saving changes rewrites the whole file and needs %2 of free space on the drive (%3 free).</source>
         <translation>%1 很大（%2），因此以唯讀方式開啟。儲存變更會重寫整個檔案，需要磁碟機上有 %2 的可用空間（目前可用 %3）。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4449" />
+        <location filename="../src/app/MainWindow.cpp" line="4452" />
         <source>unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4451" />
+        <location filename="../src/app/MainWindow.cpp" line="4454" />
         <source>There is not enough free space to save changes.</source>
         <translation>沒有足夠的可用空間來儲存變更。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4476" />
+        <location filename="../src/app/MainWindow.cpp" line="4479" />
         <source>Close Tab</source>
         <translation>關閉分頁</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4482" />
+        <location filename="../src/app/MainWindow.cpp" line="4485" />
         <source>Shows your version and the one on disk side by side; the disk side follows further changes</source>
         <translation>並排顯示您的版本和磁碟上的版本；磁碟一側會跟隨後續變更</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4497" />
+        <location filename="../src/app/MainWindow.cpp" line="4500" />
         <source>Hide this notice (it comes back when the file changes again)</source>
         <translation>隱藏此提示（檔案再次變更時會重新出現）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4664" />
+        <location filename="../src/app/MainWindow.cpp" line="4667" />
         <source>%1 was reloaded because another program changed it.</source>
         <translation>%1 已重新載入，因為另一個程式變更了它。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4684" />
-        <location filename="../src/app/MainWindow.cpp" line="4770" />
+        <location filename="../src/app/MainWindow.cpp" line="4687" />
+        <location filename="../src/app/MainWindow.cpp" line="4773" />
         <source>Reload</source>
         <translation>重新載入</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4684" />
+        <location filename="../src/app/MainWindow.cpp" line="4687" />
         <source>Cannot reload %1:
 %2</source>
         <translation>無法重新載入 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4758" />
+        <location filename="../src/app/MainWindow.cpp" line="4761" />
         <source>%1 was deleted or renamed by another program.</source>
         <translation>%1 已被另一個程式刪除或重新命名。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4759" />
+        <location filename="../src/app/MainWindow.cpp" line="4762" />
         <source>Keep Content</source>
         <translation>保留內容</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4760" />
+        <location filename="../src/app/MainWindow.cpp" line="4763" />
         <source>Keeps the text as an unsaved document; saving creates the file again.</source>
         <translation>將文字保留為未儲存的文件；儲存時會重新建立檔案。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4762" />
+        <location filename="../src/app/MainWindow.cpp" line="4765" />
         <source>%1 was changed by another program, and you have unsaved changes too.</source>
         <translation>%1 已被另一個程式變更，而您也有未儲存的變更。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4763" />
+        <location filename="../src/app/MainWindow.cpp" line="4766" />
         <source>Reload (discard my changes)</source>
         <translation>重新載入（捨棄我的變更）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4764" />
+        <location filename="../src/app/MainWindow.cpp" line="4767" />
         <source>Keep My Version</source>
         <translation>保留我的版本</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4765" />
-        <location filename="../src/app/MainWindow.cpp" line="4772" />
+        <location filename="../src/app/MainWindow.cpp" line="4768" />
+        <location filename="../src/app/MainWindow.cpp" line="4775" />
         <source>Saving it overwrites the changes of the other program.</source>
         <translation>儲存它會覆寫另一個程式的變更。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4768" />
+        <location filename="../src/app/MainWindow.cpp" line="4771" />
         <source>Another program appended to %1.</source>
         <translation>另一個程式向 %1 附加了內容。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4769" />
+        <location filename="../src/app/MainWindow.cpp" line="4772" />
         <source>%1 was changed by another program.</source>
         <translation>%1 已被另一個程式變更。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4771" />
+        <location filename="../src/app/MainWindow.cpp" line="4774" />
         <source>Keep This Version</source>
         <translation>保留此版本</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4777" />
+        <location filename="../src/app/MainWindow.cpp" line="4780" />
         <source>Reload All Unchanged (%1)</source>
         <translation>重新載入所有未變更的 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4991" />
+        <location filename="../src/app/MainWindow.cpp" line="4994" />
         <source>Cannot reload %1: %2</source>
         <translation>無法重新載入 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4994" />
+        <location filename="../src/app/MainWindow.cpp" line="4997" />
         <source>%1 was replaced by a new file and loaded again.</source>
         <translation>%1 已被新檔案取代並重新載入。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5043" />
+        <location filename="../src/app/MainWindow.cpp" line="5046" />
         <source>Indexing... %1 lines so far (read-only until finished)</source>
         <translation>正在建立索引... 目前已有 %1 行（完成前為唯讀）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5046" />
         <location filename="../src/app/MainWindow.cpp" line="5049" />
+        <location filename="../src/app/MainWindow.cpp" line="5052" />
         <source>%1 lines</source>
         <translation>%1 行</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5053" />
+        <location filename="../src/app/MainWindow.cpp" line="5056" />
         <source>Ln %1, Col %2</source>
         <translation>行 %1，欄 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5059" />
+        <location filename="../src/app/MainWindow.cpp" line="5062" />
         <source>%n cursor(s)</source>
         <translation>
             <numerusform>%n 個游標</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5067" />
+        <location filename="../src/app/MainWindow.cpp" line="5070" />
         <source>%1 chars</source>
         <translation>%1 個字元</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5071" />
+        <location filename="../src/app/MainWindow.cpp" line="5074" />
         <source>%1 bytes</source>
         <translation>%1 位元組</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5072" />
+        <location filename="../src/app/MainWindow.cpp" line="5075" />
         <source>Sel %1 | %2 lines</source>
         <translation>選取 %1 | %2 行</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5077" />
+        <location filename="../src/app/MainWindow.cpp" line="5080" />
         <source>%1+ matches</source>
         <translation>%1+ 個相符</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5078" />
+        <location filename="../src/app/MainWindow.cpp" line="5081" />
         <source>%n match(es)</source>
         <translation>
             <numerusform>%n 個相符</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5088" />
+        <location filename="../src/app/MainWindow.cpp" line="5091" />
         <source>Offset 0x%1 (%2)</source>
         <translation>位移 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5092" />
+        <location filename="../src/app/MainWindow.cpp" line="5095" />
         <source>Sel %1 bytes</source>
         <translation>選取 %1 位元組</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5094" />
-        <location filename="../src/app/MainWindow.cpp" line="5099" />
+        <location filename="../src/app/MainWindow.cpp" line="5097" />
+        <location filename="../src/app/MainWindow.cpp" line="5102" />
         <source>OVR</source>
         <translation>覆寫</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5094" />
-        <location filename="../src/app/MainWindow.cpp" line="5099" />
+        <location filename="../src/app/MainWindow.cpp" line="5097" />
+        <location filename="../src/app/MainWindow.cpp" line="5102" />
         <source>INS</source>
         <translation>插入</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5095" />
-        <location filename="../src/app/MainWindow.cpp" line="5100" />
+        <location filename="../src/app/MainWindow.cpp" line="5098" />
+        <location filename="../src/app/MainWindow.cpp" line="5103" />
         <source>Overwrite mode (Insert switches)</source>
         <translation>覆寫模式（Insert 鍵切換）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5096" />
-        <location filename="../src/app/MainWindow.cpp" line="5101" />
+        <location filename="../src/app/MainWindow.cpp" line="5099" />
+        <location filename="../src/app/MainWindow.cpp" line="5104" />
         <source>Insert mode (Insert switches)</source>
         <translation>插入模式（Insert 鍵切換）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5110" />
+        <location filename="../src/app/MainWindow.cpp" line="5113" />
         <source>Windows (CR LF)</source>
         <translation>Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5111" />
+        <location filename="../src/app/MainWindow.cpp" line="5114" />
         <source>Macintosh (CR)</source>
         <translation>Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5112" />
+        <location filename="../src/app/MainWindow.cpp" line="5115" />
         <source>Unix (LF)</source>
         <translation>Unix (LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5114" />
+        <location filename="../src/app/MainWindow.cpp" line="5117" />
         <source>Mixed (%1)</source>
         <translation>混合 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5116" />
+        <location filename="../src/app/MainWindow.cpp" line="5119" />
         <source>The text has CR LF and LF line breaks; new lines get %1. Click to convert all line breaks to one kind.</source>
         <translation>文字中有 CR LF 和 LF 換行；新行使用 %1。按一下可將所有換行轉換為同一種。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5127" />
+        <location filename="../src/app/MainWindow.cpp" line="5130" />
         <source>Plain text</source>
         <translation>純文字</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5129" />
-        <location filename="../src/app/MainWindow.cpp" line="5131" />
+        <location filename="../src/app/MainWindow.cpp" line="5132" />
+        <location filename="../src/app/MainWindow.cpp" line="5134" />
         <source>%1 · Schema: %2</source>
         <translation>%1 · 結構描述：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5147" />
+        <location filename="../src/app/MainWindow.cpp" line="5150" />
         <source>(Index %1 of %2)</source>
         <translation>（第 %1 個，共 %2 個）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5157" />
+        <location filename="../src/app/MainWindow.cpp" line="5160" />
         <source>Indexing %1</source>
         <translation>正在為 %1 建立索引</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5178" />
+        <location filename="../src/app/MainWindow.cpp" line="5181" />
         <source>Saving %1</source>
         <translation>正在儲存 %1</translation>
     </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5294" />
+        <source>Load</source>
+        <translation>載入</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5295" />
+        <source>Always From This Server</source>
+        <translation>一律從此伺服器</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5302" />
+        <source>Do Not Load</source>
+        <translation>不載入</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="5319" />
+        <source>A document names a schema on %1. Loading it tells that server that the file was opened.</source>
+        <translation>文件指定了 %1 上的結構描述。載入它會讓該伺服器得知檔案已被開啟。</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5392" />
+        <location filename="../src/app/MainWindow.cpp" line="5453" />
         <source>%n character(s) cannot be written in %1 and became "?".</source>
         <translation>
             <numerusform>%n 個字元無法以 %1 寫入，已變為「?」。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5412" />
+        <location filename="../src/app/MainWindow.cpp" line="5473" />
         <source>Folder Comparison</source>
         <translation>資料夾比較</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5485" />
+        <location filename="../src/app/MainWindow.cpp" line="5546" />
         <source>Spelling and Grammar</source>
         <translation>拼字和文法</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5485" />
+        <location filename="../src/app/MainWindow.cpp" line="5546" />
         <source>Syntax Errors</source>
         <translation>語法錯誤</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5574" />
+        <location filename="../src/app/MainWindow.cpp" line="5635" />
         <source>Strings</source>
         <translation>字串</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5592" />
+        <location filename="../src/app/MainWindow.cpp" line="5653" />
         <source>Disassembly</source>
         <translation>反組譯</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5645" />
+        <location filename="../src/app/MainWindow.cpp" line="5706" />
         <source>Byte operations work in the hex view.</source>
         <translation>位元組操作在十六進位檢視中進行。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5670" />
-        <location filename="../src/app/MainWindow.cpp" line="5676" />
+        <location filename="../src/app/MainWindow.cpp" line="5731" />
+        <location filename="../src/app/MainWindow.cpp" line="5737" />
         <source>Byte Operations</source>
         <translation>位元組操作</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5670" />
+        <location filename="../src/app/MainWindow.cpp" line="5731" />
         <source>More than %L1 MB cannot be changed at once; select a part.</source>
         <translation>一次最多只能變更 %L1 MB；請選取一部分。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5691" />
+        <location filename="../src/app/MainWindow.cpp" line="5752" />
         <source>Find Values</source>
         <translation>尋找值</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5743" />
+        <location filename="../src/app/MainWindow.cpp" line="5804" />
         <source>YARA Rules</source>
         <translation>YARA 規則</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5769" />
+        <location filename="../src/app/MainWindow.cpp" line="5830" />
         <source>%L1 matches highlighted.</source>
         <translation>已醒目提示 %L1 個相符。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5792" />
+        <location filename="../src/app/MainWindow.cpp" line="5853" />
         <source>Calculator</source>
         <translation>計算機</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5798" />
+        <location filename="../src/app/MainWindow.cpp" line="5859" />
         <source>0x%1 is beyond the end of the document.</source>
         <translation>0x%1 超出了文件結尾。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5906" />
+        <location filename="../src/app/MainWindow.cpp" line="5967" />
         <source>Select an expression in the text, e.g. 0x400 * 3.</source>
         <translation>請在文字中選取一個運算式，例如 0x400 * 3。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5924" />
+        <location filename="../src/app/MainWindow.cpp" line="5985" />
         <source>%1 = %2</source>
         <translation>%1 = %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5933" />
+        <location filename="../src/app/MainWindow.cpp" line="5994" />
         <source>Histogram</source>
         <translation>直方圖</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5956" />
+        <location filename="../src/app/MainWindow.cpp" line="6017" />
         <source>Apply Structure</source>
         <translation>套用結構</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5981" />
+        <location filename="../src/app/MainWindow.cpp" line="6042" />
         <source>%1: line %2: %3</source>
         <translation>%1：第 %2 行：%3</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5985" />
+        <location filename="../src/app/MainWindow.cpp" line="6046" />
         <source>%1: %n part(s)</source>
         <translation>
             <numerusform>%1：%n 個部分</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6021" />
+        <location filename="../src/app/MainWindow.cpp" line="6082" />
         <source>The file cannot be read: %1</source>
         <translation>無法讀取檔案：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6028" />
+        <location filename="../src/app/MainWindow.cpp" line="6089" />
         <source>No names found. Supported: .map files of IDA and the Microsoft linker, IDA .lst listings, Ghidra's symbol table as CSV, and lines of "address name".</source>
         <translation>找不到名稱。支援：IDA 和 Microsoft 連結器的 .map 檔案、IDA .lst 清單、CSV 格式的 Ghidra 符號表，以及「位址 名稱」形式的行。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6045" />
+        <location filename="../src/app/MainWindow.cpp" line="6106" />
         <source>None of the %n name(s) lies in this file: is it the program the export belongs to?</source>
         <translation>
             <numerusform>%n 個名稱都不在此檔案中：這是匯出所屬的程式嗎？</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6053" />
+        <location filename="../src/app/MainWindow.cpp" line="6114" />
         <source>%n label(s) loaded</source>
         <translation>
             <numerusform>已載入 %n 個標籤</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6055" />
+        <location filename="../src/app/MainWindow.cpp" line="6116" />
         <source>(%n outside the file)</source>
         <translation>
             <numerusform>（%n 個在檔案外）</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6089" />
+        <location filename="../src/app/MainWindow.cpp" line="6150" />
         <source>No open program contains the address 0x%1. Open the program (EXE, DLL, ELF) as well.</source>
         <translation>沒有開啟的程式包含位址 0x%1。請同時開啟該程式（EXE、DLL、ELF）。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6108" />
+        <location filename="../src/app/MainWindow.cpp" line="6169" />
         <source>Patches</source>
         <translation>修補</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6126" />
+        <location filename="../src/app/MainWindow.cpp" line="6187" />
         <source>Select the text to check first.</source>
         <translation>請先選取要檢查的文字。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6131" />
+        <location filename="../src/app/MainWindow.cpp" line="6192" />
         <source>No dictionary is installed (Preferences &gt; Spelling).</source>
         <translation>未安裝字典（偏好設定 &gt; 拼字）。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6132" />
+        <location filename="../src/app/MainWindow.cpp" line="6193" />
         <source>Spelling is still loading.</source>
         <translation>拼字檢查仍在載入。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6145" />
+        <location filename="../src/app/MainWindow.cpp" line="6206" />
         <source>The selection is checked in %1.</source>
         <translation>選取內容以 %1 檢查。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6167" />
+        <location filename="../src/app/MainWindow.cpp" line="6228" />
         <source>Folder</source>
         <translation>資料夾</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6196" />
+        <location filename="../src/app/MainWindow.cpp" line="6257" />
         <source>Outline</source>
         <translation>大綱</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6217" />
+        <location filename="../src/app/MainWindow.cpp" line="6278" />
         <source>Character Table</source>
         <translation>字元表</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6238" />
+        <location filename="../src/app/MainWindow.cpp" line="6299" />
         <source>Clipboard History</source>
         <translation>剪貼簿歷程記錄</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6259" />
+        <location filename="../src/app/MainWindow.cpp" line="6320" />
         <source>The clipboard history is empty.</source>
         <translation>剪貼簿歷程記錄是空的。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6335" />
-        <location filename="../src/app/MainWindow.cpp" line="6372" />
-        <location filename="../src/app/MainWindow.cpp" line="6382" />
+        <location filename="../src/app/MainWindow.cpp" line="6396" />
+        <location filename="../src/app/MainWindow.cpp" line="6433" />
+        <location filename="../src/app/MainWindow.cpp" line="6443" />
         <source>Convert To</source>
         <translation>轉換為</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6348" />
+        <location filename="../src/app/MainWindow.cpp" line="6409" />
         <source>Only for documents in a data format such as JSON, YAML, XML or INI.</source>
         <translation>僅適用於 JSON、YAML、XML 或 INI 等資料格式的文件。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6362" />
+        <location filename="../src/app/MainWindow.cpp" line="6423" />
         <source>The document is too large to be converted (at most %1 MB).</source>
         <translation>文件太大，無法轉換（最多 %1 MB）。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6372" />
+        <location filename="../src/app/MainWindow.cpp" line="6433" />
         <source>The %1 text cannot be read: %2</source>
         <translation>無法讀取 %1 文字：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6382" />
+        <location filename="../src/app/MainWindow.cpp" line="6443" />
         <source>The data cannot be written as %1: %2</source>
         <translation>無法將資料寫為 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6386" />
+        <location filename="../src/app/MainWindow.cpp" line="6447" />
         <source>Converted</source>
         <translation>已轉換</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6389" />
+        <location filename="../src/app/MainWindow.cpp" line="6450" />
         <source>Converted to %1.</source>
         <translation>已轉換為 %1。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6390" />
+        <location filename="../src/app/MainWindow.cpp" line="6451" />
         <source>Converted to %1. %2</source>
         <translation>已轉換為 %1。%2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6420" />
+        <location filename="../src/app/MainWindow.cpp" line="6481" />
         <source>Copied %1</source>
         <translation>已複製 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6472" />
-        <location filename="../src/app/MainWindow.cpp" line="6478" />
-        <location filename="../src/app/MainWindow.cpp" line="6490" />
+        <location filename="../src/app/MainWindow.cpp" line="6533" />
+        <location filename="../src/app/MainWindow.cpp" line="6539" />
+        <location filename="../src/app/MainWindow.cpp" line="6551" />
         <source>Encoding</source>
         <translation>編碼</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6473" />
+        <location filename="../src/app/MainWindow.cpp" line="6534" />
         <source>This document has not been saved yet. Use "Convert To" to change its encoding.</source>
         <translation>此文件尚未儲存。請使用「轉換為」變更其編碼。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6479" />
+        <location filename="../src/app/MainWindow.cpp" line="6540" />
         <source>To show %1 as %2 it must be read again from disk. Unsaved changes will be lost. Continue?</source>
         <translation>要將 %1 顯示為 %2，必須從磁碟重新讀取。未儲存的變更將遺失。繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6504" />
-        <location filename="../src/app/MainWindow.cpp" line="6514" />
+        <location filename="../src/app/MainWindow.cpp" line="6565" />
+        <location filename="../src/app/MainWindow.cpp" line="6575" />
         <source>Convert</source>
         <translation>轉換</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6505" />
+        <location filename="../src/app/MainWindow.cpp" line="6566" />
         <source>%n character(s) cannot be represented in %1 and will be replaced by "?". Convert anyway?</source>
         <translation>
             <numerusform>%n 個字元無法以 %1 表示，將被取代為「?」。仍要轉換嗎？</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6716" />
+        <location filename="../src/app/MainWindow.cpp" line="6777" />
         <source>Tabs: %1</source>
         <translation>定位字元：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6717" />
+        <location filename="../src/app/MainWindow.cpp" line="6778" />
         <source>Spaces: %1</source>
         <translation>空格：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6722" />
+        <location filename="../src/app/MainWindow.cpp" line="6783" />
         <source>Indentation from .editorconfig</source>
         <translation>來自 .editorconfig 的縮排</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6723" />
+        <location filename="../src/app/MainWindow.cpp" line="6784" />
         <source>Indentation chosen by you</source>
         <translation>您選擇的縮排</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6726" />
+        <location filename="../src/app/MainWindow.cpp" line="6787" />
         <source>Indentation detected from the text</source>
         <translation>從文字中偵測到的縮排</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6729" />
+        <location filename="../src/app/MainWindow.cpp" line="6790" />
         <source>Indentation from the settings (nothing indented yet)</source>
         <translation>來自設定的縮排（尚無縮排）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6732" />
+        <location filename="../src/app/MainWindow.cpp" line="6793" />
         <source>%1: click to change or convert</source>
         <translation>%1：按一下可變更或轉換</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6752" />
+        <location filename="../src/app/MainWindow.cpp" line="6813" />
         <source>Indent Using &amp;Spaces</source>
         <translation>使用空格縮排(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6756" />
+        <location filename="../src/app/MainWindow.cpp" line="6817" />
         <source>Indent Using &amp;Tabs</source>
         <translation>使用定位字元縮排(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6760" />
+        <location filename="../src/app/MainWindow.cpp" line="6821" />
         <source>&amp;Width</source>
         <translation>寬度(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6769" />
+        <location filename="../src/app/MainWindow.cpp" line="6830" />
         <source>&amp;Detect from Content</source>
         <translation>從內容偵測(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6779" />
+        <location filename="../src/app/MainWindow.cpp" line="6840" />
         <source>Convert Indentation to S&amp;paces</source>
         <translation>將縮排轉換為空格(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6785" />
+        <location filename="../src/app/MainWindow.cpp" line="6846" />
         <source>Convert Indentation to T&amp;abs</source>
         <translation>將縮排轉換為定位字元(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6909" />
+        <location filename="../src/app/MainWindow.cpp" line="6896" />
+        <source>Open Link</source>
+        <translation>開啟連結</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="6897" />
+        <source>The link starts the program registered for "%1:" links.</source>
+        <translation>此連結會啟動為「%1:」連結註冊的程式。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="6988" />
         <source>Spelling: %1</source>
         <translation>拼字：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6924" />
+        <location filename="../src/app/MainWindow.cpp" line="7003" />
         <source>(no suggestions)</source>
         <translation>（無建議）</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6926" />
+        <location filename="../src/app/MainWindow.cpp" line="7005" />
         <source>&amp;Add to Dictionary</source>
         <translation>加入字典(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6931" />
+        <location filename="../src/app/MainWindow.cpp" line="7010" />
         <source>&amp;Ignore</source>
         <translation>忽略(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6933" />
+        <location filename="../src/app/MainWindow.cpp" line="7012" />
         <source>Until w+ is closed</source>
         <translation>直到關閉 w+</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6943" />
+        <location filename="../src/app/MainWindow.cpp" line="7022" />
         <source>Grammar: %1</source>
         <translation>文法：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6963" />
+        <location filename="../src/app/MainWindow.cpp" line="7042" />
         <source>Check Spelling &amp;In</source>
         <translation>檢查拼字的語言(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6965" />
+        <location filename="../src/app/MainWindow.cpp" line="7044" />
         <source>Checks the selection as text in this language, also words the format normally skips</source>
         <translation>將選取內容作為該語言的文字檢查，包括格式通常略過的字詞</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6976" />
+        <location filename="../src/app/MainWindow.cpp" line="7055" />
         <source>Stop Checking the Selections</source>
         <translation>停止檢查選取內容</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7137" />
+        <location filename="../src/app/MainWindow.cpp" line="7216" />
         <source>Text Column Characters</source>
         <translation>文字欄字元</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7154" />
+        <location filename="../src/app/MainWindow.cpp" line="7233" />
         <source>Disassemble &amp;Here</source>
         <translation>從此處反組譯(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7160" />
+        <location filename="../src/app/MainWindow.cpp" line="7239" />
         <source>Apply Structure Here...</source>
         <translation>在此處套用結構...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7227" />
+        <location filename="../src/app/MainWindow.cpp" line="7306" />
         <source>About w+</source>
         <translation>關於 w+</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7228" />
+        <location filename="../src/app/MainWindow.cpp" line="7307" />
         <source>&lt;h3&gt;w+ %1&lt;/h3&gt;&lt;p&gt;A fast, clear editor for structured plain-text files.&lt;/p&gt;&lt;p&gt;&amp;copy; 2026 Patrick Baumgartner&lt;/p&gt;&lt;p&gt;Built with Qt %2, used under the GNU LGPL v3.&lt;/p&gt;&lt;p&gt;Plugin API %3 (loads plugins built for %4 to %3).&lt;/p&gt;&lt;p&gt;Icons: &lt;a href="https://github.com/nodiscc/fugue-icons"&gt;Fugue Icons&lt;/a&gt; &amp;copy; Yusuke Kamiyamane, licensed under &lt;a href="https://creativecommons.org/licenses/by/3.0/"&gt;CC BY 3.0&lt;/a&gt;; &lt;a href="http://tango.freedesktop.org/"&gt;Tango Icon Theme&lt;/a&gt; (Public Domain).&lt;/p&gt;&lt;p&gt;Encryption: &lt;a href="https://monocypher.org/"&gt;Monocypher&lt;/a&gt; 4.0.2 &amp;copy; Loup Vaillant, Michael Savage, Fabio Scotoni, licensed under the &lt;a href="https://opensource.org/license/bsd-2-clause"&gt;BSD 2-Clause License&lt;/a&gt; (or CC0).&lt;/p&gt;&lt;p&gt;Dictionaries (separate files in the dictionaries folder, under their own licenses): German from &lt;a href="https://www.j3e.de/ispell/igerman98/"&gt;igerman98&lt;/a&gt; &amp;copy; Bj&amp;ouml;rn Jacke, GNU GPL v2 or v3; English from &lt;a href="http://wordlist.aspell.net/"&gt;SCOWL&lt;/a&gt; &amp;copy; Kevin Atkinson and others, MIT/BSD-style licenses.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;w+ %1&lt;/h3&gt;&lt;p&gt;一款快速、清晰的結構化純文字檔案編輯器。&lt;/p&gt;&lt;p&gt;&amp;copy; 2026 Patrick Baumgartner&lt;/p&gt;&lt;p&gt;以 Qt %2 建置，依據 GNU LGPL v3 使用。&lt;/p&gt;&lt;p&gt;外掛程式 API %3（載入為 %4 至 %3 建置的外掛程式）。&lt;/p&gt;&lt;p&gt;圖示：&lt;a href="https://github.com/nodiscc/fugue-icons"&gt;Fugue Icons&lt;/a&gt; &amp;copy; Yusuke Kamiyamane，採用 &lt;a href="https://creativecommons.org/licenses/by/3.0/"&gt;CC BY 3.0&lt;/a&gt; 授權；&lt;a href="http://tango.freedesktop.org/"&gt;Tango Icon Theme&lt;/a&gt;（公有領域）。&lt;/p&gt;&lt;p&gt;加密：&lt;a href="https://monocypher.org/"&gt;Monocypher&lt;/a&gt; 4.0.2 &amp;copy; Loup Vaillant, Michael Savage, Fabio Scotoni，採用 &lt;a href="https://opensource.org/license/bsd-2-clause"&gt;BSD 2-Clause License&lt;/a&gt;（或 CC0）授權。&lt;/p&gt;&lt;p&gt;字典（dictionaries 資料夾中的獨立檔案，各自採用其授權）：德文來自 &lt;a href="https://www.j3e.de/ispell/igerman98/"&gt;igerman98&lt;/a&gt; &amp;copy; Bj&amp;ouml;rn Jacke，GNU GPL v2 或 v3；英文來自 &lt;a href="http://wordlist.aspell.net/"&gt;SCOWL&lt;/a&gt; &amp;copy; Kevin Atkinson 等，MIT/BSD 類授權。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7247" />
+        <location filename="../src/app/MainWindow.cpp" line="7326" />
         <source>&lt;p&gt;Also from other projects: emoji shortcodes from &lt;a href="https://github.com/github/gemoji"&gt;gemoji&lt;/a&gt; &amp;copy; GitHub, Inc. (MIT License); the TLSH and ssdeep hashes follow &lt;a href="https://github.com/trendmicro/tlsh"&gt;TLSH&lt;/a&gt; &amp;copy; Trend Micro and &lt;a href="https://github.com/elceef/ppdeep"&gt;ppdeep&lt;/a&gt; &amp;copy; Marcin Ulikowski (both Apache License 2.0); imphash and the Rich header hash as in &lt;a href="https://github.com/erocarrera/pefile"&gt;pefile&lt;/a&gt; &amp;copy; Ero Carrera (MIT License); JSON and XML schemas from SchemaStore, the W3C and others (licenses in the schemas folder).&lt;/p&gt;&lt;p&gt;w+ is licensed under the &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;Apache License 2.0&lt;/a&gt;. All licenses: THIRD-PARTY-NOTICES.md and the licenses folder next to the program (Linux: share/doc/wplus).&lt;/p&gt;</source>
         <translation>&lt;p&gt;其他專案的內容：表情符號短代碼來自 &lt;a href="https://github.com/github/gemoji"&gt;gemoji&lt;/a&gt; &amp;copy; GitHub, Inc.（MIT 授權）；TLSH 和 ssdeep 雜湊遵循 &lt;a href="https://github.com/trendmicro/tlsh"&gt;TLSH&lt;/a&gt; &amp;copy; Trend Micro 和 &lt;a href="https://github.com/elceef/ppdeep"&gt;ppdeep&lt;/a&gt; &amp;copy; Marcin Ulikowski（均為 Apache License 2.0）；imphash 和 Rich 標頭雜湊與 &lt;a href="https://github.com/erocarrera/pefile"&gt;pefile&lt;/a&gt; &amp;copy; Ero Carrera（MIT 授權）中的相同；JSON 和 XML 結構描述來自 SchemaStore、W3C 等（授權位於 schemas 資料夾中）。&lt;/p&gt;&lt;p&gt;w+ 採用 &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;Apache License 2.0&lt;/a&gt; 授權。所有授權：THIRD-PARTY-NOTICES.md 以及程式旁的 licenses 資料夾（Linux：share/doc/wplus）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7314" />
+        <location filename="../src/app/MainWindow.cpp" line="7393" />
         <source>Stop &amp;Recording</source>
         <translation>停止錄製(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7314" />
-        <location filename="../src/app/MainWindow.cpp" line="7332" />
+        <location filename="../src/app/MainWindow.cpp" line="7393" />
+        <location filename="../src/app/MainWindow.cpp" line="7411" />
         <source>Start &amp;Recording</source>
         <translation>開始錄製(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7316" />
+        <location filename="../src/app/MainWindow.cpp" line="7395" />
         <source>● Recording macro</source>
         <translation>● 正在錄製巨集</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="7323" />
+        <location filename="../src/app/MainWindow.cpp" line="7402" />
         <source>Macro recorded: %n step(s). Macro &gt; Play Back runs it, Save Recorded Macro keeps it.</source>
         <translation>
             <numerusform>巨集已錄製：%n 個步驟。「巨集 &gt; 播放」執行它，「儲存錄製的巨集」保留它。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7330" />
+        <location filename="../src/app/MainWindow.cpp" line="7409" />
         <source>&amp;Macro</source>
         <translation>巨集(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7336" />
+        <location filename="../src/app/MainWindow.cpp" line="7415" />
         <source>Records keys, typed text, commands and searches in the editor until you stop</source>
         <translation>錄製編輯器中的按鍵、輸入的文字、命令和搜尋，直到您停止</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7343" />
+        <location filename="../src/app/MainWindow.cpp" line="7422" />
         <source>&amp;Play Back</source>
         <translation>播放(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7346" />
+        <location filename="../src/app/MainWindow.cpp" line="7425" />
         <source>Plays the macro recorded last</source>
         <translation>播放最後錄製的巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7349" />
-        <location filename="../src/app/MainWindow.cpp" line="7523" />
+        <location filename="../src/app/MainWindow.cpp" line="7428" />
+        <location filename="../src/app/MainWindow.cpp" line="7602" />
         <source>Recorded macro</source>
         <translation>錄製的巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7353" />
+        <location filename="../src/app/MainWindow.cpp" line="7432" />
         <source>&amp;Save Recorded Macro...</source>
         <translation>儲存錄製的巨集(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7355" />
+        <location filename="../src/app/MainWindow.cpp" line="7434" />
         <source>Run a Macro &amp;Multiple Times...</source>
         <translation>多次執行巨集(&amp;M)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7358" />
+        <location filename="../src/app/MainWindow.cpp" line="7437" />
         <source>New P&amp;rogram Macro...</source>
         <translation>新增程式巨集(&amp;R)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7360" />
+        <location filename="../src/app/MainWindow.cpp" line="7439" />
         <source>A macro that runs a program, e.g. a build, with its output in Macro &gt; Output</source>
         <translation>執行程式（例如建置）的巨集，其輸出位於「巨集 &gt; 輸出」中</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7361" />
+        <location filename="../src/app/MainWindow.cpp" line="7440" />
         <source>Ma&amp;nage Macros...</source>
         <translation>管理巨集(&amp;N)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7363" />
+        <location filename="../src/app/MainWindow.cpp" line="7442" />
         <source>&amp;Output</source>
         <translation>輸出(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7365" />
+        <location filename="../src/app/MainWindow.cpp" line="7444" />
         <source>Shows what the programs of macros wrote</source>
         <translation>顯示巨集的程式輸出的內容</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7401" />
+        <location filename="../src/app/MainWindow.cpp" line="7480" />
         <source>Global</source>
         <translation>全域</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7402" />
+        <location filename="../src/app/MainWindow.cpp" line="7481" />
         <source>Project %1</source>
         <translation>專案 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7403" />
+        <location filename="../src/app/MainWindow.cpp" line="7482" />
         <source>Folder %1</source>
         <translation>資料夾 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7404" />
+        <location filename="../src/app/MainWindow.cpp" line="7483" />
         <source>This file</source>
         <translation>此檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7415" />
+        <location filename="../src/app/MainWindow.cpp" line="7494" />
         <source>Global macro</source>
         <translation>全域巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7429" />
+        <location filename="../src/app/MainWindow.cpp" line="7508" />
         <source>The macro could not be started.</source>
         <translation>無法啟動巨集。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7455" />
+        <location filename="../src/app/MainWindow.cpp" line="7534" />
         <source>Save Macro</source>
         <translation>儲存巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7467" />
+        <location filename="../src/app/MainWindow.cpp" line="7546" />
         <source>Macro "%1" saved.</source>
         <translation>巨集「%1」已儲存。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7531" />
+        <location filename="../src/app/MainWindow.cpp" line="7610" />
         <source>Run Macro Multiple Times</source>
         <translation>多次執行巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7531" />
+        <location filename="../src/app/MainWindow.cpp" line="7610" />
         <source>There is no macro yet: record one first.</source>
         <translation>還沒有巨集：請先錄製一個。</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7546" />
+        <location filename="../src/app/MainWindow.cpp" line="7625" />
         <source>Output</source>
         <translation>輸出</translation>
     </message>
@@ -11997,68 +12052,68 @@ Save them before shutting down?</source>
 <context>
     <name>wplus::ManageMacrosDialog</name>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="370" />
+        <location filename="../src/app/MacroDialogs.cpp" line="371" />
         <source>&amp;Edit...</source>
         <translation>編輯(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="371" />
+        <location filename="../src/app/MacroDialogs.cpp" line="372" />
         <source>&amp;Delete</source>
         <translation>刪除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="372" />
+        <location filename="../src/app/MacroDialogs.cpp" line="373" />
         <source>&amp;Run</source>
         <translation>執行(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="374" />
+        <location filename="../src/app/MacroDialogs.cpp" line="375" />
         <source>Manage Macros</source>
         <translation>管理巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="376" />
+        <location filename="../src/app/MacroDialogs.cpp" line="377" />
         <source>Macro</source>
         <translation>巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="376" />
+        <location filename="../src/app/MacroDialogs.cpp" line="377" />
         <source>Steps</source>
         <translation>步驟</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="380" />
+        <location filename="../src/app/MacroDialogs.cpp" line="381" />
         <source>Runs the macro on the current document</source>
         <translation>在目前文件上執行該巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="406" />
+        <location filename="../src/app/MacroDialogs.cpp" line="407" />
         <source>Macros are kept in w+'s data folder, not in the projects. A folder that was moved or deleted is marked; edit its macros to give them a new folder.</source>
         <translation>巨集儲存在 w+ 的資料資料夾中，而不是專案中。已移動或刪除的資料夾會被標記；編輯其巨集可為它們指定新的資料夾。</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="425" />
+        <location filename="../src/app/MacroDialogs.cpp" line="426" />
         <source>Global</source>
         <translation>全域</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="437" />
+        <location filename="../src/app/MacroDialogs.cpp" line="438" />
         <source>(missing)</source>
         <translation>（遺失）</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="448" />
+        <location filename="../src/app/MacroDialogs.cpp" line="449" />
         <source>[project]</source>
         <translation>[專案]</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="471" />
-        <location filename="../src/app/MacroDialogs.cpp" line="476" />
+        <location filename="../src/app/MacroDialogs.cpp" line="472" />
+        <location filename="../src/app/MacroDialogs.cpp" line="477" />
         <source>Delete Macro</source>
         <translation>刪除巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="471" />
+        <location filename="../src/app/MacroDialogs.cpp" line="472" />
         <source>Delete the macro "%1"?</source>
         <translation>刪除巨集「%1」嗎？</translation>
     </message>
@@ -12721,37 +12776,37 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::NetworkPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2401" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2446" />
         <source>Online</source>
         <translation>線上</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2402" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2447" />
         <source>Offline mode</source>
         <translation>離線模式</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2406" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2451" />
         <source>Internet access</source>
         <translation>網際網路存取</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2410" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2455" />
         <source>w+ connects to the Internet only when you ask for it, e.g. to download a spelling dictionary.</source>
         <translation>w+ 僅在您要求時連線網際網路，例如下載拼字字典。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2414" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2459" />
         <source>For computers without Internet access: w+ never connects to the Internet by itself. Dictionaries are not downloaded (German and English come with w+, more can be copied into the dictionary folders) and "Search on the Internet" is hidden.</source>
         <translation>適用於無法存取網際網路的電腦：w+ 從不自行連線網際網路。不下載字典（w+ 內建德文和英文，其他字典可複製到字典資料夾中），並隱藏「在網際網路上搜尋」。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2424" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2469" />
         <source>Set by the administrator (wplus-defaults.ini next to the program).</source>
         <translation>由系統管理員設定（程式旁的 wplus-defaults.ini）。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2428" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2473" />
         <source>API requests are not affected: they go to the addresses you enter, also to servers in the local network.</source>
         <translation>API 請求不受影響：它們發往您輸入的位址，也包括區域網路中的伺服器。</translation>
     </message>
@@ -12759,37 +12814,37 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::NewDocumentsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="302" />
+        <location filename="../src/app/PreferencesPages.cpp" line="303" />
         <source>Windows (CR LF)</source>
         <translation>Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="303" />
+        <location filename="../src/app/PreferencesPages.cpp" line="304" />
         <source>Unix (LF)</source>
         <translation>Unix (LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="304" />
+        <location filename="../src/app/PreferencesPages.cpp" line="305" />
         <source>Macintosh (CR)</source>
         <translation>Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="306" />
+        <location filename="../src/app/PreferencesPages.cpp" line="307" />
         <source>New documents</source>
         <translation>新文件</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="308" />
+        <location filename="../src/app/PreferencesPages.cpp" line="309" />
         <source>Line ending:</source>
         <translation>行尾符號：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="309" />
+        <location filename="../src/app/PreferencesPages.cpp" line="310" />
         <source>Encoding:</source>
         <translation>編碼：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="310" />
+        <location filename="../src/app/PreferencesPages.cpp" line="311" />
         <source>Opened files keep their own line ending and encoding; the Encoding menu and the status bar change them for one document.</source>
         <translation>開啟的檔案保留其自身的行尾符號和編碼；「編碼」選單和狀態列可為單一文件變更它們。</translation>
     </message>
@@ -12901,82 +12956,82 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::NotesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="658" />
+        <location filename="../src/app/PreferencesPages.cpp" line="669" />
         <source>Show the notes column beside the minimap</source>
         <translation>在迷你地圖旁顯示附註欄</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="666" />
+        <location filename="../src/app/PreferencesPages.cpp" line="677" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="668" />
+        <location filename="../src/app/PreferencesPages.cpp" line="679" />
         <source>In my notes folder</source>
         <translation>在我的附註資料夾中</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="669" />
+        <location filename="../src/app/PreferencesPages.cpp" line="680" />
         <source>In a .notes.wplus beside the file</source>
         <translation>在檔案旁的 .notes.wplus 中</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="671" />
+        <location filename="../src/app/PreferencesPages.cpp" line="682" />
         <source>The notes folder in w+'s data folder</source>
         <translation>w+ 資料資料夾中的附註資料夾</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="674" />
+        <location filename="../src/app/PreferencesPages.cpp" line="685" />
         <source>Browse...</source>
         <translation>瀏覽...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="676" />
+        <location filename="../src/app/PreferencesPages.cpp" line="687" />
         <source>Notes Folder</source>
         <translation>附註資料夾</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="684" />
+        <location filename="../src/app/PreferencesPages.cpp" line="695" />
         <source>Notes column</source>
         <translation>附註欄</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="687" />
+        <location filename="../src/app/PreferencesPages.cpp" line="698" />
         <source>Width:</source>
         <translation>寬度：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="688" />
+        <location filename="../src/app/PreferencesPages.cpp" line="699" />
         <source>Lines with notes get a blue stripe at the line numbers, also while the column is hidden (View &gt; Show Notes Column).</source>
         <translation>有附註的行會在行號處顯示藍色條紋，即使附註欄已隱藏（檢視 &gt; 顯示附註欄）。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="691" />
+        <location filename="../src/app/PreferencesPages.cpp" line="702" />
         <source>Notes files</source>
         <translation>附註檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="693" />
+        <location filename="../src/app/PreferencesPages.cpp" line="704" />
         <source>Save new notes:</source>
         <translation>儲存新附註：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="694" />
+        <location filename="../src/app/PreferencesPages.cpp" line="705" />
         <source>Notes folder:</source>
         <translation>附註資料夾：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="695" />
+        <location filename="../src/app/PreferencesPages.cpp" line="706" />
         <source>Author:</source>
         <translation>作者：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="696" />
+        <location filename="../src/app/PreferencesPages.cpp" line="707" />
         <source>Notes are never written into the file itself. They are read from your notes folder and from the nearest .notes.wplus in the file's folder or above it (one such file holds the notes of several files); a changed note goes back where it came from. With each note its line, column and marked text are kept, and with each file its size and SHA-256, so a changed file is noticed and the notes are found again by their text.</source>
         <translation>附註從不寫入檔案本身。它們從您的附註資料夾以及檔案所在資料夾或其上層中最近的 .notes.wplus 中讀取（一個這樣的檔案可保存多個檔案的附註）；變更後的附註會寫回其來源。每則附註都保存其行、欄和標記的文字，每個檔案都保存其大小和 SHA-256，因此能發現檔案的變更，並透過文字再次找到附註。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="703" />
+        <location filename="../src/app/PreferencesPages.cpp" line="714" />
         <source>Markers (Edit &gt; Markers) are kept the same way, in .marker.wplus files and the same folder. Markers are printed, notes are not.</source>
         <translation>標記（編輯 &gt; 標記）以相同方式保存在 .marker.wplus 檔案和同一資料夾中。標記會被列印，附註不會。</translation>
     </message>
@@ -13279,73 +13334,73 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::PerformancePage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3071" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3116" />
         <source>Structure: folding, outline, block highlighting, path in the status bar</source>
         <translation>結構：摺疊、大綱、區塊醒目提示、狀態列中的路徑</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3072" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3117" />
         <source>Spelling and grammar</source>
         <translation>拼字和文法</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3073" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3118" />
         <source>Text in the minimap (marks stay)</source>
         <translation>迷你地圖中的文字（標記保留）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3075" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3120" />
         <source>Counting the selected text in the whole document</source>
         <translation>在整個文件中統計選取的文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3076" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3121" />
         <source>Open large files read-only</source>
         <translation>以唯讀方式開啟大型檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3081" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3085" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3126" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3130" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3082" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3127" />
         <source>Never</source>
         <translation>永不</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3092" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3137" />
         <source>Large-file mode</source>
         <translation>大型檔案模式</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3095" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3140" />
         <source>For documents larger than:</source>
         <translation>適用於大於以下大小的文件：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3097" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3142" />
         <source>Turned off in them:</source>
         <translation>在其中關閉：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3100" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3145" />
         <source>Highlighting, search and editing always work. Structure can be analyzed up to 256 MB at most: the analysis needs the whole text in memory.</source>
         <translation>醒目提示、搜尋和編輯一律可用。結構最多可分析 256 MB：分析需要將整個文字放入記憶體。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3104" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3149" />
         <source>Read-only</source>
         <translation>唯讀</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3108" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3153" />
         <source>Large means more than:</source>
         <translation>大型檔案指大於：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3110" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3155" />
         <source>Saving rewrites the whole file; the bar above such a document says how much free space that needs. "Allow Editing" lifts the protection.</source>
         <translation>儲存會重寫整個檔案；此類文件上方的提示列會說明需要多少可用空間。「允許編輯」可解除保護。</translation>
     </message>
@@ -13371,22 +13426,22 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::PluginsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="103" />
+        <location filename="../src/app/PreferencesPages.cpp" line="104" />
         <source>Plugin</source>
         <translation>外掛程式</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="103" />
+        <location filename="../src/app/PreferencesPages.cpp" line="104" />
         <source>Description</source>
         <translation>描述</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="108" />
+        <location filename="../src/app/PreferencesPages.cpp" line="109" />
         <source>Error: %1</source>
         <translation>錯誤：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="120" />
+        <location filename="../src/app/PreferencesPages.cpp" line="121" />
         <source>Plugins are switched on or off when you press OK or Apply. They are loaded from the "plugins" folder next to w+ and from your user data folder.</source>
         <translation>按「確定」或「套用」時外掛程式會被開啟或關閉。它們從 w+ 旁的「plugins」資料夾和您的使用者資料資料夾載入。</translation>
     </message>
@@ -13395,36 +13450,36 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
     <name>wplus::PreferencesDialog</name>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3207" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3208" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3209" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3252" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3253" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3254" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3255" />
         <source>View</source>
         <translation>檢視</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3255" />
         <source>Graphic View</source>
         <translation>圖形檢視</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1330" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3171" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3216" />
         <source>Keyboard Shortcuts</source>
         <translation>鍵盤快速鍵</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1467" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3180" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3186" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3193" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3225" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3231" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3238" />
         <source>Plugins</source>
         <translation>外掛程式</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1639" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3216" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3261" />
         <source>Spelling</source>
         <translation>拼字</translation>
     </message>
@@ -13434,134 +13489,134 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
         <translation>偏好設定</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3159" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3223" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3204" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3268" />
         <source>General</source>
         <translation>一般</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3164" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3209" />
         <source>Profiles</source>
         <translation>設定檔</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3165" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3210" />
         <source>New Documents</source>
         <translation>新文件</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3166" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3211" />
         <source>Session</source>
         <translation>工作階段</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3167" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3212" />
         <source>File Associations</source>
         <translation>檔案關聯</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3168" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3213" />
         <source>Toolbar</source>
         <translation>工具列</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3172" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3176" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3217" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3221" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3251" />
         <source>Appearance</source>
         <translation>外觀</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3176" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3221" />
         <source>Themes</source>
         <translation>佈景主題</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3194" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3239" />
         <source>Plugins for more file types will be listed here.</source>
         <translation>更多檔案類型的外掛程式將列在此處。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3196" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3197" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3200" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3203" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3241" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3242" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3245" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3248" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3250" />
         <source>Formatting</source>
         <translation>格式</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3197" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3242" />
         <source>Editor Behavior</source>
         <translation>編輯器行為</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3200" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3245" />
         <source>Document Types</source>
         <translation>文件類型</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3203" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3248" />
         <source>Schemas</source>
         <translation>結構描述</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3250" />
         <source>Log Files</source>
         <translation>記錄檔</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3251" />
         <source>Colors</source>
         <translation>色彩</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3208" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3253" />
         <source>Text Editor</source>
         <translation>文字編輯器</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3209" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3254" />
         <source>Hex View</source>
         <translation>十六進位檢視</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3211" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3256" />
         <source>Search</source>
         <translation>搜尋</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3212" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3257" />
         <source>Projects</source>
         <translation>專案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3213" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3258" />
         <source>Notes and Markers</source>
         <translation>附註和標記</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3214" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3259" />
         <source>Git</source>
         <translation>Git</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3217" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3262" />
         <source>Print</source>
         <translation>列印</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3218" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3263" />
         <source>API</source>
         <translation>API</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3220" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3265" />
         <source>Network</source>
         <translation>網路</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3222" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3267" />
         <source>Performance</source>
         <translation>效能</translation>
     </message>
@@ -13569,117 +13624,117 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::PrintPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="423" />
+        <location filename="../src/app/PreferencesPages.cpp" line="424" />
         <source>Line numbers</source>
         <translation>行號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="424" />
+        <location filename="../src/app/PreferencesPages.cpp" line="425" />
         <source>Syntax colors (otherwise black text)</source>
         <translation>語法色彩（否則為黑色文字）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="425" />
+        <location filename="../src/app/PreferencesPages.cpp" line="426" />
         <source>Highlights (Edit &gt; Highlight)</source>
         <translation>醒目提示（編輯 &gt; 醒目提示）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="426" />
+        <location filename="../src/app/PreferencesPages.cpp" line="427" />
         <source>A mark in front of bookmarked lines</source>
         <translation>在有書籤的行前加標記</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="427" />
+        <location filename="../src/app/PreferencesPages.cpp" line="428" />
         <source>A form feed character starts a new page</source>
         <translation>換頁字元開始新的一頁</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="436" />
+        <location filename="../src/app/PreferencesPages.cpp" line="437" />
         <source> mm</source>
         <translation> mm</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="447" />
+        <location filename="../src/app/PreferencesPages.cpp" line="448" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="452" />
+        <location filename="../src/app/PreferencesPages.cpp" line="453" />
         <source>Margins</source>
         <translation>邊界</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="454" />
+        <location filename="../src/app/PreferencesPages.cpp" line="455" />
         <source>Top:</source>
         <translation>上：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="456" />
+        <location filename="../src/app/PreferencesPages.cpp" line="457" />
         <source>Bottom:</source>
         <translation>下：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="458" />
+        <location filename="../src/app/PreferencesPages.cpp" line="459" />
         <source>Left:</source>
         <translation>左：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="460" />
+        <location filename="../src/app/PreferencesPages.cpp" line="461" />
         <source>Right:</source>
         <translation>右：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="463" />
+        <location filename="../src/app/PreferencesPages.cpp" line="464" />
         <source>Header and footer</source>
         <translation>頁首和頁尾</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="465" />
+        <location filename="../src/app/PreferencesPages.cpp" line="466" />
         <source>Left</source>
         <translation>左</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="466" />
+        <location filename="../src/app/PreferencesPages.cpp" line="467" />
         <source>Center</source>
         <translation>置中</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="467" />
+        <location filename="../src/app/PreferencesPages.cpp" line="468" />
         <source>Right</source>
         <translation>右</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="468" />
+        <location filename="../src/app/PreferencesPages.cpp" line="469" />
         <source>Header:</source>
         <translation>頁首：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="469" />
+        <location filename="../src/app/PreferencesPages.cpp" line="470" />
         <source>Footer:</source>
         <translation>頁尾：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="473" />
+        <location filename="../src/app/PreferencesPages.cpp" line="474" />
         <source>&amp;f file name, &amp;F full path, &amp;p page, &amp;P number of pages, &amp;d date, &amp;t time, &amp;&amp; an ampersand. Empty parts print nothing.</source>
         <translation>&amp;f 檔名，&amp;F 完整路徑，&amp;p 頁碼，&amp;P 總頁數，&amp;d 日期，&amp;t 時間，&amp;&amp; 一個 &amp; 符號。空的部分不列印任何內容。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="480" />
+        <location filename="../src/app/PreferencesPages.cpp" line="481" />
         <source>Printed with the text</source>
         <translation>與文字一起列印</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="485" />
+        <location filename="../src/app/PreferencesPages.cpp" line="486" />
         <source>Font size:</source>
         <translation>字型大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="486" />
+        <location filename="../src/app/PreferencesPages.cpp" line="487" />
         <source>Paper of the PDF export:</source>
         <translation>PDF 匯出的紙張：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="488" />
+        <location filename="../src/app/PreferencesPages.cpp" line="489" />
         <source>The editor's font is used. Long lines are wrapped. The paper for printing is chosen in the print dialog.</source>
         <translation>使用編輯器的字型。長行會自動換行。列印用的紙張在列印對話方塊中選擇。</translation>
     </message>
@@ -13687,22 +13742,22 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::ProjectsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="620" />
+        <location filename="../src/app/PreferencesPages.cpp" line="631" />
         <source>Project folder</source>
         <translation>專案資料夾</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="622" />
+        <location filename="../src/app/PreferencesPages.cpp" line="633" />
         <source>Always a project:</source>
         <translation>一律是專案：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="623" />
+        <location filename="../src/app/PreferencesPages.cpp" line="634" />
         <source>A project without the above:</source>
         <translation>沒有上述內容時的專案：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="624" />
+        <location filename="../src/app/PreferencesPages.cpp" line="635" />
         <source>From a file's folder upward, the nearest folder with one of the first names is the project (version control, IDE folders, solutions). Without one, the topmost folder of an unbroken chain with one of the second names (build files) is taken. Names separated by ';', with * and ? as wildcards; empty: the names shown. Your home folder is never a project. Used by project macros (Macro menu) and the folder tree.</source>
         <translation>從檔案所在資料夾向上，最近的包含第一類名稱之一的資料夾即為專案（版本控制、IDE 資料夾、方案）。如果沒有，則取包含第二類名稱之一（建置檔案）的連續鏈中最頂層的資料夾。名稱以「;」分隔，* 和 ? 為萬用字元；為空時使用顯示的名稱。您的主資料夾永遠不是專案。用於專案巨集（巨集選單）和資料夾樹狀結構。</translation>
     </message>
@@ -13785,22 +13840,22 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
         <translation>建議</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControlSession.cpp" line="435" />
+        <location filename="../src/app/RemoteControlSession.cpp" line="438" />
         <source>A program on the command line wants to end w+. Allow it?</source>
         <translation>命令列上的一個程式想要結束 w+。允許嗎？</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="182" />
+        <location filename="../src/app/RemoteControl.cpp" line="184" />
         <source>Command line: %1</source>
         <translation>命令列：%1</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="281" />
+        <location filename="../src/app/RemoteControl.cpp" line="283" />
         <source>Command Line</source>
         <translation>命令列</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="566" />
+        <location filename="../src/app/RemoteControl.cpp" line="568" />
         <source>A program wants to save "%1" over the existing file
 %2.
 
@@ -13811,7 +13866,7 @@ Replace that file?</source>
 取代該檔案嗎？</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="978" />
+        <location filename="../src/app/RemoteControl.cpp" line="980" />
         <source>A program wants to delete the settings profile "%1".
 
 Delete it?</source>
@@ -13820,7 +13875,7 @@ Delete it?</source>
 刪除嗎？</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="1025" />
+        <location filename="../src/app/RemoteControl.cpp" line="1027" />
         <source>A program wants to delete the settings restore point "%1".
 
 Delete it?</source>
@@ -13832,27 +13887,27 @@ Delete it?</source>
 <context>
     <name>wplus::RunMultipleDialog</name>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="496" />
+        <location filename="../src/app/MacroDialogs.cpp" line="497" />
         <source>Run</source>
         <translation>執行</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="497" />
+        <location filename="../src/app/MacroDialogs.cpp" line="498" />
         <source>Run until the end of the file</source>
         <translation>執行到檔案結尾</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="500" />
+        <location filename="../src/app/MacroDialogs.cpp" line="501" />
         <source>Run Macro Multiple Times</source>
         <translation>多次執行巨集</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="507" />
+        <location filename="../src/app/MacroDialogs.cpp" line="508" />
         <source> times</source>
         <translation> 次</translation>
     </message>
     <message>
-        <location filename="../src/app/MacroDialogs.cpp" line="515" />
+        <location filename="../src/app/MacroDialogs.cpp" line="516" />
         <source>&amp;Macro:</source>
         <translation>巨集(&amp;M)：</translation>
     </message>
@@ -13891,29 +13946,33 @@ Delete it?</source>
     </message>
     <message>
         <location filename="../src/app/MacroDialogs.cpp" line="124" />
+        <source>Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro &gt; Output.</source>
+        <translation>變數：$(FILE)、$(FILE_DIR)、$(FILE_NAME)、$(FILE_BASE)（不含副檔名）、$(PROJECT_DIR)、$(SELECTION)、$(LINE)；每個值都維持為一個引數（自動加上引號）。工作資料夾為空時使用專案資料夾（否則使用檔案所在資料夾）。輸出顯示在「巨集 &gt; 輸出」中。</translation>
+    </message>
+    <message>
         <source>Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE). An empty working folder is the project's folder (else the file's). The output appears in Macro &gt; Output.</source>
-        <translation>變數：$(FILE)、$(FILE_DIR)、$(FILE_NAME)、$(FILE_BASE)（不含副檔名）、$(PROJECT_DIR)、$(SELECTION)、$(LINE)。工作資料夾為空時使用專案資料夾（否則使用檔案所在資料夾）。輸出顯示在「巨集 &gt; 輸出」中。</translation>
+        <translation type="vanished">變數：$(FILE)、$(FILE_DIR)、$(FILE_NAME)、$(FILE_BASE)（不含副檔名）、$(PROJECT_DIR)、$(SELECTION)、$(LINE)。工作資料夾為空時使用專案資料夾（否則使用檔案所在資料夾）。輸出顯示在「巨集 &gt; 輸出」中。</translation>
     </message>
 </context>
 <context>
     <name>wplus::SchemaLibrary</name>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="324" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="386" />
         <source>The schema %1 is no valid XML Schema: %2</source>
         <translation>結構描述 %1 不是有效的 XML Schema：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="415" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="480" />
         <source>The schema %1 is no valid JSON.</source>
         <translation>結構描述 %1 不是有效的 JSON。</translation>
     </message>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="483" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="561" />
         <source>The schema %1 could not be loaded: %2</source>
         <translation>無法載入結構描述 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/SchemaLibrary.cpp" line="484" />
+        <location filename="../src/app/SchemaLibrary.cpp" line="562" />
         <source>no valid JSON</source>
         <translation>不是有效的 JSON</translation>
     </message>
@@ -13921,27 +13980,37 @@ Delete it?</source>
 <context>
     <name>wplus::SchemaPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2158" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2185" />
         <source>Check JSON, YAML and XML files against their schema (JSON Schema, XSD)</source>
         <translation>依結構描述（JSON Schema、XSD）檢查 JSON、YAML 和 XML 檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2160" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2187" />
         <source>Find the schema by the file name (e.g. package.json, composer.json, docker-compose.yml, pom.xml, .csproj)</source>
         <translation>依檔名尋找結構描述（例如 package.json、composer.json、docker-compose.yml、pom.xml、.csproj）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2165" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2195" />
         <source>Own assignments (before the catalog)</source>
         <translation>自己的指派（優先於目錄）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2168" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2198" />
         <source>One per line: file pattern = schema. The schema is a file (relative paths: in %1) or an address; a .xsd is an XML Schema for XML files. What the document names itself comes first: "$schema" (JSON), "# yaml-language-server: $schema=..." (YAML), xsi:schemaLocation (XML).</source>
         <translation>每行一條：檔案模式 = 結構描述。結構描述是一個檔案（相對路徑：位於 %1 中）或一個位址；.xsd 是用於 XML 檔案的 XML Schema。文件自己指定的優先："$schema"（JSON）、"# yaml-language-server: $schema=..."（YAML）、xsi:schemaLocation（XML）。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2179" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2210" />
+        <source>Download without asking from:</source>
+        <translation>無需詢問即從以下伺服器下載：</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="2212" />
+        <source>A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.</source>
+        <translation>文件自身指定的結構描述僅從 %1 和上方的伺服器無需詢問即下載；對於其他伺服器，w+ 會先詢問，因為下載會讓伺服器得知檔案已被開啟。目錄和你自己指派的結構描述一律會載入。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="2217" />
         <source>Mismatches are marked as warnings; keys and values of the schema are offered first when completing, and the mouse over a key shows its description. Common schemas come with w+; online, others are downloaded when a document needs them and kept, in offline mode never.</source>
         <translation>不符之處標記為警告；完成時優先提供結構描述中的鍵和值，滑鼠停留在鍵上會顯示其說明。常用結構描述隨 w+ 提供；線上時，其他結構描述會在文件需要時下載並保留，離線模式下從不下載。</translation>
     </message>
@@ -14141,122 +14210,122 @@ Documents open in w+ are changed there (undo is possible, they are not saved). A
 <context>
     <name>wplus::SearchPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="743" />
+        <location filename="../src/app/PreferencesPages.cpp" line="754" />
         <source>Start with the options used last</source>
         <translation>以上次使用的選項開始</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="745" />
+        <location filename="../src/app/PreferencesPages.cpp" line="756" />
         <source>Match case</source>
         <translation>區分大小寫</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="746" />
+        <location filename="../src/app/PreferencesPages.cpp" line="757" />
         <source>Whole words only</source>
         <translation>僅全字相符</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="747" />
+        <location filename="../src/app/PreferencesPages.cpp" line="758" />
         <source>Wrap around</source>
         <translation>循環尋找</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="757" />
+        <location filename="../src/app/PreferencesPages.cpp" line="768" />
         <source>Normal</source>
         <translation>一般</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="758" />
+        <location filename="../src/app/PreferencesPages.cpp" line="769" />
         <source>Extended (\n, \t, \0, \x..)</source>
         <translation>擴充（\n、\t、\0、\x..）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="759" />
+        <location filename="../src/app/PreferencesPages.cpp" line="770" />
         <source>Regular expression</source>
         <translation>規則運算式</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="761" />
+        <location filename="../src/app/PreferencesPages.cpp" line="772" />
         <source>The selected text</source>
         <translation>選取的文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="762" />
+        <location filename="../src/app/PreferencesPages.cpp" line="773" />
         <source>The selected text, or the word at the cursor</source>
         <translation>選取的文字，或游標處的單字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="763" />
+        <location filename="../src/app/PreferencesPages.cpp" line="774" />
         <source>Nothing (the last search)</source>
         <translation>無（上次搜尋）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="767" />
+        <location filename="../src/app/PreferencesPages.cpp" line="778" />
         <source>e.g. .git; node_modules; build*</source>
         <translation>例如 .git; node_modules; build*</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="770" />
+        <location filename="../src/app/PreferencesPages.cpp" line="781" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="771" />
+        <location filename="../src/app/PreferencesPages.cpp" line="782" />
         <source>No limit</source>
         <translation>無限制</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="777" />
+        <location filename="../src/app/PreferencesPages.cpp" line="788" />
         <source>Find and replace</source>
         <translation>尋找和取代</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="780" />
+        <location filename="../src/app/PreferencesPages.cpp" line="791" />
         <source>Otherwise search mode:</source>
         <translation>否則的搜尋模式：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="784" />
+        <location filename="../src/app/PreferencesPages.cpp" line="795" />
         <source>Search text when opening:</source>
         <translation>開啟時的搜尋文字：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="785" />
+        <location filename="../src/app/PreferencesPages.cpp" line="796" />
         <source>Entries in the history lists:</source>
         <translation>歷程記錄清單中的項目：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="787" />
+        <location filename="../src/app/PreferencesPages.cpp" line="798" />
         <source>Find in Files</source>
         <translation>在檔案中尋找</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="789" />
+        <location filename="../src/app/PreferencesPages.cpp" line="800" />
         <source>Skip folders:</source>
         <translation>略過資料夾：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="790" />
+        <location filename="../src/app/PreferencesPages.cpp" line="801" />
         <source>Skip files larger than:</source>
         <translation>略過大於以下大小的檔案：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="791" />
+        <location filename="../src/app/PreferencesPages.cpp" line="802" />
         <source>Folder names separated by ';', with * and ? as wildcards. Open documents are always searched in their current text.</source>
         <translation>資料夾名稱以「;」分隔，* 和 ? 為萬用字元。開啟的文件一律依其目前文字搜尋。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="795" />
+        <location filename="../src/app/PreferencesPages.cpp" line="806" />
         <source>Search on the Internet</source>
         <translation>在網際網路上搜尋</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="797" />
+        <location filename="../src/app/PreferencesPages.cpp" line="808" />
         <source>Address:</source>
         <translation>位址：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="798" />
+        <location filename="../src/app/PreferencesPages.cpp" line="809" />
         <source>%s stands for the selected text or the word at the cursor.</source>
         <translation>%s 代表選取的文字或游標處的單字。</translation>
     </message>
@@ -14394,62 +14463,62 @@ Documents open in w+ are changed there (undo is possible, they are not saved). A
 <context>
     <name>wplus::SessionPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="342" />
+        <location filename="../src/app/PreferencesPages.cpp" line="343" />
         <source>Reopen the files of the last session</source>
         <translation>重新開啟上次工作階段的檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="344" />
+        <location filename="../src/app/PreferencesPages.cpp" line="345" />
         <source>Keep unsaved changes when closing w+ (no question)</source>
         <translation>關閉 w+ 時保留未儲存的變更（不詢問）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="347" />
+        <location filename="../src/app/PreferencesPages.cpp" line="348" />
         <source>Keep bookmarks and highlights</source>
         <translation>保留書籤和醒目提示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="352" />
+        <location filename="../src/app/PreferencesPages.cpp" line="353" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="355" />
+        <location filename="../src/app/PreferencesPages.cpp" line="356" />
         <source> s</source>
         <translation> 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="358" />
+        <location filename="../src/app/PreferencesPages.cpp" line="359" />
         <source>No list</source>
         <translation>無清單</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="362" />
+        <location filename="../src/app/PreferencesPages.cpp" line="363" />
         <source>Session</source>
         <translation>工作階段</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="368" />
+        <location filename="../src/app/PreferencesPages.cpp" line="369" />
         <source>Back up unsaved documents up to:</source>
         <translation>備份未儲存的文件，最大：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="369" />
+        <location filename="../src/app/PreferencesPages.cpp" line="370" />
         <source>Back up after the last change:</source>
         <translation>最後一次變更後備份：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="371" />
+        <location filename="../src/app/PreferencesPages.cpp" line="372" />
         <source>Unsaved changes are backed up shortly after each change, so they also survive a crash or a Windows shutdown. For larger documents w+ asks before closing, and can stop a shutdown until you decide.</source>
         <translation>未儲存的變更會在每次變更後不久備份，因此也能在當機或 Windows 關機後保留。對於較大的文件，w+ 會在關閉前詢問，並可阻止關機直到您做出決定。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="376" />
+        <location filename="../src/app/PreferencesPages.cpp" line="377" />
         <source>Recent files</source>
         <translation>最近的檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="378" />
+        <location filename="../src/app/PreferencesPages.cpp" line="379" />
         <source>Files in File &gt; Recent Files:</source>
         <translation>「檔案 &gt; 最近的檔案」中的檔案：</translation>
     </message>
@@ -14556,47 +14625,47 @@ Documents open in w+ are changed there (undo is possible, they are not saved). A
 <context>
     <name>wplus::ShortcutsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1687" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1714" />
         <source>Filter by command or key</source>
         <translation>依命令或按鍵篩選</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1692" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
         <source>Command</source>
         <translation>命令</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1692" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
         <source>Shortcut</source>
         <translation>快速鍵</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1698" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1725" />
         <source>&amp;None</source>
         <translation>無(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1700" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1727" />
         <source>&amp;Default</source>
         <translation>預設(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1702" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1729" />
         <source>Reset &amp;All</source>
         <translation>全部重設(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1708" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1735" />
         <source>Shortcut:</source>
         <translation>快速鍵：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1720" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1747" />
         <source>Select a command and press the keys. Commands of formats, plugins and API requests are listed while they are in a menu.</source>
         <translation>選擇一個命令並按下按鍵。格式、外掛程式和 API 請求的命令在其位於選單中時列出。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1846" />
         <source>%1 was removed from: %2</source>
         <translation>%1 已從以下位置移除：%2</translation>
     </message>
@@ -14635,140 +14704,140 @@ Documents open in w+ are changed there (undo is possible, they are not saved). A
 <context>
     <name>wplus::SpellingPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1894" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1921" />
         <source>Check spelling while typing</source>
         <translation>輸入時檢查拼字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1896" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1923" />
         <source>Check grammar (repeated words, spaces around punctuation, capitals after a sentence)</source>
         <translation>檢查文法（重複的字詞、標點周圍的空格、句首大寫）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1898" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2124" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1925" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2151" />
         <source>&amp;Download</source>
         <translation>下載(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1899" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1926" />
         <source>&amp;Remove</source>
         <translation>移除(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1901" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1928" />
         <source>Text in strings (only strings with text, not names such as "user_id")</source>
         <translation>字串中的文字（僅限包含文字的字串，不包括 "user_id" 之類的名稱）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1902" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1929" />
         <source>Comments</source>
         <translation>註解</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1903" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1930" />
         <source>Skip words in capitals (HTTP, TODO)</source>
         <translation>略過全大寫的字詞（HTTP、TODO）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1910" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1937" />
         <source>Language</source>
         <translation>語言</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1910" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1937" />
         <source>Dictionary</source>
         <translation>字典</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1920" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1947" />
         <source>One word per line</source>
         <translation>每行一個字詞</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1925" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1952" />
         <source>Languages</source>
         <translation>語言</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1934" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1961" />
         <source>Ticked languages are checked; a word is right if one of them knows it. None ticked: the system's language and English. Chinese has no dictionary and is not checked.</source>
         <translation>勾選的語言會被檢查；只要其中一種語言認識某個字詞，它就是正確的。未勾選任何語言時：使用系統語言和英文。中文沒有字典，不會被檢查。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1939" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1966" />
         <source>In program code and data files</source>
         <translation>在程式碼和資料檔案中</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1945" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1972" />
         <source>Own words</source>
         <translation>自己的字詞</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1955" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1982" />
         <source>Download</source>
         <translation>下載</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1958" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1985" />
         <source>Address:</source>
         <translation>位址：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1959" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1986" />
         <source>%1 stands for the language. The dictionaries are Hunspell files from LibreOffice and others; their licenses differ (GPL, LGPL, MPL, BSD ...) and are kept next to each dictionary. Only the dictionary is fetched; nothing is sent.</source>
         <translation>%1 代表語言。字典是來自 LibreOffice 等的 Hunspell 檔案；它們的授權各不相同（GPL、LGPL、MPL、BSD ...），並與每個字典一起保存。只取得字典；不會傳送任何內容。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1981" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2008" />
         <source>Downloading %1 ...</source>
         <translation>正在下載 %1 ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1988" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2015" />
         <source>%1 removed.</source>
         <translation>已移除 %1。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1992" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2019" />
         <source>%1 is installed.</source>
         <translation>已安裝 %1。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1993" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2020" />
         <source>%1 could not be downloaded: %2</source>
         <translation>無法下載 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2060" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2087" />
         <source>Offline mode: dictionaries are not downloaded. More languages can be copied into one of these folders (a folder per language with index.aff and index.dic):
 %1</source>
         <translation>離線模式：不下載字典。可以將更多語言複製到以下資料夾之一（每種語言一個資料夾，包含 index.aff 和 index.dic）：
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2102" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2129" />
         <source>Downloading ...</source>
         <translation>正在下載 ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2103" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2130" />
         <source>Not installed</source>
         <translation>未安裝</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2104" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2131" />
         <source>Installed</source>
         <translation>已安裝</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2105" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2132" />
         <source>Comes with w+</source>
         <translation>隨 w+ 提供</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2124" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2151" />
         <source>Download &amp;Again</source>
         <translation>重新下載(&amp;A)</translation>
     </message>
@@ -15020,137 +15089,156 @@ struct HEADER {
 <context>
     <name>wplus::TextEditorPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1183" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1194" />
         <source>Show line numbers</source>
         <translation>顯示行號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1184" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1195" />
         <source>Show the change bar</source>
         <translation>顯示變更列</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1185" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1196" />
         <source>Highlight the current line</source>
         <translation>醒目提示目前行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1187" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1198" />
         <source>Highlight other occurrences of the selected text</source>
         <translation>醒目提示選取文字的其他出現</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1188" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1199" />
         <source>Show the page width guide</source>
         <translation>顯示頁面寬度參考線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1191" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1202" />
         <source>Mark continued lines in the gutter</source>
         <translation>在邊欄中標記續行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1193" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1204" />
         <source>Auto-Sign: close brackets and quotes, indent and add commas while typing</source>
         <translation>Auto-Sign：輸入時關閉括號和引號、縮排並加入逗號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1195" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1206" />
         <source>Show hints with a dotted underline (e.g. unknown variables in scripts)</source>
         <translation>以點狀底線顯示提示（例如指令碼中的未知變數）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1197" />
         <source>Show the names of parameters in front of arguments on the line with the cursor</source>
-        <translation>在游標所在行的引數前顯示參數名稱</translation>
+        <translation type="vanished">在游標所在行的引數前顯示參數名稱</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1199" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1207" />
+        <source>Show the names of parameters in front of arguments</source>
+        <translation>在引數前顯示參數名稱</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1210" />
         <source>Format structured files for display (e.g. minified JSON); the file is not changed</source>
         <translation>格式化結構化檔案以供顯示（例如壓縮的 JSON）；檔案不會變更</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1201" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1212" />
         <source>Show spaces and tabs</source>
         <translation>顯示空格和定位字元</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1202" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1213" />
         <source>Show line endings</source>
         <translation>顯示行尾符號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1204" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1215" />
         <source>Show control characters (NUL, ESC, ...)</source>
         <translation>顯示控制字元（NUL、ESC、...）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1205" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1216" />
         <source>Blinking cursor</source>
         <translation>游標閃爍</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1221" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1213" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1224" />
         <source> columns</source>
         <translation> 欄</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1215" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1226" />
         <source>Off</source>
         <translation>關</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1216" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1227" />
         <source>At the window width</source>
         <translation>依視窗寬度</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1217" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1228" />
         <source>At the page width</source>
         <translation>依頁面寬度</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1220" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1231" />
+        <source>On every line</source>
+        <translation>所有行</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1232" />
+        <source>Only on the line with the cursor</source>
+        <translation>僅游標所在行</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1235" />
         <source>Editor</source>
         <translation>編輯器</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1225" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1241" />
+        <source>Where:</source>
+        <translation>位置:</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1248" />
         <source>Cursor</source>
         <translation>游標</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1228" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1251" />
         <source>Width:</source>
         <translation>寬度：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1230" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1253" />
         <source>Page width and word wrap</source>
         <translation>頁面寬度和自動換行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1233" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1256" />
         <source>Page width:</source>
         <translation>頁面寬度：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1234" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1257" />
         <source>Word wrap:</source>
         <translation>自動換行：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1261" />
         <source>Invisible characters</source>
         <translation>不可見字元</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1242" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1265" />
         <source>Bytes that are not valid in the encoding are always shown.</source>
         <translation>在編碼中無效的位元組一律會顯示。</translation>
     </message>
@@ -15196,666 +15284,666 @@ struct HEADER {
 <context>
     <name>wplus::ThemesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2466" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
         <source>Color</source>
         <translation>色彩</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2466" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
         <source>Value</source>
         <translation>值</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2471" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2516" />
         <source>&amp;New</source>
         <translation>新增(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2473" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2518" />
         <source>A new theme as a copy of the selected one</source>
         <translation>作為所選佈景主題副本的新佈景主題</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2474" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2519" />
         <source>&amp;Delete</source>
         <translation>刪除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2476" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2521" />
         <source>&amp;Import...</source>
         <translation>匯入(&amp;I)...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2477" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2522" />
         <source>E&amp;xport...</source>
         <translation>匯出(&amp;X)...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2478" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2523" />
         <source>&amp;Choose Color...</source>
         <translation>選擇色彩(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2506" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2551" />
         <source>Name:</source>
         <translation>名稱：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2507" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2552" />
         <source>Based on:</source>
         <translation>基於：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2521" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2566" />
         <source>The ticked theme is used. Built-in themes cannot be changed: make a copy with New. A color is changed by double-clicking its value or with Choose Color.</source>
         <translation>使用勾選的佈景主題。內建佈景主題不能變更：請用「新增」複製一份。按兩下色彩值或使用「選擇色彩」可變更色彩。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2577" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2582" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2627" />
         <source>Import Theme</source>
         <translation>匯入佈景主題</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2577" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2594" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2639" />
         <source>Themes (*.json)</source>
         <translation>佈景主題 (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2582" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2627" />
         <source>%1 is not a w+ theme.</source>
         <translation>%1 不是 w+ 佈景主題。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2593" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2638" />
         <source>Export Theme</source>
         <translation>匯出佈景主題</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2663" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2708" />
         <source>System (light or dark)</source>
         <translation>跟隨系統（淺色或深色）</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2665" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2727" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2710" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2666" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2727" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2711" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
         <source>Light</source>
         <translation>淺色</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2690" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2735" />
         <source>My Theme %1</source>
         <translation>我的佈景主題 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2754" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
         <source>Background</source>
         <translation>背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2754" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2755" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2756" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2757" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2758" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2759" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2760" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2761" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2762" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2763" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2764" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2765" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2766" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2767" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2768" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2769" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2770" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
         <source>Editor</source>
         <translation>編輯器</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2755" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
         <source>Text</source>
         <translation>文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2756" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
         <source>Line number area</source>
         <translation>行號區域</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2757" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
         <source>Line numbers</source>
         <translation>行號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2758" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
         <source>Number of the current line</source>
         <translation>目前行的行號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2759" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
         <source>Current line</source>
         <translation>目前行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2760" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
         <source>Selection</source>
         <translation>選取內容</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2761" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
         <source>Same text as the selection</source>
         <translation>與選取內容相同的文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2762" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
         <source>Cursor</source>
         <translation>游標</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2763" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
         <source>Page width line</source>
         <translation>頁面寬度線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2764" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
         <source>Change bar: not saved</source>
         <translation>變更列：未儲存</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2765" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
         <source>Change bar: saved</source>
         <translation>變更列：已儲存</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2766" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
         <source>Change bar: added since the last commit</source>
         <translation>變更列：自上次提交以來新增</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2767" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
         <source>Change bar: changed since the last commit</source>
         <translation>變更列：自上次提交以來變更</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2768" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
         <source>Change bar: deleted since the last commit</source>
         <translation>變更列：自上次提交以來刪除</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2769" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
         <source>Blame column: newest changes</source>
         <translation>追溯欄：最新的變更</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2770" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
         <source>Invisible characters</source>
         <translation>不可見字元</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
         <source>Control characters: background</source>
         <translation>控制字元：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
         <source>Control characters: text</source>
         <translation>控制字元：文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2773" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
         <source>Keys</source>
         <translation>按鍵</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2773" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2774" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2775" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2777" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2778" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2779" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2780" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2781" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2782" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2783" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2784" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2785" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2786" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2787" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2788" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2789" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2790" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2791" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
         <source>Syntax</source>
         <translation>語法</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2774" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
         <source>Strings</source>
         <translation>字串</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2775" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
         <source>Numbers</source>
         <translation>數字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
         <source>true / false</source>
         <translation>true / false</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2777" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2778" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
         <source>Punctuation</source>
         <translation>標點符號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2779" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
         <source>Comments</source>
         <translation>註解</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2780" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
         <source>INI sections</source>
         <translation>INI 區段</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2781" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
         <source>XML/HTML tags</source>
         <translation>XML/HTML 標籤</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2782" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
         <source>XML/HTML attributes</source>
         <translation>XML/HTML 屬性</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2783" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
         <source>Invalid text</source>
         <translation>無效文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2784" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
         <source>Keywords</source>
         <translation>關鍵字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2785" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
         <source>Types</source>
         <translation>類型</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2786" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
         <source>Built-in commands</source>
         <translation>內建命令</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2787" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
         <source>Program calls</source>
         <translation>程式呼叫</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2788" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
         <source>Variables</source>
         <translation>變數</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2789" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
         <source>Directives</source>
         <translation>指示詞</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2790" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
         <source>Labels</source>
         <translation>標籤</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2791" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
         <source>Operators</source>
         <translation>運算子</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2792" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2865" />
         <source>Errors</source>
         <translation>錯誤</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2792" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2793" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2794" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2795" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2796" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2797" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2798" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2838" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2839" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2840" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2841" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2842" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2843" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2844" />
         <source>Log files</source>
         <translation>記錄檔</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2793" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2838" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2866" />
         <source>Warnings</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2794" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2839" />
         <source>Information</source>
         <translation>資訊</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2795" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2840" />
         <source>Debug</source>
         <translation>Debug</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2796" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2841" />
         <source>Trace</source>
         <translation>Trace</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2797" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2842" />
         <source>Time stamps</source>
         <translation>時間戳記</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2798" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2843" />
         <source>Error lines: background</source>
         <translation>錯誤行：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2844" />
         <source>Warning lines: background</source>
         <translation>警告行：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2845" />
         <source>Headings</source>
         <translation>標題</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2845" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2846" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2847" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2848" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2850" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2852" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
         <source>Markdown and links</source>
         <translation>Markdown 和連結</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2846" />
         <source>Links</source>
         <translation>連結</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2847" />
         <source>Link under the mouse</source>
         <translation>滑鼠下的連結</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2848" />
         <source>Link under the mouse: background</source>
         <translation>滑鼠下的連結：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
         <source>Markup (** # &gt;)</source>
         <translation>標記 (** # &gt;)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2850" />
         <source>Quotes</source>
         <translation>引言</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
         <source>Code</source>
         <translation>程式碼</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2852" />
         <source>Code: background</source>
         <translation>程式碼：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
         <source>Rules</source>
         <translation>分隔線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2854" />
         <source>Bytes 00</source>
         <translation>位元組 00</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2854" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2858" />
         <source>Hex view</source>
         <translation>十六進位檢視</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
         <source>Control bytes</source>
         <translation>控制位元組</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
         <source>Bytes 80-FF</source>
         <translation>位元組 80-FF</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
         <source>Byte at the cursor</source>
         <translation>游標處的位元組</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2858" />
         <source>Changed bytes</source>
         <translation>變更的位元組</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
         <source>Brackets</source>
         <translation>括號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2861" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2862" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2863" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2864" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2894" />
         <source>Brackets and folding</source>
         <translation>括號和摺疊</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
         <source>Block around the cursor</source>
         <translation>游標周圍的區塊</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2861" />
         <source>Brackets of that block</source>
         <translation>該區塊的括號</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2862" />
         <source>Fold markers</source>
         <translation>摺疊標記</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2863" />
         <source>Folded text: background</source>
         <translation>摺疊的文字：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2864" />
         <source>Folded text</source>
         <translation>摺疊的文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2865" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2866" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2867" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2868" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2869" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2870" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2871" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2896" />
         <source>Marks</source>
         <translation>標記</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2867" />
         <source>Hints</source>
         <translation>提示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2868" />
         <source>Spelling mistakes</source>
         <translation>拼字錯誤</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2869" />
         <source>Grammar mistakes</source>
         <translation>文法錯誤</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2870" />
         <source>Lines a tooltip points at</source>
         <translation>工具提示所指的行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2871" />
         <source>Bookmarks</source>
         <translation>書籤</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2872" />
         <source>Notes: stripe and frame</source>
         <translation>附註：條紋和框線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2872" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2873" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2874" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2875" />
         <source>Notes</source>
         <translation>附註</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2873" />
         <source>Noted text: background</source>
         <translation>已附註的文字：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2874" />
         <source>Notes column</source>
         <translation>附註欄</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2875" />
         <source>Note: background</source>
         <translation>附註：背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2876" />
         <source>Changed lines</source>
         <translation>變更的行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2876" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2877" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2878" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2879" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2880" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2881" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2882" />
         <source>Compare</source>
         <translation>比較</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2877" />
         <source>Changed words</source>
         <translation>變更的字詞</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2878" />
         <source>Lines only on the left</source>
         <translation>僅左側的行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2879" />
         <source>Lines only on the right</source>
         <translation>僅右側的行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2880" />
         <source>Filler rows</source>
         <translation>填補行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2881" />
         <source>Filler rows: hatching</source>
         <translation>填補行：陰影線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2882" />
         <source>Current difference</source>
         <translation>目前差異</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2894" />
         <source>Brackets, depth %1</source>
         <translation>括號，深度 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2896" />
         <source>Highlight color %1</source>
         <translation>醒目提示色彩 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2898" />
         <source>Section %1</source>
         <translation>區段 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2898" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
         <source>Binary files</source>
         <translation>二進位檔案</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
         <source>Field %1 at the cursor</source>
         <translation>游標處的欄位 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2901" />
         <source>Other</source>
         <translation>其他</translation>
     </message>
@@ -16021,22 +16109,22 @@ struct HEADER {
 <context>
     <name>wplus::ToolbarPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="856" />
+        <location filename="../src/app/PreferencesPages.cpp" line="867" />
         <source>Show the toolbar</source>
         <translation>顯示工具列</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="861" />
+        <location filename="../src/app/PreferencesPages.cpp" line="872" />
         <source>%1 px</source>
         <translation>%1 px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="865" />
+        <location filename="../src/app/PreferencesPages.cpp" line="876" />
         <source>Icon size:</source>
         <translation>圖示大小：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="868" />
+        <location filename="../src/app/PreferencesPages.cpp" line="879" />
         <source>Choosing which buttons are shown will follow.</source>
         <translation>選擇顯示哪些按鈕的功能將在之後提供。</translation>
     </message>
@@ -16282,47 +16370,47 @@ struct HEADER {
 <context>
     <name>wplus::ViewPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1125" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1136" />
         <source>Show the minimap</source>
         <translation>顯示迷你地圖</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1131" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1142" />
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1134" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1145" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1137" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1148" />
         <source>Zoom</source>
         <translation>縮放</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1139" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1150" />
         <source>Zoom:</source>
         <translation>縮放：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1140" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1151" />
         <source>For the text and the hex view; Ctrl+mouse wheel and Ctrl+Plus/Minus change it too.</source>
         <translation>用於文字和十六進位檢視；Ctrl+滑鼠滾輪和 Ctrl+加號/減號也可變更。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1142" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1153" />
         <source>Minimap</source>
         <translation>迷你地圖</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1145" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1156" />
         <source>Width:</source>
         <translation>寬度：</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1150" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1161" />
         <source>The text editor and the hex view have pages of their own below View; the font is under Appearance.</source>
         <translation>文字編輯器和十六進位檢視在「檢視」下有各自的頁面；字型位於「外觀」下。</translation>
     </message>
@@ -17524,7 +17612,7 @@ struct HEADER {
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveInfo.cpp" line="106" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="305" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="314" />
         <source>Link</source>
         <translation>連結</translation>
     </message>
@@ -17663,46 +17751,47 @@ struct HEADER {
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveList.cpp" line="257" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="272" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="319" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="535" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="541" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="789" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="277" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="328" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="544" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="550" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="798" />
         <source>The archive ends in the middle of an entry.</source>
         <translation>封存檔在某個項目中間結束。</translation>
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveList.cpp" line="263" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="270" />
         <source>A header of the TAR archive is damaged.</source>
         <translation>TAR 封存檔的某個標頭已損毀。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="303" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="312" />
         <source>Hard link</source>
         <translation>硬連結</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="337" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="502" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="768" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="346" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="511" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="777" />
         <source>Store</source>
         <translation>儲存</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="347" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="768" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="356" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="777" />
         <source>Method %1</source>
         <translation>方法 %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="364" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="373" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="566" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="572" />
         <source>The archive's directory is missing: the file is incomplete or damaged.</source>
         <translation>缺少封存檔目錄：檔案不完整或已損毀。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="392" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="401" />
         <location filename="../src/plugins/archives/CompoundFile.cpp" line="22" />
         <location filename="../src/plugins/archives/CompoundFile.cpp" line="553" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="475" />
@@ -17720,72 +17809,72 @@ struct HEADER {
         <translation>封存檔目錄已損毀。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="507" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="516" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="405" />
         <source>The file names are encrypted: they can only be listed with the password.</source>
         <translation>檔名已加密：只能使用密碼列出。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="557" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="689" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="566" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="698" />
         <source>This is one part of an archive in several files; only the files of this part are listed.</source>
         <translation>這是由多個檔案組成的封存檔中的一部分；只列出此部分的檔案。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="613" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="679" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="622" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="688" />
         <location filename="../src/plugins/archives/LhaArj.cpp" line="18" />
         <source>A header of the archive is damaged.</source>
         <translation>封存檔的某個標頭已損毀。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="804" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="813" />
         <source>Some files continue in the cabinet before or after this one.</source>
         <translation>某些檔案延續到此 cabinet 之前或之後的 cabinet 中。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="820" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="829" />
         <source>Content</source>
         <translation>內容</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1250" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1259" />
         <source>The installer's header is damaged.</source>
         <translation>安裝程式的標頭已損毀。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1252" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1261" />
         <source>The installer is compressed with %1; listing its files is not supported yet.</source>
         <translation>安裝程式使用 %1 壓縮；尚不支援列出其檔案。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1353" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1364" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1362" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1373" />
         <source>The installer's data ends early.</source>
         <translation>安裝程式的資料過早結束。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1422" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1431" />
         <source>This is an Inno Setup installer; listing its files is not supported yet.</source>
         <translation>這是 Inno Setup 安裝程式；尚不支援列出其檔案。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1464" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1473" />
         <source>Inside the program, at offset %1.</source>
         <translation>位於程式內，位移 %1 處。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1466" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1475" />
         <source>Inside the program.</source>
         <translation>位於程式內。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1473" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1482" />
         <source>%1 at offset %2</source>
         <translation>%1 位於位移 %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1583" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1592" />
         <source>Program</source>
         <translation>程式</translation>
     </message>

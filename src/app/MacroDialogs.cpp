@@ -122,8 +122,9 @@ RunStepDialog::RunStepDialog(const MacroStep &step, QWidget *parent)
     layout->addWidget(m_saveAll);
     layout->addWidget(m_stopOnError);
     layout->addWidget(noteLabel(tr("Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), "
-                                   "$(PROJECT_DIR), $(SELECTION), $(LINE). An empty working folder is the project's "
-                                   "folder (else the file's). The output appears in Macro > Output."),
+                                   "$(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted "
+                                   "automatically). An empty working folder is the project's folder (else the file's). "
+                                   "The output appears in Macro > Output."),
                                 this));
     layout->addWidget(buttons);
     resize(560, sizeHint().height());

@@ -3269,6 +3269,24 @@
   ],
   "● Recording macro": "● マクロを記録中",
   "✔ Matches %1.": "✔ %1 と一致します。",
-  "✘ Matches none of the calculated checksums.": "✘ 計算したどのチェックサムとも一致しません。"
+  "✘ Matches none of the calculated checksums.": "✘ 計算したどのチェックサムとも一致しません。",
+  "Show the names of parameters in front of arguments": "引数の前にパラメーター名を表示",
+  "On every line": "すべての行",
+  "Only on the line with the cursor": "カーソルのある行のみ",
+  "Where:": "表示する場所:",
+  "Images on other computers are not loaded": "他のコンピューター上の画像は読み込まれません",
+  "The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences > Git can allow it.": "リポジトリ自身の設定がプログラムを起動するため (%1)、w+ はそこで git を実行しません。[設定] > [Git] で許可できます。",
+  "Git is not used in %1: its configuration would start programs (%2).": "%1 では Git を使用しません: その設定がプログラムを起動するためです (%2)。",
+  "Do not run git in repositories whose own configuration starts programs": "独自の設定でプログラムを起動するリポジトリでは git を実行しない",
+  "A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.": "ダウンロードやアーカイブから得たリポジトリは、.git/config にプログラム (core.fsmonitor、フィルター、textconv) を指定できます。w+ がリポジトリを読むと、つまりファイルを開いただけで git がそれを起動します。ご自身の git 設定には影響しません。",
+  "Load": "読み込む",
+  "Always From This Server": "このサーバーからは常に",
+  "Do Not Load": "読み込まない",
+  "A document names a schema on %1. Loading it tells that server that the file was opened.": "ドキュメントが %1 上のスキーマを指定しています。読み込むと、ファイルが開かれたことがそのサーバーに伝わります。",
+  "Open Link": "リンクを開く",
+  "The link starts the program registered for \"%1:\" links.": "このリンクは「%1:」リンクに登録されたプログラムを起動します。",
+  "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "変数: $(FILE)、$(FILE_DIR)、$(FILE_NAME)、$(FILE_BASE) (拡張子なし)、$(PROJECT_DIR)、$(SELECTION)、$(LINE)。各値は 1 つの引数のままです (自動的に引用符で囲まれます)。作業フォルダーが空の場合はプロジェクトのフォルダー (なければファイルのフォルダー) です。出力は [マクロ] > [出力] に表示されます。",
+  "Download without asking from:": "確認せずにダウンロードするサーバー:",
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "ドキュメント自身が指定するスキーマは、%1 と上記のサーバーからのみ確認なしでダウンロードされます。それ以外では、ダウンロードによってファイルが開かれたことがサーバーに伝わるため、w+ は先に確認します。カタログとご自身の割り当てのスキーマは常に読み込まれます。"
  }
 }

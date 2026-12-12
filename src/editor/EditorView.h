@@ -692,6 +692,8 @@ private:
     bool isShown(const SyntaxError &error) const;
     void clearHoverMark();
     void updateInlayHints();
+    bool inlayHintsOnAllLines() const;
+    std::vector<InlayHint> lineInlayHints(qint64 start, const QByteArray &line) const;
     QFont inlayFont() const;
     void clearInlineSuggestion();
     bool autoSignActive() const;
@@ -874,9 +876,13 @@ private:
     qint64 m_hoverMarkStart = -1;
     qint64 m_hoverMarkEnd = -1;
     qint64 m_hoverLineStart = -1;
-    // Inlay hints of the caret's line.
+    // Inlay hints of the caret's line (only in that mode; on every line they are part of each
+    // line's layout). Held back while the mouse clicks, so a double-click hits the word it aimed at.
     qint64 m_inlayLineStart = -1;
     std::vector<InlayHint> m_inlays;
+    bool m_inlayMousePressed = false;
+    qint64 m_inlayReleasedAt = 0;
+    bool m_inlayUpdateQueued = false;
     qint64 m_ghostOffset = -1;   // the caret it belongs to
     bool m_ghostWanted = false;  // a request waits for the structure tree
     bool m_ghostSchemaOnly = false; // the request asks only the schema

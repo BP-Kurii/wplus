@@ -6,6 +6,9 @@ add_library(wplus_cli STATIC
     SingleInstance.cpp SingleInstance.h)
 target_include_directories(wplus_cli PUBLIC "${PROJECT_SOURCE_DIR}/src" "${WPLUS_GENERATED_INCLUDE_DIR}")
 target_link_libraries(wplus_cli PUBLIC Qt6::Core Qt6::Network)
+if(WIN32)
+    target_link_libraries(wplus_cli PRIVATE advapi32) # the user of the pipe's other end
+endif()
 set_target_properties(wplus_cli PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 if(WIN32)

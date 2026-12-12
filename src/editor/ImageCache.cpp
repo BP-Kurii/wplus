@@ -1,13 +1,38 @@
 #include "ImageCache.h"
 
+#include <QBuffer>
 #include <QCoreApplication>
+#include <QFile>
 #include <QImageReader>
+#include <QRegularExpression>
 #include <QPointer>
 #include <QThreadPool>
 
 #include <algorithm>
 
 namespace wplus {
+
+QByteArray ImageCache::withoutExternalReferences(const QByteArray &svg)
+{
+    static const QRegularExpression reference(QStringLiteral(R"(((?:[\w.-]+:)?href\s*=\s*)(["'])(.*?)\2)"),
+                                              QRegularExpression::DotMatchesEverythingOption);
+    const QString text = QString::fromUtf8(svg);
+    QString out;
+    out.reserve(text.size());
+    qsizetype at = 0;
+    for (auto it = reference.globalMatch(text); it.hasNext();) {
+        const QRegularExpressionMatch m = it.next();
+        const QString value = m.captured(3).trimmed();
+        const bool inside = value.startsWith(QLatin1Char('#'));
+        const bool embedded = value.startsWith(QLatin1String("data:"), Qt::CaseInsensitive)
+                              && !value.simplified().remove(QLatin1Char(' ')).startsWith(QLatin1String("data:image/svg"), Qt::CaseInsensitive);
+        out += QStringView(text).mid(at, m.capturedStart() - at);
+        out += inside || embedded ? m.captured(0) : m.captured(1) + m.captured(2) + m.captured(2);
+        at = m.capturedEnd();
+    }
+    out += QStringView(text).mid(at);
+    return out.toUtf8();
+}
 
 ImageCache &ImageCache::instance()
 {
@@ -34,6 +59,21 @@ const ImageCache::Entry &ImageCache::lookup(const QString &path)
     QPointer<ImageCache> self(this);
     QThreadPool::globalInstance()->start([self, path] {
         QImageReader reader(path);
+        QBuffer svg; // an SVG is read from here, without its references to other files
+        const QByteArray format = reader.format();
+        if (format == "svgz") {
+            reader.setDevice(nullptr); // compressed: cannot be checked, not shown
+        } else if (format == "svg") {
+            QFile file(path);
+            if (file.size() <= 16 * 1024 * 1024 && file.open(QIODevice::ReadOnly)) {
+                svg.setData(withoutExternalReferences(file.readAll()));
+                svg.open(QIODevice::ReadOnly);
+                reader.setDevice(&svg);
+                reader.setFormat("svg");
+            } else {
+                reader.setDevice(nullptr);
+            }
+        }
         reader.setAutoTransform(true);
         const QSize natural = reader.size();
         if (natural.isValid() && std::max(natural.width(), natural.height()) > kMaxSide)

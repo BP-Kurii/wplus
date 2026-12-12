@@ -79,7 +79,8 @@ struct EditorSettings
     bool backspaceRemovesPairs = true; // Backspace in {} [] "" removes both
     bool smartHome = true; // Home goes to the line's first character first, then to its start
     bool showHints = true;  // hints of the formats, e.g. unknown variables
-    bool showInlayHints = true; // names of parameters in front of arguments on the caret's line
+    bool showInlayHints = true; // names of parameters in front of arguments
+    bool inlayHintsAllLines = true; // ... on every line (like VS Code), or only on the caret's line
     TabInserts tabInserts = TabInserts::Tab;
     bool autoCompletion = true; // the suggestion list opens while typing (Ctrl+Space always opens it)
     bool ghostText = true;      // grey inline suggestions, Tab accepts them

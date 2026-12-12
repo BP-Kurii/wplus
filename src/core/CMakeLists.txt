@@ -34,6 +34,7 @@ add_library(wplus_core SHARED
     ByteOps.cpp ByteOps.h
     BinaryText.cpp BinaryText.h
     Macro.cpp Macro.h
+    NetworkPath.cpp NetworkPath.h
     ProjectRoot.cpp ProjectRoot.h
     SaveFile.cpp SaveFile.h
     Yara.cpp Yara.h

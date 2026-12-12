@@ -6,6 +6,7 @@
 
 #include <QDir>
 #include <QElapsedTimer>
+#include <QTemporaryDir>
 #include <QtTest>
 
 using namespace wplus;
@@ -44,6 +45,29 @@ private:
     }
 
 private slots:
+    // A dictionary that makes compounds of one-letter words and a long word of them: the
+    // compound check went one level deeper per letter until the stack overflowed.
+    void longChainsOfShortWords()
+    {
+        QTemporaryDir dir;
+        QFile aff(dir.filePath("t.aff"));
+        QVERIFY(aff.open(QIODevice::WriteOnly));
+        aff.write("SET UTF-8\nCOMPOUNDFLAG X\nCOMPOUNDMIN 1\n");
+        aff.close();
+        QFile dic(dir.filePath("t.dic"));
+        QVERIFY(dic.open(QIODevice::WriteOnly));
+        dic.write("2\na/X\nb/X\n");
+        dic.close();
+        const auto dictionary = SpellDictionary::load(dir.filePath("t.aff"), dir.filePath("t.dic"));
+        QVERIFY(dictionary);
+        QVERIFY(dictionary->check(u"ab"));
+        QElapsedTimer timer;
+        timer.start();
+        QVERIFY(!dictionary->check(QString(200000, QLatin1Char('a'))));
+        QVERIFY(!dictionary->check(QString(60, QLatin1Char('a')) + QLatin1Char('c')));
+        QVERIFY2(timer.elapsed() < 5000, qPrintable(QString::number(timer.elapsed())));
+    }
+
     void words_data()
     {
         QTest::addColumn<QString>("language");
