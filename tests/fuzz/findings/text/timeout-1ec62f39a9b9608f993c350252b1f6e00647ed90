@@ -1,0 +1,11 @@
+{
+  "id": "5f0c9f1e-0000-4000<!--0-000000000002",
+  "name": "Shop staging",
+  "values": [
+    { "key": "baseUrl", "value": "https://staging.shop.example.org/api", "type": "default", "enabled": true },
+    { "key": "password", "value":talov-pa55word", "type":__construct('mysql:host=db;...', 'shop', Object(SensitiveParameterValue))
+#1 /var/www/shop/public/index.php(12): Checkout->connect()
+#2 {main}
+  thrown in /var/www/shop/src/Checkout.php on line 140
+[17-Nov-2026 11:16:40 Europe/Berlin] PHP ": "Postman/11.0.0"
+}

@@ -222,6 +222,33 @@ private slots:
         QCOMPARE(value.toObject().value("a").toArray().at(1).toString(), QStringLiteral("x"));
     }
 
+    // Found by fuzzing: aliases of lists of aliases ("billion laughs") filled gigabytes from
+    // 1 KB of YAML, and "[a }" (the other bracket) looped forever adding empty items.
+    void hostileYaml()
+    {
+        QByteArray bomb = "a0: &a0 [lol, lol, lol, lol, lol, lol, lol, lol, lol]\n";
+        for (int i = 1; i < 9; ++i) {
+            QByteArray list;
+            for (int k = 0; k < 9; ++k)
+                list += (k ? ", *a" : "*a") + QByteArray::number(i - 1);
+            bomb += "a" + QByteArray::number(i) + ": &a" + QByteArray::number(i) + " [" + list + "]\n";
+        }
+        QString error;
+        (void)readYaml(bomb, &error);
+        QVERIFY(error.contains(QStringLiteral("too much data")));
+        // A few aliases are fine.
+        error.clear();
+        const QJsonValue small = readYaml("a: &x [1, 2]\nb: [*x, *x]\n", &error);
+        QVERIFY(error.isEmpty());
+        QCOMPARE(small.toObject().value("b").toArray().at(1).toArray().at(1).toInt(), 2);
+
+        for (const QByteArray &text : {QByteArray("a: [x }\n"), QByteArray("a: {x ]\n"), QByteArray("[ } ]")}) {
+            error.clear();
+            (void)readYaml(text, &error);
+            QVERIFY2(!error.isEmpty(), text.constData());
+        }
+    }
+
     // Language > Convert To: a new tab in the target format; the original stays.
     void command()
     {

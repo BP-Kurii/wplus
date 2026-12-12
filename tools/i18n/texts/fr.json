@@ -1,5 +1,9 @@
 {
- "contexts": {},
+ "contexts": {
+  "wplus::PluginManager": {
+   "The folder %1 could not be created.": "Impossible de créer le dossier %1."
+  }
+ },
  "texts": {
   "  in %1": "  dans %1",
   " %": " %",
@@ -3373,6 +3377,34 @@
   "The link starts the program registered for \"%1:\" links.": "Le lien lance le programme enregistré pour les liens « %1: ».",
   "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Variables : $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (sans extension), $(PROJECT_DIR), $(SELECTION), $(LINE) ; chaque valeur reste un seul argument (mise entre guillemets automatiquement). Un dossier de travail vide est le dossier du projet (sinon celui du fichier). La sortie apparaît dans Macro > Sortie.",
   "Download without asking from:": "Télécharger sans demander depuis :",
-  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Un schéma indiqué par le document lui-même n’est téléchargé sans demander que depuis %1 et les serveurs ci-dessus ; pour les autres, w+ demande d’abord, car le téléchargement indique au serveur que le fichier a été ouvert. Les schémas du catalogue et de vos attributions sont toujours chargés."
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Un schéma indiqué par le document lui-même n’est téléchargé sans demander que depuis %1 et les serveurs ci-dessus ; pour les autres, w+ demande d’abord, car le téléchargement indique au serveur que le fichier a été ouvert. Les schémas du catalogue et de vos attributions sont toujours chargés.",
+  "This is not a plugin library (%1).": "Ce n’est pas une bibliothèque de plugin (%1).",
+  "This is not a w+ plugin.": "Ce n’est pas un plugin w+.",
+  "A plugin with this id comes with w+ (%1).": "Un plugin avec cet identifiant est fourni avec w+ (%1).",
+  "%1 is already installed: remove it first.": "%1 est déjà installé : supprimez-le d’abord.",
+  "%1 could not be copied.": "Impossible de copier %1.",
+  "The plugin could not be started.": "Impossible de démarrer le plugin.",
+  "Only plugins in your own plugin folder can be removed.": "Seuls les plugins de votre propre dossier de plugins peuvent être supprimés.",
+  "The plugin is still being loaded: try again in a moment.": "Le plugin est encore en cours de chargement : réessayez dans un instant.",
+  "&Install from File...": "&Installer depuis un fichier...",
+  "Copies a plugin into your plugin folder and starts it": "Copie un plugin dans votre dossier de plugins et le démarre",
+  "Install Plugin": "Installer un plugin",
+  "Plugins are switched on or off when you press OK or Apply. They are loaded from the \"plugins\" folder next to w+ and from your user data folder (%1); installed plugins go there, each into a folder of its own. A plugin runs with your rights: install only plugins from people you trust.": "Les plugins sont activés ou désactivés lorsque vous cliquez sur OK ou Appliquer. Ils sont chargés depuis le dossier « plugins » à côté de w+ et depuis votre dossier de données utilisateur (%1) ; les plugins installés y vont, chacun dans son propre dossier. Un plugin s’exécute avec vos droits : n’installez que des plugins de personnes de confiance.",
+  "Install %1 (%2, plugin API %3)?": "Installer %1 (%2, API de plugin %3) ?",
+  "It is copied into your plugin folder and started at once. A plugin runs with your rights: install only plugins from people you trust.": "Il est copié dans votre dossier de plugins et démarré aussitôt. Un plugin s’exécute avec vos droits : n’installez que des plugins de personnes de confiance.",
+  "Also copy the other libraries in its folder (the plugin's own: %1)": "Copier aussi les autres bibliothèques de son dossier (celles du plugin : %1)",
+  "Install": "Installer",
+  "%1 was not installed: %2": "%1 n’a pas été installé : %2",
+  "Plugins (*.dll)": "Plugins (*.dll)",
+  "Plugins (*.so)": "Plugins (*.so)",
+  "&Remove %1": "&Supprimer %1",
+  "Only plugins in your own plugin folder can be removed": "Seuls les plugins de votre propre dossier de plugins peuvent être supprimés",
+  "Remove Plugin": "Supprimer le plugin",
+  "Remove %1?": "Supprimer %1 ?",
+  "The plugin is stopped and its files are deleted from your plugin folder. Its settings are kept.": "Le plugin est arrêté et ses fichiers sont supprimés de votre dossier de plugins. Ses paramètres sont conservés.",
+  "Remove": "Supprimer",
+  "%1 was not removed: %2": "%1 n’a pas été supprimé : %2",
+  "The aliases repeat too much data.": "Les alias répètent trop de données.",
+  "The condition is nested too deeply.": "La condition est imbriquée trop profondément."
  }
 }

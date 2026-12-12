@@ -20,8 +20,19 @@
 
 #include <cstdio>
 
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
+
 int main(int argc, char *argv[])
 {
+#ifdef Q_OS_WIN
+    // DLLs are never looked for in the current folder: opened by a double-click, that is the
+    // folder of the file (Downloads), and a DLL put there could be loaded with w+'s rights.
+    // PluginManager keeps it so (it sets "" again after a plugin's own folder).
+    SetDllDirectoryW(L"");
+    SetSearchPathMode(BASE_SEARCH_PATH_ENABLE_SAFE_SEARCHMODE | BASE_SEARCH_PATH_PERMANENT);
+#endif
     // WPLUS_STARTUP_TIMING=1: prints how long each step of the start takes and quits once
     // the window is up (to measure the start against the 0.5 s goal).
     // WPLUS_DIAGNOSTICS=<file>: the same steps and more go into a log (see Diagnostics.h).

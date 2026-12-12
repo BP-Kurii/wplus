@@ -1,6 +1,8 @@
 #include "AssistantPanel.h"
 
+#include "ChatView.h"
 #include "CliTools.h"
+#include "GitTools.h"
 #include "McpServer.h"
 
 #include <wplus/PluginApi.h>
@@ -152,9 +154,8 @@ AssistantPanel::AssistantPanel(wplus::PluginHost &host, AssistantSettings &setti
     top->addWidget(m_newChat);
     layout->addLayout(top);
 
-    m_view = new QTextBrowser;
+    m_view = new ChatView;
     m_view->setObjectName(QStringLiteral("assistantChat"));
-    m_view->setOpenExternalLinks(true);
     m_view->setPlaceholderText(tr("Ask about the document, have text written or rewritten, get code explained.\n\n"
                                   "The project's CLAUDE.md / AGENTS.md (in the document's folder and above) is sent along."));
     layout->addWidget(m_view, 1);
@@ -303,6 +304,7 @@ AssistantPanel::AssistantPanel(wplus::PluginHost &host, AssistantSettings &setti
 
 void AssistantPanel::settingsChanged()
 {
+    m_tools->git().setProtected(m_settings.gitProtect);
     fillModels();
     {
         const QSignalBlocker blocker(m_effort);
@@ -764,11 +766,11 @@ void AssistantPanel::render()
         if (secrets > 0)
             markdown += QStringLiteral("*%1*\n\n").arg(tr("%n secret(s) replaced by placeholders before sending", nullptr, secrets));
         for (const QString &step : turn.activity)
-            markdown += QStringLiteral("*\u2192 %1*  \n").arg(m_secrets.unmask(step));
+            markdown += QStringLiteral("*\u2192 %1*  \n").arg(step);
         if (!turn.activity.isEmpty())
             markdown += QLatin1Char('\n');
         if (!turn.answer.isEmpty())
-            markdown += m_secrets.unmask(turn.answer) + QStringLiteral("\n\n");
+            markdown += turn.answer + QStringLiteral("\n\n");
         else if (turn.thinking)
             markdown += QStringLiteral("*%1*\n\n").arg(tr("thinking..."));
         else if (!turn.done)
@@ -781,7 +783,7 @@ void AssistantPanel::render()
             markdown += QStringLiteral("*%1*\n\n").arg(turn.limit);
         markdown += QStringLiteral("---\n\n");
     }
-    m_view->setMarkdown(markdown);
+    m_view->showMarkdown(markdown, m_secrets); // the values only in the text, never in addresses
     if (atEnd)
         bar->setValue(bar->maximum());
 }

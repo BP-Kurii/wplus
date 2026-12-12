@@ -148,6 +148,12 @@ AssistantSettingsPage::AssistantSettingsPage(wplus::PluginHost &host, std::funct
     secretsForm->addRow(tr("Patterns:"), m_secretPatterns);
     connect(m_maskSecrets, &QCheckBox::toggled, m_secretPatterns, &QWidget::setEnabled);
     m_secretPatterns->setEnabled(m_settings.maskSecrets);
+    m_gitProtect = new QCheckBox(tr("Do not run git in repositories whose own configuration starts programs"));
+    m_gitProtect->setObjectName(QStringLiteral("assistantGitProtect"));
+    m_gitProtect->setToolTip(tr("A repository from a download or an archive can name programs in its .git/config (filters, "
+                                "textconv, gpg) that git starts when the model reads the repository's history."));
+    m_gitProtect->setChecked(m_settings.gitProtect);
+    secretsForm->addRow(m_gitProtect);
     layout->addWidget(secrets);
 
     // w+'s command line for Claude Code.
@@ -401,6 +407,7 @@ void AssistantSettingsPage::apply()
     m_settings.maxTokens = m_maxTokens->value();
     m_settings.autoCompare = m_autoCompare->isChecked();
     m_settings.maskSecrets = m_maskSecrets->isChecked();
+    m_settings.gitProtect = m_gitProtect->isChecked();
     m_settings.cliTools = cliToolsFrom(m_cliTools->currentData().toString());
     QStringList patterns;
     for (const QString &line : m_secretPatterns->toPlainText().split(QLatin1Char('\n')))

@@ -109,7 +109,59 @@ struct Expr
     bool bigEndian = false;
     int var = 0;           // ForIn / Var: the slot
     Fn fn = Fn::Constant;
+
+    Expr() = default;
+    Expr(const Expr &) = default;
+    Expr &operator=(const Expr &) = default;
+    // Without recursion: a long chain ("1+1+1+...", built by loops) would otherwise end its
+    // life one stack frame per node.
+    ~Expr()
+    {
+        std::vector<ExprP> pending;
+        const auto take = [&pending](Expr &e) {
+            for (ExprP *kid : {&e.a, &e.b, &e.c, &e.count})
+                if (*kid)
+                    pending.push_back(std::move(*kid));
+            for (ExprP &kid : e.list)
+                if (kid)
+                    pending.push_back(std::move(kid));
+            e.list.clear();
+        };
+        take(*this);
+        while (!pending.empty()) {
+            ExprP kid = std::move(pending.back());
+            pending.pop_back();
+            if (kid.use_count() == 1)
+                take(*kid); // its children move here, so it dies without any
+        }
+    }
 };
+
+// How deep a condition may be: evaluating it recurses once per level (a chain of 300
+// "or" is 300 levels). Parentheses, "not" and "-" also recurse in the parser, with more
+// stack per level, so they have a lower limit.
+constexpr int kMaxConditionDepth = 500;
+constexpr int kMaxNesting = 100;
+
+int conditionDepth(const ExprP &root)
+{
+    int deepest = 0;
+    std::vector<std::pair<const Expr *, int>> pending{{root.get(), 1}};
+    while (!pending.empty()) {
+        const auto [e, depth] = pending.back();
+        pending.pop_back();
+        if (!e)
+            continue;
+        deepest = std::max(deepest, depth);
+        if (deepest > kMaxConditionDepth)
+            break;
+        for (const ExprP *kid : {&e->a, &e->b, &e->c, &e->count})
+            pending.push_back({kid->get(), depth + 1});
+        for (const ExprP &kid : e->list)
+            pending.push_back({kid.get(), depth + 1});
+    }
+    return deepest;
+}
 
 struct Rule
 {
@@ -409,7 +461,10 @@ private:
         if (!ok)
             throw CompileError{m_pos, end - m_pos, tr("Invalid number.")};
         if (!isHex && !isOctal && (at(end) == 'K' || at(end) == 'M') && at(end + 1) == 'B') {
-            value *= at(end) == 'K' ? 1024 : 1024 * 1024;
+            const qint64 unit = at(end) == 'K' ? 1024 : 1024 * 1024;
+            if (value > std::numeric_limits<qint64>::max() / unit)
+                throw CompileError{m_pos, end + 2 - m_pos, tr("Invalid number.")};
+            value *= unit;
             end += 2;
         }
         if (isIdentChar(at(end)))
@@ -623,7 +678,10 @@ private:
             else if (section.text == "strings")
                 parseStrings(rule);
             else if (section.text == "condition") {
+                const qint64 start = m_lex.peek().offset;
                 rule.condition = parseExpr();
+                if (conditionDepth(rule.condition) > kMaxConditionDepth)
+                    throw CompileError{start, 0, tr("The condition is nested too deeply.")};
                 hasCondition = true;
             } else
                 throw CompileError{section.offset, section.length, tr("meta:, strings: or condition: is expected here.")};
@@ -963,7 +1021,25 @@ private:
         return e;
     }
 
-    ExprP parseExpr() { return parseOr(); }
+    // Parentheses, "not" and "-" recurse: a guard per level keeps a file of "((((" from
+    // running out of stack (worker threads have 1 MB on Windows).
+    struct Nesting
+    {
+        Nesting(Parser &parser, const Token &at)
+            : m_parser(parser)
+        {
+            if (++m_parser.m_nesting > kMaxNesting)
+                throw CompileError{at.offset, at.length, tr("The condition is nested too deeply.")};
+        }
+        ~Nesting() { --m_parser.m_nesting; }
+        Parser &m_parser;
+    };
+
+    ExprP parseExpr()
+    {
+        const Nesting nesting(*this, m_lex.peek());
+        return parseOr();
+    }
 
     ExprP parseOr()
     {
@@ -995,6 +1071,7 @@ private:
     {
         const Token t = m_lex.peek();
         if (t.isWord("not") || t.isWord("defined")) {
+            const Nesting nesting(*this, t);
             m_lex.next();
             ExprP e = node(t.isWord("not") ? Op::Not : Op::Defined);
             e->a = parseNot();
@@ -1120,6 +1197,7 @@ private:
     {
         const Token t = m_lex.peek();
         if (t.is("-") || t.is("~")) {
+            const Nesting nesting(*this, t);
             m_lex.next();
             ExprP e = node(t.is("-") ? Op::Neg : Op::BitNot);
             e->a = parseUnary();
@@ -1608,6 +1686,7 @@ private:
     QList<Problem> &m_problems;
     const IncludeReader &m_include;
     int m_depth = 0;
+    int m_nesting = 0; // Nesting
     int m_ruleCount = 0;
     Rule *m_current = nullptr;
     QHash<QString, int> m_stringIndex;

@@ -12,6 +12,8 @@
  "%n secret(s) replaced by placeholders before sending": [
   "发送前已将 %n 个机密替换为占位符"
  ],
+ "(none)": "(无)",
+ "A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.": "来自下载或压缩包的仓库可以在其 .git/config 中指定程序（过滤器、textconv、gpg），当模型读取仓库历史时 git 会启动它们。",
  "A secret pattern is not valid and is left out: %1": "某个机密模式无效，已被忽略：%1",
  "A selection: reading, finding, pointing": "部分：读取、查找、指向",
  "API key:": "API 密钥：",
@@ -37,6 +39,7 @@
  "Claude Code's names: they always mean the newest model": "Claude Code 的名称：始终指最新的模型",
  "Context: %1": "上下文：%1",
  "Delete Key": "删除密钥",
+ "Do not run git in repositories whose own configuration starts programs": "不在自身配置会启动程序的仓库中运行 git",
  "Effort: default": "投入：默认",
  "Failed: %1": "失败：%1",
  "Fetch Models": "获取模型",
@@ -66,6 +69,7 @@
  "None yet.": "还没有。",
  "One model per line, the first is the default": "每行一个模型，第一个为默认",
  "Open Folder": "打开文件夹",
+ "Open Link": "打开链接",
  "OpenAI-compatible": "OpenAI 兼容",
  "Patterns:": "模式：",
  "Proposal (%1)": "提议（%1）",
@@ -94,6 +98,7 @@
  "The comparison could not be opened": "无法打开比较",
  "The document is read-only": "文档为只读",
  "The key is kept in w+'s secret store (the system keychain or the encrypted vault, see Preferences > API), never in a file. Check a provider in the list to use it.": "密钥保存在 w+ 的机密存储中（系统钥匙串或加密保管库，见“首选项 > API”），绝不保存在文件中。勾选列表中的提供商即可使用它。",
+ "The link starts the program registered for \"%1:\" links.": "此链接会启动为“%1:”链接注册的程序。",
  "The longest answer (Claude); longer ones are cut off": "最长的回答（Claude）；更长的会被截断",
  "The model declined to answer this.": "模型拒绝回答此问题。",
  "The model that answers": "回答的模型",

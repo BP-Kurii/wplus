@@ -168,7 +168,7 @@ public:
     ~DependencySearchPath()
     {
 #ifdef Q_OS_WIN
-        SetDllDirectoryW(nullptr);
+        SetDllDirectoryW(L""); // not nullptr: that would search the current folder again (main())
 #endif
     }
     DependencySearchPath(const DependencySearchPath &) = delete;
@@ -683,11 +683,201 @@ QString PluginManager::bundledDirectory()
 
 QStringList PluginManager::defaultDirectories(const QString &dataDirectory)
 {
-    return {bundledDirectory(), dataDirectory + QStringLiteral("/plugins")};
+    return {bundledDirectory(), userDirectory(dataDirectory)};
+}
+
+QString PluginManager::userDirectory(const QString &dataDirectory)
+{
+    return dataDirectory + QStringLiteral("/plugins");
+}
+
+namespace {
+
+const QString kRemoveAtStart = QStringLiteral("plugins/removeAtStart");
+
+// `path` inside `folder` (both existing, links resolved).
+bool isInside(const QString &path, const QString &folder)
+{
+    const QString base = QDir(folder).canonicalPath();
+    const QString file = QFileInfo(path).canonicalFilePath();
+    return !base.isEmpty() && !file.isEmpty() && file.startsWith(base + QLatin1Char('/'));
+}
+
+// Deletes a file or a folder with everything in it; true if nothing is left.
+bool deletePath(const QString &path)
+{
+    const QFileInfo info(path);
+    if (!info.exists() && !info.isSymLink())
+        return true;
+    if (info.isDir() && !info.isSymLink())
+        QDir(path).removeRecursively();
+    else
+        QFile::remove(path);
+    return !QFileInfo::exists(path);
+}
+
+} // namespace
+
+PluginManager::Package PluginManager::inspect(const QString &file)
+{
+    Package package;
+    package.file = QFileInfo(file).absoluteFilePath();
+    if (!QFileInfo(file).isFile() || !QLibrary::isLibrary(file)) {
+        package.error = tr("This is not a plugin library (%1).").arg(QFileInfo(file).fileName());
+        return package;
+    }
+    QPluginLoader loader(file); // metaData() reads the file without loading it
+    const QJsonObject meta = loader.metaData();
+    const QString iid = meta.value(QStringLiteral("IID")).toString();
+    const auto [major, minor] = apiVersionOf(iid);
+    if (major < 0) {
+        package.error = tr("This is not a w+ plugin.");
+        return package;
+    }
+    const QJsonObject data = meta.value(QStringLiteral("MetaData")).toObject();
+    package.id = data.value(QStringLiteral("id")).toString();
+    package.name = data.value(QStringLiteral("name")).toString(QFileInfo(file).baseName());
+    package.apiVersion = QStringLiteral("%1.%2").arg(major).arg(minor);
+    static const QRegularExpression safeId(QStringLiteral("^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"));
+    if (!isCompatible(iid))
+        package.error = tr("Built for plugin API %1; this version of w+ loads plugins for %2.%3 to %2.%4.")
+                            .arg(package.apiVersion)
+                            .arg(WPLUS_PLUGIN_API_MAJOR)
+                            .arg(kMinimumMinor)
+                            .arg(WPLUS_PLUGIN_API_MINOR);
+    else if (!safeId.match(package.id).hasMatch())
+        package.error = tr("The plugin has no id.");
+    if (!package.error.isEmpty())
+        return package;
+    // Its own libraries (e.g. whisper.dll beside the speech plugin): the other libraries in its
+    // folder that are not w+ plugins themselves.
+    const QDir folder = QFileInfo(file).absoluteDir();
+    for (const QString &name : folder.entryList(QDir::Files, QDir::Name)) {
+        const QString path = folder.filePath(name);
+        if (path == package.file || !QLibrary::isLibrary(path))
+            continue;
+        if (apiVersionOf(QPluginLoader(path).metaData().value(QStringLiteral("IID")).toString()).first < 0)
+            package.companions << name;
+    }
+    return package;
+}
+
+bool PluginManager::install(const Package &package, bool withCompanions, const QString &userDirectory, QString *error)
+{
+    const auto fail = [error](const QString &message) {
+        if (error)
+            *error = message;
+        return false;
+    };
+    if (!package.error.isEmpty())
+        return fail(package.error);
+    for (const auto &entry : m_entries) {
+        if (entry->info.id != package.id)
+            continue;
+        if (entry->info.bundled)
+            return fail(tr("A plugin with this id comes with w+ (%1).").arg(entry->info.name));
+        return fail(tr("%1 is already installed: remove it first.").arg(entry->info.name));
+    }
+    // A folder of its own; a removed version's folder may still wait for the next start.
+    QDir base(userDirectory);
+    if (!base.mkpath(QStringLiteral(".")))
+        return fail(tr("The folder %1 could not be created.").arg(QDir::toNativeSeparators(userDirectory)));
+    QString folderName = package.id;
+    for (int n = 2; base.exists(folderName); ++n)
+        folderName = QStringLiteral("%1-%2").arg(package.id).arg(n);
+    if (!base.mkdir(folderName))
+        return fail(tr("The folder %1 could not be created.").arg(QDir::toNativeSeparators(base.filePath(folderName))));
+    const QDir target(base.filePath(folderName));
+    const QDir source = QFileInfo(package.file).absoluteDir();
+    QStringList files{QFileInfo(package.file).fileName()};
+    if (withCompanions)
+        files += package.companions;
+    for (const QString &name : files) {
+        if (!QFile::copy(source.filePath(name), target.filePath(name))) {
+            QDir(target).removeRecursively();
+            return fail(tr("%1 could not be copied.").arg(name));
+        }
+    }
+    const QString installed = target.filePath(QFileInfo(package.file).fileName());
+    const size_t before = m_entries.size();
+    addExternal(installed, false);
+    if (m_entries.size() == before) { // changed on the way
+        QDir(target).removeRecursively();
+        return fail(tr("This is not a w+ plugin."));
+    }
+    Entry &entry = *m_entries.back();
+    if (!entry.info.error.isEmpty() || !activate(entry)) {
+        const QString message = entry.info.error;
+        m_entries.pop_back();
+        if (!deletePath(target.path()))
+            m_storage.setValue(kRemoveAtStart, m_storage.value(kRemoveAtStart).toStringList() << target.path());
+        return fail(message.isEmpty() ? tr("The plugin could not be started.") : message);
+    }
+    emit pluginsChanged();
+    return true;
+}
+
+bool PluginManager::isRemovable(const QString &id, const QString &userDirectory) const
+{
+    return std::any_of(m_entries.begin(), m_entries.end(), [&](const auto &entry) {
+        return entry->info.id == id && !entry->info.bundled && isInside(entry->info.file, userDirectory);
+    });
+}
+
+bool PluginManager::remove(const QString &id, const QString &userDirectory, QString *error)
+{
+    const auto it = std::find_if(m_entries.begin(), m_entries.end(), [&](const auto &entry) {
+        return entry->info.id == id && !entry->info.bundled && isInside(entry->info.file, userDirectory);
+    });
+    if (it == m_entries.end()) {
+        if (error)
+            *error = tr("Only plugins in your own plugin folder can be removed.");
+        return false;
+    }
+    Entry &entry = **it;
+    if (std::find(m_pending.begin(), m_pending.end(), &entry) != m_pending.end()) {
+        if (error)
+            *error = tr("The plugin is still being loaded: try again in a moment.");
+        return false;
+    }
+    if (entry.info.active)
+        deactivate(entry);
+    // Its own folder, or only the file when it lies directly in the user's folder.
+    const QFileInfo file(entry.info.file);
+    const QString folder = file.absolutePath();
+    const QString path = QDir(folder).canonicalPath() == QDir(userDirectory).canonicalPath() ? file.absoluteFilePath() : folder;
+    m_entries.erase(it); // the library itself stays loaded until w+ ends
+    if (!deletePath(path)) {
+        QStringList later = m_storage.value(kRemoveAtStart).toStringList();
+        if (!later.contains(path))
+            later << path;
+        m_storage.setValue(kRemoveAtStart, later);
+        m_removed << path;
+    }
+    emit pluginsChanged();
+    return true;
+}
+
+void PluginManager::removeLeftovers()
+{
+    const QStringList paths = m_storage.value(kRemoveAtStart).toStringList();
+    if (paths.isEmpty())
+        return;
+    QStringList left;
+    for (const QString &path : paths) {
+        if (!deletePath(path))
+            left << path;
+    }
+    m_removed = left;
+    if (left.isEmpty())
+        m_storage.remove(kRemoveAtStart);
+    else
+        m_storage.setValue(kRemoveAtStart, left);
 }
 
 void PluginManager::loadAll(const QStringList &disabledIds, const QStringList &directories, Loading loading)
 {
+    removeLeftovers();
     const QString bundled = QDir(bundledDirectory()).canonicalPath();
     for (const QString &directory : directories) {
         const QDir dir(directory);
@@ -799,6 +989,10 @@ void PluginManager::addExternal(const QString &path, bool bundled)
 {
     if (!QLibrary::isLibrary(path))
         return;
+    for (const QString &removed : std::as_const(m_removed)) { // removed, but not yet deleted
+        if (path == removed || path.startsWith(removed + QLatin1Char('/')))
+            return;
+    }
     // metaData() reads the file without loading it, so other libraries next
     // to the plugin (e.g. zlib.dll) are skipped here and never loaded.
     auto loader = std::make_unique<QPluginLoader>(path);

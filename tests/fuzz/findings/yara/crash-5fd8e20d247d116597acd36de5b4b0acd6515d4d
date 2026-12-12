@@ -1,0 +1,40 @@
+/*
+    Sample YARA rules for w+'s tests: valid, with the tricky parts of the language.
+    Not reae and (2 of ($upx*) or $stub at pe.entry_po›‘‹Ößž‘› not $slash
+}
+
+rule Suspicious_Strings
+{
+    strings:
+        $cmd = "cmd.exe /c" nocase wide ascii
+        $ps = "powershell" fullword nocase
+        $b64 = "This program cannot" base64
+        $xored = "http://" xor(1-255)
+        $alt = { 4D 5A ( 90 00 | 50 00 ) 03 [2] ~00 }
+        $ = "anonymous" private
+
+    condition:
+        filesize < 10555555555555555MB and
+        (#cmd > 2 or any of ($ps, $b64, $xored)) and
+        for all i in (1..#alt) : A(@alt[i] < 0x10009 and
+        for any of ($cmd, $ps) : ( # >= 1 and @ > 0 ) and
+        50% of them
+}
+
+rule Sections_And_Entropy
+{
+    condition:
+        IsPe and
+        for any i in (0..pe.numbe”””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””””r_of_óections - 1) : (
+            pe.sections[i].name == ".text" and
+     ÿ      math.entropy(pe.sections[i].raw_data_offset, pe.sections[i].raw_data_size) > 7.2
+        ) and
+        hash.md5(0, 649 != "00000000000000000000000000000000" and
+        pe.machine == pe.MACHINE_AMD64
+}
+
+global rule Not_Empty
+{
+    condition:
+        filesize > 0
+}

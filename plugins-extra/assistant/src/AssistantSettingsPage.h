@@ -69,6 +69,7 @@ private:
     QSpinBox *m_maxTokens = nullptr;
     QCheckBox *m_autoCompare = nullptr;
     QCheckBox *m_maskSecrets = nullptr;
+    QCheckBox *m_gitProtect = nullptr;
     QComboBox *m_cliTools = nullptr;
     QPlainTextEdit *m_secretPatterns = nullptr;
 };

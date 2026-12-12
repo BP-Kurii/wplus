@@ -16,6 +16,9 @@
 #include "plugins/ConverterPlugin.h"
 
 #include <QAction>
+#include <QApplication>
+#include <QMessageBox>
+#include <QTimer>
 #include <QSignalSpy>
 #include <QComboBox>
 #include <QKeyEvent>
@@ -337,6 +340,120 @@ private slots:
         QCOMPARE(m_settings->values().disabledPlugins, QStringList{"org.wplus.converter"});
         QCOMPARE(m_settings->storage().value("plugins/org.wplus.badwordfilter/style").toString(),
                  QStringLiteral("blackout"));
+    }
+
+    // Preferences > Plugins: a plugin installed from a file (with its own libraries) into a
+    // folder of its own in the user's plugin folder, started at once, removed again.
+    void installAndRemoveAPlugin()
+    {
+        const QDir sample(QDir(QStringLiteral(WPLUS_SAMPLE_PLUGIN_DIR)).filePath(QStringLiteral("sample")));
+        QString pluginFile;
+        for (const QString &name : sample.entryList({QStringLiteral("*sample_plugin*")}, QDir::Files))
+            if (QLibrary::isLibrary(name))
+                pluginFile = sample.filePath(name);
+        QVERIFY(!pluginFile.isEmpty());
+
+        // What is not a plugin is refused before anything is copied.
+        const QString text = test::writeFile(m_dir, QStringLiteral("not-a-plugin.txt"), "x");
+        QVERIFY(!PluginManager::inspect(text).error.isEmpty());
+        const PluginManager::Package package = PluginManager::inspect(pluginFile);
+        QVERIFY2(package.error.isEmpty(), qPrintable(package.error));
+        QCOMPARE(package.id, QStringLiteral("org.wplus.test.sample"));
+        QVERIFY2(package.companions.join(',').contains("sample_helper"), qPrintable(package.companions.join(',')));
+
+        QTemporaryDir data;
+        const QString user = PluginManager::userDirectory(data.path());
+        QSettings storage(m_dir.filePath("install.ini"), QSettings::IniFormat);
+        DisplayFilterSet filters;
+        FormatRegistry formats;
+        QMenu menu;
+        QAction *anchor = menu.addSeparator();
+        PluginManager manager(storage, &filters, &formats, &menu, anchor, [] { return nullptr; }, nullptr);
+        // Another plugin from elsewhere (only those in the user's folder can be removed).
+        const QString compat = QDir(QStringLiteral(WPLUS_SAMPLE_PLUGIN_DIR)).filePath(QStringLiteral("compat"));
+        manager.loadAll({}, {compat, user});
+        QString other;
+        for (const PluginManager::Info &info : manager.plugins())
+            other = info.id;
+        QVERIFY(!other.isEmpty());
+        QVERIFY(!manager.isRemovable(other, user));
+        QString error;
+
+        QVERIFY2(manager.install(package, true, user, &error), qPrintable(error));
+        const QString folder = QDir(user).filePath(package.id);
+        QVERIFY(QFileInfo::exists(QDir(folder).filePath(QFileInfo(pluginFile).fileName())));
+        QVERIFY(QFileInfo::exists(QDir(folder).filePath(package.companions.first())));
+        QVERIFY(menu.findChild<QAction *>("plugin:org.wplus.test.sample:upperCase")); // running
+        QVERIFY(manager.isRemovable(package.id, user));
+        QVERIFY(!manager.install(package, true, user, &error)); // already there
+        QVERIFY(error.contains("remove it first"));
+
+        // The page: the remove button only for the user's own plugin, after asking.
+        auto settings = std::make_unique<AppSettings>(std::make_unique<QSettings>(data.filePath("s.ini"), QSettings::IniFormat));
+        PreferencesDialog dialog(settings.get());
+        addDefaultPreferencesPages(dialog, &manager);
+        auto *list = dialog.findChild<QTreeWidget *>(QStringLiteral("pluginList"));
+        auto *remove = dialog.findChild<QPushButton *>(QStringLiteral("removePlugin"));
+        QVERIFY(list && remove && dialog.findChild<QPushButton *>(QStringLiteral("installPlugin")));
+        QTreeWidgetItem *mine = nullptr;
+        for (int i = 0; i < list->topLevelItemCount(); ++i) {
+            QTreeWidgetItem *item = list->topLevelItem(i);
+            if (item->data(0, Qt::UserRole).toString() == package.id)
+                mine = item;
+            else if (item->data(0, Qt::UserRole).toString() == other)
+                list->setCurrentItem(item);
+        }
+        QVERIFY(mine);
+        QVERIFY(!remove->isEnabled());
+        list->setCurrentItem(mine);
+        QVERIFY(remove->isEnabled());
+        QVERIFY2(remove->text().contains(mine->text(0)), qPrintable(remove->text()));
+        const auto answer = [](const QString &button) {
+            QTimer::singleShot(0, [button] {
+                auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+                QVERIFY(box && box->objectName() == QLatin1String("removePluginQuestion"));
+                for (QAbstractButton *b : box->buttons())
+                    if (b->text() == button)
+                        b->click();
+            });
+        };
+        answer(QStringLiteral("Cancel"));
+        remove->click();
+        QVERIFY(manager.isRemovable(package.id, user)); // still there
+        answer(QStringLiteral("Remove"));
+        remove->click();
+        QVERIFY(!manager.isRemovable(package.id, user));
+        QVERIFY(!menu.findChild<QAction *>("plugin:org.wplus.test.sample:upperCase"));
+        QVERIFY(std::none_of(manager.plugins().begin(), manager.plugins().end(),
+                             [&](const PluginManager::Info &info) { return info.id == package.id; }));
+#ifndef Q_OS_WIN // Windows keeps the loaded library: deleted at the next start
+        QVERIFY(!QFileInfo::exists(folder));
+#endif
+        for (int i = 0; i < list->topLevelItemCount(); ++i)
+            QVERIFY(list->topLevelItem(i)->data(0, Qt::UserRole).toString() != package.id);
+    }
+
+    // What could not be deleted (Windows: a loaded library) goes at the next start and is never
+    // loaded before.
+    void removedPluginsAreDeletedAtTheNextStart()
+    {
+        QTemporaryDir data;
+        const QString user = PluginManager::userDirectory(data.path());
+        const QString leftover = QDir(user).filePath(QStringLiteral("org.example.old"));
+        QVERIFY(QDir().mkpath(leftover));
+        {
+            QFile old(QDir(leftover).filePath(QStringLiteral("old.txt")));
+            QVERIFY(old.open(QIODevice::WriteOnly));
+        }
+        QSettings storage(m_dir.filePath("leftovers.ini"), QSettings::IniFormat);
+        storage.setValue("plugins/removeAtStart", QStringList{leftover});
+        DisplayFilterSet filters;
+        FormatRegistry formats;
+        QMenu menu;
+        PluginManager manager(storage, &filters, &formats, &menu, nullptr, [] { return nullptr; }, nullptr);
+        manager.loadAll({}, {user});
+        QVERIFY(!QFileInfo::exists(leftover));
+        QVERIFY(!storage.contains("plugins/removeAtStart"));
     }
 
     void externalPluginIsLoadedFromADirectory()

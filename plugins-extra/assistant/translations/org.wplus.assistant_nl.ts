@@ -490,6 +490,14 @@ De CLAUDE.md / AGENTS.md van het project (in de map van het document en hoger) w
             <source>The API key for %1 could not be stored</source>
             <translation>De API-sleutel voor %1 kon niet worden opgeslagen</translation>
         </message>
+        <message>
+            <source>Do not run git in repositories whose own configuration starts programs</source>
+            <translation>Git niet uitvoeren in repositories waarvan de eigen configuratie programma's start</translation>
+        </message>
+        <message>
+            <source>A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.</source>
+            <translation>Een repository uit een download of archief kan in zijn .git/config programma's noemen (filters, textconv, gpg) die git start wanneer het model de geschiedenis van de repository leest.</translation>
+        </message>
     </context>
     <context>
         <name>assistant::ChatSession</name>
@@ -508,6 +516,21 @@ De CLAUDE.md / AGENTS.md van het project (in de map van het document en hoger) w
         <message>
             <source>Claude Code ended with code %1</source>
             <translation>Claude Code eindigde met code %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>assistant::ChatView</name>
+        <message>
+            <source>(none)</source>
+            <translation>(geen)</translation>
+        </message>
+        <message>
+            <source>Open Link</source>
+            <translation>Link openen</translation>
+        </message>
+        <message>
+            <source>The link starts the program registered for "%1:" links.</source>
+            <translation>De link start het programma dat voor "%1:"-links is geregistreerd.</translation>
         </message>
     </context>
 </TS>

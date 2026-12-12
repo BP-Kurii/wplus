@@ -295,6 +295,33 @@ rule c { condition: true }
         QVERIFY(unsupported.problems().contains(QStringLiteral("\"cuckoo\" is not supported")));
     }
 
+    // Found by fuzzing: "((((" and long chains ran the parser or the evaluation out of stack;
+    // "9999999999999999MB" overflowed.
+    void hostileRules()
+    {
+        const QByteArray deep = "rule a { condition: " + QByteArray(5000, '(') + "1" + QByteArray(5000, ')') + " }";
+        Yara::CompileResult result = Yara::compile(deep);
+        QCOMPARE(result.runnable, 0);
+        QVERIFY(result.problems.first().message.contains(QStringLiteral("nested too deeply")));
+
+        QByteArray chain = "rule b { condition: 1";
+        for (int i = 0; i < 20000; ++i)
+            chain += " + 1";
+        result = Yara::compile(chain + " > 0 }");
+        QCOMPARE(result.runnable, 0);
+        QVERIFY(result.problems.first().message.contains(QStringLiteral("nested too deeply")));
+
+        result = Yara::compile("rule c { condition: not not not -~-~1 and (filesize < 99999999999999999MB) }");
+        QCOMPARE(result.runnable, 0);
+        QVERIFY(result.problems.first().message.contains(QStringLiteral("Invalid number")));
+
+        QByteArray fine = "rule d { condition: 1";
+        for (int i = 0; i < 400; ++i) // long "or" chains of real rules stay fine
+            fine += " + 1";
+        result = Yara::compile(fine + " > 0 }");
+        QCOMPARE(result.runnable, 1);
+    }
+
     void problemsWithLines()
     {
         const QByteArray source = R"(rule ok { condition: true }

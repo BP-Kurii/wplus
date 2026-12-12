@@ -12,6 +12,8 @@
  "%n secret(s) replaced by placeholders before sending": [
   "送信前に %n 件の秘密情報をプレースホルダーに置き換えました"
  ],
+ "(none)": "(なし)",
+ "A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.": "ダウンロードやアーカイブから得たリポジトリは、.git/config にプログラム（フィルター、textconv、gpg）を指定でき、モデルがリポジトリの履歴を読むと git がそれを起動します。",
  "A secret pattern is not valid and is left out: %1": "秘密情報のパターンが無効なため使いません: %1",
  "A selection: reading, finding, pointing": "一部: 読む、探す、指し示す",
  "API key:": "API キー:",
@@ -37,6 +39,7 @@
  "Claude Code's names: they always mean the newest model": "Claude Code の名前は常に最新のモデルを指します",
  "Context: %1": "コンテキスト: %1",
  "Delete Key": "キーを削除",
+ "Do not run git in repositories whose own configuration starts programs": "独自の設定がプログラムを起動するリポジトリでは git を実行しない",
  "Effort: default": "思考量: 既定",
  "Failed: %1": "失敗: %1",
  "Fetch Models": "モデルを取得",
@@ -66,6 +69,7 @@
  "None yet.": "まだありません。",
  "One model per line, the first is the default": "1 行に 1 モデル。最初のものが既定です",
  "Open Folder": "フォルダーを開く",
+ "Open Link": "リンクを開く",
  "OpenAI-compatible": "OpenAI 互換",
  "Patterns:": "パターン:",
  "Proposal (%1)": "提案 (%1)",
@@ -94,6 +98,7 @@
  "The comparison could not be opened": "比較を開けませんでした",
  "The document is read-only": "ドキュメントは読み取り専用です",
  "The key is kept in w+'s secret store (the system keychain or the encrypted vault, see Preferences > API), never in a file. Check a provider in the list to use it.": "キーは w+ の秘密情報ストア (システムのキーチェーンまたは暗号化された保管庫。設定 > API を参照) に保存され、ファイルには書かれません。使うプロバイダーには一覧でチェックを入れてください。",
+ "The link starts the program registered for \"%1:\" links.": "このリンクは「%1:」リンクに登録されたプログラムを起動します。",
  "The longest answer (Claude); longer ones are cut off": "回答の最大長 (Claude)。これより長い回答は切られます",
  "The model declined to answer this.": "モデルはこの質問への回答を断りました。",
  "The model that answers": "回答するモデル",

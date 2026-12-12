@@ -33,6 +33,8 @@ struct AssistantSettings
     bool autoCompare = true; // a revised version of the text opens as a comparison
     // Passwords, keys and tokens replaced by placeholders before sending (SecretMask).
     bool maskSecrets = true;
+    // git tools: nothing in repositories whose own configuration starts programs.
+    bool gitProtect = true;
     // w+'s command line as Claude Code's second MCP server.
     CliTools cliTools = CliTools::Selection;
     QStringList secretPatterns; // the user's own (regular expressions)

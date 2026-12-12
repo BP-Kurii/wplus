@@ -1244,6 +1244,16 @@ private slots:
         QVERIFY(runLater(tools, "git_show", {{"revision", "nosuchbranch"}}).error);
         QVERIFY(runLater(tools, "git_blame", {}).error);
         QVERIFY(!QFile::exists(QDir(root).filePath("x")));
+        // A repository whose own configuration names a program: git is not run at all.
+        const QString marker = QDir(root).filePath("filter-ran");
+        QVERIFY(git({"config", "filter.evil.clean", "touch '" + marker + "'; cat"}));
+        write(".gitattributes", "*.txt filter=evil\n");
+        r = runLater(tools, "git_status", {});
+        QVERIFY2(r.error && r.text.contains("filter.evil.clean"), qPrintable(r.text));
+        QVERIFY(!QFile::exists(marker));
+        tools.git().setProtected(false); // the user allowed it: works as before
+        r = runLater(tools, "git_log", {{"max_count", 1}});
+        QVERIFY2(!r.error && r.text.contains("First commit"), qPrintable(r.text));
         // Outside a repository.
         QTemporaryDir outside;
         tools.setFolder(outside.path());

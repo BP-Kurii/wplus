@@ -283,3 +283,4 @@ target_compile_definitions(tst_logscan PRIVATE WPLUS_SOURCE_DIR="${PROJECT_SOURC
 target_compile_definitions(tst_colors PRIVATE WPLUS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 target_compile_definitions(tst_csv PRIVATE WPLUS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 target_compile_definitions(tst_htmlexport PRIVATE WPLUS_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+add_subdirectory(fuzz)

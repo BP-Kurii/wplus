@@ -23,6 +23,12 @@ struct DataValue
     std::vector<std::pair<QString, DataValue>> members; // Object, in order
     std::vector<DataValue> items;                       // Array
 
+    // Defined below the struct: clang with libstdc++ cannot build the implicit one here (it
+    // needs std::pair<QString, DataValue> complete while DataValue is not); the arguments keep
+    // {kind, text, members, items} working as before.
+    DataValue(Kind kind = Kind::Null, QString text = {}, std::vector<std::pair<QString, DataValue>> members = {},
+              std::vector<DataValue> items = {});
+
     static DataValue null() { return {}; }
     static DataValue boolean(bool value) { return {Kind::Bool, value ? QStringLiteral("true") : QStringLiteral("false"), {}, {}}; }
     static DataValue number(const QString &text) { return {Kind::Number, text, {}, {}}; }
@@ -41,6 +47,15 @@ struct DataValue
         return nullptr;
     }
 };
+
+inline DataValue::DataValue(Kind kind, QString text, std::vector<std::pair<QString, DataValue>> members,
+                            std::vector<DataValue> items)
+    : kind(kind)
+    , text(std::move(text))
+    , members(std::move(members))
+    , items(std::move(items))
+{
+}
 
 // Is `text` a number as JSON writes it ("-12", "3.5", "1e9"; not "+1", "01", ".5", "0x1F")?
 inline bool isJsonNumber(QStringView text)

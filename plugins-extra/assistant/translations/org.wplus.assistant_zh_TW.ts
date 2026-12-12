@@ -487,6 +487,14 @@ The project's CLAUDE.md / AGENTS.md (in the document's folder and above) is sent
             <source>The API key for %1 could not be stored</source>
             <translation>無法儲存 %1 的 API 金鑰</translation>
         </message>
+        <message>
+            <source>Do not run git in repositories whose own configuration starts programs</source>
+            <translation>不在自身設定會啟動程式的儲存庫中執行 git</translation>
+        </message>
+        <message>
+            <source>A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.</source>
+            <translation>來自下載或壓縮檔的儲存庫可以在其 .git/config 中指定程式（篩選器、textconv、gpg），當模型讀取儲存庫歷程時 git 會啟動它們。</translation>
+        </message>
     </context>
     <context>
         <name>assistant::ChatSession</name>
@@ -505,6 +513,21 @@ The project's CLAUDE.md / AGENTS.md (in the document's folder and above) is sent
         <message>
             <source>Claude Code ended with code %1</source>
             <translation>Claude Code 以代碼 %1 結束</translation>
+        </message>
+    </context>
+    <context>
+        <name>assistant::ChatView</name>
+        <message>
+            <source>(none)</source>
+            <translation>(無)</translation>
+        </message>
+        <message>
+            <source>Open Link</source>
+            <translation>開啟連結</translation>
+        </message>
+        <message>
+            <source>The link starts the program registered for "%1:" links.</source>
+            <translation>此連結會啟動為「%1:」連結註冊的程式。</translation>
         </message>
     </context>
 </TS>

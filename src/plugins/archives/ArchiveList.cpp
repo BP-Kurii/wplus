@@ -681,6 +681,10 @@ void listRar4(qint64 size, const Reader &read, ArchiveListing &listing, const st
     qint64 position = 7;
     while (position + 7 <= size && !cancelled) {
         const QByteArray base = read(position, 11);
+        if (base.size() < 7) { // the file ends sooner than the size said (an archive inside a program)
+            listing.error = tr("A header of the archive is damaged.");
+            return;
+        }
         const int type = uchar(base[2]);
         const int flags = int(le(base, 3, 2));
         const qint64 headerSize = qint64(le(base, 5, 2));

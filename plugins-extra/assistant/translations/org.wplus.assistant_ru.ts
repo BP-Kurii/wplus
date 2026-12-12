@@ -493,6 +493,14 @@ CLAUDE.md / AGENTS.md проекта (в папке документа и выш
             <source>The API key for %1 could not be stored</source>
             <translation>Не удалось сохранить ключ API для %1</translation>
         </message>
+        <message>
+            <source>Do not run git in repositories whose own configuration starts programs</source>
+            <translation>Не запускать git в репозиториях, собственная конфигурация которых запускает программы</translation>
+        </message>
+        <message>
+            <source>A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.</source>
+            <translation>Репозиторий из загрузки или архива может указать в своём .git/config программы (фильтры, textconv, gpg), которые git запускает, когда модель читает историю репозитория.</translation>
+        </message>
     </context>
     <context>
         <name>assistant::ChatSession</name>
@@ -511,6 +519,21 @@ CLAUDE.md / AGENTS.md проекта (в папке документа и выш
         <message>
             <source>Claude Code ended with code %1</source>
             <translation>Claude Code завершился с кодом %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>assistant::ChatView</name>
+        <message>
+            <source>(none)</source>
+            <translation>(нет)</translation>
+        </message>
+        <message>
+            <source>Open Link</source>
+            <translation>Открыть ссылку</translation>
+        </message>
+        <message>
+            <source>The link starts the program registered for "%1:" links.</source>
+            <translation>Ссылка запускает программу, зарегистрированную для ссылок «%1:».</translation>
         </message>
     </context>
 </TS>

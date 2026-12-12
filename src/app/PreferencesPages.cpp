@@ -96,30 +96,55 @@ class PluginsPage : public PreferencesPage
     Q_OBJECT
 
 public:
-    PluginsPage(const std::vector<PluginManager::Info> &plugins, QWidget *parent = nullptr)
+    // With a manager, plugins can be installed from a file and the user's own removed; both act
+    // at once (copying or deleting files is not something to wait for OK).
+    PluginsPage(PluginManager *manager, const std::vector<PluginManager::Info> &plugins, const QString &userDirectory,
+                QWidget *parent = nullptr)
         : PreferencesPage(parent)
+        , m_manager(manager)
+        , m_userDirectory(userDirectory)
         , m_list(new QTreeWidget(this))
     {
         m_list->setObjectName(QStringLiteral("pluginList"));
         m_list->setHeaderLabels({tr("Plugin"), tr("Description")});
         m_list->setRootIsDecorated(false);
-        for (const PluginManager::Info &info : plugins) {
-            QString description = info.description;
-            if (!info.error.isEmpty())
-                description = tr("Error: %1").arg(info.error);
-            else if (!info.bundled && !info.file.isEmpty()) // the path only for plugins added by the user
-                description += QLatin1Char('\n') + QDir::toNativeSeparators(info.file);
-            auto *item = new QTreeWidgetItem(m_list, {info.name, description});
-            item->setData(0, Qt::UserRole, info.id);
-            item->setCheckState(0, info.enabled ? Qt::Checked : Qt::Unchecked);
-            item->setToolTip(1, description);
-        }
+        fill(plugins, {});
         m_list->resizeColumnToContents(0);
 
         auto *layout = new QVBoxLayout(this);
         layout->addWidget(m_list, 1);
+        if (m_manager) {
+            auto *buttons = new QHBoxLayout;
+            m_install = new QPushButton(tr("&Install from File..."), this);
+            m_install->setObjectName(QStringLiteral("installPlugin"));
+            m_install->setToolTip(tr("Copies a plugin into your plugin folder and starts it"));
+            m_remove = new QPushButton(tr("&Remove"), this);
+            m_remove->setObjectName(QStringLiteral("removePlugin"));
+            auto *open = new QPushButton(tr("Open &Folder"), this);
+            open->setObjectName(QStringLiteral("openPluginFolder"));
+            buttons->addWidget(m_install);
+            buttons->addWidget(m_remove);
+            buttons->addStretch();
+            buttons->addWidget(open);
+            layout->addLayout(buttons);
+            connect(m_install, &QPushButton::clicked, this, [this] {
+                const QString file = QFileDialog::getOpenFileName(this, tr("Install Plugin"), {}, libraryFilter());
+                if (!file.isEmpty())
+                    installFrom(file);
+            });
+            connect(m_remove, &QPushButton::clicked, this, &PluginsPage::removeSelected);
+            connect(open, &QPushButton::clicked, this, [this] {
+                QDir().mkpath(m_userDirectory);
+                QDesktopServices::openUrl(QUrl::fromLocalFile(m_userDirectory));
+            });
+            connect(m_list, &QTreeWidget::currentItemChanged, this, &PluginsPage::updateButtons);
+            updateButtons();
+        }
         layout->addWidget(note(tr("Plugins are switched on or off when you press OK or Apply. They are loaded "
-                                  "from the \"plugins\" folder next to w+ and from your user data folder."),
+                                  "from the \"plugins\" folder next to w+ and from your user data folder (%1); "
+                                  "installed plugins go there, each into a folder of its own. A plugin runs with "
+                                  "your rights: install only plugins from people you trust.")
+                                   .arg(QDir::toNativeSeparators(m_userDirectory)),
                                this));
     }
     void load(const AppSettingsValues &values) override
@@ -132,6 +157,8 @@ public:
     }
     void store(AppSettingsValues &values) const override
     {
+        for (const QString &id : m_removedIds)
+            values.disabledPlugins.removeAll(id);
         for (int i = 0; i < m_list->topLevelItemCount(); ++i) {
             const QTreeWidgetItem *item = m_list->topLevelItem(i);
             const QString id = item->data(0, Qt::UserRole).toString();
@@ -141,8 +168,130 @@ public:
         }
     }
 
+    // Installs the plugin `file` after asking (also used by tests, which answer the questions).
+    void installFrom(const QString &file)
+    {
+        const PluginManager::Package package = PluginManager::inspect(file);
+        if (!package.error.isEmpty()) {
+            QMessageBox::warning(this, tr("Install Plugin"), package.error);
+            return;
+        }
+        QMessageBox box(QMessageBox::Question, tr("Install Plugin"),
+                        tr("Install %1 (%2, plugin API %3)?").arg(package.name, package.id, package.apiVersion),
+                        QMessageBox::NoButton, this);
+        box.setObjectName(QStringLiteral("installPluginQuestion"));
+        box.setTextFormat(Qt::PlainText);
+        box.setInformativeText(tr("It is copied into your plugin folder and started at once. A plugin runs with your "
+                                  "rights: install only plugins from people you trust."));
+        QCheckBox *companions = nullptr;
+        if (!package.companions.isEmpty()) {
+            companions = new QCheckBox(tr("Also copy the other libraries in its folder (the plugin's own: %1)")
+                                           .arg(package.companions.join(QStringLiteral(", "))),
+                                       &box);
+            companions->setObjectName(QStringLiteral("installPluginCompanions"));
+            companions->setChecked(true);
+            box.setCheckBox(companions);
+        }
+        QPushButton *install = box.addButton(tr("Install"), QMessageBox::AcceptRole);
+        box.addButton(QMessageBox::Cancel);
+        box.setDefaultButton(install);
+        box.exec();
+        if (box.clickedButton() != install)
+            return;
+        QString error;
+        if (!m_manager->install(package, companions && companions->isChecked(), m_userDirectory, &error)) {
+            QMessageBox::warning(this, tr("Install Plugin"), tr("%1 was not installed: %2").arg(package.name, error));
+            return;
+        }
+        m_removedIds.removeAll(package.id);
+        refresh(package.id);
+    }
+
 private:
+    static QString libraryFilter()
+    {
+#ifdef Q_OS_WIN
+        return tr("Plugins (*.dll)");
+#else
+        return tr("Plugins (*.so)");
+#endif
+    }
+
+    // The list from `plugins`; check marks the user changed stay as they are.
+    void fill(const std::vector<PluginManager::Info> &plugins, const QHash<QString, Qt::CheckState> &kept)
+    {
+        m_list->clear();
+        for (const PluginManager::Info &info : plugins) {
+            QString description = info.description;
+            if (!info.error.isEmpty())
+                description = tr("Error: %1").arg(info.error);
+            else if (!info.bundled && !info.file.isEmpty()) // the path only for plugins added by the user
+                description += QLatin1Char('\n') + QDir::toNativeSeparators(info.file);
+            auto *item = new QTreeWidgetItem(m_list, {info.name, description});
+            item->setData(0, Qt::UserRole, info.id);
+            item->setCheckState(0, kept.value(info.id, info.enabled ? Qt::Checked : Qt::Unchecked));
+            item->setToolTip(1, description);
+        }
+    }
+
+    void refresh(const QString &select)
+    {
+        QHash<QString, Qt::CheckState> kept;
+        for (int i = 0; i < m_list->topLevelItemCount(); ++i) {
+            const QTreeWidgetItem *item = m_list->topLevelItem(i);
+            kept.insert(item->data(0, Qt::UserRole).toString(), item->checkState(0));
+        }
+        kept.remove(select); // a newly installed plugin runs
+        fill(m_manager->plugins(), kept);
+        for (int i = 0; i < m_list->topLevelItemCount(); ++i) {
+            if (m_list->topLevelItem(i)->data(0, Qt::UserRole).toString() == select)
+                m_list->setCurrentItem(m_list->topLevelItem(i));
+        }
+        updateButtons();
+    }
+
+    void updateButtons()
+    {
+        const QTreeWidgetItem *item = m_list->currentItem();
+        const bool removable = item && m_manager->isRemovable(item->data(0, Qt::UserRole).toString(), m_userDirectory);
+        m_remove->setEnabled(removable);
+        m_remove->setText(removable ? tr("&Remove %1").arg(item->text(0)) : tr("&Remove"));
+        m_remove->setToolTip(item && !removable ? tr("Only plugins in your own plugin folder can be removed") : QString());
+    }
+
+    void removeSelected()
+    {
+        const QTreeWidgetItem *item = m_list->currentItem();
+        if (!item)
+            return;
+        const QString id = item->data(0, Qt::UserRole).toString();
+        const QString name = item->text(0);
+        QMessageBox box(QMessageBox::Question, tr("Remove Plugin"), tr("Remove %1?").arg(name), QMessageBox::NoButton, this);
+        box.setObjectName(QStringLiteral("removePluginQuestion"));
+        box.setTextFormat(Qt::PlainText);
+        box.setInformativeText(tr("The plugin is stopped and its files are deleted from your plugin folder. "
+                                  "Its settings are kept."));
+        QPushButton *remove = box.addButton(tr("Remove"), QMessageBox::DestructiveRole);
+        box.addButton(QMessageBox::Cancel);
+        box.setDefaultButton(QMessageBox::Cancel);
+        box.exec();
+        if (box.clickedButton() != remove)
+            return;
+        QString error;
+        if (!m_manager->remove(id, m_userDirectory, &error)) {
+            QMessageBox::warning(this, tr("Remove Plugin"), tr("%1 was not removed: %2").arg(name, error));
+            return;
+        }
+        m_removedIds << id;
+        refresh({});
+    }
+
+    PluginManager *m_manager;
+    QString m_userDirectory;
     QTreeWidget *m_list;
+    QPushButton *m_install = nullptr;
+    QPushButton *m_remove = nullptr;
+    QStringList m_removedIds;
 };
 
 // Shows a plugin's own settings page; applying it saves the plugin's settings.
@@ -3199,7 +3348,7 @@ private:
 
 } // namespace
 
-void addDefaultPreferencesPages(PreferencesDialog &dialog, const PluginManager *plugins, const QMenuBar *menus)
+void addDefaultPreferencesPages(PreferencesDialog &dialog, PluginManager *plugins, const QMenuBar *menus)
 {
     dialog.addPage({PreferencesDialog::tr("General")}, new GeneralPage);
     // Profiles and restore points: act at once, so they keep the dialog's pages in step.
@@ -3222,7 +3371,9 @@ void addDefaultPreferencesPages(PreferencesDialog &dialog, const PluginManager *
                        new ThemesPage(dialog.settings()->dataDirectory(), window ? window->formats() : nullptr));
     }
     if (plugins) {
-        dialog.addPage({PreferencesDialog::tr("Plugins")}, new PluginsPage(plugins->plugins()));
+        dialog.addPage({PreferencesDialog::tr("Plugins")},
+                       new PluginsPage(plugins, plugins->plugins(),
+                                       PluginManager::userDirectory(dialog.settings()->dataDirectory())));
         for (Plugin *plugin : plugins->activePlugins()) {
             PluginSettingsPage *page = plugin->createSettingsPage(nullptr);
             if (!page)

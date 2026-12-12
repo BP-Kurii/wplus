@@ -1,5 +1,7 @@
 #include "Git.h"
 
+#include <wplus/GitConfigSafety.h>
+
 #include "core/ProjectRoot.h"
 
 #include <QCoreApplication>
@@ -71,36 +73,6 @@ QString Result::message() const
         return QCoreApplication::translate("wplus::Git", "git could not be started.");
     const QString text = QString::fromUtf8(errors.isEmpty() ? output : errors).trimmed();
     return text.isEmpty() ? QCoreApplication::translate("wplus::Git", "git ended with code %1.").arg(exitCode) : text;
-}
-
-const char kUnsafeConfigPattern[] =
-    "^(core\\.fsmonitor|diff\\.external|diff\\..+\\.(textconv|command)|filter\\..+\\.(clean|smudge|process)|gpg\\.program|gpg\\..+\\.program)$";
-
-QStringList unsafeConfigKeys(const QByteArray &output)
-{
-    static const QSet<QString> kBooleans{QStringLiteral("true"), QStringLiteral("false"), QStringLiteral("yes"), QStringLiteral("no"),
-                                         QStringLiteral("on"),   QStringLiteral("off"),   QStringLiteral("1"),   QStringLiteral("0"),
-                                         QString()};
-    QStringList keys;
-    for (const QByteArray &raw : output.split('\n')) {
-        QString line = QString::fromUtf8(raw).trimmed();
-        if (line.isEmpty())
-            continue;
-        if (const qsizetype tab = line.indexOf(QLatin1Char('\t')); tab >= 0) {
-            const QString scope = line.left(tab);
-            if (scope != QLatin1String("local") && scope != QLatin1String("worktree"))
-                continue; // the user's own (global, system) or this command's
-            line = line.mid(tab + 1);
-        }
-        const qsizetype space = line.indexOf(QLatin1Char(' '));
-        const QString key = (space < 0 ? line : line.left(space)).toLower();
-        const QString value = space < 0 ? QString() : line.mid(space + 1).trimmed();
-        if (key == QLatin1String("core.fsmonitor") && kBooleans.contains(value.toLower()))
-            continue;
-        if (!keys.contains(key))
-            keys << key;
-    }
-    return keys;
 }
 
 bool StatusEntry::conflicted() const
@@ -327,7 +299,7 @@ void Runner::run(const QString &root, const QStringList &arguments, Done done, c
     // Reading the configuration starts nothing. --show-scope tells the repository's own
     // entries from the user's (git 2.26+); an older git gets --local instead.
     const auto checked = [this, key](const Result &result) {
-        m_unsafe.insert(key, unsafeConfigKeys(result.output));
+        m_unsafe.insert(key, unsafeGitConfigKeys(result.output));
         if (!m_unsafe.value(key).isEmpty())
             emit blocked(key, m_unsafe.value(key));
         const auto commands = m_waiting.take(key);
@@ -335,14 +307,14 @@ void Runner::run(const QString &root, const QStringList &arguments, Done done, c
             command();
     };
     const QStringList scoped{QStringLiteral("config"), QStringLiteral("--show-scope"), QStringLiteral("--includes"),
-                             QStringLiteral("--get-regexp"), QString::fromLatin1(kUnsafeConfigPattern)};
+                             QStringLiteral("--get-regexp"), QString::fromLatin1(kUnsafeGitConfigPattern)};
     start(root, scoped, [this, root, key, checked](const Result &result) {
         if (result.exitCode != 129) { // 0: entries, 1: none
             checked(result);
             return;
         }
         start(root, {QStringLiteral("config"), QStringLiteral("--local"), QStringLiteral("--includes"), QStringLiteral("--get-regexp"),
-                     QString::fromLatin1(kUnsafeConfigPattern)},
+                     QString::fromLatin1(kUnsafeGitConfigPattern)},
               checked, {});
     }, {});
 }

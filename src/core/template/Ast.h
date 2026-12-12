@@ -118,6 +118,7 @@ struct Expr
     QByteArray s;           // string literals (bytes)
     const Type *type = nullptr;
     std::vector<ExprP> kids;
+    int depth = 1; // levels of this tree (the parser limits it: evaluating recurses per level)
 };
 
 // ---------------------------------------------------------------- statements

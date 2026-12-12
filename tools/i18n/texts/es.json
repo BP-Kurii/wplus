@@ -1,5 +1,9 @@
 {
- "contexts": {},
+ "contexts": {
+  "wplus::PluginsPage": {
+   "Open &Folder": "Abrir &carpeta"
+  }
+ },
  "texts": {
   "  in %1": "  en %1",
   " %": " %",
@@ -3373,6 +3377,34 @@
   "The link starts the program registered for \"%1:\" links.": "El enlace inicia el programa registrado para los enlaces \"%1:\".",
   "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (sin extensión), $(PROJECT_DIR), $(SELECTION), $(LINE); cada valor sigue siendo un argumento (entre comillas automáticamente). Una carpeta de trabajo vacía es la carpeta del proyecto (si no, la del archivo). La salida aparece en Macro > Salida.",
   "Download without asking from:": "Descargar sin preguntar de:",
-  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Un esquema que el propio documento indica solo se descarga sin preguntar desde %1 y los servidores de arriba; para los demás, w+ pregunta antes, porque la descarga le dice al servidor que se abrió el archivo. Los esquemas del catálogo y de tus asignaciones se cargan siempre."
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Un esquema que el propio documento indica solo se descarga sin preguntar desde %1 y los servidores de arriba; para los demás, w+ pregunta antes, porque la descarga le dice al servidor que se abrió el archivo. Los esquemas del catálogo y de tus asignaciones se cargan siempre.",
+  "This is not a plugin library (%1).": "No es una biblioteca de complemento (%1).",
+  "This is not a w+ plugin.": "No es un complemento de w+.",
+  "A plugin with this id comes with w+ (%1).": "Un complemento con este id viene con w+ (%1).",
+  "%1 is already installed: remove it first.": "%1 ya está instalado: quítelo primero.",
+  "%1 could not be copied.": "No se pudo copiar %1.",
+  "The plugin could not be started.": "No se pudo iniciar el complemento.",
+  "Only plugins in your own plugin folder can be removed.": "Solo se pueden quitar los complementos de su propia carpeta de complementos.",
+  "The plugin is still being loaded: try again in a moment.": "El complemento todavía se está cargando: inténtelo de nuevo en un momento.",
+  "&Install from File...": "&Instalar desde archivo...",
+  "Copies a plugin into your plugin folder and starts it": "Copia un complemento en su carpeta de complementos y lo inicia",
+  "Install Plugin": "Instalar complemento",
+  "Plugins are switched on or off when you press OK or Apply. They are loaded from the \"plugins\" folder next to w+ and from your user data folder (%1); installed plugins go there, each into a folder of its own. A plugin runs with your rights: install only plugins from people you trust.": "Los complementos se activan o desactivan al pulsar Aceptar o Aplicar. Se cargan desde la carpeta \"plugins\" junto a w+ y desde su carpeta de datos de usuario (%1); los complementos instalados van allí, cada uno en una carpeta propia. Un complemento se ejecuta con sus permisos: instale solo complementos de personas de confianza.",
+  "Install %1 (%2, plugin API %3)?": "¿Instalar %1 (%2, API de complementos %3)?",
+  "It is copied into your plugin folder and started at once. A plugin runs with your rights: install only plugins from people you trust.": "Se copia en su carpeta de complementos y se inicia de inmediato. Un complemento se ejecuta con sus permisos: instale solo complementos de personas de confianza.",
+  "Also copy the other libraries in its folder (the plugin's own: %1)": "Copiar también las otras bibliotecas de su carpeta (las propias del complemento: %1)",
+  "Install": "Instalar",
+  "%1 was not installed: %2": "%1 no se instaló: %2",
+  "Plugins (*.dll)": "Complementos (*.dll)",
+  "Plugins (*.so)": "Complementos (*.so)",
+  "&Remove %1": "&Quitar %1",
+  "Only plugins in your own plugin folder can be removed": "Solo se pueden quitar los complementos de su propia carpeta de complementos",
+  "Remove Plugin": "Quitar complemento",
+  "Remove %1?": "¿Quitar %1?",
+  "The plugin is stopped and its files are deleted from your plugin folder. Its settings are kept.": "El complemento se detiene y sus archivos se eliminan de su carpeta de complementos. Su configuración se conserva.",
+  "Remove": "Quitar",
+  "%1 was not removed: %2": "%1 no se quitó: %2",
+  "The aliases repeat too much data.": "Los alias repiten demasiados datos.",
+  "The condition is nested too deeply.": "La condición está anidada demasiado profundamente."
  }
 }

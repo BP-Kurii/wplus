@@ -2,6 +2,8 @@
 
 #include <QCoreApplication>
 
+#include <algorithm>
+
 namespace wplus::archives {
 
 namespace {
@@ -137,9 +139,10 @@ void QuantumDecoder::Model::update()
 }
 
 QuantumDecoder::QuantumDecoder(int windowBits)
-    : m_windowSize(qint64(1) << windowBits)
+    : m_valid(validWindow(windowBits))
+    , m_windowSize(qint64(1) << std::clamp(windowBits, 10, 21)) // an invalid size fails in frame(), never shifts by 64+
 {
-    const int slotCount = windowBits * 2;
+    const int slotCount = std::clamp(windowBits, 10, 21) * 2;
     for (int i = 0; i < 4; ++i)
         m_literals[i].init(64 * i, 64);
     m_position3.init(0, std::min(slotCount, 24));
@@ -155,7 +158,7 @@ bool QuantumDecoder::frame(const QByteArray &input, int size, QByteArray &out)
         m_error = QCoreApplication::translate("wplus::archives", "The compressed data is damaged.");
         return false;
     };
-    if (size <= 0 || size > kFrameSize)
+    if (!m_valid || size <= 0 || size > kFrameSize)
         return damaged();
     // Keep one window of history (and a frame of slack before dropping it).
     if (m_window.size() > m_windowSize + 2 * kFrameSize)

@@ -1,5 +1,9 @@
 {
- "contexts": {},
+ "contexts": {
+  "wplus::PluginsPage": {
+   "&Remove": "移除(&R)"
+  }
+ },
  "texts": {
   "  in %1": "  在 %1 中",
   " %": " %",
@@ -3283,6 +3287,34 @@
   "The link starts the program registered for \"%1:\" links.": "此链接会启动为“%1:”链接注册的程序。",
   "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "变量：$(FILE)、$(FILE_DIR)、$(FILE_NAME)、$(FILE_BASE)（不含扩展名）、$(PROJECT_DIR)、$(SELECTION)、$(LINE)；每个值都保持为一个参数（自动加引号）。工作文件夹为空时使用项目文件夹（否则使用文件所在文件夹）。输出显示在“宏 > 输出”中。",
   "Download without asking from:": "无需询问即从以下服务器下载：",
-  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "文档自身指定的架构仅从 %1 和上面的服务器无需询问即下载；对于其他服务器，w+ 会先询问，因为下载会让服务器得知文件已被打开。目录和你自己分配的架构始终会加载。"
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "文档自身指定的架构仅从 %1 和上面的服务器无需询问即下载；对于其他服务器，w+ 会先询问，因为下载会让服务器得知文件已被打开。目录和你自己分配的架构始终会加载。",
+  "This is not a plugin library (%1).": "这不是插件库 (%1)。",
+  "This is not a w+ plugin.": "这不是 w+ 插件。",
+  "A plugin with this id comes with w+ (%1).": "具有此 ID 的插件随 w+ 提供 (%1)。",
+  "%1 is already installed: remove it first.": "%1 已安装：请先移除它。",
+  "%1 could not be copied.": "无法复制 %1。",
+  "The plugin could not be started.": "无法启动插件。",
+  "Only plugins in your own plugin folder can be removed.": "只能移除您自己的插件文件夹中的插件。",
+  "The plugin is still being loaded: try again in a moment.": "插件仍在加载：请稍后再试。",
+  "&Install from File...": "从文件安装(&I)...",
+  "Copies a plugin into your plugin folder and starts it": "将插件复制到您的插件文件夹并启动",
+  "Install Plugin": "安装插件",
+  "Plugins are switched on or off when you press OK or Apply. They are loaded from the \"plugins\" folder next to w+ and from your user data folder (%1); installed plugins go there, each into a folder of its own. A plugin runs with your rights: install only plugins from people you trust.": "按“确定”或“应用”时启用或停用插件。插件从 w+ 旁边的“plugins”文件夹和您的用户数据文件夹 (%1) 加载；安装的插件放在那里，每个都有自己的文件夹。插件以您的权限运行：只安装您信任的人提供的插件。",
+  "Install %1 (%2, plugin API %3)?": "安装 %1（%2，插件 API %3）？",
+  "It is copied into your plugin folder and started at once. A plugin runs with your rights: install only plugins from people you trust.": "它会被复制到您的插件文件夹并立即启动。插件以您的权限运行：只安装您信任的人提供的插件。",
+  "Also copy the other libraries in its folder (the plugin's own: %1)": "同时复制其文件夹中的其他库（插件自己的：%1）",
+  "Install": "安装",
+  "%1 was not installed: %2": "%1 未安装：%2",
+  "Plugins (*.dll)": "插件 (*.dll)",
+  "Plugins (*.so)": "插件 (*.so)",
+  "&Remove %1": "移除 %1(&R)",
+  "Only plugins in your own plugin folder can be removed": "只能移除您自己的插件文件夹中的插件",
+  "Remove Plugin": "移除插件",
+  "Remove %1?": "移除 %1？",
+  "The plugin is stopped and its files are deleted from your plugin folder. Its settings are kept.": "插件将被停止，其文件将从您的插件文件夹中删除。其设置会保留。",
+  "Remove": "移除",
+  "%1 was not removed: %2": "%1 未移除：%2",
+  "The aliases repeat too much data.": "别名重复的数据过多。",
+  "The condition is nested too deeply.": "条件嵌套过深。"
  }
 }

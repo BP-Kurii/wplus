@@ -2014,17 +2014,17 @@
 <context>
     <name>wplus::ApiPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1668" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1817" />
         <source>Secret variables (tokens, passwords, keys)</source>
         <translation>シークレット変数 (トークン、パスワード、キー)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1670" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1819" />
         <source>&amp;Keep them in:</source>
         <translation>保存先(&amp;K):</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1671" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1820" />
         <source>They never go into the API files or an export. Changing this moves the stored secrets. The own vault is encrypted with a master password (Argon2id, XChaCha20-Poly1305); it is asked once per session and cannot be recovered. Change it or lock the vault under API → Environment.</source>
         <translation>API ファイルやエクスポートには入りません。これを変更すると保存済みのシークレットが移動します。独自の保管庫はマスターパスワードで暗号化されます (Argon2id、XChaCha20-Poly1305)。セッションごとに一度尋ねられ、復元はできません。変更や保管庫のロックは API → 環境で行います。</translation>
     </message>
@@ -2341,57 +2341,57 @@
 <context>
     <name>wplus::AppearancePage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="906" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1055" />
         <source>Use the default fixed-width font</source>
         <translation>既定の等幅フォントを使う</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="911" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1060" />
         <source>Fugue (colored, 16 px)</source>
         <translation>Fugue (カラー、16 px)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="912" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1061" />
         <source>Tango (colored, 16/32 px)</source>
         <translation>Tango (カラー、16/32 px)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="920" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1069" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="923" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1072" />
         <source>Icons</source>
         <translation>アイコン</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="925" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1074" />
         <source>Icon theme:</source>
         <translation>アイコンテーマ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="927" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1076" />
         <source>Font of the text and the hex view</source>
         <translation>テキストと 16 進表示のフォント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="930" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1079" />
         <source>Font:</source>
         <translation>フォント:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="931" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1080" />
         <source>Size:</source>
         <translation>サイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="932" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1081" />
         <source>The hex view can have a font of its own (View &gt; Hex View).</source>
         <translation>16 進表示には独自のフォントを設定できます (表示 &gt; 16 進表示)。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="937" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1086" />
         <source>Color themes, user-defined themes and dark mode will follow.</source>
         <translation>カラーテーマ、ユーザー定義テーマ、ダークモードは今後追加されます。</translation>
     </message>
@@ -3586,72 +3586,72 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::ColorsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2274" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2423" />
         <source>Show a swatch in front of color values (#FF8800, rgb(), hsl())</source>
         <translation>色の値 (#FF8800、rgb()、hsl()) の前に色見本を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2276" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2425" />
         <source>CSS, HTML and JavaScript: show the colors of a line next to its number (a click edits them)</source>
         <translation>CSS、HTML、JavaScript: 行の色を行番号の横に表示 (クリックで編集)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2277" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2426" />
         <source>Show the alpha channel (transparency) in the color picker</source>
         <translation>カラーピッカーにアルファチャンネル (透明度) を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2431" />
         <source>Hue (H)</source>
         <translation>色相 (H)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2431" />
         <source>Saturation (S)</source>
         <translation>彩度 (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2282" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2431" />
         <source>Brightness (B)</source>
         <translation>明度 (B)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2432" />
         <source>Red (R)</source>
         <translation>赤 (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2432" />
         <source>Green (G)</source>
         <translation>緑 (G)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2432" />
         <source>Blue (B)</source>
         <translation>青 (B)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2286" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2435" />
         <source>Color picker</source>
         <translation>カラーピッカー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2288" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2437" />
         <source>Bar shows:</source>
         <translation>バーの表示:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2290" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2439" />
         <source>The field shows the other two channels, as in image editors. The picker is used for the theme colors, by Tools &gt; Pick Color and by plugins.</source>
         <translation>フィールドは画像編集ソフトと同じく他の 2 チャンネルを表示します。ピッカーはテーマの色、ツール &gt; 色の選択、プラグインで使われます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2295" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2444" />
         <source>Try the color picker</source>
         <translation>カラーピッカーを試す</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2296" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2445" />
         <source>Try it:</source>
         <translation>試す:</translation>
     </message>
@@ -5274,108 +5274,108 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::DocumentTypesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2932" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3081" />
         <source>&amp;Reset This Type</source>
         <translation>この種類をリセット(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2945" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3094" />
         <source>Plain text</source>
         <translation>プレーンテキスト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2950" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3099" />
         <source>Like the general setting</source>
         <translation>全般の設定と同じ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2953" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2985" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3102" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3134" />
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2954" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3103" />
         <source>At the window width</source>
         <translation>ウィンドウの幅で</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2955" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3104" />
         <source>At the page width</source>
         <translation>ページ幅で</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2961" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3110" />
         <source>A tab character</source>
         <translation>タブ文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2962" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3111" />
         <source>The document's indentation</source>
         <translation>ドキュメントのインデント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2963" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3112" />
         <source>Spaces up to the next tab stop</source>
         <translation>次のタブ位置までスペース</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3116" />
         <source> columns</source>
         <translation> 桁</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3119" />
         <source>Word wrap:</source>
         <translation>折り返し:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3120" />
         <source>Tab width:</source>
         <translation>タブ幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2972" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3121" />
         <source>The Tab key inserts:</source>
         <translation>Tab キーで挿入するもの:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2973" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3122" />
         <source>Page width:</source>
         <translation>ページ幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2975" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3124" />
         <source>Format automatically:</source>
         <translation>自動整形:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2976" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3125" />
         <source>Auto-Sign:</source>
         <translation>Auto-Sign:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2977" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3126" />
         <source>Suggestions while typing:</source>
         <translation>入力中の候補:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2978" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3127" />
         <source>Show spaces and tabs:</source>
         <translation>空白とタブを表示:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2984" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3133" />
         <source>On</source>
         <translation>オン</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2993" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3142" />
         <source>Editor behavior</source>
         <translation>エディターの動作</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3001" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3150" />
         <source>A .editorconfig file of the document's folder still decides the indentation and tab width. The View menu changes a type's own setting while a document of that type is shown.</source>
         <translation>ドキュメントのフォルダーにある .editorconfig ファイルが引き続きインデントとタブ幅を決めます。表示メニューでは、その種類のドキュメントを表示している間、その種類自体の設定を変更します。</translation>
     </message>
@@ -5383,117 +5383,117 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::EditorBehaviorPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1064" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1213" />
         <source>Close brackets:</source>
         <translation>括弧を閉じる:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1064" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1213" />
         <source>Close brackets: { [ (</source>
         <translation>括弧を閉じる: { [ (</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1066" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1215" />
         <source>Close quotes:</source>
         <translation>引用符を閉じる:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1066" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1215" />
         <source>Close quotes: " and '</source>
         <translation>引用符を閉じる: " と '</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1068" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1217" />
         <source>Close tags:</source>
         <translation>タグを閉じる:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1068" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1217" />
         <source>Close tags in XML and HTML: &lt;a&gt; gets &lt;/a&gt;</source>
         <translation>XML と HTML でタグを閉じる: &lt;a&gt; に &lt;/a&gt; を追加</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1070" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1219" />
         <source>Type over closing characters:</source>
         <translation>閉じ文字を上書き:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1070" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1219" />
         <source>Type over closing characters: typing " ) ] } in front of the same one steps over it</source>
         <translation>閉じ文字を上書き: 同じ文字の前で " ) ] } を入力するとその文字を飛び越えます</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1072" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1221" />
         <source>Enter leaves the value:</source>
         <translation>Enter で値から出る:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1072" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1221" />
         <source>Enter in front of the closing quote at the end of the line steps out of the value (JSON)</source>
         <translation>行末の閉じ引用符の前で Enter を押すと値から出ます (JSON)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1074" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1223" />
         <source>Add commas:</source>
         <translation>カンマを追加:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1074" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1223" />
         <source>Enter after a value adds the comma for the next entry</source>
         <translation>値の後で Enter を押すと次の項目用のカンマを追加します</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1076" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1225" />
         <source>Enter opens blocks:</source>
         <translation>Enter でブロックを開く:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1076" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1225" />
         <source>Enter between brackets opens an indented block</source>
         <translation>括弧の間で Enter を押すとインデントしたブロックを開きます</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1078" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1227" />
         <source>Spaces at : and =:</source>
         <translation>: と = の空白:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1078" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1227" />
         <source>Add the space after ":" and around "="</source>
         <translation>「:」の後と「=」の前後に空白を追加</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1080" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1229" />
         <source>Backspace removes pairs:</source>
         <translation>Backspace でペアを削除:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1080" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1229" />
         <source>Backspace in an empty pair such as {} or "" removes both</source>
         <translation>{} や "" のような空のペアの中で Backspace を押すと両方を削除します</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1082" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1231" />
         <source>Smart Home:</source>
         <translation>スマート Home:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1082" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1231" />
         <source>Home goes to the first character of the line first, then to its start</source>
         <translation>Home はまず行の最初の文字へ、次に行頭へ移動します</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1095" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1244" />
         <source>While typing (with Auto-Sign switched on)</source>
         <translation>入力中 (Auto-Sign オン時)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1097" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1246" />
         <source>Keys</source>
         <translation>キー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1107" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1256" />
         <source>Auto-Sign itself is switched in the toolbar and the Edit menu. Formatting &gt; Document Types can change each switch for one type of document.</source>
         <translation>Auto-Sign 自体はツールバーと編集メニューで切り替えます。書式 &gt; ドキュメントの種類 で各スイッチを種類ごとに変更できます。</translation>
     </message>
@@ -5501,75 +5501,75 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::EditorView</name>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="1942" />
-        <location filename="../src/editor/EditorView.cpp" line="5389" />
+        <location filename="../src/editor/EditorView.cpp" line="1943" />
+        <location filename="../src/editor/EditorView.cpp" line="5390" />
         <source>No headings</source>
         <translation>見出しなし</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/editor/EditorView.cpp" line="2874" />
+        <location filename="../src/editor/EditorView.cpp" line="2875" />
         <source>⏎ +%n line(s)</source>
         <translation>
             <numerusform>⏎ +%n 行</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3288" />
+        <location filename="../src/editor/EditorView.cpp" line="3289" />
         <source>Cu&amp;t</source>
         <translation>切り取り(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3289" />
+        <location filename="../src/editor/EditorView.cpp" line="3290" />
         <source>&amp;Copy</source>
         <translation>コピー(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3290" />
+        <location filename="../src/editor/EditorView.cpp" line="3291" />
         <source>&amp;Paste</source>
         <translation>貼り付け(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3291" />
+        <location filename="../src/editor/EditorView.cpp" line="3292" />
         <source>&amp;Delete</source>
         <translation>削除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3293" />
+        <location filename="../src/editor/EditorView.cpp" line="3294" />
         <source>Select &amp;All</source>
         <translation>すべて選択(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5748" />
+        <location filename="../src/editor/EditorView.cpp" line="5749" />
         <source>Edit Color</source>
         <translation>色を編集</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5858" />
+        <location filename="../src/editor/EditorView.cpp" line="5859" />
         <source>Address 0x%1</source>
         <translation>アドレス 0x%1</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5858" />
+        <location filename="../src/editor/EditorView.cpp" line="5859" />
         <source>Ctrl+Click shows it in the open program</source>
         <translation>Ctrl+クリックで開いているプログラム内に表示</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5860" />
+        <location filename="../src/editor/EditorView.cpp" line="5861" />
         <source>Ctrl+Click to open</source>
         <translation>Ctrl+クリックで開く</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5867" />
+        <location filename="../src/editor/EditorView.cpp" line="5868" />
         <source>Images on other computers are not loaded</source>
         <translation>他のコンピューター上の画像は読み込まれません</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5869" />
+        <location filename="../src/editor/EditorView.cpp" line="5870" />
         <source>Images from the web are not loaded</source>
         <translation>Web 上の画像は読み込みません</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5871" />
+        <location filename="../src/editor/EditorView.cpp" line="5872" />
         <source>The image could not be loaded</source>
         <translation>画像を読み込めませんでした</translation>
     </message>
@@ -6323,77 +6323,77 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::FormattingPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="974" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1123" />
         <source>Show suggestions while typing (Ctrl+Space shows them at any time)</source>
         <translation>入力中に候補を表示 (Ctrl+Space でいつでも表示)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="976" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1125" />
         <source>Show inline suggestions in grey (Tab accepts them)</source>
         <translation>インライン候補をグレーで表示 (Tab で確定)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="978" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1127" />
         <source>Highlight the block around the cursor and its brackets</source>
         <translation>カーソルを囲むブロックとその括弧を強調表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="979" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1128" />
         <source>Open links with Ctrl+Click</source>
         <translation>Ctrl+クリックでリンクを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="981" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1130" />
         <source>Recognize web addresses in every text (http, https, ftp, mailto, file)</source>
         <translation>すべてのテキストで Web アドレスを認識 (http、https、ftp、mailto、file)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="986" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1135" />
         <source>A tab character</source>
         <translation>タブ文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="987" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1136" />
         <source>The document's indentation</source>
         <translation>ドキュメントのインデント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="988" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1137" />
         <source>Spaces up to the next tab stop</source>
         <translation>次のタブ位置までスペース</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="989" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1138" />
         <source>The document's indentation: as its indented lines (tabs or a number of spaces), otherwise as its format or with spaces</source>
         <translation>ドキュメントのインデント: インデントされた行 (タブまたは一定数の空白) に合わせ、なければ形式に従うか空白を使います</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="993" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1142" />
         <source>Indentation</source>
         <translation>インデント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="995" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1144" />
         <source>Tab width:</source>
         <translation>タブ幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="996" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1145" />
         <source>The Tab key inserts:</source>
         <translation>Tab キーで挿入するもの:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="998" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1147" />
         <source>Suggestions</source>
         <translation>候補</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1003" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1152" />
         <source>Structure and links</source>
         <translation>構造とリンク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1013" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1162" />
         <source>Auto-Sign (closing brackets and quotes while typing) is on the View page and in the toolbar; what it does in detail on the Editor Behavior page.</source>
         <translation>Auto-Sign (入力中に括弧と引用符を閉じる) は表示ページとツールバーにあります。詳しい動作はエディターの動作ページで設定します。</translation>
     </message>
@@ -6401,92 +6401,92 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::GeneralPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="189" />
+        <location filename="../src/app/PreferencesPages.cpp" line="338" />
         <source>Detect the encoding of opened files</source>
         <translation>開いたファイルのエンコーディングを検出</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="191" />
+        <location filename="../src/app/PreferencesPages.cpp" line="340" />
         <source>Reload them automatically if they have no unsaved changes in w+</source>
         <translation>w+ に未保存の変更がなければ自動的に再読み込み</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="193" />
+        <location filename="../src/app/PreferencesPages.cpp" line="342" />
         <source>Open files in the running w+ instead of starting another one</source>
         <translation>別の w+ を起動せず、実行中の w+ でファイルを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="195" />
+        <location filename="../src/app/PreferencesPages.cpp" line="344" />
         <source>Allow control from the command line (scripts, AI tools such as Claude Code)</source>
         <translation>コマンドラインからの操作を許可 (スクリプト、Claude Code などの AI ツール)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="197" />
+        <location filename="../src/app/PreferencesPages.cpp" line="346" />
         <source>Mask passwords and words hidden by the BadWord filter in what they read</source>
         <translation>読み取る内容でパスワードと BadWord フィルターで隠した語をマスク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="200" />
+        <location filename="../src/app/PreferencesPages.cpp" line="349" />
         <source>System language</source>
         <translation>システムの言語</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="204" />
+        <location filename="../src/app/PreferencesPages.cpp" line="353" />
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="355" />
         <source>User interface:</source>
         <translation>ユーザーインターフェース:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="207" />
+        <location filename="../src/app/PreferencesPages.cpp" line="356" />
         <source>Takes effect after restarting w+.</source>
         <translation>w+ の再起動後に反映されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="212" />
+        <location filename="../src/app/PreferencesPages.cpp" line="361" />
         <source>Own translations: put wplus_&lt;code&gt;.ts (or .qm) into your translation folder; the .ts files in the "translations" folder of w+ are a starting point.</source>
         <translation>独自の翻訳: wplus_&lt;code&gt;.ts (または .qm) を翻訳フォルダーに置いてください。w+ の "translations" フォルダーにある .ts ファイルをひな形として使えます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="216" />
+        <location filename="../src/app/PreferencesPages.cpp" line="365" />
         <source>Open &amp;Folder</source>
         <translation>フォルダーを開く(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="226" />
+        <location filename="../src/app/PreferencesPages.cpp" line="375" />
         <source>Opening files</source>
         <translation>ファイルを開く</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="229" />
+        <location filename="../src/app/PreferencesPages.cpp" line="378" />
         <source>Start w+ with --new-window for another window anyway.</source>
         <translation>それでも別のウィンドウが必要なら w+ を --new-window 付きで起動してください。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="231" />
+        <location filename="../src/app/PreferencesPages.cpp" line="380" />
         <source>If the encoding cannot be detected, or detection is off, UTF-8 is used. A byte order mark (BOM) is always recognized.</source>
         <translation>エンコーディングを検出できないか検出がオフの場合は UTF-8 を使います。バイト順マーク (BOM) は常に認識されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="235" />
+        <location filename="../src/app/PreferencesPages.cpp" line="384" />
         <source>Files changed by other programs</source>
         <translation>他のプログラムが変更したファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="387" />
         <source>Otherwise a bar above the document asks what to do. If only lines were appended (e.g. to a log file), only those are loaded.</source>
         <translation>そうでなければドキュメント上部のバーで対応を尋ねます。行が追記されただけなら (ログファイルなど)、その部分だけを読み込みます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="242" />
+        <location filename="../src/app/PreferencesPages.cpp" line="391" />
         <source>Command line</source>
         <translation>コマンドライン</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="246" />
+        <location filename="../src/app/PreferencesPages.cpp" line="395" />
         <source>"wplus help" lists the commands (wplus.com on Windows). Only programs of your own user account reach w+; there is no network port. Off: the command line only opens files.</source>
         <translation>「wplus help」でコマンド一覧を表示します (Windows では wplus.com)。w+ に届くのは自分のユーザーアカウントのプログラムだけで、ネットワークポートはありません。オフ: コマンドラインはファイルを開くだけです。</translation>
     </message>
@@ -6494,22 +6494,22 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::Git</name>
     <message>
-        <location filename="../src/app/Git.cpp" line="71" />
+        <location filename="../src/app/Git.cpp" line="73" />
         <source>git could not be started.</source>
         <translation>git を起動できませんでした。</translation>
     </message>
     <message>
-        <location filename="../src/app/Git.cpp" line="73" />
+        <location filename="../src/app/Git.cpp" line="75" />
         <source>git ended with code %1.</source>
         <translation>git はコード %1 で終了しました。</translation>
     </message>
     <message>
-        <location filename="../src/app/Git.cpp" line="310" />
+        <location filename="../src/app/Git.cpp" line="282" />
         <source>The repository's own configuration would start programs (%1), so w+ does not run git in it. Preferences &gt; Git can allow it.</source>
         <translation>リポジトリ自身の設定がプログラムを起動するため (%1)、w+ はそこで git を実行しません。[設定] &gt; [Git] で許可できます。</translation>
     </message>
     <message>
-        <location filename="../src/app/Git.cpp" line="355" />
+        <location filename="../src/app/Git.cpp" line="327" />
         <source>git was not found.</source>
         <translation>git が見つかりません。</translation>
     </message>
@@ -7009,47 +7009,47 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::GitPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="559" />
+        <location filename="../src/app/PreferencesPages.cpp" line="708" />
         <source>Show the Git menu for documents in a Git repository</source>
         <translation>Git リポジトリ内のドキュメントで Git メニューを表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="560" />
+        <location filename="../src/app/PreferencesPages.cpp" line="709" />
         <source>Change bar: mark the changes since the last commit</source>
         <translation>変更バー: 最後のコミット以降の変更を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="561" />
+        <location filename="../src/app/PreferencesPages.cpp" line="710" />
         <source>Over a line number: who changed the line last (blame)</source>
         <translation>行番号の上: その行を最後に変更した人 (Blame)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="563" />
+        <location filename="../src/app/PreferencesPages.cpp" line="712" />
         <source>Do not run git in repositories whose own configuration starts programs</source>
         <translation>独自の設定でプログラムを起動するリポジトリでは git を実行しない</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="568" />
+        <location filename="../src/app/PreferencesPages.cpp" line="717" />
         <source>Git</source>
         <translation>Git</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="574" />
+        <location filename="../src/app/PreferencesPages.cpp" line="723" />
         <source>A repository from a download or an archive can name programs in its .git/config (core.fsmonitor, filters, textconv) that git starts as soon as w+ reads the repository, just by opening a file. Your own git configuration is not affected.</source>
         <translation>ダウンロードやアーカイブから得たリポジトリは、.git/config にプログラム (core.fsmonitor、フィルター、textconv) を指定できます。w+ がリポジトリを読むと、つまりファイルを開いただけで git がそれを起動します。ご自身の git 設定には影響しません。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="578" />
+        <location filename="../src/app/PreferencesPages.cpp" line="727" />
         <source>Address of issue keys:</source>
         <translation>課題キーのアドレス:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="579" />
+        <location filename="../src/app/PreferencesPages.cpp" line="728" />
         <source>Keys like ABC-123 in commit messages link to this address, %1 is the key (e.g. Jira). #123 links to the issues of the repository's server (GitHub, GitLab, Gitea).</source>
         <translation>コミットメッセージ内の ABC-123 のようなキーはこのアドレスにリンクします。%1 がキーです (例: Jira)。#123 はリポジトリのサーバー (GitHub、GitLab、Gitea) の課題にリンクします。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="582" />
+        <location filename="../src/app/PreferencesPages.cpp" line="731" />
         <source>w+ uses the installed git program; without it, or outside a repository, there is no Git menu. Added lines are green, changed ones blue, a red wedge marks deleted lines; lines not saved yet stay orange. Passwords stay with git's credential manager.</source>
         <translation>w+ はインストール済みの git プログラムを使います。git がないか、リポジトリ外では Git メニューは表示されません。追加行は緑、変更行は青、削除行は赤いくさびで示し、未保存の行はオレンジのままです。パスワードは git の資格情報マネージャーに保管されます。</translation>
     </message>
@@ -7571,202 +7571,202 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::GraphicPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1349" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1498" />
         <source>Open pictures and videos in the graphic view (the text and hex views stay available)</source>
         <translation>画像と動画をグラフィック表示で開く (テキスト表示と 16 進表示も使えます)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1353" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1502" />
         <source>On layers: the second picture above the first, with an opacity</source>
         <translation>レイヤー: 2 枚目の画像を不透明度付きで 1 枚目の上に重ねる</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1354" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1503" />
         <source>Side by side: linked views (zoom, position and markers follow)</source>
         <translation>並べる: 連動したビュー (ズーム、位置、マーカーが連動)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1355" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1504" />
         <source>Comparing pictures</source>
         <translation>画像の比較</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1357" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1506" />
         <source>Show two pictures:</source>
         <translation>2 つの画像の表示:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1358" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1507" />
         <source>The image toolbar switches between both while comparing; it also shows the difference as a gray picture and the differing pixels in red.</source>
         <translation>比較中は画像ツールバーで両者を切り替えます。差分のグレー画像や異なるピクセルの赤表示もできます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1369" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1518" />
         <source>Automatic: smooth when reduced, sharp edges when enlarged</source>
         <translation>自動: 縮小時は滑らか、拡大時はシャープなエッジ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1370" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1519" />
         <source>Always smooth</source>
         <translation>常に滑らか</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1371" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1520" />
         <source>Pixel-exact: hard pixels at every zoom, no smoothing (also on the image toolbar)</source>
         <translation>ピクセル単位: どの倍率でもくっきりしたピクセル、スムージングなし (画像ツールバーにもあります)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1372" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1521" />
         <source>Enlarged pictures: sharp-edged upscaling (else hard pixels)</source>
         <translation>拡大した画像: エッジを保った拡大 (オフならピクセルのまま)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1373" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1522" />
         <source>Fast</source>
         <translation>高速</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1374" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1523" />
         <source>Blended: no jumps while zooming</source>
         <translation>ブレンド: ズーム中に飛ばない</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1375" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1524" />
         <source>Sharp (Lanczos, slower)</source>
         <translation>シャープ (Lanczos、低速)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1376" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
         <source>Checkerboard behind transparent pixels (else white)</source>
         <translation>透明ピクセルの背景を市松模様に (オフなら白)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1526" />
         <source>A double click fits the picture to the window</source>
         <translation>ダブルクリックで画像をウィンドウに合わせる</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1378" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1527" />
         <source>Decode videos on the graphics card where possible</source>
         <translation>可能な場合は動画をグラフィックカードでデコード</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1379" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1528" />
         <source>Quality</source>
         <translation>品質</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
         <source>Smoothing:</source>
         <translation>スムージング:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1384" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1533" />
         <source>Reduced pictures:</source>
         <translation>縮小した画像:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1394" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1543" />
         <source>While the picture is larger than the view</source>
         <translation>画像がビューより大きい間</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1395" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1544" />
         <source>Always</source>
         <translation>常に</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1396" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1545" />
         <source>Never</source>
         <translation>表示しない</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1397" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1546" />
         <source>Top right</source>
         <translation>右上</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1398" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1547" />
         <source>Top left</source>
         <translation>左上</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1399" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1548" />
         <source>Bottom right</source>
         <translation>右下</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1400" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1549" />
         <source>Bottom left</source>
         <translation>左下</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1404" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1553" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1405" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1554" />
         <source>Minimap</source>
         <translation>ミニマップ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1407" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1556" />
         <source>Show:</source>
         <translation>表示:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1408" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1557" />
         <source>Corner:</source>
         <translation>隅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1409" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1558" />
         <source>Size:</source>
         <translation>サイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1412" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1561" />
         <source>Crosshair</source>
         <translation>十字線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1413" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1562" />
         <source>Cross</source>
         <translation>クロス</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1414" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1563" />
         <source>Ring</source>
         <translation>リング</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1415" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1564" />
         <source>Dot</source>
         <translation>ドット</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1416" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1565" />
         <source>Numbered</source>
         <translation>番号付き</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1417" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1566" />
         <source>Each marker in its own color</source>
         <translation>マーカーごとに色を変える</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1418" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1567" />
         <source>Markers</source>
         <translation>マーカー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1420" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1569" />
         <source>Style:</source>
         <translation>スタイル:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1423" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1572" />
         <source>Ctrl+click places a marker, Ctrl+right click removes the nearest one; in marker mode (image toolbar) without Ctrl.</source>
         <translation>Ctrl+クリックでマーカーを置き、Ctrl+右クリックで最も近いものを削除します。マーカーモード (画像ツールバー) では Ctrl は不要です。</translation>
     </message>
@@ -7774,159 +7774,159 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::HexPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1505" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1654" />
         <source>Hex digits in upper case (A-F)</source>
         <translation>16 進の数字を大文字で (A-F)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1506" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1655" />
         <source>Offsets in decimal instead of hex</source>
         <translation>オフセットを 16 進ではなく 10 進で</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1507" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1656" />
         <source>Show the text column</source>
         <translation>テキスト列を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1509" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1658" />
         <source>Typing replaces bytes (overwrite mode; Insert switches)</source>
         <translation>入力でバイトを置換 (上書きモード、Insert で切り替え)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1511" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1660" />
         <source>Show the entropy bar (packed or encrypted parts in red)</source>
         <translation>エントロピーバーを表示 (圧縮・暗号化部分は赤)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1512" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1661" />
         <source>Show the data inspector with the hex view</source>
         <translation>16 進表示と一緒にデータインスペクターを表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1514" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1663" />
         <source>Use a font of its own (otherwise the editor's font)</source>
         <translation>専用のフォントを使う (オフならエディターのフォント)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1518" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1667" />
         <source>Open binary files (with NUL bytes) in the hex view</source>
         <translation>バイナリファイル (NUL バイトを含む) を 16 進表示で開く</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1520" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1669" />
         <source>Color the sections of known binary formats (JPEG, PNG, EXE, ...)</source>
         <translation>既知のバイナリ形式 (JPEG、PNG、EXE など) のセクションを色分け</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1522" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1671" />
         <source>Apply 010 Editor templates from the structures folder by their File Mask and ID Bytes</source>
         <translation>構造フォルダーの 010 Editor テンプレートを File Mask と ID Bytes に従って適用</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1674" />
         <source>As many as the window width allows</source>
         <translation>ウィンドウ幅に収まるだけ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1526" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1675" />
         <source>As many as the page width allows</source>
         <translation>ページ幅に収まるだけ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1527" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1676" />
         <source>A fixed number</source>
         <translation>固定数</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1679" />
         <source> bytes</source>
         <translation> バイト</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/PreferencesPages.cpp" line="1533" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1682" />
         <source>%n byte(s)</source>
         <translation>
             <numerusform>%n バイト</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1537" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1686" />
         <source>Bytes per row</source>
         <translation>1 行あたりのバイト数</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1539" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1688" />
         <source>Bytes per row:</source>
         <translation>1 行あたりのバイト数:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1540" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1689" />
         <source>Fixed number:</source>
         <translation>固定数:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1541" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1690" />
         <source>Group bytes:</source>
         <translation>バイトのグループ化:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1542" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1691" />
         <source>The page width is set under View.</source>
         <translation>ページ幅は表示で設定します。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1544" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1693" />
         <source>Display</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1552" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1701" />
         <source>Characters in the text column:</source>
         <translation>テキスト列の文字:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1555" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1704" />
         <source>Automatic (from the file format)</source>
         <translation>自動 (ファイル形式から)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1556" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1705" />
         <source>Little endian (Intel)</source>
         <translation>リトルエンディアン (Intel)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1557" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1706" />
         <source>Big endian (Motorola, network)</source>
         <translation>ビッグエンディアン (Motorola、ネットワーク)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1563" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1712" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1566" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1715" />
         <source>Font</source>
         <translation>フォント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1569" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1718" />
         <source>Font:</source>
         <translation>フォント:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1570" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
         <source>Size:</source>
         <translation>サイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1571" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1720" />
         <source>Data inspector</source>
         <translation>データインスペクター</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1574" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1723" />
         <source>Byte order:</source>
         <translation>バイト順:</translation>
     </message>
@@ -8795,38 +8795,38 @@ Enter で結果を保持し、上下キーで履歴をたどります。</transl
 <context>
     <name>wplus::LogFilesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2345" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2494" />
         <source>Where an entry starts</source>
         <translation>エントリーの開始位置</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2347" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2496" />
         <source>Lines after the first line of an entry belong to it, e.g. stack traces: the log filter and the statistics show and count them with their entry. Automatically, an entry starts with a time stamp when the file starts with one and many lines do; otherwise indented lines, "Caused by:" and Python tracebacks belong to the entry before.</source>
         <translation>エントリーの 1 行目以降の行 (スタックトレースなど) はそのエントリーに属し、ログフィルターと統計ではエントリーと一緒に表示・集計します。自動の場合、ファイルがタイムスタンプで始まり多くの行もそうであればタイムスタンプでエントリーが始まります。そうでなければ、インデントされた行、「Caused by:」、Python のトレースバックは前のエントリーに属します。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2353" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2502" />
         <source>Own rules, one per line: file pattern = regular expression. A line where the expression matches at its start begins a new entry; the first matching pattern counts. Files without a rule are handled automatically.</source>
         <translation>独自のルール (1 行に 1 つ): ファイルパターン = 正規表現。行頭で式に一致する行から新しいエントリーが始まります。最初に一致したパターンが使われます。ルールのないファイルは自動で処理します。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2360" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2509" />
         <source>Variable parts (statistics)</source>
         <translation>可変部分 (統計)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2362" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
         <source>The statistics group entries that differ only in variable parts. Always variable: the time stamp, numbers, IDs and GUIDs, IP and hex addresses; words that differ between otherwise equal entries become &lt;*&gt;.</source>
         <translation>統計では可変部分だけが異なるエントリーをまとめます。常に可変とみなすもの: タイムスタンプ、数値、ID と GUID、IP アドレスと 16 進アドレス。それ以外が同じエントリー間で異なる語は &lt;*&gt; になります。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2367" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2516" />
         <source>Further variable parts, one regular expression per line: what it matches counts as &lt;*&gt;.</source>
         <translation>その他の可変部分 (1 行に 1 つの正規表現): 一致した部分は &lt;*&gt; とみなします。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2421" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2426" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2570" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2575" />
         <source>%1: %2 (the rule is not used)</source>
         <translation>%1: %2 (このルールは使われません)</translation>
     </message>
@@ -12780,37 +12780,37 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::NetworkPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2446" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2595" />
         <source>Online</source>
         <translation>オンライン</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2447" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2596" />
         <source>Offline mode</source>
         <translation>オフラインモード</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2451" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2600" />
         <source>Internet access</source>
         <translation>インターネットアクセス</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2455" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2604" />
         <source>w+ connects to the Internet only when you ask for it, e.g. to download a spelling dictionary.</source>
         <translation>w+ がインターネットに接続するのは、スペル辞書のダウンロードなど、あなたが求めたときだけです。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2459" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2608" />
         <source>For computers without Internet access: w+ never connects to the Internet by itself. Dictionaries are not downloaded (German and English come with w+, more can be copied into the dictionary folders) and "Search on the Internet" is hidden.</source>
         <translation>インターネットに接続できないコンピューター向け: w+ が自分からインターネットに接続することはありません。辞書はダウンロードせず (ドイツ語と英語は同梱、ほかは辞書フォルダーにコピー可能)、「インターネットで検索」は表示されません。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2469" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2618" />
         <source>Set by the administrator (wplus-defaults.ini next to the program).</source>
         <translation>管理者が設定しています (プログラムと同じ場所の wplus-defaults.ini)。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2473" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
         <source>API requests are not affected: they go to the addresses you enter, also to servers in the local network.</source>
         <translation>API リクエストには影響しません。入力したアドレス (ローカルネットワークのサーバーも含む) に送られます。</translation>
     </message>
@@ -12818,37 +12818,37 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::NewDocumentsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="303" />
+        <location filename="../src/app/PreferencesPages.cpp" line="452" />
         <source>Windows (CR LF)</source>
         <translation>Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="304" />
+        <location filename="../src/app/PreferencesPages.cpp" line="453" />
         <source>Unix (LF)</source>
         <translation>Unix (LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="305" />
+        <location filename="../src/app/PreferencesPages.cpp" line="454" />
         <source>Macintosh (CR)</source>
         <translation>Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="307" />
+        <location filename="../src/app/PreferencesPages.cpp" line="456" />
         <source>New documents</source>
         <translation>新しいドキュメント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="309" />
+        <location filename="../src/app/PreferencesPages.cpp" line="458" />
         <source>Line ending:</source>
         <translation>改行コード:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="310" />
+        <location filename="../src/app/PreferencesPages.cpp" line="459" />
         <source>Encoding:</source>
         <translation>エンコーディング:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="311" />
+        <location filename="../src/app/PreferencesPages.cpp" line="460" />
         <source>Opened files keep their own line ending and encoding; the Encoding menu and the status bar change them for one document.</source>
         <translation>開いたファイルは自身の改行コードとエンコーディングを保ちます。エンコーディングメニューとステータスバーで 1 つのドキュメントごとに変更できます。</translation>
     </message>
@@ -12960,82 +12960,82 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::NotesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="669" />
+        <location filename="../src/app/PreferencesPages.cpp" line="818" />
         <source>Show the notes column beside the minimap</source>
         <translation>ミニマップの横にメモ列を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="677" />
+        <location filename="../src/app/PreferencesPages.cpp" line="826" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="679" />
+        <location filename="../src/app/PreferencesPages.cpp" line="828" />
         <source>In my notes folder</source>
         <translation>自分のメモフォルダー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="680" />
+        <location filename="../src/app/PreferencesPages.cpp" line="829" />
         <source>In a .notes.wplus beside the file</source>
         <translation>ファイルの横の .notes.wplus</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="682" />
+        <location filename="../src/app/PreferencesPages.cpp" line="831" />
         <source>The notes folder in w+'s data folder</source>
         <translation>w+ のデータフォルダー内のメモフォルダー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="685" />
+        <location filename="../src/app/PreferencesPages.cpp" line="834" />
         <source>Browse...</source>
         <translation>参照...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="687" />
+        <location filename="../src/app/PreferencesPages.cpp" line="836" />
         <source>Notes Folder</source>
         <translation>メモフォルダー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="695" />
+        <location filename="../src/app/PreferencesPages.cpp" line="844" />
         <source>Notes column</source>
         <translation>メモ列</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="698" />
+        <location filename="../src/app/PreferencesPages.cpp" line="847" />
         <source>Width:</source>
         <translation>幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="699" />
+        <location filename="../src/app/PreferencesPages.cpp" line="848" />
         <source>Lines with notes get a blue stripe at the line numbers, also while the column is hidden (View &gt; Show Notes Column).</source>
         <translation>メモのある行には、列を非表示にしていても行番号の横に青い線が付きます (表示 &gt; メモ列を表示)。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="702" />
+        <location filename="../src/app/PreferencesPages.cpp" line="851" />
         <source>Notes files</source>
         <translation>メモファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="704" />
+        <location filename="../src/app/PreferencesPages.cpp" line="853" />
         <source>Save new notes:</source>
         <translation>新しいメモの保存先:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="705" />
+        <location filename="../src/app/PreferencesPages.cpp" line="854" />
         <source>Notes folder:</source>
         <translation>メモフォルダー:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="706" />
+        <location filename="../src/app/PreferencesPages.cpp" line="855" />
         <source>Author:</source>
         <translation>作成者:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="707" />
+        <location filename="../src/app/PreferencesPages.cpp" line="856" />
         <source>Notes are never written into the file itself. They are read from your notes folder and from the nearest .notes.wplus in the file's folder or above it (one such file holds the notes of several files); a changed note goes back where it came from. With each note its line, column and marked text are kept, and with each file its size and SHA-256, so a changed file is noticed and the notes are found again by their text.</source>
         <translation>メモがファイル自体に書き込まれることはありません。メモフォルダーと、ファイルのフォルダーまたはその上にある最も近い .notes.wplus から読み込まれます (1 つの .notes.wplus に複数ファイルのメモを保存できます)。変更したメモは元の場所に戻ります。各メモには行・列・マークしたテキストが、各ファイルにはサイズと SHA-256 が保存されるため、ファイルの変更が検出され、メモはテキストから再検出されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="714" />
+        <location filename="../src/app/PreferencesPages.cpp" line="863" />
         <source>Markers (Edit &gt; Markers) are kept the same way, in .marker.wplus files and the same folder. Markers are printed, notes are not.</source>
         <translation>マーカー (編集 &gt; マーカー) も同じように .marker.wplus ファイルと同じフォルダーに保存されます。マーカーは印刷されますが、メモは印刷されません。</translation>
     </message>
@@ -13338,73 +13338,73 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::PerformancePage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3116" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3265" />
         <source>Structure: folding, outline, block highlighting, path in the status bar</source>
         <translation>構造: 折りたたみ、アウトライン、ブロックの強調、ステータスバーのパス</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3117" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3266" />
         <source>Spelling and grammar</source>
         <translation>スペルと文法</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3118" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3267" />
         <source>Text in the minimap (marks stay)</source>
         <translation>ミニマップのテキスト (マークは残ります)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3120" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3269" />
         <source>Counting the selected text in the whole document</source>
         <translation>選択したテキストのドキュメント全体での出現数</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3121" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3270" />
         <source>Open large files read-only</source>
         <translation>大きなファイルを読み取り専用で開く</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3126" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3130" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3275" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3279" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3127" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3276" />
         <source>Never</source>
         <translation>表示しない</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3137" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3286" />
         <source>Large-file mode</source>
         <translation>大きなファイルのモード</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3140" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3289" />
         <source>For documents larger than:</source>
         <translation>対象となるドキュメントのサイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3142" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3291" />
         <source>Turned off in them:</source>
         <translation>その中でオフにするもの:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3145" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3294" />
         <source>Highlighting, search and editing always work. Structure can be analyzed up to 256 MB at most: the analysis needs the whole text in memory.</source>
         <translation>色分け、検索、編集は常に使えます。構造の解析は最大 256 MB までです。解析にはテキスト全体をメモリに読み込む必要があります。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3149" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3298" />
         <source>Read-only</source>
         <translation>読み取り専用</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3153" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3302" />
         <source>Large means more than:</source>
         <translation>大きなファイルとみなすサイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3155" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3304" />
         <source>Saving rewrites the whole file; the bar above such a document says how much free space that needs. "Allow Editing" lifts the protection.</source>
         <translation>保存するとファイル全体を書き直します。そのようなドキュメントの上のバーに必要な空き容量が表示されます。「編集を許可」で保護を解除します。</translation>
     </message>
@@ -13412,17 +13412,66 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::PluginManager</name>
     <message>
-        <location filename="../src/app/PluginManager.cpp" line="839" />
+        <location filename="../src/app/PluginManager.cpp" line="726" />
+        <source>This is not a plugin library (%1).</source>
+        <translation>プラグインのライブラリではありません (%1)。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="734" />
+        <location filename="../src/app/PluginManager.cpp" line="806" />
+        <source>This is not a w+ plugin.</source>
+        <translation>w+ のプラグインではありません。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="743" />
+        <location filename="../src/app/PluginManager.cpp" line="1033" />
         <source>Built for plugin API %1; this version of w+ loads plugins for %2.%3 to %2.%4.</source>
         <translation>プラグイン API %1 向けにビルドされています。この w+ が読み込むのは %2.%3 ～ %2.%4 向けのプラグインです。</translation>
     </message>
     <message>
-        <location filename="../src/app/PluginManager.cpp" line="845" />
+        <location filename="../src/app/PluginManager.cpp" line="749" />
+        <location filename="../src/app/PluginManager.cpp" line="1039" />
         <source>The plugin has no id.</source>
         <translation>プラグインに ID がありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/PluginManager.cpp" line="848" />
+        <location filename="../src/app/PluginManager.cpp" line="778" />
+        <source>A plugin with this id comes with w+ (%1).</source>
+        <translation>この ID のプラグインは w+ に付属しています (%1)。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="779" />
+        <source>%1 is already installed: remove it first.</source>
+        <translation>%1 はすでにインストールされています。先に削除してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="784" />
+        <location filename="../src/app/PluginManager.cpp" line="789" />
+        <source>The folder %1 could not be created.</source>
+        <translation>フォルダー %1 を作成できませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="798" />
+        <source>%1 could not be copied.</source>
+        <translation>%1 をコピーできませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="814" />
+        <source>The plugin could not be started.</source>
+        <translation>プラグインを起動できませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="834" />
+        <source>Only plugins in your own plugin folder can be removed.</source>
+        <translation>削除できるのは自分のプラグインフォルダーにあるプラグインだけです。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="840" />
+        <source>The plugin is still being loaded: try again in a moment.</source>
+        <translation>プラグインはまだ読み込み中です。少し待ってからもう一度お試しください。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PluginManager.cpp" line="1042" />
         <source>A plugin with this id is already loaded.</source>
         <translation>この ID のプラグインはすでに読み込まれています。</translation>
     </message>
@@ -13430,60 +13479,164 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::PluginsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="104" />
+        <location filename="../src/app/PreferencesPages.cpp" line="109" />
         <source>Plugin</source>
         <translation>プラグイン</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="104" />
+        <location filename="../src/app/PreferencesPages.cpp" line="109" />
         <source>Description</source>
         <translation>説明</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="109" />
+        <location filename="../src/app/PreferencesPages.cpp" line="118" />
+        <source>&amp;Install from File...</source>
+        <translation>ファイルからインストール(&amp;I)...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="120" />
+        <source>Copies a plugin into your plugin folder and starts it</source>
+        <translation>プラグインをプラグインフォルダーにコピーして起動します</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="121" />
+        <location filename="../src/app/PreferencesPages.cpp" line="258" />
+        <source>&amp;Remove</source>
+        <translation>削除(&amp;R)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="123" />
+        <source>Open &amp;Folder</source>
+        <translation>フォルダーを開く(&amp;F)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="131" />
+        <location filename="../src/app/PreferencesPages.cpp" line="176" />
+        <location filename="../src/app/PreferencesPages.cpp" line="179" />
+        <location filename="../src/app/PreferencesPages.cpp" line="203" />
+        <source>Install Plugin</source>
+        <translation>プラグインのインストール</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="143" />
+        <source>Plugins are switched on or off when you press OK or Apply. They are loaded from the "plugins" folder next to w+ and from your user data folder (%1); installed plugins go there, each into a folder of its own. A plugin runs with your rights: install only plugins from people you trust.</source>
+        <translation>プラグインは OK または適用を押すとオン/オフが切り替わります。w+ の横の「plugins」フォルダーとユーザーデータフォルダー (%1) から読み込まれ、インストールしたプラグインはそれぞれ専用のフォルダーに入ります。プラグインはあなたの権限で動作します。信頼できる人のプラグインだけをインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="180" />
+        <source>Install %1 (%2, plugin API %3)?</source>
+        <translation>%1 (%2、プラグイン API %3) をインストールしますか?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="184" />
+        <source>It is copied into your plugin folder and started at once. A plugin runs with your rights: install only plugins from people you trust.</source>
+        <translation>プラグインフォルダーにコピーされ、すぐに起動します。プラグインはあなたの権限で動作します。信頼できる人のプラグインだけをインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="188" />
+        <source>Also copy the other libraries in its folder (the plugin's own: %1)</source>
+        <translation>同じフォルダーの他のライブラリもコピーする (プラグイン専用: %1)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="195" />
+        <source>Install</source>
+        <translation>インストール</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="203" />
+        <source>%1 was not installed: %2</source>
+        <translation>%1 はインストールされませんでした: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="214" />
+        <source>Plugins (*.dll)</source>
+        <translation>プラグイン (*.dll)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="216" />
+        <source>Plugins (*.so)</source>
+        <translation>プラグイン (*.so)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="227" />
         <source>Error: %1</source>
         <translation>エラー: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="121" />
+        <location filename="../src/app/PreferencesPages.cpp" line="258" />
+        <source>&amp;Remove %1</source>
+        <translation>%1 を削除(&amp;R)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="259" />
+        <source>Only plugins in your own plugin folder can be removed</source>
+        <translation>削除できるのは自分のプラグインフォルダーにあるプラグインだけです</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="269" />
+        <location filename="../src/app/PreferencesPages.cpp" line="282" />
+        <source>Remove Plugin</source>
+        <translation>プラグインの削除</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="269" />
+        <source>Remove %1?</source>
+        <translation>%1 を削除しますか?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="272" />
+        <source>The plugin is stopped and its files are deleted from your plugin folder. Its settings are kept.</source>
+        <translation>プラグインは停止され、そのファイルはプラグインフォルダーから削除されます。設定は残ります。</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="274" />
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="282" />
+        <source>%1 was not removed: %2</source>
+        <translation>%1 は削除されませんでした: %2</translation>
+    </message>
+    <message>
         <source>Plugins are switched on or off when you press OK or Apply. They are loaded from the "plugins" folder next to w+ and from your user data folder.</source>
-        <translation>プラグインは OK または適用を押したときにオン/オフが切り替わります。w+ と同じ場所の「plugins」フォルダーとユーザーデータフォルダーから読み込まれます。</translation>
+        <translation type="vanished">プラグインは OK または適用を押したときにオン/オフが切り替わります。w+ と同じ場所の「plugins」フォルダーとユーザーデータフォルダーから読み込まれます。</translation>
     </message>
 </context>
 <context>
     <name>wplus::PreferencesDialog</name>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3252" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3253" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3254" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3255" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3403" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3404" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3405" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3406" />
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3255" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3406" />
         <source>Graphic View</source>
         <translation>グラフィック表示</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1330" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3216" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3365" />
         <source>Keyboard Shortcuts</source>
         <translation>キーボードショートカット</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1467" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3225" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3231" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3238" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3374" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3382" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3389" />
         <source>Plugins</source>
         <translation>プラグイン</translation>
     </message>
     <message>
         <location filename="../src/app/MainWindow.cpp" line="1639" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3261" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3412" />
         <source>Spelling</source>
         <translation>スペル</translation>
     </message>
@@ -13493,109 +13646,109 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3204" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3268" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3353" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3419" />
         <source>General</source>
         <translation>全般</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3209" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3358" />
         <source>Profiles</source>
         <translation>プロファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3359" />
         <source>New Documents</source>
         <translation>新しいドキュメント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3211" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3360" />
         <source>Session</source>
         <translation>セッション</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3212" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3361" />
         <source>File Associations</source>
         <translation>ファイルの関連付け</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3213" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3362" />
         <source>Toolbar</source>
         <translation>ツールバー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3217" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3221" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3251" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3366" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3370" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3402" />
         <source>Appearance</source>
         <translation>外観</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3221" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3370" />
         <source>Themes</source>
         <translation>テーマ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3239" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3390" />
         <source>Plugins for more file types will be listed here.</source>
         <translation>他のファイルの種類向けのプラグインはここに表示されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3241" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3242" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3245" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3248" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3250" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3392" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3393" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3396" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3399" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3401" />
         <source>Formatting</source>
         <translation>書式</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3242" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3393" />
         <source>Editor Behavior</source>
         <translation>エディターの動作</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3245" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3396" />
         <source>Document Types</source>
         <translation>ドキュメントの種類</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3248" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3399" />
         <source>Schemas</source>
         <translation>スキーマ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3250" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3401" />
         <source>Log Files</source>
         <translation>ログファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3251" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3402" />
         <source>Colors</source>
         <translation>色</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3253" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3404" />
         <source>Text Editor</source>
         <translation>テキストエディター</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3254" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3405" />
         <source>Hex View</source>
         <translation>16 進表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3256" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3407" />
         <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3257" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3408" />
         <source>Projects</source>
         <translation>プロジェクト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3258" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3409" />
         <source>Notes and Markers</source>
         <translation>メモとマーカー</translation>
     </message>
@@ -13604,27 +13757,27 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
         <translation type="vanished">メモ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3259" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3410" />
         <source>Git</source>
         <translation>Git</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3262" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3413" />
         <source>Print</source>
         <translation>印刷</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3263" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3414" />
         <source>API</source>
         <translation>API</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3265" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3416" />
         <source>Network</source>
         <translation>ネットワーク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3267" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3418" />
         <source>Performance</source>
         <translation>パフォーマンス</translation>
     </message>
@@ -13632,117 +13785,117 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::PrintPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="424" />
+        <location filename="../src/app/PreferencesPages.cpp" line="573" />
         <source>Line numbers</source>
         <translation>行番号</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="425" />
+        <location filename="../src/app/PreferencesPages.cpp" line="574" />
         <source>Syntax colors (otherwise black text)</source>
         <translation>構文の色 (オフなら黒いテキスト)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="426" />
+        <location filename="../src/app/PreferencesPages.cpp" line="575" />
         <source>Highlights (Edit &gt; Highlight)</source>
         <translation>ハイライト (編集 &gt; ハイライト)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="427" />
+        <location filename="../src/app/PreferencesPages.cpp" line="576" />
         <source>A mark in front of bookmarked lines</source>
         <translation>ブックマーク行の前に印</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="428" />
+        <location filename="../src/app/PreferencesPages.cpp" line="577" />
         <source>A form feed character starts a new page</source>
         <translation>改ページ文字で新しいページを開始</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="437" />
+        <location filename="../src/app/PreferencesPages.cpp" line="586" />
         <source> mm</source>
         <translation> mm</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="448" />
+        <location filename="../src/app/PreferencesPages.cpp" line="597" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="453" />
+        <location filename="../src/app/PreferencesPages.cpp" line="602" />
         <source>Margins</source>
         <translation>余白</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="455" />
+        <location filename="../src/app/PreferencesPages.cpp" line="604" />
         <source>Top:</source>
         <translation>上:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="457" />
+        <location filename="../src/app/PreferencesPages.cpp" line="606" />
         <source>Bottom:</source>
         <translation>下:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="459" />
+        <location filename="../src/app/PreferencesPages.cpp" line="608" />
         <source>Left:</source>
         <translation>左:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="461" />
+        <location filename="../src/app/PreferencesPages.cpp" line="610" />
         <source>Right:</source>
         <translation>右:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="464" />
+        <location filename="../src/app/PreferencesPages.cpp" line="613" />
         <source>Header and footer</source>
         <translation>ヘッダーとフッター</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="466" />
+        <location filename="../src/app/PreferencesPages.cpp" line="615" />
         <source>Left</source>
         <translation>左</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="467" />
+        <location filename="../src/app/PreferencesPages.cpp" line="616" />
         <source>Center</source>
         <translation>中央</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="468" />
+        <location filename="../src/app/PreferencesPages.cpp" line="617" />
         <source>Right</source>
         <translation>右</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="469" />
+        <location filename="../src/app/PreferencesPages.cpp" line="618" />
         <source>Header:</source>
         <translation>ヘッダー:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="470" />
+        <location filename="../src/app/PreferencesPages.cpp" line="619" />
         <source>Footer:</source>
         <translation>フッター:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="474" />
+        <location filename="../src/app/PreferencesPages.cpp" line="623" />
         <source>&amp;f file name, &amp;F full path, &amp;p page, &amp;P number of pages, &amp;d date, &amp;t time, &amp;&amp; an ampersand. Empty parts print nothing.</source>
         <translation>&amp;f ファイル名、&amp;F フルパス、&amp;p ページ、&amp;P ページ数、&amp;d 日付、&amp;t 時刻、&amp;&amp; アンパサンド。空の部分は何も印刷しません。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="481" />
+        <location filename="../src/app/PreferencesPages.cpp" line="630" />
         <source>Printed with the text</source>
         <translation>テキストと一緒に印刷</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="486" />
+        <location filename="../src/app/PreferencesPages.cpp" line="635" />
         <source>Font size:</source>
         <translation>フォントサイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="487" />
+        <location filename="../src/app/PreferencesPages.cpp" line="636" />
         <source>Paper of the PDF export:</source>
         <translation>PDF エクスポートの用紙:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="489" />
+        <location filename="../src/app/PreferencesPages.cpp" line="638" />
         <source>The editor's font is used. Long lines are wrapped. The paper for printing is chosen in the print dialog.</source>
         <translation>エディターのフォントを使い、長い行は折り返します。印刷用紙は印刷ダイアログで選びます。</translation>
     </message>
@@ -13750,22 +13903,22 @@ Example: {**Table}: {Rows}, {Result}, {Time}</source>
 <context>
     <name>wplus::ProjectsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="631" />
+        <location filename="../src/app/PreferencesPages.cpp" line="780" />
         <source>Project folder</source>
         <translation>プロジェクトフォルダー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="633" />
+        <location filename="../src/app/PreferencesPages.cpp" line="782" />
         <source>Always a project:</source>
         <translation>常にプロジェクト:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="634" />
+        <location filename="../src/app/PreferencesPages.cpp" line="783" />
         <source>A project without the above:</source>
         <translation>上記がない場合のプロジェクト:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="635" />
+        <location filename="../src/app/PreferencesPages.cpp" line="784" />
         <source>From a file's folder upward, the nearest folder with one of the first names is the project (version control, IDE folders, solutions). Without one, the topmost folder of an unbroken chain with one of the second names (build files) is taken. Names separated by ';', with * and ? as wildcards; empty: the names shown. Your home folder is never a project. Used by project macros (Macro menu) and the folder tree.</source>
         <translation>ファイルのフォルダーから上にたどり、最初の名前 (バージョン管理、IDE フォルダー、ソリューション) のいずれかを含む最も近いフォルダーをプロジェクトとします。見つからなければ、2 番目の名前 (ビルドファイル) のいずれかを含むフォルダーが途切れずに続く一番上のフォルダーを使います。名前は「;」区切りで、* と ? をワイルドカードに使えます。空なら表示されている名前を使います。ホームフォルダーがプロジェクトになることはありません。プロジェクトマクロ (マクロメニュー) とフォルダーツリーで使います。</translation>
     </message>
@@ -13989,37 +14142,37 @@ Delete it?</source>
 <context>
     <name>wplus::SchemaPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2185" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2334" />
         <source>Check JSON, YAML and XML files against their schema (JSON Schema, XSD)</source>
         <translation>JSON、YAML、XML ファイルをスキーマ (JSON Schema、XSD) で検証</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2187" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2336" />
         <source>Find the schema by the file name (e.g. package.json, composer.json, docker-compose.yml, pom.xml, .csproj)</source>
         <translation>ファイル名からスキーマを探す (package.json、composer.json、docker-compose.yml、pom.xml、.csproj など)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2195" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2344" />
         <source>Own assignments (before the catalog)</source>
         <translation>独自の割り当て (カタログより優先)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2198" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2347" />
         <source>One per line: file pattern = schema. The schema is a file (relative paths: in %1) or an address; a .xsd is an XML Schema for XML files. What the document names itself comes first: "$schema" (JSON), "# yaml-language-server: $schema=..." (YAML), xsi:schemaLocation (XML).</source>
         <translation>1 行に 1 つ: ファイルパターン = スキーマ。スキーマはファイル (相対パスは %1 内) またはアドレスで、.xsd は XML ファイル用の XML Schema です。ドキュメント自身が指定するもの ("$schema" (JSON)、"# yaml-language-server: $schema=..." (YAML)、xsi:schemaLocation (XML)) が優先されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2359" />
         <source>Download without asking from:</source>
         <translation>確認せずにダウンロードするサーバー:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2212" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2361" />
         <source>A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.</source>
         <translation>ドキュメント自身が指定するスキーマは、%1 と上記のサーバーからのみ確認なしでダウンロードされます。それ以外では、ダウンロードによってファイルが開かれたことがサーバーに伝わるため、w+ は先に確認します。カタログとご自身の割り当てのスキーマは常に読み込まれます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2217" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2366" />
         <source>Mismatches are marked as warnings; keys and values of the schema are offered first when completing, and the mouse over a key shows its description. Common schemas come with w+; online, others are downloaded when a document needs them and kept, in offline mode never.</source>
         <translation>不一致は警告として表示されます。補完ではスキーマのキーと値を優先して候補に出し、キーにマウスを重ねると説明を表示します。一般的なスキーマは w+ に同梱されています。オンラインでは、ほかのスキーマもドキュメントが必要とするときにダウンロードして保存します。オフラインモードでは行いません。</translation>
     </message>
@@ -14219,122 +14372,122 @@ w+ で開いている文書は w+ 内で変更されます (元に戻せます�
 <context>
     <name>wplus::SearchPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="754" />
+        <location filename="../src/app/PreferencesPages.cpp" line="903" />
         <source>Start with the options used last</source>
         <translation>前回のオプションで開始</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="756" />
+        <location filename="../src/app/PreferencesPages.cpp" line="905" />
         <source>Match case</source>
         <translation>大文字と小文字を区別</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="757" />
+        <location filename="../src/app/PreferencesPages.cpp" line="906" />
         <source>Whole words only</source>
         <translation>単語単位のみ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="758" />
+        <location filename="../src/app/PreferencesPages.cpp" line="907" />
         <source>Wrap around</source>
         <translation>折り返して検索</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="768" />
+        <location filename="../src/app/PreferencesPages.cpp" line="917" />
         <source>Normal</source>
         <translation>通常</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="769" />
+        <location filename="../src/app/PreferencesPages.cpp" line="918" />
         <source>Extended (\n, \t, \0, \x..)</source>
         <translation>拡張 (\n、\t、\0、\x..)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="770" />
+        <location filename="../src/app/PreferencesPages.cpp" line="919" />
         <source>Regular expression</source>
         <translation>正規表現</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="772" />
+        <location filename="../src/app/PreferencesPages.cpp" line="921" />
         <source>The selected text</source>
         <translation>選択したテキスト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="773" />
+        <location filename="../src/app/PreferencesPages.cpp" line="922" />
         <source>The selected text, or the word at the cursor</source>
         <translation>選択したテキストまたはカーソル位置の語</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="774" />
+        <location filename="../src/app/PreferencesPages.cpp" line="923" />
         <source>Nothing (the last search)</source>
         <translation>なし (前回の検索)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="778" />
+        <location filename="../src/app/PreferencesPages.cpp" line="927" />
         <source>e.g. .git; node_modules; build*</source>
         <translation>例: .git; node_modules; build*</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="781" />
+        <location filename="../src/app/PreferencesPages.cpp" line="930" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="782" />
+        <location filename="../src/app/PreferencesPages.cpp" line="931" />
         <source>No limit</source>
         <translation>制限なし</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="788" />
+        <location filename="../src/app/PreferencesPages.cpp" line="937" />
         <source>Find and replace</source>
         <translation>検索と置換</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="791" />
+        <location filename="../src/app/PreferencesPages.cpp" line="940" />
         <source>Otherwise search mode:</source>
         <translation>それ以外の検索モード:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="795" />
+        <location filename="../src/app/PreferencesPages.cpp" line="944" />
         <source>Search text when opening:</source>
         <translation>開いたときの検索文字列:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="796" />
+        <location filename="../src/app/PreferencesPages.cpp" line="945" />
         <source>Entries in the history lists:</source>
         <translation>履歴リストの項目数:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="798" />
+        <location filename="../src/app/PreferencesPages.cpp" line="947" />
         <source>Find in Files</source>
         <translation>ファイル内検索</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="800" />
+        <location filename="../src/app/PreferencesPages.cpp" line="949" />
         <source>Skip folders:</source>
         <translation>除外するフォルダー:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="801" />
+        <location filename="../src/app/PreferencesPages.cpp" line="950" />
         <source>Skip files larger than:</source>
         <translation>除外するファイルのサイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="802" />
+        <location filename="../src/app/PreferencesPages.cpp" line="951" />
         <source>Folder names separated by ';', with * and ? as wildcards. Open documents are always searched in their current text.</source>
         <translation>フォルダー名は「;」区切りで、* と ? をワイルドカードに使えます。開いているドキュメントは常に現在のテキストを検索します。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="806" />
+        <location filename="../src/app/PreferencesPages.cpp" line="955" />
         <source>Search on the Internet</source>
         <translation>インターネットで検索</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="957" />
         <source>Address:</source>
         <translation>アドレス:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="809" />
+        <location filename="../src/app/PreferencesPages.cpp" line="958" />
         <source>%s stands for the selected text or the word at the cursor.</source>
         <translation>%s は選択したテキストまたはカーソル位置の語に置き換わります。</translation>
     </message>
@@ -14472,62 +14625,62 @@ w+ で開いている文書は w+ 内で変更されます (元に戻せます�
 <context>
     <name>wplus::SessionPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="343" />
+        <location filename="../src/app/PreferencesPages.cpp" line="492" />
         <source>Reopen the files of the last session</source>
         <translation>前回のセッションのファイルを開き直す</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="345" />
+        <location filename="../src/app/PreferencesPages.cpp" line="494" />
         <source>Keep unsaved changes when closing w+ (no question)</source>
         <translation>w+ を閉じるときに未保存の変更を保持 (確認なし)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="348" />
+        <location filename="../src/app/PreferencesPages.cpp" line="497" />
         <source>Keep bookmarks and highlights</source>
         <translation>ブックマークとハイライトを保持</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="353" />
+        <location filename="../src/app/PreferencesPages.cpp" line="502" />
         <source> MB</source>
         <translation> MB</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="356" />
+        <location filename="../src/app/PreferencesPages.cpp" line="505" />
         <source> s</source>
         <translation> 秒</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="359" />
+        <location filename="../src/app/PreferencesPages.cpp" line="508" />
         <source>No list</source>
         <translation>一覧なし</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="363" />
+        <location filename="../src/app/PreferencesPages.cpp" line="512" />
         <source>Session</source>
         <translation>セッション</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="369" />
+        <location filename="../src/app/PreferencesPages.cpp" line="518" />
         <source>Back up unsaved documents up to:</source>
         <translation>バックアップする未保存ドキュメントのサイズ上限:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="370" />
+        <location filename="../src/app/PreferencesPages.cpp" line="519" />
         <source>Back up after the last change:</source>
         <translation>最後の変更からバックアップまでの時間:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="372" />
+        <location filename="../src/app/PreferencesPages.cpp" line="521" />
         <source>Unsaved changes are backed up shortly after each change, so they also survive a crash or a Windows shutdown. For larger documents w+ asks before closing, and can stop a shutdown until you decide.</source>
         <translation>未保存の変更は変更のたびに少し後でバックアップされるため、クラッシュや Windows のシャットダウンでも失われません。大きなドキュメントについては閉じる前に確認し、決めるまでシャットダウンを止めることもできます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="377" />
+        <location filename="../src/app/PreferencesPages.cpp" line="526" />
         <source>Recent files</source>
         <translation>最近使ったファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="379" />
+        <location filename="../src/app/PreferencesPages.cpp" line="528" />
         <source>Files in File &gt; Recent Files:</source>
         <translation>ファイル &gt; 最近使ったファイル の件数:</translation>
     </message>
@@ -14717,47 +14870,47 @@ w+ で開いている文書は w+ 内で変更されます (元に戻せます�
 <context>
     <name>wplus::ShortcutsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1714" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1863" />
         <source>Filter by command or key</source>
         <translation>コマンドまたはキーで絞り込み</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1868" />
         <source>Command</source>
         <translation>コマンド</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1868" />
         <source>Shortcut</source>
         <translation>ショートカット</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1725" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1874" />
         <source>&amp;None</source>
         <translation>なし(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1727" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1876" />
         <source>&amp;Default</source>
         <translation>既定(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1729" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1878" />
         <source>Reset &amp;All</source>
         <translation>すべてリセット(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1735" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1884" />
         <source>Shortcut:</source>
         <translation>ショートカット:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1747" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1896" />
         <source>Select a command and press the keys. Commands of formats, plugins and API requests are listed while they are in a menu.</source>
         <translation>コマンドを選んでキーを押してください。形式、プラグイン、API リクエストのコマンドは、メニューにある間だけ一覧に表示されます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1846" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1995" />
         <source>%1 was removed from: %2</source>
         <translation>%1 を次から削除しました: %2</translation>
     </message>
@@ -14796,140 +14949,140 @@ w+ で開いている文書は w+ 内で変更されます (元に戻せます�
 <context>
     <name>wplus::SpellingPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1921" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2070" />
         <source>Check spelling while typing</source>
         <translation>入力中にスペルをチェック</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1923" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2072" />
         <source>Check grammar (repeated words, spaces around punctuation, capitals after a sentence)</source>
         <translation>文法をチェック (語の重複、句読点まわりの空白、文の後の大文字)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1925" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2151" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2074" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2300" />
         <source>&amp;Download</source>
         <translation>ダウンロード(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1926" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2075" />
         <source>&amp;Remove</source>
         <translation>削除(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1928" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2077" />
         <source>Text in strings (only strings with text, not names such as "user_id")</source>
         <translation>文字列内のテキスト ("user_id" のような名前ではなく、文章を含む文字列だけ)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1929" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2078" />
         <source>Comments</source>
         <translation>コメント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1930" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2079" />
         <source>Skip words in capitals (HTTP, TODO)</source>
         <translation>大文字の語を飛ばす (HTTP、TODO)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1937" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2086" />
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1937" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2086" />
         <source>Dictionary</source>
         <translation>辞書</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1947" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2096" />
         <source>One word per line</source>
         <translation>1 行に 1 語</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1952" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2101" />
         <source>Languages</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1961" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2110" />
         <source>Ticked languages are checked; a word is right if one of them knows it. None ticked: the system's language and English. Chinese has no dictionary and is not checked.</source>
         <translation>チェックを入れた言語でスペルをチェックし、いずれかの言語が知っている語は正しいとみなします。何も選ばなければシステムの言語と英語を使います。中国語は辞書がないためチェックしません。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1966" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2115" />
         <source>In program code and data files</source>
         <translation>プログラムコードとデータファイル内</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1972" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2121" />
         <source>Own words</source>
         <translation>ユーザー辞書</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1982" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2131" />
         <source>Download</source>
         <translation>ダウンロード</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1985" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2134" />
         <source>Address:</source>
         <translation>アドレス:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1986" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2135" />
         <source>%1 stands for the language. The dictionaries are Hunspell files from LibreOffice and others; their licenses differ (GPL, LGPL, MPL, BSD ...) and are kept next to each dictionary. Only the dictionary is fetched; nothing is sent.</source>
         <translation>%1 は言語に置き換わります。辞書は LibreOffice などの Hunspell ファイルで、ライセンスはそれぞれ異なり (GPL、LGPL、MPL、BSD など)、各辞書の横に保存されます。取得するのは辞書だけで、何も送信しません。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2008" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2157" />
         <source>Downloading %1 ...</source>
         <translation>%1 をダウンロード中 ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2015" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2164" />
         <source>%1 removed.</source>
         <translation>%1 を削除しました。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2019" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2168" />
         <source>%1 is installed.</source>
         <translation>%1 はインストールされています。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2020" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2169" />
         <source>%1 could not be downloaded: %2</source>
         <translation>%1 をダウンロードできませんでした: %2</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2087" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2236" />
         <source>Offline mode: dictionaries are not downloaded. More languages can be copied into one of these folders (a folder per language with index.aff and index.dic):
 %1</source>
         <translation>オフラインモード: 辞書はダウンロードしません。ほかの言語は次のいずれかのフォルダーにコピーできます (言語ごとに index.aff と index.dic を入れたフォルダー):
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2129" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2278" />
         <source>Downloading ...</source>
         <translation>ダウンロード中 ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2130" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2279" />
         <source>Not installed</source>
         <translation>未インストール</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2131" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2280" />
         <source>Installed</source>
         <translation>インストール済み</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2132" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2281" />
         <source>Comes with w+</source>
         <translation>w+ に同梱</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2151" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2300" />
         <source>Download &amp;Again</source>
         <translation>再ダウンロード(&amp;A)</translation>
     </message>
@@ -15181,42 +15334,42 @@ struct HEADER {
 <context>
     <name>wplus::TextEditorPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1194" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1343" />
         <source>Show line numbers</source>
         <translation>行番号を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1195" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1344" />
         <source>Show the change bar</source>
         <translation>変更バーを表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1196" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1345" />
         <source>Highlight the current line</source>
         <translation>現在の行を強調表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1198" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1347" />
         <source>Highlight other occurrences of the selected text</source>
         <translation>選択したテキストの他の出現箇所を強調表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1199" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1348" />
         <source>Show the page width guide</source>
         <translation>ページ幅のガイドを表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1202" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1351" />
         <source>Mark continued lines in the gutter</source>
         <translation>折り返した行を余白に表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1204" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1353" />
         <source>Auto-Sign: close brackets and quotes, indent and add commas while typing</source>
         <translation>Auto-Sign: 入力中に括弧と引用符を閉じ、インデントし、カンマを追加します</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1206" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1355" />
         <source>Show hints with a dotted underline (e.g. unknown variables in scripts)</source>
         <translation>ヒントを点線の下線で表示 (スクリプトの不明な変数など)</translation>
     </message>
@@ -15225,112 +15378,112 @@ struct HEADER {
         <translation type="vanished">カーソルのある行で引数の前にパラメーター名を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1207" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1356" />
         <source>Show the names of parameters in front of arguments</source>
         <translation>引数の前にパラメーター名を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1210" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1359" />
         <source>Format structured files for display (e.g. minified JSON); the file is not changed</source>
         <translation>構造化ファイルを表示用に整形 (圧縮された JSON など)。ファイルは変更しません</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1212" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1361" />
         <source>Show spaces and tabs</source>
         <translation>空白とタブを表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1213" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1362" />
         <source>Show line endings</source>
         <translation>改行を表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1215" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1364" />
         <source>Show control characters (NUL, ESC, ...)</source>
         <translation>制御文字を表示 (NUL、ESC など)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1216" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1365" />
         <source>Blinking cursor</source>
         <translation>カーソルを点滅</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1221" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1370" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1224" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1373" />
         <source> columns</source>
         <translation> 桁</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1226" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1375" />
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1227" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1376" />
         <source>At the window width</source>
         <translation>ウィンドウの幅で</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1228" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
         <source>At the page width</source>
         <translation>ページ幅で</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1231" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1380" />
         <source>On every line</source>
         <translation>すべての行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1232" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
         <source>Only on the line with the cursor</source>
         <translation>カーソルのある行のみ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1235" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1384" />
         <source>Editor</source>
         <translation>エディター</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1241" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1390" />
         <source>Where:</source>
         <translation>表示する場所:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1248" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1397" />
         <source>Cursor</source>
         <translation>カーソル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1251" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1400" />
         <source>Width:</source>
         <translation>幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1253" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1402" />
         <source>Page width and word wrap</source>
         <translation>ページ幅と折り返し</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1256" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1405" />
         <source>Page width:</source>
         <translation>ページ幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1257" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1406" />
         <source>Word wrap:</source>
         <translation>折り返し:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1261" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1410" />
         <source>Invisible characters</source>
         <translation>不可視文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1265" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1414" />
         <source>Bytes that are not valid in the encoding are always shown.</source>
         <translation>エンコーディングで無効なバイトは常に表示されます。</translation>
     </message>
@@ -15376,666 +15529,666 @@ struct HEADER {
 <context>
     <name>wplus::ThemesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2660" />
         <source>Color</source>
         <translation>色</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2660" />
         <source>Value</source>
         <translation>値</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2516" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2665" />
         <source>&amp;New</source>
         <translation>新規(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2518" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2667" />
         <source>A new theme as a copy of the selected one</source>
         <translation>選択したテーマをコピーして新しいテーマを作成</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2519" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2668" />
         <source>&amp;Delete</source>
         <translation>削除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2521" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2670" />
         <source>&amp;Import...</source>
         <translation>インポート(&amp;I)...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2522" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2671" />
         <source>E&amp;xport...</source>
         <translation>エクスポート(&amp;X)...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2523" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2672" />
         <source>&amp;Choose Color...</source>
         <translation>色を選択(&amp;C)...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2551" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2700" />
         <source>Name:</source>
         <translation>名前:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2552" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2701" />
         <source>Based on:</source>
         <translation>ベース:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2566" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2715" />
         <source>The ticked theme is used. Built-in themes cannot be changed: make a copy with New. A color is changed by double-clicking its value or with Choose Color.</source>
         <translation>チェックを入れたテーマを使います。組み込みテーマは変更できないため、新規でコピーを作ってください。色は値をダブルクリックするか、色を選択で変更します。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2627" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
         <source>Import Theme</source>
         <translation>テーマのインポート</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2639" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2788" />
         <source>Themes (*.json)</source>
         <translation>テーマ (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2627" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
         <source>%1 is not a w+ theme.</source>
         <translation>%1 は w+ のテーマではありません。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2638" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2787" />
         <source>Export Theme</source>
         <translation>テーマのエクスポート</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2708" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
         <source>System (light or dark)</source>
         <translation>システム (ライトまたはダーク)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2710" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2921" />
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2711" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2772" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2921" />
         <source>Light</source>
         <translation>ライト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2735" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2884" />
         <source>My Theme %1</source>
         <translation>マイテーマ %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2948" />
         <source>Background</source>
         <translation>背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2799" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2948" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2949" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2950" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2951" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2952" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2953" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2954" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2955" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2956" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2957" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2958" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2959" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2960" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2961" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2962" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2963" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2964" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2965" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2966" />
         <source>Editor</source>
         <translation>エディター</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2800" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2949" />
         <source>Text</source>
         <translation>テキスト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2801" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2950" />
         <source>Line number area</source>
         <translation>行番号の領域</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2802" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2951" />
         <source>Line numbers</source>
         <translation>行番号</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2803" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2952" />
         <source>Number of the current line</source>
         <translation>現在の行の番号</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2804" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2953" />
         <source>Current line</source>
         <translation>現在の行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2805" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2954" />
         <source>Selection</source>
         <translation>選択範囲</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2806" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2955" />
         <source>Same text as the selection</source>
         <translation>選択範囲と同じテキスト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2807" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2956" />
         <source>Cursor</source>
         <translation>カーソル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2808" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2957" />
         <source>Page width line</source>
         <translation>ページ幅の線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2809" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2958" />
         <source>Change bar: not saved</source>
         <translation>変更バー: 未保存</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2810" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2959" />
         <source>Change bar: saved</source>
         <translation>変更バー: 保存済み</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2811" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2960" />
         <source>Change bar: added since the last commit</source>
         <translation>変更バー: 最後のコミット以降に追加</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2812" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2961" />
         <source>Change bar: changed since the last commit</source>
         <translation>変更バー: 最後のコミット以降に変更</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2813" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2962" />
         <source>Change bar: deleted since the last commit</source>
         <translation>変更バー: 最後のコミット以降に削除</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2814" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2963" />
         <source>Blame column: newest changes</source>
         <translation>Blame 列: 最新の変更</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2815" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2964" />
         <source>Invisible characters</source>
         <translation>不可視文字</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2816" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2965" />
         <source>Control characters: background</source>
         <translation>制御文字: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2817" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2966" />
         <source>Control characters: text</source>
         <translation>制御文字: テキスト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
         <source>Keys</source>
         <translation>キー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2818" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2968" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2969" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2972" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2973" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2974" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2975" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2976" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2977" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2978" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2979" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2980" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2981" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2982" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2983" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2984" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2985" />
         <source>Syntax</source>
         <translation>構文</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2968" />
         <source>Strings</source>
         <translation>文字列</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2820" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2969" />
         <source>Numbers</source>
         <translation>数値</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2821" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
         <source>true / false</source>
         <translation>true / false</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2822" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2823" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2972" />
         <source>Punctuation</source>
         <translation>句読点</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2824" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2973" />
         <source>Comments</source>
         <translation>コメント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2825" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2974" />
         <source>INI sections</source>
         <translation>INI セクション</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2826" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2975" />
         <source>XML/HTML tags</source>
         <translation>XML/HTML タグ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2827" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2976" />
         <source>XML/HTML attributes</source>
         <translation>XML/HTML 属性</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2828" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2977" />
         <source>Invalid text</source>
         <translation>無効なテキスト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2829" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2978" />
         <source>Keywords</source>
         <translation>キーワード</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2830" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2979" />
         <source>Types</source>
         <translation>型</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2831" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2980" />
         <source>Built-in commands</source>
         <translation>組み込みコマンド</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2832" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2981" />
         <source>Program calls</source>
         <translation>プログラム呼び出し</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2833" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2982" />
         <source>Variables</source>
         <translation>変数</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2834" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2983" />
         <source>Directives</source>
         <translation>ディレクティブ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2835" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2984" />
         <source>Labels</source>
         <translation>ラベル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2836" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2985" />
         <source>Operators</source>
         <translation>演算子</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2865" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2986" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3014" />
         <source>Errors</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2837" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2838" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2839" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2840" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2841" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2842" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2843" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2844" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2986" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2987" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2988" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2989" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2990" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2991" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2992" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2993" />
         <source>Log files</source>
         <translation>ログファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2838" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2866" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2987" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3015" />
         <source>Warnings</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2839" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2988" />
         <source>Information</source>
         <translation>情報</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2840" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2989" />
         <source>Debug</source>
         <translation>Debug</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2841" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2990" />
         <source>Trace</source>
         <translation>Trace</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2842" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2991" />
         <source>Time stamps</source>
         <translation>タイムスタンプ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2843" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2992" />
         <source>Error lines: background</source>
         <translation>エラー行: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2844" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2993" />
         <source>Warning lines: background</source>
         <translation>警告行: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2845" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2994" />
         <source>Headings</source>
         <translation>見出し</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2845" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2846" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2847" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2848" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2850" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2852" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2994" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2995" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2996" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2997" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2998" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2999" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3000" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3001" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3002" />
         <source>Markdown and links</source>
         <translation>Markdown とリンク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2846" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2995" />
         <source>Links</source>
         <translation>リンク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2847" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2996" />
         <source>Link under the mouse</source>
         <translation>マウス下のリンク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2848" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2997" />
         <source>Link under the mouse: background</source>
         <translation>マウス下のリンク: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2849" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2998" />
         <source>Markup (** # &gt;)</source>
         <translation>マークアップ (** # &gt;)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2850" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2999" />
         <source>Quotes</source>
         <translation>引用</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2851" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3000" />
         <source>Code</source>
         <translation>コード</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2852" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3001" />
         <source>Code: background</source>
         <translation>コード: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2853" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3002" />
         <source>Rules</source>
         <translation>罫線</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2854" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3003" />
         <source>Bytes 00</source>
         <translation>バイト 00</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2854" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2858" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3003" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3004" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3005" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3006" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3007" />
         <source>Hex view</source>
         <translation>16 進表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2855" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3004" />
         <source>Control bytes</source>
         <translation>制御バイト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2856" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3005" />
         <source>Bytes 80-FF</source>
         <translation>バイト 80-FF</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3006" />
         <source>Byte at the cursor</source>
         <translation>カーソル位置のバイト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2858" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3007" />
         <source>Changed bytes</source>
         <translation>変更したバイト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3008" />
         <source>Brackets</source>
         <translation>括弧</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2861" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2862" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2863" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2864" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2894" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3008" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3009" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3010" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3011" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3012" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3013" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3043" />
         <source>Brackets and folding</source>
         <translation>括弧と折りたたみ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3009" />
         <source>Block around the cursor</source>
         <translation>カーソルを囲むブロック</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2861" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3010" />
         <source>Brackets of that block</source>
         <translation>そのブロックの括弧</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2862" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3011" />
         <source>Fold markers</source>
         <translation>折りたたみマーカー</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2863" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3012" />
         <source>Folded text: background</source>
         <translation>折りたたんだテキスト: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2864" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3013" />
         <source>Folded text</source>
         <translation>折りたたんだテキスト</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2865" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2866" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2867" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2868" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2869" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2870" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2871" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2896" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3014" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3015" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3016" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3017" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3018" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3019" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3020" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3045" />
         <source>Marks</source>
         <translation>マーク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2867" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3016" />
         <source>Hints</source>
         <translation>ヒント</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2868" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3017" />
         <source>Spelling mistakes</source>
         <translation>スペルの誤り</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2869" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3018" />
         <source>Grammar mistakes</source>
         <translation>文法の誤り</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2870" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3019" />
         <source>Lines a tooltip points at</source>
         <translation>ツールチップが指す行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2871" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3020" />
         <source>Bookmarks</source>
         <translation>ブックマーク</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2872" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3021" />
         <source>Notes: stripe and frame</source>
         <translation>メモ: 線と枠</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2872" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2873" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2874" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2875" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3021" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3022" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3023" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3024" />
         <source>Notes</source>
         <translation>メモ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2873" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3022" />
         <source>Noted text: background</source>
         <translation>メモ対象テキスト: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2874" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3023" />
         <source>Notes column</source>
         <translation>メモ列</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2875" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3024" />
         <source>Note: background</source>
         <translation>メモ: 背景</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2876" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3025" />
         <source>Changed lines</source>
         <translation>変更された行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2876" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2877" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2878" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2879" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2880" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2881" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2882" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3025" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3026" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3027" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3028" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3029" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3030" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3031" />
         <source>Compare</source>
         <translation>比較</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2877" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3026" />
         <source>Changed words</source>
         <translation>変更された語</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2878" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3027" />
         <source>Lines only on the left</source>
         <translation>左のみの行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2879" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3028" />
         <source>Lines only on the right</source>
         <translation>右のみの行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2880" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3029" />
         <source>Filler rows</source>
         <translation>埋め草の行</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2881" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3030" />
         <source>Filler rows: hatching</source>
         <translation>埋め草の行: ハッチング</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2882" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3031" />
         <source>Current difference</source>
         <translation>現在の差分</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2894" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3043" />
         <source>Brackets, depth %1</source>
         <translation>括弧、深さ %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2896" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3045" />
         <source>Highlight color %1</source>
         <translation>ハイライト色 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2898" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3047" />
         <source>Section %1</source>
         <translation>セクション %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2898" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3047" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3049" />
         <source>Binary files</source>
         <translation>バイナリファイル</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2900" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3049" />
         <source>Field %1 at the cursor</source>
         <translation>カーソル位置のフィールド %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2901" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3050" />
         <source>Other</source>
         <translation>その他</translation>
     </message>
@@ -16201,22 +16354,22 @@ struct HEADER {
 <context>
     <name>wplus::ToolbarPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="867" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1016" />
         <source>Show the toolbar</source>
         <translation>ツールバーを表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="872" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1021" />
         <source>%1 px</source>
         <translation>%1 px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="876" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1025" />
         <source>Icon size:</source>
         <translation>アイコンのサイズ:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="879" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1028" />
         <source>Choosing which buttons are shown will follow.</source>
         <translation>表示するボタンの選択は今後対応予定です。</translation>
     </message>
@@ -16462,47 +16615,47 @@ struct HEADER {
 <context>
     <name>wplus::ViewPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1136" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1285" />
         <source>Show the minimap</source>
         <translation>ミニマップを表示</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1142" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1291" />
         <source> %</source>
         <translation> %</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1145" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1294" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1148" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1297" />
         <source>Zoom</source>
         <translation>ズーム</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1150" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1299" />
         <source>Zoom:</source>
         <translation>ズーム:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1151" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1300" />
         <source>For the text and the hex view; Ctrl+mouse wheel and Ctrl+Plus/Minus change it too.</source>
         <translation>テキスト表示と 16 進表示に適用されます。Ctrl+マウスホイールや Ctrl+プラス/マイナスでも変更できます。</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1153" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1302" />
         <source>Minimap</source>
         <translation>ミニマップ</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1156" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1305" />
         <source>Width:</source>
         <translation>幅:</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1161" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1310" />
         <source>The text editor and the hex view have pages of their own below View; the font is under Appearance.</source>
         <translation>テキストエディターと 16 進表示には表示の下に専用のページがあります。フォントは外観にあります。</translation>
     </message>
@@ -17000,11 +17153,17 @@ struct HEADER {
     <message>
         <location filename="../src/pluginapi/wplus/YamlValue.h" line="540" />
         <location filename="../src/pluginapi/wplus/YamlValue.h" line="551" />
+        <location filename="../src/pluginapi/wplus/YamlValue.h" line="578" />
         <source>An unclosed [ or {.</source>
         <translation>[ または { が閉じられていません。</translation>
     </message>
     <message>
-        <location filename="../src/pluginapi/wplus/YamlValue.h" line="655" />
+        <location filename="../src/pluginapi/wplus/YamlValue.h" line="668" />
+        <source>The aliases repeat too much data.</source>
+        <translation>エイリアスが繰り返すデータが多すぎます。</translation>
+    </message>
+    <message>
+        <location filename="../src/pluginapi/wplus/YamlValue.h" line="691" />
         <source>YAML line %1: %2</source>
         <translation>YAML %1 行目: %2</translation>
     </message>
@@ -17012,335 +17171,342 @@ struct HEADER {
 <context>
     <name>wplus::Yara</name>
     <message>
-        <location filename="../src/core/Yara.cpp" line="223" />
+        <location filename="../src/core/Yara.cpp" line="275" />
         <source>The comment is not closed (*/ is missing).</source>
         <translation>コメントが閉じられていません (*/ がありません)。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="277" />
+        <location filename="../src/core/Yara.cpp" line="329" />
         <source>Unexpected character "%1".</source>
         <translation>予期しない文字「%1」です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="302" />
+        <location filename="../src/core/Yara.cpp" line="354" />
         <source>The string is not closed.</source>
         <translation>文字列が閉じられていません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="318" />
+        <location filename="../src/core/Yara.cpp" line="370" />
         <source>\x needs two hex digits.</source>
         <translation>\x には 16 進数字が 2 桁必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="330" />
+        <location filename="../src/core/Yara.cpp" line="382" />
         <source>Unknown escape sequence \%1.</source>
         <translation>不明なエスケープシーケンス \%1 です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="345" />
+        <location filename="../src/core/Yara.cpp" line="397" />
         <source>The regular expression is not closed.</source>
         <translation>正規表現が閉じられていません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="410" />
-        <location filename="../src/core/Yara.cpp" line="416" />
+        <location filename="../src/core/Yara.cpp" line="462" />
+        <location filename="../src/core/Yara.cpp" line="466" />
+        <location filename="../src/core/Yara.cpp" line="471" />
         <source>Invalid number.</source>
         <translation>無効な数値です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="502" />
+        <location filename="../src/core/Yara.cpp" line="557" />
         <source>The module "%1" is not supported; rules that use it are skipped.</source>
         <translation>モジュール「%1」には対応していません。それを使うルールは飛ばします。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="510" />
+        <location filename="../src/core/Yara.cpp" line="565" />
         <source>A rule, import or include is expected here.</source>
         <translation>ここには rule、import、include のいずれかが必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="541" />
-        <location filename="../src/core/Yara.cpp" line="548" />
+        <location filename="../src/core/Yara.cpp" line="596" />
+        <location filename="../src/core/Yara.cpp" line="603" />
         <source>"%1" is expected here.</source>
         <translation>ここには「%1」が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="555" />
+        <location filename="../src/core/Yara.cpp" line="610" />
         <source>A string in quotes is expected here.</source>
         <translation>ここには引用符で囲んだ文字列が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="562" />
-        <location filename="../src/core/Yara.cpp" line="1469" />
+        <location filename="../src/core/Yara.cpp" line="617" />
+        <location filename="../src/core/Yara.cpp" line="1547" />
         <source>A name is expected here.</source>
         <translation>ここには名前が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="570" />
+        <location filename="../src/core/Yara.cpp" line="625" />
         <source>Includes are not possible here.</source>
         <translation>ここでは include は使えません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="572" />
+        <location filename="../src/core/Yara.cpp" line="627" />
         <source>Too many nested includes.</source>
         <translation>include の入れ子が多すぎます。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="576" />
+        <location filename="../src/core/Yara.cpp" line="631" />
         <source>Cannot read "%1": %2</source>
         <translation>「%1」を読み込めません: %2</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="583" />
+        <location filename="../src/core/Yara.cpp" line="638" />
         <source>%1, line %2: %3</source>
         <translation>%1、%2 行目: %3</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="595" />
+        <location filename="../src/core/Yara.cpp" line="650" />
         <source>"rule" is expected here.</source>
         <translation>ここには「rule」が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="600" />
+        <location filename="../src/core/Yara.cpp" line="655" />
         <source>The rule "%1" exists already.</source>
         <translation>ルール「%1」はすでにあります。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="608" />
+        <location filename="../src/core/Yara.cpp" line="663" />
         <source>"{" is expected here.</source>
         <translation>ここには「{」が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="619" />
-        <location filename="../src/core/Yara.cpp" line="629" />
+        <location filename="../src/core/Yara.cpp" line="674" />
+        <location filename="../src/core/Yara.cpp" line="687" />
         <source>meta:, strings: or condition: is expected here.</source>
         <translation>ここには meta:、strings:、condition: のいずれかが必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="632" />
+        <location filename="../src/core/Yara.cpp" line="684" />
+        <location filename="../src/core/Yara.cpp" line="1032" />
+        <source>The condition is nested too deeply.</source>
+        <translation>条件の入れ子が深すぎます。</translation>
+    </message>
+    <message>
+        <location filename="../src/core/Yara.cpp" line="690" />
         <source>The rule has no condition.</source>
         <translation>ルールに条件がありません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="637" />
+        <location filename="../src/core/Yara.cpp" line="695" />
         <source>The string %1 is not used in the condition.</source>
         <translation>文字列 %1 は条件で使われていません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="665" />
+        <location filename="../src/core/Yara.cpp" line="723" />
         <source>A number is expected here.</source>
         <translation>ここには数値が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="670" />
+        <location filename="../src/core/Yara.cpp" line="728" />
         <source>A string, number, true or false is expected here.</source>
         <translation>ここには文字列、数値、true、false のいずれかが必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="683" />
+        <location filename="../src/core/Yara.cpp" line="741" />
         <source>A string identifier like $a is expected here.</source>
         <translation>ここには $a のような文字列識別子が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="689" />
+        <location filename="../src/core/Yara.cpp" line="747" />
         <source>The string %1 exists already.</source>
         <translation>文字列 %1 はすでにあります。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="703" />
+        <location filename="../src/core/Yara.cpp" line="761" />
         <source>The string is empty.</source>
         <translation>文字列が空です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="712" />
+        <location filename="../src/core/Yara.cpp" line="770" />
         <source>A string, hex string or regular expression is expected here.</source>
         <translation>ここには文字列、16 進文字列、正規表現のいずれかが必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="730" />
+        <location filename="../src/core/Yara.cpp" line="788" />
         <source>The modifier "%1" is given twice.</source>
         <translation>修飾子「%1」が 2 回指定されています。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="737" />
+        <location filename="../src/core/Yara.cpp" line="795" />
         <source>The modifier "%1" is not possible for this kind of string.</source>
         <translation>この種類の文字列に修飾子「%1」は使えません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="754" />
+        <location filename="../src/core/Yara.cpp" line="812" />
         <source>A number from 0 to 255 is expected here.</source>
         <translation>ここには 0 ～ 255 の数値が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="760" />
+        <location filename="../src/core/Yara.cpp" line="818" />
         <source>A number from %1 to 255 is expected here.</source>
         <translation>ここには %1 ～ 255 の数値が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="771" />
+        <location filename="../src/core/Yara.cpp" line="829" />
         <source>The base64 alphabet needs 64 characters.</source>
         <translation>base64 のアルファベットには 64 文字が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="779" />
+        <location filename="../src/core/Yara.cpp" line="837" />
         <source>nocase and xor cannot be combined.</source>
         <translation>nocase と xor は組み合わせられません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="781" />
+        <location filename="../src/core/Yara.cpp" line="839" />
         <source>base64 cannot be combined with nocase, xor or fullword.</source>
         <translation>base64 は nocase、xor、fullword と組み合わせられません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="795" />
-        <location filename="../src/core/Yara.cpp" line="1052" />
+        <location filename="../src/core/Yara.cpp" line="853" />
+        <location filename="../src/core/Yara.cpp" line="1129" />
         <source>Invalid regular expression: %1</source>
         <translation>無効な正規表現: %1</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="848" />
+        <location filename="../src/core/Yara.cpp" line="906" />
         <source>The hex string is empty.</source>
         <translation>16 進文字列が空です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="850" />
+        <location filename="../src/core/Yara.cpp" line="908" />
         <source>A hex string cannot start or end with a jump.</source>
         <translation>16 進文字列はジャンプで始めたり終えたりできません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="875" />
+        <location filename="../src/core/Yara.cpp" line="933" />
         <source>The hex string is not closed.</source>
         <translation>16 進文字列が閉じられていません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="901" />
+        <location filename="../src/core/Yara.cpp" line="959" />
         <source>A jump needs a length, like [4] or [2-8].</source>
         <translation>ジャンプには [4] や [2-8] のような長さが必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="906" />
+        <location filename="../src/core/Yara.cpp" line="964" />
         <source>"]" is expected here.</source>
         <translation>ここには「]」が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="909" />
+        <location filename="../src/core/Yara.cpp" line="967" />
         <source>The jump's end is smaller than its start.</source>
         <translation>ジャンプの終わりが始まりより小さくなっています。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="921" />
+        <location filename="../src/core/Yara.cpp" line="979" />
         <source>An alternative is empty.</source>
         <translation>選択肢が空です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="948" />
+        <location filename="../src/core/Yara.cpp" line="1006" />
         <source>Two hex digits or ?? are expected here.</source>
         <translation>ここには 16 進数字 2 桁または ?? が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="952" />
+        <location filename="../src/core/Yara.cpp" line="1010" />
         <source>~?? is not possible.</source>
         <translation>~?? は使えません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1041" />
+        <location filename="../src/core/Yara.cpp" line="1118" />
         <source>A regular expression like /abc/ is expected here.</source>
         <translation>ここには /abc/ のような正規表現が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1172" />
+        <location filename="../src/core/Yara.cpp" line="1250" />
         <source>The rule has no strings.</source>
         <translation>ルールに文字列がありません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1180" />
+        <location filename="../src/core/Yara.cpp" line="1258" />
         <source>"them" or a list in parentheses is expected here.</source>
         <translation>ここには「them」または括弧で囲んだリストが必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1200" />
-        <location filename="../src/core/Yara.cpp" line="1262" />
+        <location filename="../src/core/Yara.cpp" line="1278" />
+        <location filename="../src/core/Yara.cpp" line="1340" />
         <source>The string %1 is not defined.</source>
         <translation>文字列 %1 は定義されていません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1219" />
+        <location filename="../src/core/Yara.cpp" line="1297" />
         <source>A string identifier is expected here.</source>
         <translation>ここには文字列識別子が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1225" />
+        <location filename="../src/core/Yara.cpp" line="1303" />
         <source>"," or ")" is expected here.</source>
         <translation>ここには「,」または「)」が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1228" />
+        <location filename="../src/core/Yara.cpp" line="1306" />
         <source>Strings and rules cannot be mixed in one set.</source>
         <translation>1 つのセットに文字列とルールを混在させることはできません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1237" />
+        <location filename="../src/core/Yara.cpp" line="1315" />
         <source>The rule "%1" has errors.</source>
         <translation>ルール「%1」にエラーがあります。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1238" />
+        <location filename="../src/core/Yara.cpp" line="1316" />
         <source>The rule "%1" is not defined (before this one).</source>
         <translation>ルール「%1」は (このルールより前に) 定義されていません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1253" />
+        <location filename="../src/core/Yara.cpp" line="1331" />
         <source>A wildcard is only possible in a set like ($a*).</source>
         <translation>ワイルドカードは ($a*) のようなセットの中でのみ使えます。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1256" />
+        <location filename="../src/core/Yara.cpp" line="1334" />
         <source>%1 without a name only works inside "for ... of".</source>
         <translation>名前なしの %1 は「for ... of」の中でのみ使えます。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1272" />
+        <location filename="../src/core/Yara.cpp" line="1350" />
         <source>The condition ends too early.</source>
         <translation>条件が途中で終わっています。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1296" />
-        <location filename="../src/core/Yara.cpp" line="1329" />
-        <location filename="../src/core/Yara.cpp" line="1475" />
+        <location filename="../src/core/Yara.cpp" line="1374" />
+        <location filename="../src/core/Yara.cpp" line="1407" />
+        <location filename="../src/core/Yara.cpp" line="1553" />
         <source>Unexpected "%1".</source>
         <translation>予期しない「%1」です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1312" />
+        <location filename="../src/core/Yara.cpp" line="1390" />
         <source>"of" is expected after "%1".</source>
         <translation>「%1」の後には「of」が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1346" />
+        <location filename="../src/core/Yara.cpp" line="1424" />
         <source>The module "%1" needs import "%1".</source>
         <translation>モジュール「%1」には import "%1" が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1413" />
+        <location filename="../src/core/Yara.cpp" line="1491" />
         <source>"for ... of" needs strings.</source>
         <translation>「for ... of」には文字列が必要です。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1424" />
+        <location filename="../src/core/Yara.cpp" line="1502" />
         <source>Loops over several variables (dictionaries of modules) are not supported.</source>
         <translation>複数の変数 (モジュールの辞書) を回すループには対応していません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1499" />
+        <location filename="../src/core/Yara.cpp" line="1577" />
         <source>%1 is not supported by w+'s YARA subset.</source>
         <translation>%1 は w+ の YARA サブセットでは使えません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="1501" />
+        <location filename="../src/core/Yara.cpp" line="1579" />
         <source>The module "%1" is not supported.</source>
         <translation>モジュール「%1」には対応していません。</translation>
     </message>
     <message>
-        <location filename="../src/core/Yara.cpp" line="2669" />
+        <location filename="../src/core/Yara.cpp" line="2748" />
         <source>Rule %1: %2 has more than %L3 matches; only those are counted.</source>
         <translation>ルール %1: %2 の一致が %L3 件を超えたため、その分だけ数えます。</translation>
     </message>
@@ -17525,11 +17691,11 @@ struct HEADER {
         <location filename="../src/plugins/archives/Zstd.cpp" line="15" />
         <location filename="../src/plugins/archives/Lzx.cpp" line="139" />
         <location filename="../src/plugins/archives/Lz4.cpp" line="40" />
-        <location filename="../src/plugins/archives/Ppmd.cpp" line="807" />
-        <location filename="../src/plugins/archives/Ppmd.cpp" line="834" />
-        <location filename="../src/plugins/archives/Ppmd.cpp" line="1825" />
-        <location filename="../src/plugins/archives/Ppmd.cpp" line="1860" />
-        <location filename="../src/plugins/archives/Quantum.cpp" line="155" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="808" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="841" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="1832" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="1867" />
+        <location filename="../src/plugins/archives/Quantum.cpp" line="158" />
         <location filename="../src/plugins/archives/Lzh.cpp" line="11" />
         <location filename="../src/plugins/archives/Inflate.cpp" line="22" />
         <location filename="../src/plugins/archives/Lzma.cpp" line="13" />
@@ -17566,7 +17732,7 @@ struct HEADER {
         <location filename="../src/plugins/archives/ArchiveData.cpp" line="405" />
         <location filename="../src/plugins/archives/ArchivesPlugin.cpp" line="820" />
         <location filename="../src/plugins/archives/ExternalTools.cpp" line="87" />
-        <location filename="../src/plugins/archives/ExternalTools.cpp" line="317" />
+        <location filename="../src/plugins/archives/ExternalTools.cpp" line="327" />
         <source>Cancelled.</source>
         <translation>キャンセルしました。</translation>
     </message>
@@ -17579,7 +17745,7 @@ struct HEADER {
         <location filename="../src/plugins/archives/ArchiveExtract.cpp" line="142" />
         <location filename="../src/plugins/archives/ArchiveExtract.cpp" line="165" />
         <location filename="../src/plugins/archives/ExternalTools.cpp" line="104" />
-        <location filename="../src/plugins/archives/ExternalTools.cpp" line="326" />
+        <location filename="../src/plugins/archives/ExternalTools.cpp" line="336" />
         <source>The file could not be written.</source>
         <translation>ファイルを書き込めませんでした。</translation>
     </message>
@@ -17600,8 +17766,8 @@ struct HEADER {
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveExtract.cpp" line="158" />
-        <location filename="../src/plugins/archives/ExternalTools.cpp" line="305" />
-        <location filename="../src/plugins/archives/ExternalTools.cpp" line="312" />
+        <location filename="../src/plugins/archives/ExternalTools.cpp" line="315" />
+        <location filename="../src/plugins/archives/ExternalTools.cpp" line="322" />
         <source>%1 did not find the file in the archive.</source>
         <translation>%1 はアーカイブ内にファイルを見つけられませんでした。</translation>
     </message>
@@ -18055,7 +18221,7 @@ struct HEADER {
         <translation>終了コード %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ExternalTools.cpp" line="294" />
+        <location filename="../src/plugins/archives/ExternalTools.cpp" line="304" />
         <source>No temporary folder could be made.</source>
         <translation>一時フォルダーを作成できませんでした。</translation>
     </message>
@@ -18071,13 +18237,14 @@ struct HEADER {
         <translation>チェックサムが一致しません。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/Ppmd.cpp" line="815" />
-        <location filename="../src/plugins/archives/Ppmd.cpp" line="1841" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="817" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="822" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="1848" />
         <source>Not enough memory to unpack (%1 MB).</source>
         <translation>展開するためのメモリが不足しています (%1 MB)。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/Ppmd.cpp" line="1836" />
+        <location filename="../src/plugins/archives/Ppmd.cpp" line="1843" />
         <source>This PPMd variant is not supported.</source>
         <translation>この PPMd のバリアントには対応していません。</translation>
     </message>
@@ -18394,37 +18561,37 @@ struct HEADER {
         <translation>独自の記述のフォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1638" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1657" />
         <source>The text must not contain NUL characters.</source>
         <translation>テキストに NUL 文字を含めることはできません。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1665" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1684" />
         <source>The field holds single-byte text: "%1" cannot be written in it.</source>
         <translation>このフィールドは 1 バイト文字のテキストです。「%1」は書き込めません。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1682" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1701" />
         <source>The text is too long for this field (at most %1 bytes).</source>
         <translation>テキストがこのフィールドには長すぎます (最大 %1 バイト)。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1688" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1707" />
         <source>This field's text cannot be edited.</source>
         <translation>このフィールドのテキストは編集できません。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1717" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1736" />
         <source>The field was not found where it was; the file has changed.</source>
         <translation>フィールドが元の位置に見つかりません。ファイルが変更されています。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1719" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1738" />
         <source>A part around the field has a size that cannot be adjusted, so its text cannot get another length.</source>
         <translation>フィールドを囲む部分のサイズを調整できないため、テキストの長さを変えられません。</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1737" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1756" />
         <source>A size around the field would not fit into its field.</source>
         <translation>フィールドを囲むサイズの値が、そのフィールドに収まりません。</translation>
     </message>

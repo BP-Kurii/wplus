@@ -16,6 +16,12 @@ import sys
 import xml.etree.ElementTree as ET
 
 GERMAN = {
+    # Security (git protection, chat links)
+    "Do not run git in repositories whose own configuration starts programs": "git nicht in Repositorys ausführen, deren eigene Konfiguration Programme startet",
+    "A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.": "Ein Repository aus einem Download oder einem Archiv kann in seiner .git/config Programme nennen (Filter, textconv, gpg), die git startet, wenn das Modell die Historie des Repositorys liest.",
+    "(none)": "(keines)",
+    "Open Link": "Link öffnen",
+    "The link starts the program registered for \"%1:\" links.": "Der Link startet das Programm, das für „%1:“-Links registriert ist.",
     # The panel
     "The model that answers": "Das Modell, das antwortet",
     "How thoroughly Claude thinks (more effort: better answers to hard questions, slower and dearer)":

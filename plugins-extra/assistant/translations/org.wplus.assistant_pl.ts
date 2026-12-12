@@ -493,6 +493,14 @@ Plik CLAUDE.md / AGENTS.md projektu (w folderze dokumentu i wyżej) jest wysyła
             <source>The API key for %1 could not be stored</source>
             <translation>Nie można zapisać klucza API dla %1</translation>
         </message>
+        <message>
+            <source>Do not run git in repositories whose own configuration starts programs</source>
+            <translation>Nie uruchamiaj gita w repozytoriach, których własna konfiguracja uruchamia programy</translation>
+        </message>
+        <message>
+            <source>A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.</source>
+            <translation>Repozytorium z pobranego pliku lub archiwum może wskazywać w swoim .git/config programy (filtry, textconv, gpg), które git uruchamia, gdy model czyta historię repozytorium.</translation>
+        </message>
     </context>
     <context>
         <name>assistant::ChatSession</name>
@@ -511,6 +519,21 @@ Plik CLAUDE.md / AGENTS.md projektu (w folderze dokumentu i wyżej) jest wysyła
         <message>
             <source>Claude Code ended with code %1</source>
             <translation>Claude Code zakończył działanie z kodem %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>assistant::ChatView</name>
+        <message>
+            <source>(none)</source>
+            <translation>(brak)</translation>
+        </message>
+        <message>
+            <source>Open Link</source>
+            <translation>Otwórz link</translation>
+        </message>
+        <message>
+            <source>The link starts the program registered for "%1:" links.</source>
+            <translation>Link uruchamia program zarejestrowany dla linków „%1:”.</translation>
         </message>
     </context>
 </TS>

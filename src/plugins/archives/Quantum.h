@@ -38,6 +38,7 @@ public:
 
 private:
     QByteArray m_window; // the output so far (only the last window size bytes are kept)
+    bool m_valid;
     qint64 m_windowSize;
     Model m_literals[4];
     Model m_position3, m_position4, m_position, m_length, m_selector;

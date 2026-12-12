@@ -487,6 +487,14 @@ The project's CLAUDE.md / AGENTS.md (in the document's folder and above) is sent
             <source>The API key for %1 could not be stored</source>
             <translation>%1 の API キーを保存できませんでした</translation>
         </message>
+        <message>
+            <source>Do not run git in repositories whose own configuration starts programs</source>
+            <translation>独自の設定がプログラムを起動するリポジトリでは git を実行しない</translation>
+        </message>
+        <message>
+            <source>A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.</source>
+            <translation>ダウンロードやアーカイブから得たリポジトリは、.git/config にプログラム（フィルター、textconv、gpg）を指定でき、モデルがリポジトリの履歴を読むと git がそれを起動します。</translation>
+        </message>
     </context>
     <context>
         <name>assistant::ChatSession</name>
@@ -505,6 +513,21 @@ The project's CLAUDE.md / AGENTS.md (in the document's folder and above) is sent
         <message>
             <source>Claude Code ended with code %1</source>
             <translation>Claude Code はコード %1 で終了しました</translation>
+        </message>
+    </context>
+    <context>
+        <name>assistant::ChatView</name>
+        <message>
+            <source>(none)</source>
+            <translation>(なし)</translation>
+        </message>
+        <message>
+            <source>Open Link</source>
+            <translation>リンクを開く</translation>
+        </message>
+        <message>
+            <source>The link starts the program registered for "%1:" links.</source>
+            <translation>このリンクは「%1:」リンクに登録されたプログラムを起動します。</translation>
         </message>
     </context>
 </TS>

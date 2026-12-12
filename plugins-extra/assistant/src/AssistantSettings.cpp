@@ -59,6 +59,7 @@ AssistantSettings AssistantSettings::load(const wplus::PluginHost &host)
     s.attach = attach == QLatin1String("document") ? Attach::Document : attach == QLatin1String("nothing") ? Attach::Nothing : Attach::Selection;
     s.autoCompare = host.value(QStringLiteral("autoCompare"), true).toBool();
     s.maskSecrets = host.value(QStringLiteral("maskSecrets"), true).toBool();
+    s.gitProtect = host.value(QStringLiteral("gitProtect"), true).toBool();
     s.cliTools = cliToolsFrom(host.value(QStringLiteral("cliTools"), QStringLiteral("selection")).toString());
     s.secretPatterns = host.value(QStringLiteral("secretPatterns")).toStringList();
     s.maxTokens = std::clamp(host.value(QStringLiteral("maxTokens"), 32000).toInt(), 1024, 128000);
@@ -83,6 +84,7 @@ void AssistantSettings::save(wplus::PluginHost &host) const
     host.setValue(QStringLiteral("maxTokens"), maxTokens);
     host.setValue(QStringLiteral("autoCompare"), autoCompare);
     host.setValue(QStringLiteral("maskSecrets"), maskSecrets);
+    host.setValue(QStringLiteral("gitProtect"), gitProtect);
     host.setValue(QStringLiteral("cliTools"), cliToolsName(cliTools));
     host.setValue(QStringLiteral("secretPatterns"), secretPatterns);
 }

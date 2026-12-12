@@ -3,6 +3,7 @@
 #include <QtEndian>
 
 #include <algorithm>
+#include <limits>
 
 namespace wplus {
 
@@ -265,12 +266,12 @@ ExecutableMap::Place ExecutableMap::locate(quint64 address) const
         return place;
     place.region = best->name;
     const quint64 delta = address - best->address;
-    if (delta < quint64(best->fileSize))
-        place.fileOffset = best->fileOffset + qint64(delta);
+    if (best->fileSize > 0 && delta < quint64(best->fileSize))
+        place.fileOffset = qint64(quint64(best->fileOffset) + delta); // unsigned: see addressOf
     else // the zero-filled tail of a section can still lie in the file through its segment
         for (const ExecutableRegion &r : regions)
-            if (address >= r.address && address - r.address < quint64(r.fileSize)) {
-                place.fileOffset = r.fileOffset + qint64(address - r.address);
+            if (r.fileSize > 0 && address >= r.address && address - r.address < quint64(r.fileSize)) {
+                place.fileOffset = qint64(quint64(r.fileOffset) + (address - r.address));
                 break;
             }
     return place;
@@ -279,12 +280,14 @@ ExecutableMap::Place ExecutableMap::locate(quint64 address) const
 ExecutableMap::Address ExecutableMap::addressOf(qint64 fileOffset) const
 {
     const ExecutableRegion *best = nullptr;
+    // In unsigned: while the headers are read, a region may still have a negative offset.
     for (const ExecutableRegion &r : regions)
-        if (fileOffset >= r.fileOffset && fileOffset - r.fileOffset < r.fileSize && (!best || r.fileSize <= best->fileSize))
+        if (r.fileSize > 0 && fileOffset >= r.fileOffset && quint64(fileOffset) - quint64(r.fileOffset) < quint64(r.fileSize)
+            && (!best || r.fileSize <= best->fileSize))
             best = &r;
     Address result;
     if (best) {
-        result.address = best->address + quint64(fileOffset - best->fileOffset);
+        result.address = best->address + (quint64(fileOffset) - quint64(best->fileOffset));
         result.region = best->name;
     }
     return result;
@@ -297,11 +300,20 @@ std::optional<ExecutableMap> readExecutableMap(const std::function<QByteArray(qi
     const QByteArray head = read(0, 64);
     if (head.size() < 64)
         return std::nullopt;
-    if (head.startsWith("MZ"))
-        return readPe(read, Bytes(head));
-    if (head.startsWith("\x7F" "ELF"))
-        return readElf(read, read(0, 64));
-    return readMachO(head, read);
+    std::optional<ExecutableMap> map = head.startsWith("MZ")                ? readPe(read, Bytes(head))
+                                       : head.startsWith("\x7F" "ELF") ? readElf(read, read(0, 64))
+                                                                        : readMachO(head, read);
+    if (map) {
+        // Offsets and sizes are the header's 64-bit fields: a negative one (or one whose end
+        // wraps around) is not in the file, so lookups never compute with it.
+        for (ExecutableRegion &r : map->regions) {
+            if (r.fileOffset < 0 || r.fileSize < 0 || r.fileOffset > std::numeric_limits<qint64>::max() - r.fileSize) {
+                r.fileOffset = 0;
+                r.fileSize = 0;
+            }
+        }
+    }
+    return map;
 }
 
 std::optional<quint64> parseAddress(const QString &text)

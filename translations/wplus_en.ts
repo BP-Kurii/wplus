@@ -236,7 +236,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
 <context>
     <name>wplus::EditorView</name>
     <message numerus="yes">
-        <location filename="../../../../../src/editor/EditorView.cpp" line="2874" />
+        <location filename="../../../../../src/editor/EditorView.cpp" line="2875" />
         <source>⏎ +%n line(s)</source>
         <translation>
             <numerusform>⏎ +%n line</numerusform>
@@ -339,7 +339,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
 <context>
     <name>wplus::HexPage</name>
     <message numerus="yes">
-        <location filename="../../../../../src/app/PreferencesPages.cpp" line="1533" />
+        <location filename="../../../../../src/app/PreferencesPages.cpp" line="1682" />
         <source>%n byte(s)</source>
         <translation>
             <numerusform>%n byte</numerusform>

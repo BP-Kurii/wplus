@@ -8,6 +8,7 @@
 #include "app/ComparePage.h"
 #include "app/Git.h"
 #include "app/GitActions.h"
+#include <wplus/GitConfigSafety.h>
 #include "app/MainWindow.h"
 #include "core/Document.h"
 #include "editor/EditorView.h"
@@ -355,8 +356,8 @@ private slots:
                                   "worktree\tdiff.pdf.textconv pdftotext\n"
                                   "command\tcore.fsmonitor run-this\n"
                                   "core.fsmonitor ./hook\n"; // --local of an older git: no scope
-        QCOMPARE(Git::unsafeConfigKeys(output), (QStringList{"filter.evil.clean", "diff.pdf.textconv", "core.fsmonitor"}));
-        QVERIFY(Git::unsafeConfigKeys("").isEmpty());
+        QCOMPARE(unsafeGitConfigKeys(output), (QStringList{"filter.evil.clean", "diff.pdf.textconv", "core.fsmonitor"}));
+        QVERIFY(unsafeGitConfigKeys("").isEmpty());
     }
 
     // A repository from elsewhere whose .git/config names a program for core.fsmonitor: git starts

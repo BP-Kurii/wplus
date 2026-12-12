@@ -23,6 +23,19 @@ namespace wplus::binary {
 
 namespace {
 
+// A float field as a number for expressions: NaN is 0, values beyond qint64 are its limits
+// (converting them directly is undefined).
+qint64 toInteger(double value)
+{
+    if (std::isnan(value))
+        return 0;
+    if (value >= 9223372036854775807.0)
+        return std::numeric_limits<qint64>::max();
+    if (value <= -9223372036854775808.0)
+        return std::numeric_limits<qint64>::min();
+    return qint64(value);
+}
+
 constexpr int kMaxDepth = 160; // nested structures (ASN.1, MP4 boxes) cost several levels each
 constexpr qint64 kMaxRepeats = 100000;
 constexpr qint64 kMinSteps = 20000; // items run per file (at least; else one per byte): wrong counts in foreign data cannot explode
@@ -341,10 +354,11 @@ private:
         std::optional<qint64> size = !sizeValue.isUndefined() ? eval(sizeValue, *start, limit)
                                      : !endValue.isUndefined() ? [&]() -> std::optional<qint64> {
                                            const std::optional<qint64> end = eval(endValue, *start, limit);
-                                           return end ? std::optional<qint64>(*end - *start) : std::nullopt;
+                                           return end ? std::optional<qint64>(qint64(quint64(*end) - quint64(*start))) : std::nullopt;
                                        }()
                                                                : std::nullopt;
-        const qint64 innerLimit = size ? std::min(limit, *start + std::max<qint64>(0, *size)) : limit;
+        // The size comes from the file: never let start + size wrap around.
+        const qint64 innerLimit = size ? std::min(limit, *start + std::clamp<qint64>(*size, 0, std::max<qint64>(0, limit - *start))) : limit;
         // "opaque": what it reads is not needed after it, so a section of known size that lies
         // before the window (or does not hold the field to edit) is jumped over.
         if (size && o.value(QLatin1String("opaque")).toBool()
@@ -381,7 +395,7 @@ private:
             return; // the target is found: nothing else is needed
         if (!size && !sizeValue.isUndefined())
             size = eval(sizeValue, *start, limit); // it may use a field of the section itself
-        const qint64 end = std::min(limit, size ? *start + std::max<qint64>(0, *size) : at);
+        const qint64 end = std::min(limit, size ? *start + std::clamp<qint64>(*size, 0, std::max<qint64>(0, limit - *start)) : at);
         // A part the game's profile can name: the keys of the labelBy sections around it.
         QString labelPath, labelKey;
         if (!m_open.back().labelBy.isEmpty()) {
@@ -465,7 +479,9 @@ private:
         if (show == QLatin1String("unix"))
             return date(QDateTime::fromSecsSinceEpoch(number, QTimeZone::UTC)) + QStringLiteral(" (") + QString::number(number) + QLatin1Char(')');
         if (show == QLatin1String("mac")) // seconds since 1904 (MP4, TrueType)
-            return date(QDateTime::fromSecsSinceEpoch(number - 2082844800LL, QTimeZone::UTC));
+            return number < std::numeric_limits<qint64>::min() + 2082844800LL // from the file: no overflow
+                       ? QStringLiteral("?")
+                       : date(QDateTime::fromSecsSinceEpoch(number - 2082844800LL, QTimeZone::UTC));
         if (show == QLatin1String("filetime")) { // 100 ns since 1601 (Windows)
             if (raw == 0)
                 return QStringLiteral("0");
@@ -585,13 +601,13 @@ private:
                     std::memcpy(&f, &bits, 4);
                     if (!quiet)
                         shown = QString::number(f, 'g', 9);
-                    value.number = qint64(f);
+                    value.number = toInteger(f);
                 } else {
                     double d;
                     std::memcpy(&d, &raw, 8);
                     if (!quiet)
                         shown = QString::number(d, 'g', 17);
-                    value.number = qint64(d);
+                    value.number = toInteger(d);
                 }
             }
         } else if (base == QLatin1String("uvar")) {
@@ -1161,7 +1177,9 @@ private:
             }
             return it->number;
         }
-        case Node::Negate: return -evaluate(n.kids[0], here, limit, ok);
+        // Numbers from the file: arithmetic wraps around like the machine's (in unsigned,
+        // where C++ defines it) instead of overflowing.
+        case Node::Negate: return qint64(0 - quint64(evaluate(n.kids[0], here, limit, ok)));
         case Node::Complement: return ~evaluate(n.kids[0], here, limit, ok);
         case Node::Not: return evaluate(n.kids[0], here, limit, ok) == 0;
         case Node::Ternary:
@@ -1174,12 +1192,12 @@ private:
                 return 1;
             const qint64 r = evaluate(n.kids[1], here, limit, ok);
             switch (n.op) {
-            case Node::Mul: return l * r;
-            case Node::Div: return r != 0 ? l / r : 0;
-            case Node::Mod: return r != 0 ? l % r : 0;
-            case Node::Add: return l + r;
-            case Node::Sub: return l - r;
-            case Node::Shl: return l << std::clamp<qint64>(r, 0, 62);
+            case Node::Mul: return qint64(quint64(l) * quint64(r));
+            case Node::Div: return r == 0 || (r == -1 && l == std::numeric_limits<qint64>::min()) ? 0 : l / r;
+            case Node::Mod: return r == 0 || r == -1 ? 0 : l % r;
+            case Node::Add: return qint64(quint64(l) + quint64(r));
+            case Node::Sub: return qint64(quint64(l) - quint64(r));
+            case Node::Shl: return qint64(quint64(l) << std::clamp<qint64>(r, 0, 62));
             case Node::Shr: return l >> std::clamp<qint64>(r, 0, 62);
             case Node::Lt: return l < r;
             case Node::Gt: return l > r;
@@ -1211,8 +1229,11 @@ private:
                     ++k;
                 qint64 value = 0;
                 bool any = false;
-                for (; k < digits.size() && digits[k] >= '0' && digits[k] <= '9'; ++k, any = true)
+                for (; k < digits.size() && digits[k] >= '0' && digits[k] <= '9'; ++k, any = true) {
+                    if (value > (std::numeric_limits<qint64>::max() - 9) / 10)
+                        return -1; // more digits than any offset has
                     value = value * 10 + (digits[k] - '0');
+                }
                 return any ? value : -1;
             }
             if (a.size() != 2) {

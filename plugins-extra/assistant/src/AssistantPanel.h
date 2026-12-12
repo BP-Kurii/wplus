@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AssistantSettings.h"
+#include "ChatView.h"
 #include "ChatSession.h"
 #include "ProjectContext.h"
 #include "SecretMask.h"
@@ -133,7 +134,7 @@ private:
     QComboBox *m_model = nullptr;
     QComboBox *m_effort = nullptr;
     QToolButton *m_newChat = nullptr;
-    QTextBrowser *m_view = nullptr;
+    ChatView *m_view = nullptr;
     QLabel *m_context = nullptr;
     QComboBox *m_attach = nullptr;
     QPlainTextEdit *m_input = nullptr;

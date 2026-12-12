@@ -405,6 +405,29 @@ private slots:
         QCOMPARE(run.result.nodes.size(), size_t(50));
     }
 
+    // Found by fuzzing: "((((", "{{{{" and long chains ran the parser or the interpreter out of
+    // stack. Now a syntax error; ordinary nesting still works.
+    void deepNestingIsASyntaxError()
+    {
+        const QStringList hostile = {
+            QStringLiteral("local int i = ") + QString(5000, u'(') + u'1' + QString(5000, u')') + u';',
+            QString(3000, u'{') + QString(3000, u'}'),
+            QStringLiteral("local int i = 1") + QStringLiteral(" + 1").repeated(20000) + u';',
+            QStringLiteral("local int a; a") + QStringLiteral(" = a").repeated(5000) + u';',
+            QStringLiteral("local int i = ") + QStringLiteral("- ").repeated(5000) + u'1' + u';',
+        };
+        for (const QString &source : hostile) {
+            BinaryTemplate::ParseError error;
+            QVERIFY(!BinaryTemplate::parse(source, QStringLiteral("x.bt"), {}, &error));
+            QVERIFY2(error.message.contains(QStringLiteral("too deeply")), qPrintable(error.message));
+        }
+        const Run run = runTemplate(QStringLiteral("local int i = ((((((1 + 2) * 3))))) + 1") + QStringLiteral(" + 1").repeated(300)
+                                        + QStringLiteral(";\nuchar b[i - 309];"),
+                                    QByteArray("ab", 2));
+        QVERIFY2(run.parseError.message.isEmpty(), qPrintable(run.parseError.message));
+        QCOMPARE(run.result.nodes.size(), size_t(1));
+    }
+
     void cancellingStopsTheRun()
     {
         const auto program = BinaryTemplate::parse(QStringLiteral("local int i; while (true) i++;"), QStringLiteral("x.bt"));

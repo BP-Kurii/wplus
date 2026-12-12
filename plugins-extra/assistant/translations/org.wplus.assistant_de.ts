@@ -490,6 +490,14 @@ Die CLAUDE.md / AGENTS.md des Projekts (im Ordner des Dokuments und darüber) wi
             <source>Besides the assistant's own tools, Claude Code gets w+'s command line ("wplus mcp"): the selection reads outlines, JSONPath/XPath, error lists, search results, comparisons and binary files (reverse engineering), points at places and waits; with all commands it can also change documents and settings at once, without a proposal. Needs Preferences &gt; General &gt; Command line; secrets are masked there by its own setting.</source>
             <translation>Neben den eigenen Werkzeugen des Assistenten bekommt Claude Code die w+-Kommandozeile („wplus mcp“): Die Auswahl liest Gliederungen, JSONPath/XPath, Fehlerlisten, Suchergebnisse, Vergleiche und Binärdateien (Reverse Engineering), zeigt auf Stellen und wartet; mit allen Befehlen kann es außerdem Dokumente und Einstellungen sofort ändern, ohne Vorschlag. Braucht Einstellungen &gt; Allgemein &gt; Kommandozeile; Geheimnisse maskiert dort deren eigene Einstellung.</translation>
         </message>
+        <message>
+            <source>Do not run git in repositories whose own configuration starts programs</source>
+            <translation>git nicht in Repositorys ausführen, deren eigene Konfiguration Programme startet</translation>
+        </message>
+        <message>
+            <source>A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.</source>
+            <translation>Ein Repository aus einem Download oder einem Archiv kann in seiner .git/config Programme nennen (Filter, textconv, gpg), die git startet, wenn das Modell die Historie des Repositorys liest.</translation>
+        </message>
     </context>
     <context>
         <name>assistant::ChatSession</name>
@@ -508,6 +516,21 @@ Die CLAUDE.md / AGENTS.md des Projekts (im Ordner des Dokuments und darüber) wi
         <message>
             <source>Claude Code ended with code %1</source>
             <translation>Claude Code endete mit Code %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>assistant::ChatView</name>
+        <message>
+            <source>(none)</source>
+            <translation>(keines)</translation>
+        </message>
+        <message>
+            <source>Open Link</source>
+            <translation>Link öffnen</translation>
+        </message>
+        <message>
+            <source>The link starts the program registered for "%1:" links.</source>
+            <translation>Der Link startet das Programm, das für „%1:“-Links registriert ist.</translation>
         </message>
     </context>
 </TS>

@@ -61,10 +61,10 @@ private:
 };
 
 // Adds the built-in pages: General, Toolbar, Appearance, Plugins, Formatting, View, Performance.
-// With a plugin list, the Plugins page lists them (to enable/disable) and every
-// active plugin with settings gets a sub-page "Plugins / <name>".
+// With a plugin manager, the Plugins page lists them (to enable/disable, install, remove) and
+// every active plugin with settings gets a sub-page "Plugins / <name>".
 // With the window's menu bar, the Keyboard Shortcuts page lists its commands.
-void addDefaultPreferencesPages(PreferencesDialog &dialog, const PluginManager *plugins = nullptr,
+void addDefaultPreferencesPages(PreferencesDialog &dialog, PluginManager *plugins = nullptr,
                                 const QMenuBar *menus = nullptr);
 
 } // namespace wplus

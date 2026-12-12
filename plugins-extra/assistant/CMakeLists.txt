@@ -36,6 +36,7 @@ set_target_properties(wplus_assistant_core PROPERTIES POSITION_INDEPENDENT_CODE 
 add_library(wplus_assistant MODULE
     src/AssistantPlugin.cpp src/AssistantPlugin.h
     src/AssistantPanel.cpp src/AssistantPanel.h
+    src/ChatView.cpp src/ChatView.h
     src/AssistantSettings.cpp src/AssistantSettings.h
     src/AssistantSettingsPage.cpp src/AssistantSettingsPage.h
     assistant.json)
@@ -74,4 +75,9 @@ target_compile_definitions(tst_assistant PRIVATE FAKE_CLAUDE="$<TARGET_FILE:fake
                                                 ASSISTANT_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
 add_dependencies(tst_assistant fake_claude)
 add_test(NAME tst_assistant COMMAND tst_assistant)
+add_executable(tst_chatview tests/tst_chatview.cpp src/ChatView.cpp src/ChatView.h)
+target_link_libraries(tst_chatview PRIVATE wplus_assistant_core Qt6::Widgets Qt6::Test)
+set_target_properties(tst_chatview PROPERTIES AUTOMOC ON)
+add_test(NAME tst_chatview COMMAND tst_chatview)
+set_tests_properties(tst_chatview PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 set_tests_properties(tst_assistant PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

@@ -35,13 +35,6 @@ struct Result
     QString message() const;
 };
 
-// The entries of `git config --show-scope --includes --get-regexp` output (kUnsafeConfigPattern)
-// that come from the repository's own configuration (scopes local and worktree) and would
-// start a program while w+ only reads (status, diff, show, blame, log). A core.fsmonitor that
-// is only true/false uses git's own monitor and starts nothing. Lines without a scope (older
-// git with --local) count as the repository's own.
-extern const char kUnsafeConfigPattern[];
-QStringList unsafeConfigKeys(const QByteArray &output);
 
 // One file of `git status --porcelain=v1 -z`.
 struct StatusEntry

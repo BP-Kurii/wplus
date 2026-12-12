@@ -10,6 +10,9 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# The libFuzzer program (tests/fuzz, preset linux-fuzz: clang with -fsanitize=fuzzer-no-link,address,undefined).
+option(WPLUS_BUILD_FUZZERS "Build the libFuzzer program wplus_fuzz" OFF)
+
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Network PrintSupport Test LinguistTools)
 qt_standard_project_setup(I18N_SOURCE_LANGUAGE en I18N_TRANSLATED_LANGUAGES de es fr it pl ru ja zh_CN zh_TW da nl)
 
@@ -62,8 +65,10 @@ if(MSVC)
         add_link_options(/CETCOMPAT)
     endif()
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    add_compile_options(-fstack-protector-strong
-                        "$<$<NOT:$<CONFIG:Debug>>:-U_FORTIFY_SOURCE;-D_FORTIFY_SOURCE=3>")
+    add_compile_options(-fstack-protector-strong)
+    if(NOT WPLUS_BUILD_FUZZERS) # ASan checks memcpy itself; fortify would hide what it finds
+        add_compile_options("$<$<NOT:$<CONFIG:Debug>>:-U_FORTIFY_SOURCE;-D_FORTIFY_SOURCE=3>")
+    endif()
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         add_compile_options(-fstack-clash-protection)
         add_link_options(-Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack)

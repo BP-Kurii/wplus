@@ -10,6 +10,7 @@ namespace wplus::archives {
 namespace {
 
 constexpr unsigned kMaxOrder = 64;
+constexpr quint32 kMaxMemory = quint32(1) << 30; // the most a PPMd model may take (from the archive's header)
 constexpr unsigned kUnitSize = 12;
 constexpr unsigned kIntBits = 7;
 constexpr unsigned kPeriodBits = 7;
@@ -810,6 +811,12 @@ bool Ppmd7Decoder::start()
     // 7-Zip's limits: order 2..64, at least 2 KB (the root context's states), at most 4 GB - 36.
     if (m_order < 2 || m_order > int(kMaxOrder) || m_memory < (1u << 11) || m_memory > 0xFFFFFFFFu - 12 * 3 || m_size < 0)
         return damaged();
+    // The model's memory comes from the archive's header: a file of a few bytes could ask for
+    // 4 GB, all of it zeroed at once. 7-Zip's -mx9 uses 192 MB; more than 1 GB is refused.
+    if (m_memory > kMaxMemory) {
+        m_error = QCoreApplication::translate("wplus::archives", "Not enough memory to unpack (%1 MB).").arg(m_memory >> 20);
+        return false;
+    }
     m_model = std::make_unique<Ppmd7Model>(m_in, m_memory);
     if (!m_model->valid()) {
         m_error = QCoreApplication::translate("wplus::archives", "Not enough memory to unpack (%1 MB).").arg(m_memory >> 20);

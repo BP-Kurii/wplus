@@ -490,6 +490,14 @@ Projektets CLAUDE.md / AGENTS.md (i dokumentets mappe og ovenfor) sendes med.</t
             <source>The API key for %1 could not be stored</source>
             <translation>API-nøglen til %1 kunne ikke gemmes</translation>
         </message>
+        <message>
+            <source>Do not run git in repositories whose own configuration starts programs</source>
+            <translation>Kør ikke git i repositories, hvis egen konfiguration starter programmer</translation>
+        </message>
+        <message>
+            <source>A repository from a download or an archive can name programs in its .git/config (filters, textconv, gpg) that git starts when the model reads the repository's history.</source>
+            <translation>Et repository fra en download eller et arkiv kan angive programmer i sin .git/config (filtre, textconv, gpg), som git starter, når modellen læser repositoryets historik.</translation>
+        </message>
     </context>
     <context>
         <name>assistant::ChatSession</name>
@@ -508,6 +516,21 @@ Projektets CLAUDE.md / AGENTS.md (i dokumentets mappe og ovenfor) sendes med.</t
         <message>
             <source>Claude Code ended with code %1</source>
             <translation>Claude Code sluttede med kode %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>assistant::ChatView</name>
+        <message>
+            <source>(none)</source>
+            <translation>(ingen)</translation>
+        </message>
+        <message>
+            <source>Open Link</source>
+            <translation>Åbn link</translation>
+        </message>
+        <message>
+            <source>The link starts the program registered for "%1:" links.</source>
+            <translation>Linket starter det program, der er registreret til "%1:"-links.</translation>
         </message>
     </context>
 </TS>

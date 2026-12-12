@@ -1673,6 +1673,19 @@ private slots:
         const std::vector<ExternalTool> usable = toolsFor(tools, deflate64, 0);
         QCOMPARE(int(usable.size()), 1);
         QCOMPARE(usable[0].kind, ToolKind::SevenZip);
+        // A name that looks like an option goes only to programs that get it after "--"; a
+        // list-file name ("@...") to none.
+        ArchiveListing hostile = deflate64;
+        hostile.kind = ArchiveKind::Zip;
+        const std::vector<ExternalTool> zipTools{{ToolKind::SevenZip, "7z"}, {ToolKind::Unzip, "unzip"}, {ToolKind::Unar, "unar"},
+                                                 {ToolKind::Bsdtar, "bsdtar"}};
+        QCOMPARE(int(toolsFor(zipTools, hostile, 0).size()), 4);
+        hostile.entries[0].path = "-o/etc/x";
+        const std::vector<ExternalTool> safe = toolsFor(zipTools, hostile, 0);
+        QCOMPARE(int(safe.size()), 1);
+        QCOMPARE(safe[0].kind, ToolKind::SevenZip);
+        hostile.entries[0].path = "@list.txt";
+        QVERIFY(toolsFor(zipTools, hostile, 0).empty());
         // Never for encrypted files or what our decoders unpack.
         QVERIFY(!mayUnpackExternally(listFile("archives/encrypted.zip"), 0));
         QVERIFY(!mayUnpackExternally(listFile("archives/mixed.zip"), 0));

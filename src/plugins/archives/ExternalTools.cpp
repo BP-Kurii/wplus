@@ -259,7 +259,17 @@ std::vector<ExternalTool> toolsFor(const std::vector<ExternalTool> &tools, const
     for (const QChar c : listing.entries[size_t(entry)].path)
         ascii = ascii && c.unicode() < 0x80;
 #endif
+    // A name like "-o..." would be read as an option by the programs that get the name without
+    // a "--" before it (some do not understand "--" at all); a file inside an archive may be
+    // named anything.
+    const QString &path = listing.entries[size_t(entry)].path;
+    if (path.startsWith(QLatin1Char('@')))
+        return usable; // a list file for 7-Zip and RAR, even after "--"
+    const bool optionLike = path.startsWith(QLatin1Char('-'));
     for (const ExternalTool &tool : tools) {
+        if (optionLike && tool.kind != ToolKind::SevenZip && tool.kind != ToolKind::UnRar && tool.kind != ToolKind::WinRar
+            && tool.kind != ToolKind::Zstd)
+            continue;
 #ifdef Q_OS_WIN
         // unzip on Windows (Git's MSYS copy, old Info-ZIP builds) takes names in the ANSI code
         // page and matches no other name.

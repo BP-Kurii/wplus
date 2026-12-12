@@ -29,6 +29,29 @@
         "lhs": "${hostSystemName}",
         "rhs": "Linux"
       }
+    },
+    {
+      "name": "linux-fuzz",
+      "displayName": "Linux libFuzzer + ASan/UBSan (clang; tools/fuzz/run_fuzz.py)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-fuzz",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_PREFIX_PATH": "$env{WPLUS_QT_DIR}",
+        "CMAKE_C_FLAGS": "-fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined $env{WPLUS_CLANG_FLAGS}",
+        "CMAKE_CXX_FLAGS": "-fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined $env{WPLUS_CLANG_FLAGS}",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined $env{WPLUS_CLANG_FLAGS}",
+        "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=address,undefined $env{WPLUS_CLANG_FLAGS}",
+        "CMAKE_MODULE_LINKER_FLAGS": "-fsanitize=address,undefined $env{WPLUS_CLANG_FLAGS}",
+        "WPLUS_BUILD_FUZZERS": "ON"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
     }
   ],
   "buildPresets": [
@@ -49,6 +72,15 @@
       "name": "linux",
       "configurePreset": "linux",
       "jobs": 4
+    },
+    {
+      "name": "linux-fuzz",
+      "configurePreset": "linux-fuzz",
+      "jobs": 8,
+      "targets": [
+        "wplus_fuzz",
+        "wplus_fuzz_replay"
+      ]
     }
   ],
   "testPresets": [

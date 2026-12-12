@@ -402,7 +402,7 @@ private:
             const QString name = rest.mid(1).trimmed();
             if (!m_anchors.contains(name))
                 throw YamlError(YamlText::tr("Unknown alias *%1.").arg(name), m_at);
-            value = m_anchors.value(name);
+            value = alias(name);
         } else if (rest.startsWith(QLatin1Char('|')) || rest.startsWith(QLatin1Char('>'))) {
             value = blockScalar(rest, indent);
         } else if (rest.startsWith(QLatin1Char('[')) || rest.startsWith(QLatin1Char('{'))) {
@@ -553,6 +553,7 @@ private:
                     ++at;
                     break;
                 }
+                const qsizetype before = at;
                 DataValue item = flowScalarOrCollection(text, at);
                 skip();
                 if (at < text.size() && text[at] == QLatin1Char(':')) { // key: value
@@ -573,6 +574,8 @@ private:
                 skip();
                 if (at < text.size() && text[at] == QLatin1Char(','))
                     ++at;
+                else if (at == before) // the other bracket ("[a }"): nothing read, it would never end
+                    throw YamlError(YamlText::tr("An unclosed [ or {."), m_at);
             }
             return map ? object : array;
         }
@@ -621,7 +624,7 @@ private:
                 ++end;
             const QString name = text.mid(at + 1, end - at - 1);
             at = end;
-            return m_anchors.value(name);
+            return alias(name);
         }
         qsizetype end = at;
         while (end < text.size() && !QStringLiteral(",]}").contains(text[end])
@@ -634,7 +637,40 @@ private:
 
     QStringList m_lines;
     qsizetype m_at = 0;
+    // An alias is a copy of its anchor's value. Aliases of lists of aliases grow
+    // exponentially ("billion laughs": 1 KB of YAML, gigabytes of values), so all copies
+    // together may hold at most kMaxAliasValues values.
+    static constexpr qint64 kMaxAliasValues = 1'000'000;
+
+    static qint64 valueCount(const DataValue &value, qint64 stop)
+    {
+        qint64 count = 1;
+        for (const auto &member : value.members) {
+            if (count >= stop)
+                break;
+            count += valueCount(member.second, stop - count);
+        }
+        for (const DataValue &item : value.items) {
+            if (count >= stop)
+                break;
+            count += valueCount(item, stop - count);
+        }
+        return count;
+    }
+
+    DataValue alias(const QString &name)
+    {
+        const auto it = m_anchors.constFind(name);
+        if (it == m_anchors.cend())
+            return {};
+        m_aliasValues += valueCount(*it, kMaxAliasValues - m_aliasValues + 1);
+        if (m_aliasValues > kMaxAliasValues)
+            throw YamlError(YamlText::tr("The aliases repeat too much data."), m_at);
+        return *it;
+    }
+
     QHash<QString, DataValue> m_anchors;
+    qint64 m_aliasValues = 0;
     bool m_moreDocuments = false;
 };
 

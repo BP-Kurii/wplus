@@ -1,5 +1,9 @@
 {
- "contexts": {},
+ "contexts": {
+  "wplus::PluginManager": {
+   "The folder %1 could not be created.": "De map %1 kon niet worden gemaakt."
+  }
+ },
  "texts": {
   "  in %1": "  in %1",
   " %": " %",
@@ -3369,6 +3373,34 @@
   "The link starts the program registered for \"%1:\" links.": "De link start het programma dat voor \"%1:\"-links is geregistreerd.",
   "Variables: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (without extension), $(PROJECT_DIR), $(SELECTION), $(LINE); each value stays one argument (quoted automatically). An empty working folder is the project's folder (else the file's). The output appears in Macro > Output.": "Variabelen: $(FILE), $(FILE_DIR), $(FILE_NAME), $(FILE_BASE) (zonder extensie), $(PROJECT_DIR), $(SELECTION), $(LINE); elke waarde blijft één argument (automatisch tussen aanhalingstekens). Een lege werkmap is de map van het project (anders die van het bestand). De uitvoer verschijnt in Macro > Uitvoer.",
   "Download without asking from:": "Zonder vragen downloaden van:",
-  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Een schema dat een document zelf noemt, wordt alleen zonder vragen gedownload van %1 en de servers hierboven; bij andere vraagt w+ eerst, omdat de download de server vertelt dat het bestand is geopend. De schema’s van de catalogus en van je toewijzingen worden altijd geladen."
+  "A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.": "Een schema dat een document zelf noemt, wordt alleen zonder vragen gedownload van %1 en de servers hierboven; bij andere vraagt w+ eerst, omdat de download de server vertelt dat het bestand is geopend. De schema’s van de catalogus en van je toewijzingen worden altijd geladen.",
+  "This is not a plugin library (%1).": "Dit is geen pluginbibliotheek (%1).",
+  "This is not a w+ plugin.": "Dit is geen w+-plugin.",
+  "A plugin with this id comes with w+ (%1).": "Een plugin met deze id wordt met w+ meegeleverd (%1).",
+  "%1 is already installed: remove it first.": "%1 is al geïnstalleerd: verwijder het eerst.",
+  "%1 could not be copied.": "%1 kon niet worden gekopieerd.",
+  "The plugin could not be started.": "De plugin kon niet worden gestart.",
+  "Only plugins in your own plugin folder can be removed.": "Alleen plugins in je eigen pluginmap kunnen worden verwijderd.",
+  "The plugin is still being loaded: try again in a moment.": "De plugin wordt nog geladen: probeer het zo opnieuw.",
+  "&Install from File...": "&Installeren uit bestand...",
+  "Copies a plugin into your plugin folder and starts it": "Kopieert een plugin naar je pluginmap en start hem",
+  "Install Plugin": "Plugin installeren",
+  "Plugins are switched on or off when you press OK or Apply. They are loaded from the \"plugins\" folder next to w+ and from your user data folder (%1); installed plugins go there, each into a folder of its own. A plugin runs with your rights: install only plugins from people you trust.": "Plugins worden aan- of uitgezet wanneer je op OK of Toepassen drukt. Ze worden geladen uit de map \"plugins\" naast w+ en uit je gebruikersgegevensmap (%1); geïnstalleerde plugins komen daar, elk in een eigen map. Een plugin draait met jouw rechten: installeer alleen plugins van mensen die je vertrouwt.",
+  "Install %1 (%2, plugin API %3)?": "%1 installeren (%2, plugin-API %3)?",
+  "It is copied into your plugin folder and started at once. A plugin runs with your rights: install only plugins from people you trust.": "Hij wordt naar je pluginmap gekopieerd en meteen gestart. Een plugin draait met jouw rechten: installeer alleen plugins van mensen die je vertrouwt.",
+  "Also copy the other libraries in its folder (the plugin's own: %1)": "Ook de andere bibliotheken in zijn map kopiëren (die van de plugin zelf: %1)",
+  "Install": "Installeren",
+  "%1 was not installed: %2": "%1 is niet geïnstalleerd: %2",
+  "Plugins (*.dll)": "Plugins (*.dll)",
+  "Plugins (*.so)": "Plugins (*.so)",
+  "&Remove %1": "%1 &verwijderen",
+  "Only plugins in your own plugin folder can be removed": "Alleen plugins in je eigen pluginmap kunnen worden verwijderd",
+  "Remove Plugin": "Plugin verwijderen",
+  "Remove %1?": "%1 verwijderen?",
+  "The plugin is stopped and its files are deleted from your plugin folder. Its settings are kept.": "De plugin wordt gestopt en zijn bestanden worden uit je pluginmap verwijderd. Zijn instellingen blijven bewaard.",
+  "Remove": "Verwijderen",
+  "%1 was not removed: %2": "%1 is niet verwijderd: %2",
+  "The aliases repeat too much data.": "De aliassen herhalen te veel gegevens.",
+  "The condition is nested too deeply.": "De voorwaarde is te diep genest."
  }
 }

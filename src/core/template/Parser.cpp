@@ -139,6 +139,37 @@ private:
 
     [[noreturn]] void fail(const QString &message) const { throw SyntaxError{message, place()}; }
 
+    // Templates come from other people: "((((", "- - - -", "a = b = c = ..." and nested
+    // blocks recurse here, long chains ("1+1+1+...") make deep trees that the interpreter
+    // recurses through. Both are limited, so neither runs out of stack (worker threads have
+    // 1 MB on Windows).
+    static constexpr int kMaxNesting = 100; // parentheses and calls count twice (assignment, unary)
+    static constexpr int kMaxExpressionDepth = 500;
+    struct Nesting
+    {
+        explicit Nesting(Parser &parser)
+            : m_parser(parser)
+        {
+            if (++m_parser.m_nesting > kMaxNesting)
+                m_parser.fail(QStringLiteral("Nested too deeply."));
+        }
+        ~Nesting() { --m_parser.m_nesting; }
+        Nesting(const Nesting &) = delete;
+        Nesting &operator=(const Nesting &) = delete;
+        Parser &m_parser;
+    };
+    int m_nesting = 0;
+
+    void adopt(Expr &parent, ExprP kid)
+    {
+        if (kid) {
+            parent.depth = std::max(parent.depth, kid->depth + 1);
+            if (parent.depth > kMaxExpressionDepth)
+                fail(QStringLiteral("The expression is nested too deeply."));
+        }
+        parent.kids.push_back(std::move(kid));
+    }
+
     QString describe(const Token &token) const
     {
         switch (token.kind) {
@@ -712,6 +743,7 @@ private:
 
     StmtP statement(bool topLevel)
     {
+        const Nesting nesting(*this);
         if (cur().kind == Tok::Pack) {
             m_pack = int(cur().i);
             ++k;
@@ -868,21 +900,22 @@ private:
         if (!isP(","))
             return left;
         ExprP comma = make(ExprKind::Comma, left->place);
-        comma->kids.push_back(std::move(left));
+        adopt(*comma, std::move(left));
         while (accept(","))
-            comma->kids.push_back(assignment());
+            adopt(*comma, assignment());
         return comma;
     }
 
     ExprP assignment()
     {
+        const Nesting nesting(*this);
         ExprP left = ternary();
         static const QSet<QByteArray> ops = {"=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="};
         if (cur().kind == Tok::Punct && ops.contains(cur().text) && !(m_noGreater && cur().text == ">>=")) {
             ExprP e = make(ExprKind::Assign, place());
             e->op = t[k++].text;
-            e->kids.push_back(std::move(left));
-            e->kids.push_back(assignment());
+            adopt(*e, std::move(left));
+            adopt(*e, assignment());
             return e;
         }
         return left;
@@ -895,10 +928,10 @@ private:
             return cond;
         ExprP e = make(ExprKind::Ternary, place());
         ++k;
-        e->kids.push_back(std::move(cond));
-        e->kids.push_back(expression());
+        adopt(*e, std::move(cond));
+        adopt(*e, expression());
         expect(":");
-        e->kids.push_back(assignment());
+        adopt(*e, assignment());
         return e;
     }
 
@@ -919,8 +952,8 @@ private:
             ExprP e = make(level <= 1 ? ExprKind::Logical : ExprKind::Binary, place());
             ++k;
             e->op = op;
-            e->kids.push_back(std::move(left));
-            e->kids.push_back(binary(level + 1));
+            adopt(*e, std::move(left));
+            adopt(*e, binary(level + 1));
             left = std::move(e);
         }
         return left;
@@ -947,6 +980,7 @@ private:
 
     ExprP unary()
     {
+        const Nesting nesting(*this);
         const Place where = place();
         if (cur().kind == Tok::Punct) {
             const QByteArray op = cur().text;
@@ -954,13 +988,13 @@ private:
                 ++k;
                 ExprP e = make(ExprKind::Unary, where);
                 e->op = op;
-                e->kids.push_back(unary());
+                adopt(*e, unary());
                 return e;
             }
             if (castFollows()) {
                 ExprP e = make(ExprKind::Cast, where);
                 e->type = castType();
-                e->kids.push_back(unary());
+                adopt(*e, unary());
                 return e;
             }
         }
@@ -973,14 +1007,14 @@ private:
                 while (accept("*"))
                     e->type = p.pointerType;
                 if (accept("[")) { // sizeof(int[4])
-                    e->kids.push_back(expression());
+                    adopt(*e, expression());
                     expect("]");
                 }
                 expect(")");
                 return e;
             }
             ExprP e = make(ExprKind::SizeofExpr, where);
-            e->kids.push_back(unary());
+            adopt(*e, unary());
             return e;
         }
         return postfix(primary());
@@ -992,17 +1026,17 @@ private:
             const Place where = place();
             if (accept("[")) {
                 ExprP index = make(ExprKind::Index, where);
-                index->kids.push_back(std::move(e));
+                adopt(*index, std::move(e));
                 const bool previous = m_noGreater;
                 m_noGreater = false;
-                index->kids.push_back(expression());
+                adopt(*index, expression());
                 m_noGreater = previous;
                 expect("]");
                 e = std::move(index);
             } else if (accept(".") || accept("->")) {
                 ExprP member = make(ExprKind::Member, where);
                 member->name = identifier("A member name");
-                member->kids.push_back(std::move(e));
+                adopt(*member, std::move(e));
                 e = std::move(member);
             } else if (isP("(") && e->kind == ExprKind::Name) {
                 ++k;
@@ -1012,7 +1046,7 @@ private:
                 m_noGreater = false;
                 if (!isP(")")) {
                     do {
-                        call->kids.push_back(assignment());
+                        adopt(*call, assignment());
                     } while (accept(","));
                 }
                 m_noGreater = previous;
@@ -1021,7 +1055,7 @@ private:
             } else if (isP("++") || isP("--")) {
                 ExprP post = make(ExprKind::Postfix, where);
                 post->op = t[k++].text;
-                post->kids.push_back(std::move(e));
+                adopt(*post, std::move(e));
                 e = std::move(post);
             } else {
                 return e;

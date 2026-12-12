@@ -87,9 +87,31 @@ public:
     bool isLoading() const { return !m_pending.empty(); }
     // Starts or stops plugins so that exactly those not in `disabledIds` run.
     void applyEnabled(const QStringList &disabledIds);
-    // bundledDirectory() and the user's data dir/plugins.
     // The bundled plugins and the user's (<data>/plugins).
     static QStringList defaultDirectories(const QString &dataDirectory);
+    // Where the user's own plugins go: <data>/plugins.
+    static QString userDirectory(const QString &dataDirectory);
+
+    // Installing and removing the user's plugins (Preferences > Plugins).
+    struct Package
+    {
+        QString file;
+        QString id;
+        QString name;
+        QString apiVersion;
+        QString error;          // why it cannot be installed
+        QStringList companions; // other libraries next to it that are not w+ plugins (its own DLLs)
+    };
+    // What `file` is, read without loading it.
+    static Package inspect(const QString &file);
+    // Copies the plugin (with its companions if `withCompanions`) into a folder of its own in
+    // `userDirectory` and starts it. False with `error` if it cannot be installed.
+    bool install(const Package &package, bool withCompanions, const QString &userDirectory, QString *error = nullptr);
+    // Whether the plugin `id` lies in `userDirectory` (only those can be removed).
+    bool isRemovable(const QString &id, const QString &userDirectory) const;
+    // Stops the plugin, forgets it and deletes its files (its folder when it has one of its own).
+    // What cannot be deleted now (Windows keeps a loaded library) goes at the next start.
+    bool remove(const QString &id, const QString &userDirectory, QString *error = nullptr);
     // Where the plugins that come with w+ are: <application dir>/plugins, or on Linux after
     // installation <prefix>/lib/wplus/plugins.
     static QString bundledDirectory();
@@ -167,6 +189,8 @@ private:
     struct Entry;
 
     void addExternal(const QString &path, bool bundled);
+    // Deletes what remove() could not (the paths in m_storage), before the plugins are found.
+    void removeLeftovers();
     bool activate(Entry &entry);
     void deactivate(Entry &entry);
     void installTranslation(Entry &entry); // the plugin's own .qm for the UI language
@@ -198,6 +222,7 @@ private:
     std::vector<std::unique_ptr<Entry>> m_entries;
     std::vector<ContextMenuProvider *> m_contextMenuProviders;
     std::deque<Entry *> m_pending; // being loaded in the background, in start order
+    QStringList m_removed;         // removed plugins' files that could not be deleted yet: never loaded
     QThreadPool *m_loadPool = nullptr;
     WindowServices m_services;
     QAction *m_toolBarSeparator = nullptr; // before the plugins' toolbar buttons

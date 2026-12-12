@@ -41,7 +41,12 @@ everything else are then kept there instead of in the user's profile.
 
 Formats, programming languages, binary formats and tools are plugins against a small, header-only
 API ([`src/pluginapi/wplus/PluginApi.h`](../src/pluginapi/wplus/PluginApi.h)). **Plugins › Plugin
-Manager** switches them on and off.
+Manager** switches them on and off. **Install from File...** copies a plugin library (.dll on
+Windows, .so on Linux) into a folder of its own in your user data folder and starts it at once;
+when other libraries lie next to it (the plugin's own, such as whisper.dll of speech input), w+
+offers to copy them too. **Remove <name>** is there for the plugins you installed yourself: it
+stops the plugin and deletes its folder (on Windows at the next start, while the library is still
+loaded). A plugin runs with your rights, so install only plugins from people you trust.
 
 Without writing C++:
 
