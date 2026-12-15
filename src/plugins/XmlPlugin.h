@@ -59,6 +59,9 @@ public:
     std::optional<TypingAction> backspace(const TypingContext &context) const override;
     // Element names after "<", the end tag after "</", attribute names inside a start tag.
     CompletionResult complete(const CompletionRequest &request) const override { return completeWith(request, nullptr); }
+    // HTML: the values of href and src (<a>, <link>, <script>, <img> ...) are links, relative ones
+    // to files beside the document (or, for a page from the web, beside its address).
+    std::optional<LinkSpan> linkAt(QByteArrayView line, qsizetype offset) const override;
     // The same with an XML Schema's hints: its elements and attributes first, required
     // ones at the top, and the values of an attribute in its quotes.
     CompletionResult completeWith(const CompletionRequest &request, const CompletionHints *hints) const;

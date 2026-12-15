@@ -4,7 +4,9 @@
 //
 // Header-only and made of pure interfaces, so an external plugin (a .dll/.so
 // loaded with QPluginLoader) depends on nothing but this file and Qt. External
-// plugins must be built with the same compiler and Qt version as w+.
+// plugins must be built with the same compiler as w+ and with a Qt 6 no newer than the w+
+// they run in: Qt refuses plugins built with a newer Qt. Build them with Qt 6.8 (the oldest
+// Qt w+ supports) and they load into every w+.
 //
 // A plugin:
 //   class MyPlugin : public QObject, public wplus::Plugin {
@@ -150,7 +152,8 @@ struct Token
 };
 
 // A multi-line construct that line-by-line highlighting cannot see (e.g. a fenced
-// code block): its lines are drawn with this kind and style instead.
+// code block): its lines are drawn with this kind and style instead. TokenKind::Plain with a
+// style other than 0 adds the style and keeps the colors (emphasis over several lines).
 struct StyledRange
 {
     qint64 start = 0; // document offsets
@@ -661,7 +664,7 @@ public:
         Q_UNUSED(filePath);
         return analyze(text, cancelled);
     }
-    // Display formatting ("View -> Word Wrap -> Format Automatically"): where
+    // Display formatting ("View -> Formatted View"): where
     // `line` gets visual line breaks, so e.g. minified JSON is shown indented. The file
     // is not changed. `tokens` come from this format's highlighter. Line-local, GUI thread.
     virtual void formatLine(QByteArrayView line, const std::vector<Token> &tokens, std::vector<LineBreak> &breaks) const

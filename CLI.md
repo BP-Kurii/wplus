@@ -370,11 +370,11 @@ Level: change.
 wplus view mode <mode> [--doc <tab>]
 ```
 
-Text, hex or graphic view.
+Text, reading, hex or graphic view.
 
-text, hex, split (text and hex side by side), graphic (the picture alone), beside (the picture next to the text or hex view), nographic.
+text, reading (rendered, not editable; a click follows links), hex, split (text and hex side by side), graphic (the picture alone), beside (the picture next to the text or hex view), nographic.
 
-- `<mode>` (string): text | hex | split | graphic | beside | nographic
+- `<mode>` (string): text | reading | hex | split | graphic | beside | nographic
 - `--doc`: the document (default: the active tab).
 
 Level: change.

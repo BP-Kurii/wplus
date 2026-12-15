@@ -216,6 +216,45 @@ private slots:
         QCOMPARE(view->rowCountOfLine(0), 1);
     }
 
+    // A page on one line (minified, saved from the web) is shown like a pretty-printed one:
+    // block elements on rows of their own, indented; scripts and styles by their language.
+    void htmlPageOnOneLine()
+    {
+        QTemporaryDir dir;
+        AppSettings settings(std::make_unique<QSettings>(dir.filePath("settings.ini"), QSettings::IniFormat));
+        AppSettingsValues values = settings.values();
+        values.restoreSession = false;
+        settings.setValues(values);
+        MainWindow window(&settings);
+        window.openFiles({test::writeFile(dir, "page.html",
+                                          "<!DOCTYPE html><html><head><title>Youtube</title>"
+                                          "<style>body{margin:0;color:red}p{padding:1px}</style></head>"
+                                          "<body><div class=\"a\"><p>Hallo <b>Welt</b>, wie geht's?</p><br><img src=\"x.png\"></div>"
+                                          "<script>var a=1,o={name:\"w+\",list:[1,2],deep:{x:1}};function f(x){if(x){return \"};\"}return 0;}</script>"
+                                          "</body></html>")});
+        EditorView *view = window.currentEditor();
+        QTRY_VERIFY(view->structure()->tree() && !view->structure()->isPending());
+        QStringList rows = view->rowsOfLine(0);
+        // Indentation in levels instead of pixels. Inline elements (<b>, <br>, <img>) flow in the row;
+        // short blocks without blocks inside stay in one row in JavaScript.
+        const int level = qRound(view->rowsOfLine(0).at(2).section(QLatin1Char(':'), 0, 0).toDouble());
+        QVERIFY(level > 0);
+        for (QString &row : rows) {
+            const int pixels = row.section(QLatin1Char(':'), 0, 0).toInt();
+            row = QString::number(qRound(double(pixels) / level)) + QLatin1Char(':') + row.section(QLatin1Char(':'), 1);
+        }
+        QCOMPARE(rows, (QStringList{"0:<!DOCTYPE html>", "0:<html>", "1:<head>", "2:<title>Youtube</title>", "2:<style>",
+                                    "3:body{", "4:margin:0;", "4:color:red", "3:}", "3:p{", "4:padding:1px", "3:}", "2:</style>",
+                                    "1:</head>", "1:<body>", "2:<div class=\"a\">", "3:<p>Hallo <b>Welt</b>, wie geht's?</p>",
+                                    "3:<br><img src=\"x.png\">", "2:</div>", "2:<script>", "3:var a=1,o={", "4:name:\"w+\",",
+                                    "4:list:[1,2],", "4:deep:{x:1}", "3:};", "3:function f(x){", "4:if(x){return \"};\"}",
+                                    "4:return 0;", "3:}", "2:</script>", "1:</body>",
+                                    "0:</html>"}));
+        // Raw view: one row.
+        window.findChild<QAction *>("toggleAutoFormat")->trigger();
+        QCOMPARE(view->rowCountOfLine(0), 1);
+    }
+
     // Writes a picture to $WPLUS_SCREENSHOT (for looking at it by hand).
     void screenshot()
     {

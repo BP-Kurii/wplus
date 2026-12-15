@@ -714,11 +714,14 @@ QJsonObject RemoteControl::viewMode(Call &call)
     if (!page)
         return call.fail(QStringLiteral("Tab %1 has no views to switch.").arg(index));
     const QString mode = call.string("mode");
-    // One view mode of five, as in the View menu: a text or hex mode switches the graphic off.
-    if (mode == QLatin1String("text") || mode == QLatin1String("hex") || mode == QLatin1String("split"))
+    // One view mode of six, as in the View menu: a text, reading or hex mode switches the graphic off.
+    if (mode == QLatin1String("text") || mode == QLatin1String("hex") || mode == QLatin1String("split")
+        || mode == QLatin1String("reading"))
         page->setGraphicMode(DocumentPage::Graphic::Off);
     if (mode == QLatin1String("text"))
         page->setMode(DocumentPage::Mode::Text);
+    else if (mode == QLatin1String("reading"))
+        page->setMode(DocumentPage::Mode::Reading);
     else if (mode == QLatin1String("hex"))
         page->setMode(DocumentPage::Mode::Hex);
     else if (mode == QLatin1String("split"))
@@ -730,7 +733,7 @@ QJsonObject RemoteControl::viewMode(Call &call)
     } else if (mode == QLatin1String("nographic"))
         page->setGraphicMode(DocumentPage::Graphic::Off);
     else
-        return call.fail(QStringLiteral("Unknown view \"%1\": text, hex, split, graphic, beside or nographic.").arg(mode));
+        return call.fail(QStringLiteral("Unknown view \"%1\": text, reading, hex, split, graphic, beside or nographic.").arg(mode));
     m_window->updateViewMode();
     return {{QStringLiteral("mode"), DocumentPage::modeKey(page->mode())},
             {QStringLiteral("graphic"), page->graphicShown() ? DocumentPage::graphicKey(page->graphicMode()) : QStringLiteral("off")}};

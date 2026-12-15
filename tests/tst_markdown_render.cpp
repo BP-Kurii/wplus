@@ -8,7 +8,9 @@
 #include "editor/ImageCache.h"
 #include "plugins/MarkdownPlugin.h"
 
+#include <QApplication>
 #include <QImage>
+#include <QWheelEvent>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -153,6 +155,38 @@ private slots:
         QCOMPARE(editor.view->characterX(text.indexOf("{") + 6), inside);
     }
 
+    // On a dark theme the light boxes of Markdown (made for a light page) turn dark, so the
+    // theme's light text stays readable on them (user report 2026-12-15).
+    void boxesAreDarkOnADarkTheme()
+    {
+        const QByteArray text = "| a | b |\n|---|---|\n| 1 | 2 |\n\n```\ncode\n```\n\n> quote\n\n> [!NOTE]\n> alert\n\nend";
+        Editor editor(text);
+        editor.view->setTheme(EditorTheme::dark());
+        editor.view->setSelection(text.size(), text.size());
+        QTRY_VERIFY(editor.view->structure()->tree() && !editor.view->structure()->isPending()
+                    && editor.view->structure()->tree()->blocks.size() >= 4);
+        const QImage image = editor.viewport()->grab().toImage();
+        const auto middleOf = [&](qint64 line) {
+            int y = 0;
+            for (qint64 l = 0; l < line; ++l)
+                y += editor.height(l);
+            return y + editor.height(line) / 2;
+        };
+        const int boxX = editor.viewport()->width() - 20;
+        const int tableX = editor.view->gutterWidth() + 12; // inside the first column
+        const QColor text_ = EditorTheme::dark().text;
+        for (const auto &[x, line] : {std::pair{tableX, qint64(0)}, std::pair{boxX, qint64(5)}, std::pair{boxX, qint64(8)},
+                                      std::pair{boxX, qint64(11)}}) {
+            const QColor box = image.pixelColor(x, line == 0 ? middleOf(0) - editor.height(0) / 2 + 3 : middleOf(line)); // the table: above the letters
+            QVERIFY2(box.lightness() < 100, qPrintable(QStringLiteral("line %1: %2").arg(line).arg(box.name())));
+            QVERIFY(text_.lightness() - box.lightness() > 100); // contrast to the text
+        }
+        // a light theme keeps the colors as they are
+        editor.view->setTheme(EditorTheme());
+        const QImage light = editor.viewport()->grab().toImage();
+        QVERIFY(light.pixelColor(boxX, middleOf(5)).lightness() > 200);
+    }
+
     void codeBoxKeepsItsBackgroundWhileTyping()
     {
         const QByteArray text = "# Head\n```json\n{\"a\": 1}\n```\n\n> quote\n\nafter\n";
@@ -243,6 +277,37 @@ private slots:
         QCOMPARE(editor.shown(0), QStringLiteral("Some **bold**, *italic*, `code` and [a link](https://w.plus)."));
         editor.view->setSelection(editor.document.size(), 3); // a selection reveals the lines it touches
         QCOMPARE(editor.shown(0), QStringLiteral("Some **bold**, *italic*, `code` and [a link](https://w.plus)."));
+    }
+
+    // Emphasis and code that open on one line of a paragraph and close on the next (text
+    // wrapped by hand) are rendered too: the tree carries them as ranges.
+    void emphasisOverSeveralLines()
+    {
+        const QByteArray text = "Some **bold\ntext** and *it\nalic*, `co\nde`, ~~gone\nnow~~.\n"
+                                "- item **one\n  two** end\n"
+                                "\n"
+                                "a snake_case\nname_here and **lone\n\nnext** para\n";
+        Editor editor(text);
+        QTRY_VERIFY(editor.view->structure()->tree() && !editor.view->structure()->isPending());
+        const auto at = [&](const char *word) { return qint64(text.indexOf(word)); };
+        QVERIFY(editor.view->displayedStyleAt(at("bold")) & StyleBold);
+        QVERIFY(editor.view->displayedStyleAt(at("text**")) & StyleBold);
+        QVERIFY(!(editor.view->displayedStyleAt(at("Some")) & StyleBold));
+        QVERIFY(!(editor.view->displayedStyleAt(at(" and")) & StyleBold));
+        QVERIFY(editor.view->displayedStyleAt(at("alic")) & StyleItalic);
+        QVERIFY(editor.view->displayedStyleAt(at("de`")) & StyleCode);
+        QVERIFY(editor.view->displayedStyleAt(at("now~~")) & StyleStrikethrough);
+        QVERIFY(editor.view->displayedStyleAt(at("two**")) & StyleBold);
+        // The markup is hidden outside the caret's line.
+        QCOMPARE(editor.shown(0), QStringLiteral("Some bold"));
+        QCOMPARE(editor.shown(1), QStringLiteral("text and it"));
+        QCOMPARE(editor.shown(2), QStringLiteral("alic, co"));
+        QCOMPARE(editor.shown(3), QStringLiteral("de, gone"));
+        QCOMPARE(editor.shown(4), QStringLiteral("now."));
+        // Not across a blank line, not inside words.
+        QVERIFY(!(editor.view->displayedStyleAt(at("case")) & StyleItalic));
+        QVERIFY(!(editor.view->displayedStyleAt(at("lone")) & StyleBold));
+        QVERIFY(!(editor.view->displayedStyleAt(at("next")) & StyleBold));
     }
 
     void rawViewShowsEverything()
@@ -483,6 +548,53 @@ private slots:
             QTest::keyClick(editor.view.get(), Qt::Key_Down);
         const QRect after = static_cast<QWidget *>(editor.view.get())->inputMethodQuery(Qt::ImCursorRectangle).toRect();
         QVERIFY(after.bottom() <= editor.viewport()->height() && after.top() >= 0);
+    }
+
+    // The mouse wheel passes a tall image in steps of one line height instead of jumping
+    // over its whole height (user report 2026-12-15), and back the same way.
+    void wheelScrollsThroughATallImage()
+    {
+        QTemporaryDir dir;
+        const QString path = writeImage(dir, "tall.png", 100, 600);
+        Editor editor("one\ntwo\n![tall](" + path.toUtf8() + ")\nafter\nmore\nend");
+        QTRY_COMPARE(editor.height(2), 600 + 6);
+        const qint64 imageLine = editor.document.lineStart(2);
+        const int step = editor.view->lineHeight();
+        const auto wheel = [&](int notches) {
+            QWheelEvent event(QPointF(100, 100), editor.viewport()->mapToGlobal(QPointF(100, 100)), {}, QPoint(0, 120 * notches),
+                              Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+            QApplication::sendEvent(editor.viewport(), &event);
+        };
+        QList<int> stops; // the pixels of the image scrolled out after each notch
+        for (int i = 0; i < 100 && editor.view->topOffset() <= imageLine; ++i) {
+            wheel(-1);
+            if (editor.view->topOffset() == imageLine)
+                stops << editor.view->topPixelOffset();
+        }
+        QVERIFY2(stops.size() > 10, qPrintable(QString::number(stops.size())));
+        for (int i = 1; i < stops.size(); ++i)
+            QVERIFY2(stops[i] - stops[i - 1] <= 3 * step && stops[i] > stops[i - 1], qPrintable(QString::number(stops[i])));
+        QVERIFY(stops.last() > 600 - 4 * step); // nearly through when the next line comes to the top
+        QVERIFY(editor.document.lineOfOffset(editor.view->topOffset()) >= 3); // past the image (3 lines per notch)
+        // back up: the same stops in reverse
+        QList<int> back;
+        for (int i = 0; i < 100 && editor.view->topOffset() >= imageLine && !(editor.view->topOffset() == imageLine
+                                                                              && editor.view->topPixelOffset() == 0); ++i) {
+            wheel(1);
+            if (editor.view->topOffset() == imageLine)
+                back.prepend(editor.view->topPixelOffset());
+        }
+        for (int i = 1; i < back.size(); ++i)
+            QVERIFY(back[i] > back[i - 1] && back[i] - back[i - 1] <= 3 * step);
+        QCOMPARE(editor.view->topPixelOffset(), 0);
+        QVERIFY(back.size() > 10);
+        // clicks below the scrolled image still hit the right line
+        while (editor.view->topOffset() < imageLine || editor.view->topPixelOffset() < 450)
+            wheel(-1);
+        const int visible = editor.height(2) - editor.view->topPixelOffset(); // of the image
+        QTest::mouseClick(editor.viewport(), Qt::LeftButton, {}, QPoint(editor.view->gutterWidth() + 6, visible + 3));
+        QCOMPARE(editor.document.lineOfOffset(editor.view->caretPosition()), 3);
+        QCOMPARE(editor.view->topOffset(), imageLine); // the click does not move the view
     }
 
     void clicksHitTheRightLine()

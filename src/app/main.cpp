@@ -4,6 +4,7 @@
 #include "MainWindow.h"
 #include "SettingsProfiles.h"
 #include "RemoteControl.h"
+#include "RemoteFiles.h"
 #include "cli/CliClient.h"
 #include "cli/CliSpec.h"
 #include "cli/SingleInstance.h"
@@ -33,6 +34,9 @@ int main(int argc, char *argv[])
     SetDllDirectoryW(L"");
     SetSearchPathMode(BASE_SEARCH_PATH_ENABLE_SAFE_SEARCHMODE | BASE_SEARCH_PATH_PERMANENT);
 #endif
+    // Started by ssh as SSH_ASKPASS for an SFTP transfer: ask the running w+, print the answer.
+    if (int code = 0; wplus::RemoteFiles::runAskpass(argc, argv, &code))
+        return code;
     // WPLUS_STARTUP_TIMING=1: prints how long each step of the start takes and quits once
     // the window is up (to measure the start against the 0.5 s goal).
     // WPLUS_DIAGNOSTICS=<file>: the same steps and more go into a log (see Diagnostics.h).

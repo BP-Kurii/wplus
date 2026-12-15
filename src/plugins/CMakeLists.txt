@@ -90,6 +90,7 @@ wplus_bundled_plugin(binaryformats wplus::binary::BinaryFormatsPlugin binary/Bin
 wplus_bundled_plugin(archives wplus::archives::ArchivesPlugin archives/ArchivesPlugin.h
     archives/ArchiveData.cpp archives/ArchiveData.h archives/ArchiveExtract.cpp archives/ArchiveExtract.h
     archives/ArchiveInfo.cpp archives/ArchiveInfo.h archives/ArchiveInput.h archives/ArchiveList.cpp archives/ArchiveList.h
+    archives/NsisScript.cpp archives/NsisScript.h
     archives/ArchivesPlugin.cpp archives/ArchivesPlugin.h archives/Bzip2.cpp archives/Bzip2.h archives/Zstd.cpp archives/Zstd.h archives/Lzx.cpp archives/Lzx.h archives/Lz4.cpp archives/Lz4.h archives/Ppmd.cpp archives/Ppmd.h archives/Quantum.cpp archives/Quantum.h
     archives/CompoundFile.cpp archives/CompoundFile.h archives/DiscImage.cpp archives/DiscImage.h
     archives/LhaArj.cpp archives/LhaArj.h archives/Lzh.cpp archives/Lzh.h

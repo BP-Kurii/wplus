@@ -88,6 +88,7 @@ GraphicActions::GraphicActions(AppSettings *settings, Host host, QObject *parent
     modesLayout->setContentsMargins(0, 0, 0, 0);
     modesLayout->setSpacing(0);
     QList<QAction *> modeActions = m_host.viewModes ? m_host.viewModes() : QList<QAction *>();
+    modeActions.removeIf([](const QAction *action) { return action->objectName() == QLatin1String("viewMode:reading"); }); // not for pictures
     static const char *const shortTexts[] = {QT_TR_NOOP("Text"), QT_TR_NOOP("Hex"), QT_TR_NOOP("Text+Hex")};
     for (int i = 0; i < modeActions.size() && i < 3; ++i)
         modeActions[i]->setIconText(tr(shortTexts[i])); // the menus show text(), the buttons this

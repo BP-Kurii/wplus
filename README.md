@@ -58,7 +58,10 @@ More in the [manual](manual/README.md).
 ## Building
 
 Requirements: a C++20 compiler (MSVC 2022+, GCC 13+), CMake 3.25+, Ninja (Linux) and Qt 6.8 or
-newer (Core, Gui, Widgets, Network, PrintSupport, LinguistTools; DBus on Linux).
+newer (Core, Gui, Widgets, Network, PrintSupport, LinguistTools; DBus on Linux). It is built and
+tested with Qt 6.8 and 6.10; nothing Qt deprecated up to 6.8 may be used
+(`QT_DISABLE_DEPRECATED_UP_TO`). Plugins of your own: build them with Qt 6.8, then they load into
+every w+ (Qt refuses plugins built with a newer Qt than the program).
 
 Windows (Visual Studio, Qt in `C:/Qt/6.8.3/msvc2022_64`):
 

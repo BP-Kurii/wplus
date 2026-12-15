@@ -5,6 +5,7 @@
 #include "core/BytePatches.h"
 #include "core/Encoding.h"
 #include "core/ExecutableMap.h"
+#include "core/FtpReply.h"
 #include "core/Indentation.h"
 #include "core/LineDecoder.h"
 #include "core/ProgramSymbols.h"
@@ -319,6 +320,25 @@ void userFiles(const QByteArray &bytes)
     (void)parseAddress(QString::fromUtf8(bytes.left(64)));
 }
 
+// What an FTP server sends (a link can lead to any server): replies fed in pieces of the sizes
+// the first byte chooses, and each reply's numbers read.
+void network(const QByteArray &bytes)
+{
+    if (bytes.isEmpty())
+        return;
+    const int step = 1 + (quint8(bytes[0]) % 64);
+    Ftp::ReplyReader reader;
+    for (qsizetype at = 1; at < bytes.size() && !reader.failed(); at += step) {
+        reader.feed(bytes.mid(at, step));
+        while (const auto reply = reader.next()) {
+            (void)Ftp::passivePort(reply->code, reply->text);
+            (void)Ftp::replySize(reply->text);
+            (void)Ftp::mayWrite(reply->text);
+            (void)Ftp::safeArgument(reply->text);
+        }
+    }
+}
+
 using Target = void (*)(const QByteArray &);
 struct Entry
 {
@@ -328,7 +348,7 @@ struct Entry
 constexpr Entry kTargets[] = {
     {"archive", archive},       {"decoder", decoder},     {"binary", binary},       {"executable", executable},
     {"disassembler", disassembler}, {"encoding", encoding}, {"text", text},          {"languages", languages},
-    {"yara", yara},             {"template", binaryTemplate}, {"userfiles", userFiles},
+    {"yara", yara},             {"template", binaryTemplate}, {"userfiles", userFiles},   {"network", network},
 };
 
 } // namespace
@@ -380,7 +400,7 @@ int writeDecoderSeeds(const QString &archiveFolder, const QString &outFolder)
 qint64 maxInput(const QByteArray &target)
 {
     // Text targets read line by line: long inputs only make each run slower (run_fuzz.py: -max_len).
-    if (target == "text" || target == "languages" || target == "yara" || target == "template")
+    if (target == "text" || target == "languages" || target == "yara" || target == "template" || target == "network")
         return 65536;
     if (target == "userfiles" || target == "encoding")
         return 262144;

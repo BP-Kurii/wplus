@@ -2022,17 +2022,17 @@
 <context>
     <name>wplus::ApiPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1817" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1822" />
         <source>Secret variables (tokens, passwords, keys)</source>
         <translation>Variables secrètes (jetons, mots de passe, clés)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1819" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1824" />
         <source>&amp;Keep them in:</source>
         <translation>&amp;Les conserver dans :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1820" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1825" />
         <source>They never go into the API files or an export. Changing this moves the stored secrets. The own vault is encrypted with a master password (Argon2id, XChaCha20-Poly1305); it is asked once per session and cannot be recovered. Change it or lock the vault under API → Environment.</source>
         <translation>Elles ne vont jamais dans les fichiers d'API ni dans un export. Modifier ce choix déplace les secrets enregistrés. Le coffre propre est chiffré avec un mot de passe principal (Argon2id, XChaCha20-Poly1305) ; il est demandé une fois par session et ne peut pas être récupéré. Changez-le ou verrouillez le coffre dans API → Environnement.</translation>
     </message>
@@ -3603,72 +3603,72 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 <context>
     <name>wplus::ColorsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2423" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2428" />
         <source>Show a swatch in front of color values (#FF8800, rgb(), hsl())</source>
         <translation>Afficher un échantillon devant les valeurs de couleur (#FF8800, rgb(), hsl())</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2425" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2430" />
         <source>CSS, HTML and JavaScript: show the colors of a line next to its number (a click edits them)</source>
         <translation>CSS, HTML et JavaScript : afficher les couleurs d'une ligne à côté de son numéro (un clic les modifie)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2426" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2431" />
         <source>Show the alpha channel (transparency) in the color picker</source>
         <translation>Afficher le canal alpha (transparence) dans le sélecteur de couleur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2431" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2436" />
         <source>Hue (H)</source>
         <translation>Teinte (T)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2431" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2436" />
         <source>Saturation (S)</source>
         <translation>Saturation (S)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2431" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2436" />
         <source>Brightness (B)</source>
         <translation>Luminosité (L)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2432" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2437" />
         <source>Red (R)</source>
         <translation>Rouge (R)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2432" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2437" />
         <source>Green (G)</source>
         <translation>Vert (V)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2432" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2437" />
         <source>Blue (B)</source>
         <translation>Bleu (B)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2435" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2440" />
         <source>Color picker</source>
         <translation>Sélecteur de couleur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2437" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2442" />
         <source>Bar shows:</source>
         <translation>La barre montre :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2439" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2444" />
         <source>The field shows the other two channels, as in image editors. The picker is used for the theme colors, by Tools &gt; Pick Color and by plugins.</source>
         <translation>Le champ montre les deux autres canaux, comme dans les éditeurs d'images. Le sélecteur sert aux couleurs du thème, à Outils &gt; Choisir une couleur et aux extensions.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2444" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2449" />
         <source>Try the color picker</source>
         <translation>Essayer le sélecteur de couleur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2445" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2450" />
         <source>Try it:</source>
         <translation>Essayez-le :</translation>
     </message>
@@ -4200,9 +4200,7 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
     </message>
     <message>
         <location filename="../src/plugins/ConverterPlugin.cpp" line="258" />
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="449" />
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="461" />
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="817" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="467" />
         <source>The document is read-only.</source>
         <translation>Le document est en lecture seule.</translation>
     </message>
@@ -4278,7 +4276,7 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
     </message>
     <message>
         <location filename="../src/plugins/ConverterPlugin.cpp" line="341" />
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="875" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="881" />
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
@@ -4292,7 +4290,7 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
     </message>
     <message>
         <location filename="../src/plugins/ConverterPlugin.cpp" line="414" />
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="607" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="613" />
         <source>The document is too large for this tool: select a part of it.</source>
         <translation>Le document est trop volumineux pour cet outil : sélectionnez-en une partie.</translation>
     </message>
@@ -4307,283 +4305,293 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         <translation>La sélection est trop grande pour cet outil.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="515" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="457" />
+        <source>Result from %1</source>
+        <translation>Résultat de %1</translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="458" />
+        <source>The document is read-only: the result is in a new tab.</source>
+        <translation>Le document est en lecture seule : le résultat est dans un nouvel onglet.</translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="521" />
         <source>Select a JSON Web Token (three parts of Base64 separated by dots, e.g. eyJhbGciOi...), or put the cursor into one.</source>
         <translation>Sélectionnez un JSON Web Token (trois parties en Base64 séparées par des points, p. ex. eyJhbGciOi...), ou placez le curseur dedans.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="520" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="526" />
         <source>JSON Web Token</source>
         <translation>JSON Web Token</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="532" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="538" />
         <source>Header</source>
         <translation>En-tête</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="533" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="539" />
         <source>Payload</source>
         <translation>Charge utile</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="540" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="546" />
         <source>(expired)</source>
         <translation>(expiré)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="540" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="546" />
         <source>(still valid)</source>
         <translation>(encore valide)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="542" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="548" />
         <source>(not valid yet)</source>
         <translation>(pas encore valide)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="545" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="551" />
         <source>Signature (%1): not checked</source>
         <translation>Signature (%1) : non vérifiée</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="545" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="551" />
         <source>unknown</source>
         <translation>inconnu</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="546" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="552" />
         <source>Not signed</source>
         <translation>Non signé</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="552" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="558" />
         <source>Copy Payload</source>
         <translation>Copier la charge utile</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="553" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="559" />
         <source>Open as JSON</source>
         <translation>Ouvrir en JSON</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="615" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="621" />
         <source>Decode Bytes: Selection</source>
         <translation>Décoder les octets : sélection</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="615" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="621" />
         <source>Decode Bytes: %1</source>
         <translation>Décoder les octets : %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="620" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="626" />
         <source>XOR with a key</source>
         <translation>XOR avec une clé</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="621" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="627" />
         <source>ROT (shift letters)</source>
         <translation>ROT (décaler les lettres)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="623" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="629" />
         <source>Base64 decode with an own alphabet</source>
         <translation>Décoder le Base64 avec un alphabet propre</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="624" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="630" />
         <source>Base64 encode with an own alphabet</source>
         <translation>Encoder en Base64 avec un alphabet propre</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="626" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="632" />
         <source>Method:</source>
         <translation>Méthode :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="634" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="640" />
         <source>Hex bytes, e.g. 2A or DE AD BE EF; the key is repeated over the data.</source>
         <translation>Octets hex, p. ex. 2A ou DE AD BE EF ; la clé est répétée sur les données.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="635" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="641" />
         <source>Key as text</source>
         <translation>Clé en texte</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="640" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="646" />
         <source>Key:</source>
         <translation>Clé :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="645" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="651" />
         <source>Shift:</source>
         <translation>Décalage :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="650" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="656" />
         <source>64 different characters in the order of their values, and optionally the padding character.</source>
         <translation>64 caractères différents dans l'ordre de leurs valeurs et, facultativement, le caractère de remplissage.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="651" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="657" />
         <source>Alphabet:</source>
         <translation>Alphabet :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="659" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="665" />
         <source>Text the result must contain (optional), e.g. http or MZ</source>
         <translation>Texte que le résultat doit contenir (facultatif), p. ex. http ou MZ</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="660" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="666" />
         <source>Try All Keys</source>
         <translation>Essayer toutes les clés</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="664" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="670" />
         <source>Contains:</source>
         <translation>Contient :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="667" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="673" />
         <source>Key</source>
         <translation>Clé</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="667" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="673" />
         <source>Text</source>
         <translation>Texte</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="667" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="673" />
         <source>Result</source>
         <translation>Résultat</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="678" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="684" />
         <source>Result:</source>
         <translation>Résultat :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="684" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="690" />
         <source>Replace</source>
         <translation>Remplacer</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="686" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="692" />
         <source>Open in New Tab</source>
         <translation>Ouvrir dans un nouvel onglet</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="696" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="702" />
         <source>Enter the key as hex bytes, e.g. 2A or DE AD, or check "Key as text".</source>
         <translation>Saisissez la clé en octets hex, p. ex. 2A ou DE AD, ou cochez « Clé en texte ».</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="707" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="713" />
         <source>The alphabet needs 64 different characters (and optionally a 65th for padding).</source>
         <translation>L'alphabet a besoin de 64 caractères différents (et facultativement d'un 65e pour le remplissage).</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="714" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="720" />
         <source>The text has characters that are not in the alphabet.</source>
         <translation>Le texte contient des caractères absents de l'alphabet.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="740" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="746" />
         <source>The preview shows the start.</source>
         <translation>L'aperçu montre le début.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="766" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="772" />
         <source>No key gives a result with this text.</source>
         <translation>Aucune clé ne donne de résultat avec ce texte.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="766" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="772" />
         <source>Click a key to use it.</source>
         <translation>Cliquez sur une clé pour l'utiliser.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="811" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="817" />
         <source>decoded</source>
         <translation>décodé</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="834" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="840" />
         <source>Random Text</source>
         <translation>Texte aléatoire</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="839" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="845" />
         <source>Length:</source>
         <translation>Longueur :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="840" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="846" />
         <source>Lower case (a-z)</source>
         <translation>Minuscules (a-z)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="841" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="847" />
         <source>Upper case (A-Z)</source>
         <translation>Majuscules (A-Z)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="842" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="848" />
         <source>Digits (0-9)</source>
         <translation>Chiffres (0-9)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="843" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="849" />
         <source>Symbols (!#$%...)</source>
         <translation>Symboles (!#$%...)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="844" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="850" />
         <source>No look-alikes (0 O 1 l I)</source>
         <translation>Sans caractères ressemblants (0 O 1 l I)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="856" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="862" />
         <source>Preview:</source>
         <translation>Aperçu :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="857" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="863" />
         <source>From the operating system's secure random source.</source>
         <translation>Depuis la source aléatoire sécurisée du système d'exploitation.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="872" />
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="928" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="878" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="934" />
         <source>Insert</source>
         <translation>Insérer</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="874" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="880" />
         <source>New</source>
         <translation>Nouvelle</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="900" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="906" />
         <source>Date and Time</source>
         <translation>Date et heure</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="906" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="912" />
         <source>Own format:</source>
         <translation>Format personnalisé :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="916" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="922" />
         <source>Qt date format, e.g. dd.MM.yyyy HH:mm:ss</source>
         <translation>Format de date Qt, p. ex. dd.MM.yyyy HH:mm:ss</translation>
     </message>
     <message>
-        <location filename="../src/plugins/ConverterPlugin.cpp" line="926" />
+        <location filename="../src/plugins/ConverterPlugin.cpp" line="932" />
         <source>"Insert Date and Time" uses the chosen format without asking.</source>
         <translation>« Insérer la date et l'heure » utilise le format choisi sans demander.</translation>
     </message>
@@ -4602,8 +4610,12 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
     </message>
     <message>
         <location filename="../src/plugins/CsvPlugin.cpp" line="276" />
+        <source>Columns in colors, aligned with View &gt; Formatted View, and conversion to JSON, YAML and XML for CSV and TSV files.</source>
+        <translation>Colonnes en couleurs, alignées avec Affichage &gt; Vue mise en forme, et conversion en JSON, YAML et XML pour les fichiers CSV et TSV.</translation>
+    </message>
+    <message>
         <source>Columns in colors, aligned with View &gt; Format Automatically, and conversion to JSON, YAML and XML for CSV and TSV files.</source>
-        <translation>Colonnes en couleurs, alignées avec Affichage &gt; Mise en forme automatique, et conversion en JSON, YAML et XML pour les fichiers CSV et TSV.</translation>
+        <translation type="vanished">Colonnes en couleurs, alignées avec Affichage &gt; Mise en forme automatique, et conversion en JSON, YAML et XML pour les fichiers CSV et TSV.</translation>
     </message>
 </context>
 <context>
@@ -4874,72 +4886,72 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         <translation>Un code incorporé a besoin de « open » et « close ».</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="177" />
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="188" />
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="381" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="178" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="189" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="382" />
         <source>Unknown kind "%1".</source>
         <translation>Genre inconnu « %1 ».</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="429" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="430" />
         <source>Invalid regular expression %1</source>
         <translation>Expression régulière non valide %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1116" />
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1220" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1118" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1222" />
         <source>Missing %1</source>
         <translation>%1 manquant</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1224" />
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1315" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1226" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1317" />
         <source>%1 closes nothing</source>
         <translation>%1 ne ferme rien</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1297" />
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1476" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1299" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1478" />
         <source>The string is not closed</source>
         <translation>La chaîne n'est pas fermée</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1475" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1477" />
         <source>The comment is not closed</source>
         <translation>Le commentaire n'est pas fermé</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1519" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1521" />
         <source>%1 is not defined in this file</source>
         <translation>%1 n'est pas défini dans ce fichier</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1647" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1649" />
         <source>variable</source>
         <translation>variable</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1648" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1650" />
         <source>function</source>
         <translation>fonction</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1649" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1651" />
         <source>method</source>
         <translation>méthode</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1650" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1652" />
         <source>field</source>
         <translation>champ</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1651" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1653" />
         <source>class</source>
         <translation>classe</translation>
     </message>
     <message>
-        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1887" />
+        <location filename="../src/plugins/languages/DescribedLanguage.cpp" line="1889" />
         <source>program</source>
         <translation>programme</translation>
     </message>
@@ -5201,30 +5213,30 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
     </message>
     <message>
         <location filename="../src/core/Document.cpp" line="569" />
-        <location filename="../src/core/Document.cpp" line="720" />
-        <location filename="../src/core/Document.cpp" line="774" />
+        <location filename="../src/core/Document.cpp" line="740" />
+        <location filename="../src/core/Document.cpp" line="794" />
         <source>The file is still being indexed.</source>
         <translation>Le fichier est encore en cours d'indexation.</translation>
     </message>
     <message>
         <location filename="../src/core/Document.cpp" line="570" />
-        <location filename="../src/core/Document.cpp" line="721" />
+        <location filename="../src/core/Document.cpp" line="741" />
         <source>The document is read-only.</source>
         <translation>Le document est en lecture seule.</translation>
     </message>
     <message>
         <location filename="../src/core/Document.cpp" line="571" />
-        <location filename="../src/core/Document.cpp" line="722" />
+        <location filename="../src/core/Document.cpp" line="742" />
         <source>Documents larger than %1 MB cannot be converted.</source>
         <translation>Les documents de plus de %1 Mo ne peuvent pas être convertis.</translation>
     </message>
     <message>
-        <location filename="../src/core/Document.cpp" line="764" />
+        <location filename="../src/core/Document.cpp" line="784" />
         <source>The document has no file name yet.</source>
         <translation>Le document n'a pas encore de nom de fichier.</translation>
     </message>
     <message>
-        <location filename="../src/core/Document.cpp" line="861" />
+        <location filename="../src/core/Document.cpp" line="881" />
         <source>A file with this name already exists.</source>
         <translation>Un fichier portant ce nom existe déjà.</translation>
     </message>
@@ -5232,12 +5244,12 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 <context>
     <name>wplus::DocumentPage</name>
     <message>
-        <location filename="../src/app/DocumentPage.cpp" line="278" />
+        <location filename="../src/app/DocumentPage.cpp" line="282" />
         <source>The video could not be played (it needs FFmpeg).</source>
         <translation>La vidéo n'a pas pu être lue (FFmpeg est nécessaire).</translation>
     </message>
     <message>
-        <location filename="../src/app/DocumentPage.cpp" line="278" />
+        <location filename="../src/app/DocumentPage.cpp" line="282" />
         <source>The picture could not be decoded.</source>
         <translation>L'image n'a pas pu être décodée.</translation>
     </message>
@@ -5298,108 +5310,108 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 <context>
     <name>wplus::DocumentTypesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3081" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3086" />
         <source>&amp;Reset This Type</source>
         <translation>&amp;Réinitialiser ce type</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3094" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3099" />
         <source>Plain text</source>
         <translation>Texte brut</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3099" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3104" />
         <source>Like the general setting</source>
         <translation>Comme le réglage général</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3102" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3134" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3107" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3139" />
         <source>Off</source>
         <translation>Désactivé</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3103" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3108" />
         <source>At the window width</source>
         <translation>À la largeur de la fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3104" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3109" />
         <source>At the page width</source>
         <translation>À la largeur de page</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3110" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3115" />
         <source>A tab character</source>
         <translation>Un caractère de tabulation</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3111" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3116" />
         <source>The document's indentation</source>
         <translation>L'indentation du document</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3112" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3117" />
         <source>Spaces up to the next tab stop</source>
         <translation>Des espaces jusqu'au prochain taquet</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3116" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3121" />
         <source> columns</source>
         <translation> colonnes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3119" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3124" />
         <source>Word wrap:</source>
         <translation>Retour à la ligne :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3120" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3125" />
         <source>Tab width:</source>
         <translation>Largeur de tabulation :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3121" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3126" />
         <source>The Tab key inserts:</source>
         <translation>La touche Tab insère :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3122" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3127" />
         <source>Page width:</source>
         <translation>Largeur de page :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3124" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3129" />
         <source>Format automatically:</source>
         <translation>Mise en forme automatique :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3125" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3130" />
         <source>Auto-Sign:</source>
         <translation>Auto-Sign :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3126" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3131" />
         <source>Suggestions while typing:</source>
         <translation>Suggestions pendant la saisie :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3127" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3132" />
         <source>Show spaces and tabs:</source>
         <translation>Afficher les espaces et tabulations :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3133" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3138" />
         <source>On</source>
         <translation>Activé</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3142" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3147" />
         <source>Editor behavior</source>
         <translation>Comportement de l'éditeur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3150" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3155" />
         <source>A .editorconfig file of the document's folder still decides the indentation and tab width. The View menu changes a type's own setting while a document of that type is shown.</source>
         <translation>Un fichier .editorconfig du dossier du document décide toujours de l'indentation et de la largeur de tabulation. Le menu Affichage modifie le réglage propre d'un type tant qu'un document de ce type est affiché.</translation>
     </message>
@@ -5525,13 +5537,13 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 <context>
     <name>wplus::EditorView</name>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="1943" />
-        <location filename="../src/editor/EditorView.cpp" line="5390" />
+        <location filename="../src/editor/EditorView.cpp" line="2105" />
+        <location filename="../src/editor/EditorView.cpp" line="5673" />
         <source>No headings</source>
         <translation>Aucun titre</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/editor/EditorView.cpp" line="2875" />
+        <location filename="../src/editor/EditorView.cpp" line="3064" />
         <source>⏎ +%n line(s)</source>
         <translation>
             <numerusform>⏎ +%n ligne</numerusform>
@@ -5539,62 +5551,82 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3289" />
+        <location filename="../src/editor/EditorView.cpp" line="3478" />
         <source>Cu&amp;t</source>
         <translation>Co&amp;uper</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3290" />
+        <location filename="../src/editor/EditorView.cpp" line="3479" />
         <source>&amp;Copy</source>
         <translation>&amp;Copier</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3291" />
+        <location filename="../src/editor/EditorView.cpp" line="3480" />
         <source>&amp;Paste</source>
         <translation>C&amp;oller</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3292" />
+        <location filename="../src/editor/EditorView.cpp" line="3481" />
         <source>&amp;Delete</source>
         <translation>&amp;Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="3294" />
+        <location filename="../src/editor/EditorView.cpp" line="3483" />
         <source>Select &amp;All</source>
         <translation>&amp;Tout sélectionner</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5749" />
+        <location filename="../src/editor/EditorView.cpp" line="6032" />
         <source>Edit Color</source>
         <translation>Modifier la couleur</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5859" />
+        <location filename="../src/editor/EditorView.cpp" line="6142" />
+        <source>Click to open</source>
+        <translation>Cliquer pour ouvrir</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/EditorView.cpp" line="6144" />
         <source>Address 0x%1</source>
         <translation>Adresse 0x%1</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5859" />
+        <location filename="../src/editor/EditorView.cpp" line="6144" />
         <source>Ctrl+Click shows it in the open program</source>
         <translation>Ctrl+clic l'affiche dans le programme ouvert</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5861" />
+        <location filename="../src/editor/EditorView.cpp" line="6146" />
+        <source>Ctrl+Click shows its source in w+</source>
+        <translation>Ctrl+clic affiche sa source dans w+</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/EditorView.cpp" line="6148" />
+        <source>Ctrl+Click opens it in the browser, Ctrl+Shift+Click shows its source in w+</source>
+        <translation>Ctrl+clic l'ouvre dans le navigateur, Ctrl+Maj+clic affiche sa source dans w+</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/EditorView.cpp" line="6150" />
+        <source>Ctrl+Shift+Click opens the file in w+ (saving uploads it)</source>
+        <translation>Ctrl+Maj+Clic ouvre le fichier dans w+ (l'enregistrer le téléverse)</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/EditorView.cpp" line="6152" />
         <source>Ctrl+Click to open</source>
         <translation>Ctrl+clic pour ouvrir</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5868" />
+        <location filename="../src/editor/EditorView.cpp" line="6159" />
         <source>Images on other computers are not loaded</source>
         <translation>Les images d’autres ordinateurs ne sont pas chargées</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5870" />
+        <location filename="../src/editor/EditorView.cpp" line="6161" />
         <source>Images from the web are not loaded</source>
         <translation>Les images du web ne sont pas chargées</translation>
     </message>
     <message>
-        <location filename="../src/editor/EditorView.cpp" line="5872" />
+        <location filename="../src/editor/EditorView.cpp" line="6163" />
         <source>The image could not be loaded</source>
         <translation>L'image n'a pas pu être chargée</translation>
     </message>
@@ -7323,282 +7355,282 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         <translation>L'image à côté de la vue texte ou hexadécimale : les modifications des octets apparaissent aussitôt</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="91" />
+        <location filename="../src/app/GraphicActions.cpp" line="92" />
         <source>Text</source>
         <translation>Texte</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="91" />
+        <location filename="../src/app/GraphicActions.cpp" line="92" />
         <source>Hex</source>
         <translation>Hex</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="91" />
+        <location filename="../src/app/GraphicActions.cpp" line="92" />
         <source>Text+Hex</source>
         <translation>Texte+hex</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="104" />
+        <location filename="../src/app/GraphicActions.cpp" line="105" />
         <source>&amp;Fit to Window</source>
         <translation>&amp;Ajuster à la fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="111" />
+        <location filename="../src/app/GraphicActions.cpp" line="112" />
         <source>&amp;Actual Size, Centered (100 %)</source>
         <translation>Taille &amp;réelle, centrée (100 %)</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="112" />
+        <location filename="../src/app/GraphicActions.cpp" line="113" />
         <source>100 %</source>
         <translation>100 %</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="119" />
+        <location filename="../src/app/GraphicActions.cpp" line="120" />
         <source>Zoom &amp;In</source>
         <translation>&amp;Zoom avant</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="124" />
+        <location filename="../src/app/GraphicActions.cpp" line="125" />
         <source>Zoom &amp;Out</source>
         <translation>Zoom a&amp;rrière</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="129" />
+        <location filename="../src/app/GraphicActions.cpp" line="130" />
         <source>Fi&amp;ll the Window</source>
         <translation>&amp;Remplir la fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="130" />
+        <location filename="../src/app/GraphicActions.cpp" line="131" />
         <source>The picture covers the whole view (centered; parts may be cut off)</source>
         <translation>L'image couvre toute la vue (centrée ; des parties peuvent être coupées)</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="137" />
+        <location filename="../src/app/GraphicActions.cpp" line="138" />
         <source>Zoom &amp;Level</source>
         <translation>&amp;Niveau de zoom</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="140" />
+        <location filename="../src/app/GraphicActions.cpp" line="141" />
         <source>%1 %, Centered</source>
         <translation>%1 %, centré</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="166" />
+        <location filename="../src/app/GraphicActions.cpp" line="167" />
         <source>Set &amp;Markers</source>
         <translation>Placer des &amp;repères</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="168" />
+        <location filename="../src/app/GraphicActions.cpp" line="169" />
         <source>A click places a marker, a right click removes the nearest one (otherwise Ctrl+click and Ctrl+right click); compared pictures share them</source>
         <translation>Un clic place un repère, un clic droit supprime le plus proche (sinon Ctrl+clic et Ctrl+clic droit) ; les images comparées les partagent</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="176" />
+        <location filename="../src/app/GraphicActions.cpp" line="177" />
         <source>&amp;Remove All Markers</source>
         <translation>&amp;Supprimer tous les repères</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="187" />
+        <location filename="../src/app/GraphicActions.cpp" line="188" />
         <source>Pi&amp;xel-Exact (No Smoothing)</source>
         <translation>Pi&amp;xels exacts (sans lissage)</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="189" />
+        <location filename="../src/app/GraphicActions.cpp" line="190" />
         <source>1:1 Pixels</source>
         <translation>Pixels 1:1</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="190" />
+        <location filename="../src/app/GraphicActions.cpp" line="191" />
         <source>Hard pixels at every zoom instead of the smoothed picture: for pixel-exact work</source>
         <translation>Des pixels nets à tout zoom au lieu de l'image lissée : pour un travail au pixel près</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="194" />
+        <location filename="../src/app/GraphicActions.cpp" line="195" />
         <source>Show the Mini&amp;map</source>
         <translation>Afficher la mini-&amp;carte</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="196" />
+        <location filename="../src/app/GraphicActions.cpp" line="197" />
         <source>Minimap</source>
         <translation>Mini-carte</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="197" />
+        <location filename="../src/app/GraphicActions.cpp" line="198" />
         <source>A small overview of the picture in a corner while it is larger than the view</source>
         <translation>Un petit aperçu de l'image dans un coin tant qu'elle est plus grande que la vue</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="204" />
+        <location filename="../src/app/GraphicActions.cpp" line="205" />
         <source>Ad&amp;just Picture...</source>
         <translation>A&amp;juster l'image...</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="205" />
+        <location filename="../src/app/GraphicActions.cpp" line="206" />
         <source>Adjust</source>
         <translation>Ajuster</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="206" />
+        <location filename="../src/app/GraphicActions.cpp" line="207" />
         <source>Brightness, contrast, colors, sharpness and more: only the view changes, not the file</source>
         <translation>Luminosité, contraste, couleurs, netteté et plus : seule la vue change, pas le fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="233" />
+        <location filename="../src/app/GraphicActions.cpp" line="234" />
         <source>Rotate &amp;Left</source>
         <translation>Pivoter à &amp;gauche</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="234" />
+        <location filename="../src/app/GraphicActions.cpp" line="235" />
         <source>&amp;Rotate Right</source>
         <translation>Pivoter à &amp;droite</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="235" />
+        <location filename="../src/app/GraphicActions.cpp" line="236" />
         <source>Mirror &amp;Horizontally</source>
         <translation>Retourner &amp;horizontalement</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="236" />
+        <location filename="../src/app/GraphicActions.cpp" line="237" />
         <source>Mirror &amp;Vertically</source>
         <translation>Retourner &amp;verticalement</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="237" />
+        <location filename="../src/app/GraphicActions.cpp" line="238" />
         <source>&amp;Copy Picture</source>
         <translation>&amp;Copier l'image</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="245" />
+        <location filename="../src/app/GraphicActions.cpp" line="246" />
         <source>Graphic View &amp;Settings...</source>
         <translation>&amp;Paramètres de la vue graphique...</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="259" />
+        <location filename="../src/app/GraphicActions.cpp" line="260" />
         <source>Compare as &amp;Pictures</source>
         <translation>Comparer en tant qu'&amp;images</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="261" />
+        <location filename="../src/app/GraphicActions.cpp" line="262" />
         <source>Pictures</source>
         <translation>Images</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="262" />
+        <location filename="../src/app/GraphicActions.cpp" line="263" />
         <source>Compares two pictures pixel by pixel instead of their bytes</source>
         <translation>Compare deux images pixel par pixel au lieu de leurs octets</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="269" />
+        <location filename="../src/app/GraphicActions.cpp" line="270" />
         <source>Compare on &amp;Layers</source>
         <translation>Comparer en &amp;calques</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="270" />
+        <location filename="../src/app/GraphicActions.cpp" line="271" />
         <source>Layers</source>
         <translation>Calques</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="271" />
+        <location filename="../src/app/GraphicActions.cpp" line="272" />
         <source>The second picture above the first; the slider sets its opacity</source>
         <translation>La seconde image au-dessus de la première ; le curseur règle son opacité</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="272" />
+        <location filename="../src/app/GraphicActions.cpp" line="273" />
         <source>Compare &amp;Side by Side</source>
         <translation>Comparer &amp;côte à côte</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="273" />
+        <location filename="../src/app/GraphicActions.cpp" line="274" />
         <source>Side by Side</source>
         <translation>Côte à côte</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="274" />
+        <location filename="../src/app/GraphicActions.cpp" line="275" />
         <source>Both pictures next to each other; zoom, position and markers follow each other</source>
         <translation>Les deux images l'une à côté de l'autre ; le zoom, la position et les repères se suivent</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="284" />
+        <location filename="../src/app/GraphicActions.cpp" line="285" />
         <source>Opacity:</source>
         <translation>Opacité :</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="291" />
+        <location filename="../src/app/GraphicActions.cpp" line="292" />
         <source>The opacity of the second picture</source>
         <translation>L'opacité de la seconde image</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="297" />
+        <location filename="../src/app/GraphicActions.cpp" line="298" />
         <source>Show the &amp;Difference (Gray)</source>
         <translation>Afficher la &amp;différence (gris)</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="298" />
+        <location filename="../src/app/GraphicActions.cpp" line="299" />
         <source>Difference</source>
         <translation>Différence</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="299" />
+        <location filename="../src/app/GraphicActions.cpp" line="300" />
         <source>A layer with how much each pixel differs: black equal, white 255</source>
         <translation>Un calque montrant l'écart de chaque pixel : noir égal, blanc 255</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="300" />
+        <location filename="../src/app/GraphicActions.cpp" line="301" />
         <source>Show Differing &amp;Pixels (Red)</source>
         <translation>Afficher les &amp;pixels différents (rouge)</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="301" />
+        <location filename="../src/app/GraphicActions.cpp" line="302" />
         <source>Red Pixels</source>
         <translation>Pixels rouges</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="302" />
+        <location filename="../src/app/GraphicActions.cpp" line="303" />
         <source>A layer with every differing pixel in red; equal pixels stay transparent</source>
         <translation>Un calque avec chaque pixel différent en rouge ; les pixels égaux restent transparents</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="352" />
+        <location filename="../src/app/GraphicActions.cpp" line="353" />
         <source>Pixel %1, %2: %3, alpha %4</source>
         <translation>Pixel %1, %2 : %3, alpha %4</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="396" />
+        <location filename="../src/app/GraphicActions.cpp" line="397" />
         <source>Pixel %1, %2</source>
         <translation>Pixel %1, %2</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="418" />
+        <location filename="../src/app/GraphicActions.cpp" line="419" />
         <source>The graphic view is not available: %1</source>
         <translation>La vue graphique n'est pas disponible : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="418" />
+        <location filename="../src/app/GraphicActions.cpp" line="419" />
         <source>w+ was built without LoupeMediaBox.</source>
         <translation>w+ a été compilé sans LoupeMediaBox.</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="507" />
+        <location filename="../src/app/GraphicActions.cpp" line="508" />
         <source>%1 × %2 pixels</source>
         <translation>%1 × %2 pixels</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="514" />
+        <location filename="../src/app/GraphicActions.cpp" line="515" />
         <source>Copy Color %1</source>
         <translation>Copier la couleur %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="518" />
+        <location filename="../src/app/GraphicActions.cpp" line="519" />
         <source>Copy Position %1</source>
         <translation>Copier la position %1</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="524" />
+        <location filename="../src/app/GraphicActions.cpp" line="525" />
         <source>&amp;Turn and Mirror</source>
         <translation>&amp;Pivoter et retourner</translation>
     </message>
     <message>
-        <location filename="../src/app/GraphicActions.cpp" line="538" />
+        <location filename="../src/app/GraphicActions.cpp" line="539" />
         <source>&amp;View As</source>
         <translation>&amp;Afficher comme</translation>
     </message>
@@ -7606,280 +7638,313 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 <context>
     <name>wplus::GraphicPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1498" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1503" />
         <source>Open pictures and videos in the graphic view (the text and hex views stay available)</source>
         <translation>Ouvrir les images et vidéos dans la vue graphique (les vues texte et hexadécimale restent disponibles)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1502" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1507" />
         <source>On layers: the second picture above the first, with an opacity</source>
         <translation>En calques : la seconde image au-dessus de la première, avec une opacité</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1503" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1508" />
         <source>Side by side: linked views (zoom, position and markers follow)</source>
         <translation>Côte à côte : vues liées (le zoom, la position et les repères suivent)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1504" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1509" />
         <source>Comparing pictures</source>
         <translation>Comparaison d'images</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1506" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1511" />
         <source>Show two pictures:</source>
         <translation>Afficher deux images :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1507" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1512" />
         <source>The image toolbar switches between both while comparing; it also shows the difference as a gray picture and the differing pixels in red.</source>
         <translation>La barre d'outils image bascule entre les deux pendant la comparaison ; elle affiche aussi la différence en image grise et les pixels différents en rouge.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1518" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1523" />
         <source>Automatic: smooth when reduced, sharp edges when enlarged</source>
         <translation>Automatique : lisse en réduction, bords nets en agrandissement</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1519" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1524" />
         <source>Always smooth</source>
         <translation>Toujours lisse</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1520" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
         <source>Pixel-exact: hard pixels at every zoom, no smoothing (also on the image toolbar)</source>
         <translation>Pixels exacts : pixels nets à tout zoom, sans lissage (aussi dans la barre d'outils image)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1521" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1526" />
         <source>Enlarged pictures: sharp-edged upscaling (else hard pixels)</source>
         <translation>Images agrandies : mise à l'échelle à bords nets (sinon pixels nets)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1522" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1527" />
         <source>Fast</source>
         <translation>Rapide</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1523" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1528" />
         <source>Blended: no jumps while zooming</source>
         <translation>Fondu : pas de sauts pendant le zoom</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1524" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1529" />
         <source>Sharp (Lanczos, slower)</source>
         <translation>Net (Lanczos, plus lent)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1525" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
         <source>Checkerboard behind transparent pixels (else white)</source>
         <translation>Damier derrière les pixels transparents (sinon blanc)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1526" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1531" />
         <source>A double click fits the picture to the window</source>
         <translation>Un double-clic ajuste l'image à la fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1527" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1532" />
         <source>Decode videos on the graphics card where possible</source>
         <translation>Décoder les vidéos sur la carte graphique si possible</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1528" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1533" />
         <source>Quality</source>
         <translation>Qualité</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1530" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1535" />
         <source>Smoothing:</source>
         <translation>Lissage :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1533" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1538" />
         <source>Reduced pictures:</source>
         <translation>Images réduites :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1543" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1548" />
         <source>While the picture is larger than the view</source>
         <translation>Tant que l'image est plus grande que la vue</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1544" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1549" />
         <source>Always</source>
         <translation>Toujours</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1545" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1550" />
         <source>Never</source>
         <translation>Jamais</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1546" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1551" />
         <source>Top right</source>
         <translation>En haut à droite</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1547" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1552" />
         <source>Top left</source>
         <translation>En haut à gauche</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1548" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1553" />
         <source>Bottom right</source>
         <translation>En bas à droite</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1549" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1554" />
         <source>Bottom left</source>
         <translation>En bas à gauche</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1553" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1558" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1554" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1559" />
         <source>Minimap</source>
         <translation>Mini-carte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1556" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1561" />
         <source>Show:</source>
         <translation>Afficher :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1557" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1562" />
         <source>Corner:</source>
         <translation>Coin :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1558" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1563" />
         <source>Size:</source>
         <translation>Taille :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1561" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1566" />
         <source>Crosshair</source>
         <translation>Réticule</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1562" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1567" />
         <source>Cross</source>
         <translation>Croix</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1563" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1568" />
         <source>Ring</source>
         <translation>Anneau</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1564" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1569" />
         <source>Dot</source>
         <translation>Point</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1565" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1570" />
         <source>Numbered</source>
         <translation>Numéroté</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1566" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1571" />
         <source>Each marker in its own color</source>
         <translation>Chaque repère dans sa propre couleur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1567" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1572" />
         <source>Markers</source>
         <translation>Repères</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1569" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1574" />
         <source>Style:</source>
         <translation>Style :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1572" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1577" />
         <source>Ctrl+click places a marker, Ctrl+right click removes the nearest one; in marker mode (image toolbar) without Ctrl.</source>
         <translation>Ctrl+clic place un repère, Ctrl+clic droit supprime le plus proche ; en mode repères (barre d'outils image), sans Ctrl.</translation>
     </message>
 </context>
 <context>
+    <name>wplus::HelpWindow</name>
+    <message>
+        <location filename="../src/app/HelpWindow.cpp" line="60" />
+        <source>Navigation</source>
+        <translation>Navigation</translation>
+    </message>
+    <message>
+        <location filename="../src/app/HelpWindow.cpp" line="63" />
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../src/app/HelpWindow.cpp" line="66" />
+        <source>Forward</source>
+        <translation>Suivant</translation>
+    </message>
+    <message>
+        <location filename="../src/app/HelpWindow.cpp" line="72" />
+        <source>Search the manual (Ctrl+F)</source>
+        <translation>Rechercher dans le manuel (Ctrl+F)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/HelpWindow.cpp" line="274" />
+        <source>Nothing found</source>
+        <translation>Aucun résultat</translation>
+    </message>
+    <message>
+        <location filename="../src/app/HelpWindow.cpp" line="332" />
+        <source>%1 - w+ User Manual</source>
+        <translation>%1 - Manuel d'utilisation de w+</translation>
+    </message>
+</context>
+<context>
     <name>wplus::HexPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1654" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1659" />
         <source>Hex digits in upper case (A-F)</source>
         <translation>Chiffres hex en majuscules (A-F)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1655" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1660" />
         <source>Offsets in decimal instead of hex</source>
         <translation>Décalages en décimal au lieu d'hexadécimal</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1656" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1661" />
         <source>Show the text column</source>
         <translation>Afficher la colonne texte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1658" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1663" />
         <source>Typing replaces bytes (overwrite mode; Insert switches)</source>
         <translation>La saisie remplace les octets (mode refrappe ; Inser bascule)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1660" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1665" />
         <source>Show the entropy bar (packed or encrypted parts in red)</source>
         <translation>Afficher la barre d'entropie (parties compressées ou chiffrées en rouge)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1661" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1666" />
         <source>Show the data inspector with the hex view</source>
         <translation>Afficher l'inspecteur de données avec la vue hexadécimale</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1663" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1668" />
         <source>Use a font of its own (otherwise the editor's font)</source>
         <translation>Utiliser une police propre (sinon celle de l'éditeur)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1667" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1672" />
         <source>Open binary files (with NUL bytes) in the hex view</source>
         <translation>Ouvrir les fichiers binaires (avec octets NUL) dans la vue hexadécimale</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1669" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1674" />
         <source>Color the sections of known binary formats (JPEG, PNG, EXE, ...)</source>
         <translation>Colorer les sections des formats binaires connus (JPEG, PNG, EXE, ...)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1671" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1676" />
         <source>Apply 010 Editor templates from the structures folder by their File Mask and ID Bytes</source>
         <translation>Appliquer les modèles 010 Editor du dossier des structures selon leur File Mask et ID Bytes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1674" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1679" />
         <source>As many as the window width allows</source>
         <translation>Autant que la largeur de la fenêtre le permet</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1675" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1680" />
         <source>As many as the page width allows</source>
         <translation>Autant que la largeur de page le permet</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1676" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1681" />
         <source>A fixed number</source>
         <translation>Un nombre fixe</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1679" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1684" />
         <source> bytes</source>
         <translation> octets</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/PreferencesPages.cpp" line="1682" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1687" />
         <source>%n byte(s)</source>
         <translation>
             <numerusform>%n octet</numerusform>
@@ -7887,82 +7952,82 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1686" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1691" />
         <source>Bytes per row</source>
         <translation>Octets par ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1688" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1693" />
         <source>Bytes per row:</source>
         <translation>Octets par ligne :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1689" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1694" />
         <source>Fixed number:</source>
         <translation>Nombre fixe :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1690" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1695" />
         <source>Group bytes:</source>
         <translation>Grouper les octets :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1691" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1696" />
         <source>The page width is set under View.</source>
         <translation>La largeur de page se règle dans Affichage.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1693" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1698" />
         <source>Display</source>
         <translation>Affichage</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1701" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1706" />
         <source>Characters in the text column:</source>
         <translation>Caractères dans la colonne texte :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1704" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1709" />
         <source>Automatic (from the file format)</source>
         <translation>Automatique (selon le format du fichier)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1705" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1710" />
         <source>Little endian (Intel)</source>
         <translation>Petit-boutiste (Intel)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1706" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1711" />
         <source>Big endian (Motorola, network)</source>
         <translation>Gros-boutiste (Motorola, réseau)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1712" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1717" />
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1715" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1720" />
         <source>Font</source>
         <translation>Police</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1718" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1723" />
         <source>Font:</source>
         <translation>Police :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1719" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1724" />
         <source>Size:</source>
         <translation>Taille :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1720" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1725" />
         <source>Data inspector</source>
         <translation>Inspecteur de données</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1723" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1728" />
         <source>Byte order:</source>
         <translation>Ordre des octets :</translation>
     </message>
@@ -8841,38 +8906,38 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 <context>
     <name>wplus::LogFilesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2494" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2499" />
         <source>Where an entry starts</source>
         <translation>Où commence une entrée</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2496" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2501" />
         <source>Lines after the first line of an entry belong to it, e.g. stack traces: the log filter and the statistics show and count them with their entry. Automatically, an entry starts with a time stamp when the file starts with one and many lines do; otherwise indented lines, "Caused by:" and Python tracebacks belong to the entry before.</source>
         <translation>Les lignes après la première ligne d'une entrée en font partie, p. ex. les traces de pile : le filtre de journal et les statistiques les affichent et les comptent avec leur entrée. Automatiquement, une entrée commence par un horodatage quand le fichier commence par un et que beaucoup de lignes aussi ; sinon les lignes indentées, « Caused by: » et les tracebacks Python appartiennent à l'entrée précédente.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2502" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2507" />
         <source>Own rules, one per line: file pattern = regular expression. A line where the expression matches at its start begins a new entry; the first matching pattern counts. Files without a rule are handled automatically.</source>
         <translation>Règles propres, une par ligne : motif de fichier = expression régulière. Une ligne où l'expression correspond au début commence une nouvelle entrée ; le premier motif correspondant compte. Les fichiers sans règle sont traités automatiquement.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2509" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2514" />
         <source>Variable parts (statistics)</source>
         <translation>Parties variables (statistiques)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2511" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2516" />
         <source>The statistics group entries that differ only in variable parts. Always variable: the time stamp, numbers, IDs and GUIDs, IP and hex addresses; words that differ between otherwise equal entries become &lt;*&gt;.</source>
         <translation>Les statistiques regroupent les entrées qui ne diffèrent que par des parties variables. Toujours variables : l'horodatage, les nombres, ID et GUID, les adresses IP et hex ; les mots qui diffèrent entre des entrées sinon égales deviennent &lt;*&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2516" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2521" />
         <source>Further variable parts, one regular expression per line: what it matches counts as &lt;*&gt;.</source>
         <translation>Autres parties variables, une expression régulière par ligne : ce qu'elle trouve compte comme &lt;*&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2570" />
         <location filename="../src/app/PreferencesPages.cpp" line="2575" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2580" />
         <source>%1: %2 (the rule is not used)</source>
         <translation>%1 : %2 (la règle n'est pas utilisée)</translation>
     </message>
@@ -9367,49 +9432,49 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 <context>
     <name>wplus::MainWindow</name>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="222" />
+        <location filename="../src/app/MainWindow.cpp" line="230" />
         <source>Loading plugins...</source>
         <translation>Chargement des extensions...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="244" />
-        <location filename="../src/app/MainWindow.cpp" line="6367" />
+        <location filename="../src/app/MainWindow.cpp" line="252" />
+        <location filename="../src/app/MainWindow.cpp" line="6430" />
         <source>&amp;Detect Automatically</source>
         <translation>&amp;Détecter automatiquement</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="247" />
-        <location filename="../src/app/MainWindow.cpp" line="6370" />
+        <location filename="../src/app/MainWindow.cpp" line="255" />
+        <location filename="../src/app/MainWindow.cpp" line="6433" />
         <source>&amp;Normal Text</source>
         <translation>Texte &amp;normal</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="347" />
+        <location filename="../src/app/MainWindow.cpp" line="355" />
         <source>Data Inspector</source>
         <translation>Inspecteur de données</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="359" />
+        <location filename="../src/app/MainWindow.cpp" line="367" />
         <source>The file is read-only.</source>
         <translation>Le fichier est en lecture seule.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="411" />
+        <location filename="../src/app/MainWindow.cpp" line="419" />
         <source>Notes: %1</source>
         <translation>Notes : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="413" />
+        <location filename="../src/app/MainWindow.cpp" line="421" />
         <source>Markers: %1</source>
         <translation>Marqueurs : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="415" />
+        <location filename="../src/app/MainWindow.cpp" line="423" />
         <source>The file has changed since its markers were saved.</source>
         <translation>Le fichier a changé depuis l'enregistrement de ses marqueurs.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="417" />
+        <location filename="../src/app/MainWindow.cpp" line="425" />
         <source>%n marker(s) not found again.</source>
         <translation>
             <numerusform>%n marqueur introuvable.</numerusform>
@@ -9417,7 +9482,7 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="419" />
+        <location filename="../src/app/MainWindow.cpp" line="427" />
         <source>%n marker(s) found again by their text.</source>
         <translation>
             <numerusform>%n marqueur retrouvé par son texte.</numerusform>
@@ -9425,952 +9490,985 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="550" />
+        <location filename="../src/app/MainWindow.cpp" line="559" />
         <source>&amp;New</source>
         <translation>&amp;Nouveau</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="551" />
+        <location filename="../src/app/MainWindow.cpp" line="560" />
         <source>&amp;Open...</source>
         <translation>&amp;Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="552" />
+        <location filename="../src/app/MainWindow.cpp" line="561" />
         <source>&amp;Save</source>
         <translation>&amp;Enregistrer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="553" />
+        <location filename="../src/app/MainWindow.cpp" line="562" />
         <source>Save &amp;As...</source>
         <translation>Enregistrer &amp;sous...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="554" />
-        <location filename="../src/app/MainWindow.cpp" line="3806" />
+        <location filename="../src/app/MainWindow.cpp" line="563" />
+        <location filename="../src/app/MainWindow.cpp" line="3865" />
         <source>&amp;Close</source>
         <translation>&amp;Fermer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="555" />
+        <location filename="../src/app/MainWindow.cpp" line="564" />
         <source>&amp;Print...</source>
         <translation>Im&amp;primer...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="558" />
+        <location filename="../src/app/MainWindow.cpp" line="567" />
         <source>Print Pre&amp;view...</source>
         <translation>&amp;Aperçu avant impression...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="561" />
+        <location filename="../src/app/MainWindow.cpp" line="570" />
         <source>&amp;Export as PDF...</source>
         <translation>&amp;Exporter en PDF...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="564" />
+        <location filename="../src/app/MainWindow.cpp" line="573" />
         <source>Export as &amp;HTML...</source>
         <translation>Exporter en &amp;HTML...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="566" />
+        <location filename="../src/app/MainWindow.cpp" line="575" />
         <source>Saves the document as a web page: Markdown rendered or the text in the editor's colors</source>
         <translation>Enregistre le document comme page web : Markdown rendu ou le texte aux couleurs de l'éditeur</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="569" />
+        <location filename="../src/app/MainWindow.cpp" line="578" />
         <source>&amp;Import Intel HEX / S-Record / Base64...</source>
         <translation>&amp;Importer Intel HEX / S-Record / Base64...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="571" />
+        <location filename="../src/app/MainWindow.cpp" line="580" />
         <source>Opens the bytes written in an Intel HEX, Motorola S-Record or Base64 file as a new binary document</source>
         <translation>Ouvre les octets écrits dans un fichier Intel HEX, Motorola S-Record ou Base64 comme nouveau document binaire</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="573" />
+        <location filename="../src/app/MainWindow.cpp" line="582" />
         <source>Export as Intel HEX / S-Record / Base&amp;64...</source>
         <translation>Exporter en Intel HEX / S-Record / Base&amp;64...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="575" />
+        <location filename="../src/app/MainWindow.cpp" line="584" />
         <source>Saves the document's bytes (or the selected ones) as Intel HEX, Motorola S-Records or Base64</source>
         <translation>Enregistre les octets du document (ou ceux sélectionnés) en Intel HEX, Motorola S-Records ou Base64</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="577" />
+        <location filename="../src/app/MainWindow.cpp" line="586" />
         <source>Paste from &amp;History...</source>
         <translation>Coller depuis l'&amp;historique...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="580" />
+        <location filename="../src/app/MainWindow.cpp" line="589" />
         <source>Character &amp;Table</source>
         <translation>&amp;Table des caractères</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="584" />
+        <location filename="../src/app/MainWindow.cpp" line="593" />
         <source>Clipboard Histor&amp;y</source>
         <translation>Histor&amp;ique du presse-papiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="588" />
+        <location filename="../src/app/MainWindow.cpp" line="597" />
         <source>Clos&amp;e All</source>
         <translation>Fermer to&amp;ut</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="591" />
-        <location filename="../src/app/MainWindow.cpp" line="3819" />
+        <location filename="../src/app/MainWindow.cpp" line="600" />
+        <location filename="../src/app/MainWindow.cpp" line="3878" />
         <source>&amp;Pin Tab</source>
         <translation>É&amp;pingler l'onglet</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="595" />
+        <location filename="../src/app/MainWindow.cpp" line="604" />
         <source>&amp;Next Tab</source>
         <translation>Onglet &amp;suivant</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="600" />
+        <location filename="../src/app/MainWindow.cpp" line="609" />
         <source>P&amp;revious Tab</source>
         <translation>Onglet &amp;précédent</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="605" />
+        <location filename="../src/app/MainWindow.cpp" line="614" />
         <source>E&amp;xit</source>
         <translation>&amp;Quitter</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="606" />
+        <location filename="../src/app/MainWindow.cpp" line="615" />
         <source>&amp;Undo</source>
         <translation>&amp;Annuler</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="607" />
+        <location filename="../src/app/MainWindow.cpp" line="616" />
         <source>&amp;Redo</source>
         <translation>&amp;Rétablir</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="608" />
+        <location filename="../src/app/MainWindow.cpp" line="617" />
         <source>Cu&amp;t</source>
         <translation>Co&amp;uper</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="609" />
+        <location filename="../src/app/MainWindow.cpp" line="618" />
         <source>&amp;Copy</source>
         <translation>&amp;Copier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="610" />
+        <location filename="../src/app/MainWindow.cpp" line="619" />
         <source>&amp;Paste</source>
         <translation>C&amp;oller</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="611" />
+        <location filename="../src/app/MainWindow.cpp" line="620" />
         <source>Select &amp;All</source>
         <translation>&amp;Tout sélectionner</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="612" />
+        <location filename="../src/app/MainWindow.cpp" line="621" />
         <source>Read-&amp;Only</source>
         <translation>&amp;Lecture seule</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="615" />
+        <location filename="../src/app/MainWindow.cpp" line="624" />
         <source>Protects the document against changes</source>
         <translation>Protège le document contre les modifications</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="617" />
+        <location filename="../src/app/MainWindow.cpp" line="626" />
         <source>&amp;Follow File (tail -f)</source>
         <translation>&amp;Suivre le fichier (tail -f)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="620" />
+        <location filename="../src/app/MainWindow.cpp" line="629" />
         <source>Shows what other programs append to the file as it comes, e.g. a running log; the document is read-only meanwhile</source>
         <translation>Affiche ce que d'autres programmes ajoutent au fichier au fur et à mesure, p. ex. un journal en cours ; le document est en lecture seule pendant ce temps</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="623" />
+        <location filename="../src/app/MainWindow.cpp" line="632" />
         <source>&amp;Log Filter</source>
         <translation>&amp;Filtre de journal</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="627" />
+        <location filename="../src/app/MainWindow.cpp" line="636" />
         <source>Shows only the lines with the chosen log levels below the editor; also for very large files and while following the file</source>
         <translation>Affiche sous l'éditeur seulement les lignes des niveaux de journal choisis ; aussi pour les très gros fichiers et pendant le suivi du fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="630" />
+        <location filename="../src/app/MainWindow.cpp" line="639" />
         <source>Log &amp;Statistics</source>
         <translation>&amp;Statistiques du journal</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="633" />
+        <location filename="../src/app/MainWindow.cpp" line="642" />
         <source>Groups entries that differ only in time stamps, numbers, IDs or addresses, with their count and their first and last occurrence</source>
         <translation>Regroupe les entrées qui ne diffèrent que par l'horodatage, des nombres, ID ou adresses, avec leur nombre et leur première et dernière occurrence</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="637" />
+        <location filename="../src/app/MainWindow.cpp" line="646" />
         <source>Zoom &amp;In</source>
         <translation>&amp;Zoom avant</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="638" />
+        <location filename="../src/app/MainWindow.cpp" line="647" />
         <source>Zoom &amp;Out</source>
         <translation>Zoom a&amp;rrière</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="639" />
+        <location filename="../src/app/MainWindow.cpp" line="648" />
         <source>&amp;Restore Default Zoom</source>
         <translation>&amp;Rétablir le zoom par défaut</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="641" />
+        <location filename="../src/app/MainWindow.cpp" line="650" />
         <source>&amp;Find...</source>
         <translation>&amp;Rechercher...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="642" />
+        <location filename="../src/app/MainWindow.cpp" line="651" />
         <source>Find &amp;Next</source>
         <translation>&amp;Suivant</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="643" />
+        <location filename="../src/app/MainWindow.cpp" line="652" />
         <source>Find &amp;Previous</source>
         <translation>&amp;Précédent</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="644" />
+        <location filename="../src/app/MainWindow.cpp" line="653" />
         <source>&amp;Replace...</source>
         <translation>R&amp;emplacer...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="645" />
+        <location filename="../src/app/MainWindow.cpp" line="654" />
         <source>Find in F&amp;iles...</source>
         <translation>Rechercher dans les f&amp;ichiers...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="656" />
+        <location filename="../src/app/MainWindow.cpp" line="665" />
         <source>&amp;Preferences...</source>
         <translation>&amp;Préférences...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="715" />
+        <location filename="../src/app/MainWindow.cpp" line="724" />
         <source>&amp;File</source>
         <translation>&amp;Fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="717" />
+        <location filename="../src/app/MainWindow.cpp" line="726" />
+        <source>Open A&amp;ddress...</source>
+        <translation>Ouvrir une a&amp;dresse...</translation>
+    </message>
+    <message>
+        <source>Shows the source of a file on the web (http, https), read-only</source>
+        <translation type="vanished">Affiche la source d'un fichier du web (http, https), en lecture seule</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="732" />
         <source>Sa&amp;ve All</source>
         <translation>Enregistrer t&amp;out</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="719" />
+        <location filename="../src/app/MainWindow.cpp" line="734" />
         <source>Saves all modified documents that have a file</source>
         <translation>Enregistre tous les documents modifiés qui ont un fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="725" />
-        <location filename="../src/app/MainWindow.cpp" line="3815" />
+        <location filename="../src/app/MainWindow.cpp" line="740" />
+        <location filename="../src/app/MainWindow.cpp" line="3874" />
         <source>Co&amp;mpare With</source>
         <translation>Co&amp;mparer avec</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="728" />
+        <location filename="../src/app/MainWindow.cpp" line="743" />
         <source>Compare &amp;Folders...</source>
         <translation>Comparer des &amp;dossiers...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="730" />
+        <location filename="../src/app/MainWindow.cpp" line="745" />
         <source>Compares two folders: which files differ or exist on one side only</source>
         <translation>Compare deux dossiers : quels fichiers diffèrent ou n'existent que d'un côté</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="735" />
+        <location filename="../src/app/MainWindow.cpp" line="750" />
         <source>&amp;Recent Files</source>
         <translation>Fichiers &amp;récents</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="738" />
+        <location filename="../src/app/MainWindow.cpp" line="753" />
         <source>Reopen Closed &amp;Tab</source>
         <translation>Rouvrir l'&amp;onglet fermé</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="748" />
+        <location filename="../src/app/MainWindow.cpp" line="763" />
         <source>&amp;Edit</source>
         <translation>É&amp;dition</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="755" />
+        <location filename="../src/app/MainWindow.cpp" line="770" />
         <source>Insert Date and &amp;Time</source>
         <translation>Insérer la date et l'&amp;heure</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="764" />
+        <location filename="../src/app/MainWindow.cpp" line="779" />
         <source>&amp;ISO 8601 (2026-12-31 14:30)</source>
         <translation>&amp;ISO 8601 (2026-12-31 14:30)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="766" />
+        <location filename="../src/app/MainWindow.cpp" line="781" />
         <source>&amp;Short</source>
         <translation>&amp;Court</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="767" />
+        <location filename="../src/app/MainWindow.cpp" line="782" />
         <source>&amp;Long</source>
         <translation>&amp;Long</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="768" />
+        <location filename="../src/app/MainWindow.cpp" line="783" />
         <source>&amp;Date Only (2026-12-31)</source>
         <translation>&amp;Date seule (2026-12-31)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="771" />
+        <location filename="../src/app/MainWindow.cpp" line="786" />
         <source>&amp;Delete</source>
         <translation>&amp;Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="776" />
+        <location filename="../src/app/MainWindow.cpp" line="791" />
         <source>&amp;Begin/End Select</source>
         <translation>&amp;Début/fin de sélection</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="784" />
+        <location filename="../src/app/MainWindow.cpp" line="799" />
         <source>The first time remembers the cursor, the second time selects from there to the cursor</source>
         <translation>La première fois mémorise le curseur, la seconde sélectionne de là jusqu'au curseur</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="785" />
+        <location filename="../src/app/MainWindow.cpp" line="800" />
         <source>Begin/End Select in Colu&amp;mn Mode</source>
         <translation>Début/fin de sélection en mode colo&amp;nne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="794" />
+        <location filename="../src/app/MainWindow.cpp" line="809" />
         <source>Like Begin/End Select, but selects the column between the two positions (several cursors)</source>
         <translation>Comme Début/fin de sélection, mais sélectionne la colonne entre les deux positions (plusieurs curseurs)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="795" />
+        <location filename="../src/app/MainWindow.cpp" line="810" />
         <source>Convert C&amp;ase</source>
         <translation>Convertir la &amp;casse</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="800" />
+        <location filename="../src/app/MainWindow.cpp" line="815" />
         <source>The selection contains bytes that are not valid text in this encoding; it was left unchanged.</source>
         <translation>La sélection contient des octets qui ne sont pas du texte valide dans cet encodage ; elle est restée inchangée.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="802" />
+        <location filename="../src/app/MainWindow.cpp" line="817" />
         <source>&amp;UPPERCASE</source>
         <translation>&amp;MAJUSCULES</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="805" />
+        <location filename="../src/app/MainWindow.cpp" line="820" />
         <source>&amp;lowercase</source>
         <translation>m&amp;inuscules</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="808" />
+        <location filename="../src/app/MainWindow.cpp" line="823" />
         <source>&amp;Title Case</source>
         <translation>&amp;Casse De Titre</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="810" />
+        <location filename="../src/app/MainWindow.cpp" line="825" />
         <source>&amp;iNVERT cASE</source>
         <translation>&amp;iNVERSER lA cASSE</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="815" />
+        <location filename="../src/app/MainWindow.cpp" line="830" />
         <source>Co&amp;mment</source>
         <translation>Co&amp;mmentaire</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="820" />
+        <location filename="../src/app/MainWindow.cpp" line="835" />
         <source>This format has no comments.</source>
         <translation>Ce format n'a pas de commentaires.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="830" />
+        <location filename="../src/app/MainWindow.cpp" line="845" />
         <source>&amp;Toggle Line Comment</source>
         <translation>&amp;Basculer le commentaire de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="831" />
+        <location filename="../src/app/MainWindow.cpp" line="846" />
         <source>&amp;Comment Lines</source>
         <translation>&amp;Commenter les lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="832" />
+        <location filename="../src/app/MainWindow.cpp" line="847" />
         <source>&amp;Uncomment Lines</source>
         <translation>&amp;Décommenter les lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="834" />
+        <location filename="../src/app/MainWindow.cpp" line="849" />
         <source>&amp;Block Comment</source>
         <translation>Commentaire de &amp;bloc</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="835" />
+        <location filename="../src/app/MainWindow.cpp" line="850" />
         <source>&amp;Remove Block Comment</source>
         <translation>&amp;Supprimer le commentaire de bloc</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="837" />
+        <location filename="../src/app/MainWindow.cpp" line="852" />
         <source>&amp;Line Operations</source>
         <translation>Opérations sur les &amp;lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="849" />
+        <location filename="../src/app/MainWindow.cpp" line="864" />
         <source>&amp;Duplicate Lines</source>
         <translation>&amp;Dupliquer les lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="851" />
+        <location filename="../src/app/MainWindow.cpp" line="866" />
         <source>Move Lines &amp;Up</source>
         <translation>Déplacer les lignes vers le &amp;haut</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="853" />
+        <location filename="../src/app/MainWindow.cpp" line="868" />
         <source>Move Lines Do&amp;wn</source>
         <translation>Déplacer les lignes vers le &amp;bas</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="855" />
+        <location filename="../src/app/MainWindow.cpp" line="870" />
         <source>&amp;Join Lines</source>
         <translation>&amp;Joindre les lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="856" />
+        <location filename="../src/app/MainWindow.cpp" line="871" />
         <source>De&amp;lete Lines</source>
         <translation>Supprimer les &amp;lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="859" />
+        <location filename="../src/app/MainWindow.cpp" line="874" />
         <source>Sort Lines &amp;Ascending</source>
         <translation>Trier les lignes par ordre &amp;croissant</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="861" />
+        <location filename="../src/app/MainWindow.cpp" line="876" />
         <source>Sort Lines D&amp;escending</source>
         <translation>Trier les lignes par ordre &amp;décroissant</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="863" />
+        <location filename="../src/app/MainWindow.cpp" line="878" />
         <source>&amp;Remove Duplicate Lines</source>
         <translation>&amp;Supprimer les lignes en double</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="864" />
+        <location filename="../src/app/MainWindow.cpp" line="879" />
         <source>Re&amp;verse Lines</source>
         <translation>In&amp;verser les lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="866" />
+        <location filename="../src/app/MainWindow.cpp" line="881" />
         <source>&amp;Indent Lines (Tab)</source>
         <translation>&amp;Indenter les lignes (Tab)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="867" />
+        <location filename="../src/app/MainWindow.cpp" line="882" />
         <source>&amp;Outdent Lines (Shift+Tab)</source>
         <translation>&amp;Désindenter les lignes (Maj+Tab)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="869" />
+        <location filename="../src/app/MainWindow.cpp" line="884" />
         <source>&amp;Trim Trailing Space</source>
         <translation>&amp;Supprimer les espaces de fin</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="871" />
+        <location filename="../src/app/MainWindow.cpp" line="886" />
         <source>&amp;Blank Operations</source>
         <translation>Opérations sur les &amp;blancs</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="880" />
+        <location filename="../src/app/MainWindow.cpp" line="895" />
         <source>&amp;Leading Tabs to Spaces</source>
         <translation>Tabulations en &amp;début de ligne en espaces</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="881" />
+        <location filename="../src/app/MainWindow.cpp" line="896" />
         <source>&amp;All Tabs to Spaces</source>
         <translation>&amp;Toutes les tabulations en espaces</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="882" />
+        <location filename="../src/app/MainWindow.cpp" line="897" />
         <source>Leading &amp;Spaces to Tabs</source>
         <translation>E&amp;spaces en début de ligne en tabulations</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="884" />
+        <location filename="../src/app/MainWindow.cpp" line="899" />
         <source>Line &amp;Endings</source>
         <translation>&amp;Fins de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="894" />
+        <location filename="../src/app/MainWindow.cpp" line="909" />
         <source>&amp;Windows (CR LF)</source>
         <translation>&amp;Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="895" />
+        <location filename="../src/app/MainWindow.cpp" line="910" />
         <source>&amp;Unix (LF)</source>
         <translation>&amp;Unix (LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="896" />
+        <location filename="../src/app/MainWindow.cpp" line="911" />
         <source>&amp;Macintosh (CR)</source>
         <translation>&amp;Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="918" />
+        <location filename="../src/app/MainWindow.cpp" line="933" />
         <source>Apply &amp;Formatting</source>
         <translation>Appliquer la &amp;mise en forme</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="920" />
+        <location filename="../src/app/MainWindow.cpp" line="935" />
         <source>Indents the JSON or XML text itself (not only the display); can be undone</source>
         <translation>Indente le texte JSON ou XML lui-même (pas seulement l'affichage) ; peut être annulé</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="921" />
+        <location filename="../src/app/MainWindow.cpp" line="936" />
         <source>Remove &amp;White Space</source>
         <translation>Supprimer les &amp;blancs</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="923" />
+        <location filename="../src/app/MainWindow.cpp" line="938" />
         <source>Puts the JSON or XML text on one line; strings and values stay as they are</source>
         <translation>Met le texte JSON ou XML sur une ligne ; les chaînes et valeurs restent telles quelles</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="925" />
+        <location filename="../src/app/MainWindow.cpp" line="940" />
         <source>Sort &amp;Keys A-Z</source>
         <translation>Trier les &amp;clés A-Z</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="928" />
+        <location filename="../src/app/MainWindow.cpp" line="943" />
         <source>Sort Keys Z-&amp;A</source>
         <translation>Trier les clés Z-&amp;A</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="932" />
+        <location filename="../src/app/MainWindow.cpp" line="947" />
         <source>Sorts the keys of JSON objects, YAML mappings and INI sections, in the selection or in the whole document; only the order changes, comments above a key move with it</source>
         <translation>Trie les clés des objets JSON, des tables YAML et des sections INI, dans la sélection ou tout le document ; seul l'ordre change, les commentaires au-dessus d'une clé la suivent</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="946" />
+        <location filename="../src/app/MainWindow.cpp" line="961" />
         <source>&amp;Byte Operations...</source>
         <translation>Opérations sur les &amp;octets...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="948" />
+        <location filename="../src/app/MainWindow.cpp" line="963" />
         <source>XOR, add, shift, swap byte order, fill or insert bytes in the hex view; on the selection or the whole file</source>
         <translation>XOR, addition, décalage, inversion de l'ordre des octets, remplissage ou insertion d'octets dans la vue hexadécimale ; sur la sélection ou tout le fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="950" />
+        <location filename="../src/app/MainWindow.cpp" line="965" />
         <source>Auto-Si&amp;gn</source>
         <translation>Auto-Si&amp;gn</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="951" />
+        <location filename="../src/app/MainWindow.cpp" line="966" />
         <source>Auto-Sign: close brackets and quotes, indent and add commas while typing</source>
         <translation>Auto-Sign : fermer les crochets et guillemets, indenter et ajouter des virgules pendant la saisie</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="955" />
+        <location filename="../src/app/MainWindow.cpp" line="970" />
         <source>Check &amp;Spelling</source>
         <translation>Vérifier l'&amp;orthographe</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="960" />
+        <location filename="../src/app/MainWindow.cpp" line="975" />
         <source>Check spelling while typing (F7); languages in Preferences &gt; Spelling</source>
         <translation>Vérifier l'orthographe pendant la saisie (F7) ; langues dans Préférences &gt; Orthographe</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="973" />
+        <location filename="../src/app/MainWindow.cpp" line="988" />
         <source>Check Spelling of the Se&amp;lection</source>
         <translation>Vérifier l'orthographe de la sé&amp;lection</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="976" />
+        <location filename="../src/app/MainWindow.cpp" line="991" />
         <source>Checks the selected text in the first spelling language, also words the format normally skips</source>
         <translation>Vérifie le texte sélectionné dans la première langue d'orthographe, y compris les mots que le format ignore normalement</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="978" />
+        <location filename="../src/app/MainWindow.cpp" line="993" />
         <source>&amp;Search</source>
         <translation>&amp;Rechercher</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="982" />
+        <location filename="../src/app/MainWindow.cpp" line="997" />
         <source>Find Selected &amp;Text Next</source>
         <translation>Rechercher le &amp;texte sélectionné suivant</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="986" />
+        <location filename="../src/app/MainWindow.cpp" line="1001" />
         <source>Find Selected Text Pre&amp;vious</source>
         <translation>Rechercher le texte sélectionné &amp;précédent</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="992" />
+        <location filename="../src/app/MainWindow.cpp" line="1007" />
         <source>Search on the &amp;Internet</source>
         <translation>Rechercher sur &amp;Internet</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="997" />
+        <location filename="../src/app/MainWindow.cpp" line="1012" />
         <source>Find &amp;Values / Structure Path...</source>
         <translation>Rechercher des &amp;valeurs / chemin de structure...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="999" />
+        <location filename="../src/app/MainWindow.cpp" line="1014" />
         <source>Finds numbers in the bytes (integers, floats, ranges) or parts of a binary file by XPath/JSONPath</source>
         <translation>Trouve des nombres dans les octets (entiers, flottants, plages) ou des parties d'un fichier binaire par XPath/JSONPath</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1001" />
+        <location filename="../src/app/MainWindow.cpp" line="1016" />
         <source>&amp;YARA Rules...</source>
         <translation>Règles &amp;YARA...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1003" />
+        <location filename="../src/app/MainWindow.cpp" line="1018" />
         <source>Runs YARA rules over the document and lists the matches</source>
         <translation>Exécute des règles YARA sur le document et liste les correspondances</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1005" />
+        <location filename="../src/app/MainWindow.cpp" line="1020" />
         <source>&amp;Go To...</source>
         <translation>&amp;Atteindre...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1012" />
+        <location filename="../src/app/MainWindow.cpp" line="1027" />
         <source>There is no bracket with a match at the cursor.</source>
         <translation>Aucune parenthèse avec sa correspondante au curseur.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1017" />
+        <location filename="../src/app/MainWindow.cpp" line="1032" />
         <source>Go To &amp;Matching Bracket</source>
         <translation>Aller à la parenthèse &amp;correspondante</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1018" />
+        <location filename="../src/app/MainWindow.cpp" line="1033" />
         <source>Select to Matching Brac&amp;ket</source>
         <translation>Sélectionner jusqu'à la parenthèse corres&amp;pondante</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1021" />
+        <location filename="../src/app/MainWindow.cpp" line="1036" />
         <source>Navigate &amp;Back</source>
         <translation>Naviguer en &amp;arrière</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1025" />
+        <location filename="../src/app/MainWindow.cpp" line="1040" />
         <source>Navigate &amp;Forward</source>
         <translation>Naviguer en a&amp;vant</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1031" />
+        <location filename="../src/app/MainWindow.cpp" line="1046" />
         <source>Go To &amp;Definition</source>
         <translation>Aller à la &amp;définition</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1040" />
+        <location filename="../src/app/MainWindow.cpp" line="1055" />
         <source>Search &amp;Results</source>
         <translation>&amp;Résultats de recherche</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1048" />
+        <location filename="../src/app/MainWindow.cpp" line="1063" />
         <source>&amp;View</source>
         <translation>&amp;Affichage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1051" />
+        <location filename="../src/app/MainWindow.cpp" line="1066" />
         <source>Command &amp;Palette...</source>
         <translation>&amp;Palette de commandes...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1056" />
+        <location filename="../src/app/MainWindow.cpp" line="1071" />
         <source>Tool &amp;Windows</source>
         <translation>&amp;Fenêtres d'outils</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1060" />
+        <location filename="../src/app/MainWindow.cpp" line="1075" />
         <source>&amp;Outline</source>
         <translation>&amp;Plan</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1065" />
+        <location filename="../src/app/MainWindow.cpp" line="1080" />
         <source>&amp;Folder Tree</source>
         <translation>Arborescence des &amp;dossiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1070" />
+        <location filename="../src/app/MainWindow.cpp" line="1085" />
         <source>Folder &amp;Comparison</source>
         <translation>&amp;Comparaison de dossiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1086" />
+        <location filename="../src/app/MainWindow.cpp" line="1101" />
         <source>Spelling and Grammar &amp;Errors</source>
         <translation>&amp;Fautes d'orthographe et de grammaire</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1087" />
+        <location filename="../src/app/MainWindow.cpp" line="1102" />
         <source>Shows the spelling and grammar mistakes of the document as a list</source>
         <translation>Affiche les fautes d'orthographe et de grammaire du document sous forme de liste</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1088" />
+        <location filename="../src/app/MainWindow.cpp" line="1103" />
         <source>S&amp;yntax Errors</source>
         <translation>Erreurs de s&amp;yntaxe</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1089" />
+        <location filename="../src/app/MainWindow.cpp" line="1104" />
         <source>Shows the syntax errors and warnings of the document as a list</source>
         <translation>Affiche les erreurs et avertissements de syntaxe du document sous forme de liste</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1108" />
+        <location filename="../src/app/MainWindow.cpp" line="1123" />
         <source>&amp;Strings</source>
         <translation>&amp;Chaînes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1111" />
+        <location filename="../src/app/MainWindow.cpp" line="1126" />
         <source>Lists the readable texts (ASCII, UTF-16) of the document, like the strings program</source>
         <translation>Liste les textes lisibles (ASCII, UTF-16) du document, comme le programme strings</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1114" />
+        <location filename="../src/app/MainWindow.cpp" line="1129" />
         <source>&amp;Disassembly</source>
         <translation>&amp;Désassemblage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1117" />
+        <location filename="../src/app/MainWindow.cpp" line="1132" />
         <source>Shows the x86/x64 instructions at the caret of the hex view; Enter follows jumps and calls</source>
         <translation>Affiche les instructions x86/x64 au curseur de la vue hexadécimale ; Entrée suit les sauts et appels</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1120" />
+        <location filename="../src/app/MainWindow.cpp" line="1135" />
         <source>&amp;Histogram</source>
         <translation>&amp;Histogramme</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1123" />
+        <location filename="../src/app/MainWindow.cpp" line="1138" />
         <source>How often each byte value occurs in the document or the selection, with the entropy</source>
         <translation>La fréquence de chaque valeur d'octet dans le document ou la sélection, avec l'entropie</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1125" />
+        <location filename="../src/app/MainWindow.cpp" line="1140" />
         <source>&amp;Patches</source>
         <translation>&amp;Correctifs</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1128" />
+        <location filename="../src/app/MainWindow.cpp" line="1143" />
         <source>Lists the bytes that differ from the file on disk; exports and imports patch files (IDA .dif, IPS)</source>
         <translation>Liste les octets qui diffèrent du fichier sur disque ; exporte et importe des fichiers de correctif (IDA .dif, IPS)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1142" />
+        <location filename="../src/app/MainWindow.cpp" line="1157" />
         <source>&amp;Labels and Structures</source>
         <translation>É&amp;tiquettes et structures</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1144" />
+        <location filename="../src/app/MainWindow.cpp" line="1159" />
         <source>Load &amp;Labels (IDA, Ghidra)...</source>
         <translation>Charger des &amp;étiquettes (IDA, Ghidra)...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1146" />
+        <location filename="../src/app/MainWindow.cpp" line="1161" />
         <source>Shows the names from a .map, .lst or symbol table export at their bytes in the hex view</source>
         <translation>Affiche les noms d'un .map, .lst ou d'un export de table des symboles à leurs octets dans la vue hexadécimale</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1152" />
-        <location filename="../src/app/MainWindow.cpp" line="1158" />
+        <location filename="../src/app/MainWindow.cpp" line="1167" />
+        <location filename="../src/app/MainWindow.cpp" line="1173" />
         <source>Load Labels</source>
         <translation>Charger des étiquettes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1153" />
+        <location filename="../src/app/MainWindow.cpp" line="1168" />
         <source>Symbol files (*.map *.lst *.csv *.txt *.sym);;All files (*)</source>
         <translation>Fichiers de symboles (*.map *.lst *.csv *.txt *.sym);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1162" />
+        <location filename="../src/app/MainWindow.cpp" line="1177" />
         <source>Remove Labels</source>
         <translation>Supprimer les étiquettes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1170" />
+        <location filename="../src/app/MainWindow.cpp" line="1185" />
         <source>Apply S&amp;tructure / Template...</source>
         <translation>Appliquer une s&amp;tructure / un modèle...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1172" />
+        <location filename="../src/app/MainWindow.cpp" line="1187" />
         <source>Shows the bytes as C structures or an 010 Editor template (.bt), from the caret or the start</source>
         <translation>Affiche les octets comme structures C ou modèle 010 Editor (.bt), depuis le curseur ou le début</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1177" />
-        <location filename="../src/app/MainWindow.cpp" line="7245" />
+        <location filename="../src/app/MainWindow.cpp" line="1192" />
+        <location filename="../src/app/MainWindow.cpp" line="7593" />
         <source>Remove Structures</source>
         <translation>Supprimer les structures</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1186" />
+        <location filename="../src/app/MainWindow.cpp" line="1203" />
+        <source>&amp;Formatted View</source>
+        <translation>&amp;Vue mise en forme</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="1205" />
+        <source>Markdown rendered, CSV in columns, long JSON and XML lines indented. Off: the text exactly as it is in the file</source>
+        <translation>Markdown rendu, CSV en colonnes, longues lignes JSON et XML indentées. Désactivé : le texte exactement tel qu'il est dans le fichier</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="1209" />
         <source>&amp;Word Wrap</source>
         <translation>&amp;Retour à la ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1189" />
+        <location filename="../src/app/MainWindow.cpp" line="1212" />
         <source>&amp;Off</source>
         <translation>&amp;Désactivé</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1190" />
+        <location filename="../src/app/MainWindow.cpp" line="1213" />
         <source>At the &amp;Window Width</source>
         <translation>À la largeur de la &amp;fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1191" />
+        <location filename="../src/app/MainWindow.cpp" line="1214" />
         <source>At the &amp;Page Width</source>
         <translation>À la largeur de &amp;page</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1200" />
         <source>&amp;Format Automatically</source>
-        <translation>&amp;Mise en forme automatique</translation>
+        <translation type="vanished">&amp;Mise en forme automatique</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1209" />
+        <location filename="../src/app/MainWindow.cpp" line="1229" />
         <source>&amp;Folding</source>
         <translation>&amp;Pliage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1221" />
+        <location filename="../src/app/MainWindow.cpp" line="1241" />
         <source>&amp;Fold Current Level</source>
         <translation>&amp;Plier le niveau actuel</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1221" />
+        <location filename="../src/app/MainWindow.cpp" line="1241" />
         <source>Ctrl+Alt+F</source>
         <translation>Ctrl+Alt+F</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1223" />
+        <location filename="../src/app/MainWindow.cpp" line="1243" />
         <source>&amp;Unfold Current Level</source>
         <translation>&amp;Déplier le niveau actuel</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1223" />
+        <location filename="../src/app/MainWindow.cpp" line="1243" />
         <source>Ctrl+Alt+Shift+F</source>
         <translation>Ctrl+Alt+Shift+F</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1226" />
+        <location filename="../src/app/MainWindow.cpp" line="1246" />
         <source>Fold &amp;All</source>
         <translation>Tout &amp;plier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1226" />
+        <location filename="../src/app/MainWindow.cpp" line="1246" />
         <source>Alt+0</source>
         <translation>Alt+0</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1227" />
+        <location filename="../src/app/MainWindow.cpp" line="1247" />
         <source>U&amp;nfold All</source>
         <translation>Tout dé&amp;plier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1227" />
+        <location filename="../src/app/MainWindow.cpp" line="1247" />
         <source>Alt+Shift+0</source>
         <translation>Alt+Shift+0</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1230" />
+        <location filename="../src/app/MainWindow.cpp" line="1250" />
         <source>&amp;Invisible Characters</source>
         <translation>Caractères &amp;invisibles</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1231" />
+        <location filename="../src/app/MainWindow.cpp" line="1251" />
         <source>Show &amp;Spaces and Tabs</source>
         <translation>Afficher les &amp;espaces et tabulations</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1233" />
+        <location filename="../src/app/MainWindow.cpp" line="1253" />
         <source>Show &amp;Line Endings</source>
         <translation>Afficher les &amp;fins de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1235" />
+        <location filename="../src/app/MainWindow.cpp" line="1255" />
         <source>Show &amp;Control Characters</source>
         <translation>Afficher les caractères de &amp;contrôle</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1238" />
+        <location filename="../src/app/MainWindow.cpp" line="1258" />
         <source>Show &amp;All Characters</source>
         <translation>Afficher &amp;tous les caractères</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1247" />
+        <location filename="../src/app/MainWindow.cpp" line="1267" />
         <source>&amp;Show</source>
         <translation>&amp;Afficher</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1249" />
+        <location filename="../src/app/MainWindow.cpp" line="1269" />
         <source>Show Line &amp;Numbers</source>
         <translation>Afficher les &amp;numéros de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1251" />
+        <location filename="../src/app/MainWindow.cpp" line="1271" />
+        <source>Line Numbers in the &amp;Reading View</source>
+        <translation>Numéros de ligne dans le mode &amp;lecture</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="1273" />
         <source>Show Page &amp;Guide</source>
         <translation>Afficher le &amp;guide de page</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1253" />
+        <location filename="../src/app/MainWindow.cpp" line="1275" />
         <source>Show &amp;Minimap</source>
         <translation>Afficher la &amp;mini-carte</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1254" />
+        <location filename="../src/app/MainWindow.cpp" line="1276" />
         <source>Show N&amp;otes Column</source>
         <translation>Afficher la colonne des n&amp;otes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1256" />
+        <location filename="../src/app/MainWindow.cpp" line="1278" />
         <source>Show Hints (&amp;Unknown Variables ...)</source>
         <translation>Afficher les indices (variables &amp;inconnues ...)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1258" />
+        <location filename="../src/app/MainWindow.cpp" line="1280" />
         <source>Show &amp;Parameter Names</source>
         <translation>Afficher les noms des &amp;paramètres</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1286" />
+        <location filename="../src/app/MainWindow.cpp" line="1307" />
         <source>&amp;Text View</source>
         <translation>Vue &amp;texte</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1287" />
+        <location filename="../src/app/MainWindow.cpp" line="1308" />
+        <source>&amp;Reading View</source>
+        <translation>Mode &amp;lecture</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="1309" />
         <source>&amp;Hex View</source>
         <translation>Vue &amp;hexadécimale</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1288" />
+        <location filename="../src/app/MainWindow.cpp" line="1310" />
         <source>Text and Hex &amp;Side by Side</source>
         <translation>Texte et hex &amp;côte à côte</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1301" />
+        <location filename="../src/app/MainWindow.cpp" line="1323" />
         <source>Split &amp;Editor</source>
         <translation>Diviser l'&amp;éditeur</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1095" />
+        <location filename="../src/app/MainWindow.cpp" line="1110" />
         <source>Data &amp;Inspector</source>
         <translation>&amp;Inspecteur de données</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1307" />
+        <location filename="../src/app/MainWindow.cpp" line="729" />
+        <source>Opens a file on the web (http, https: its source, read-only) or on a server (ftp, ftps, sftp: saving uploads it)</source>
+        <translation>Ouvre un fichier du Web (http, https : sa source, en lecture seule) ou d'un serveur (ftp, ftps, sftp : l'enregistrer le téléverse)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="1329" />
         <source>&amp;Zoom</source>
         <translation>&amp;Zoom</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1309" />
+        <location filename="../src/app/MainWindow.cpp" line="1331" />
         <source>&amp;Full Screen</source>
         <translation>&amp;Plein écran</translation>
     </message>
@@ -10379,273 +10477,278 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
         <translation type="vanished">Pro&amp;fils de paramètres...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1329" />
+        <location filename="../src/app/MainWindow.cpp" line="1351" />
         <source>&amp;Keyboard Shortcuts...</source>
         <translation>Raccourcis &amp;clavier...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1336" />
+        <location filename="../src/app/MainWindow.cpp" line="1358" />
         <source>F&amp;ormat</source>
         <translation>F&amp;ormat</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1339" />
+        <location filename="../src/app/MainWindow.cpp" line="1361" />
         <source>&amp;Encoding</source>
         <translation>&amp;Encodage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1341" />
+        <location filename="../src/app/MainWindow.cpp" line="1363" />
         <source>&amp;Convert To</source>
         <translation>&amp;Convertir en</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1344" />
+        <location filename="../src/app/MainWindow.cpp" line="1366" />
         <source>%1 (Western European)</source>
         <translation>%1 (Europe occidentale)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1345" />
+        <location filename="../src/app/MainWindow.cpp" line="1367" />
         <source>%1 (Latin-1)</source>
         <translation>%1 (Latin-1)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1346" />
+        <location filename="../src/app/MainWindow.cpp" line="1368" />
         <source>%1 (Latin-9, with the euro sign)</source>
         <translation>%1 (Latin-9, avec le signe euro)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1347" />
+        <location filename="../src/app/MainWindow.cpp" line="1369" />
         <source>%1 (DOS, Western European)</source>
         <translation>%1 (DOS, Europe occidentale)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1348" />
+        <location filename="../src/app/MainWindow.cpp" line="1370" />
         <source>%1 (DOS, with the euro sign)</source>
         <translation>%1 (DOS, avec le signe euro)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1349" />
+        <location filename="../src/app/MainWindow.cpp" line="1371" />
         <source>%1 (DOS, US)</source>
         <translation>%1 (DOS, États-Unis)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1350" />
+        <location filename="../src/app/MainWindow.cpp" line="1372" />
         <source>%1 (IBM mainframe, German)</source>
         <translation>%1 (mainframe IBM, allemand)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1351" />
+        <location filename="../src/app/MainWindow.cpp" line="1373" />
         <source>%1 (IBM mainframe, US/Canada)</source>
         <translation>%1 (mainframe IBM, États-Unis/Canada)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1352" />
+        <location filename="../src/app/MainWindow.cpp" line="1374" />
         <source>%1 (IBM mainframe, US with the euro sign)</source>
         <translation>%1 (mainframe IBM, États-Unis avec le signe euro)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1353" />
+        <location filename="../src/app/MainWindow.cpp" line="1375" />
         <source>%1 (IBM mainframe, international)</source>
         <translation>%1 (mainframe IBM, international)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1373" />
+        <location filename="../src/app/MainWindow.cpp" line="1395" />
         <source>&amp;Language</source>
         <translation>&amp;Langage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1378" />
+        <location filename="../src/app/MainWindow.cpp" line="1400" />
         <source>&amp;Tools</source>
         <translation>&amp;Outils</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1381" />
+        <location filename="../src/app/MainWindow.cpp" line="1403" />
         <source>&amp;Calculator</source>
         <translation>&amp;Calculatrice</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1384" />
+        <location filename="../src/app/MainWindow.cpp" line="1406" />
         <source>A programmer's calculator: C expressions, hex/decimal/binary, bits, values from the document</source>
         <translation>Une calculatrice de programmeur : expressions C, hex/décimal/binaire, bits, valeurs du document</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1387" />
+        <location filename="../src/app/MainWindow.cpp" line="1409" />
         <source>Selection &amp;to Calculator</source>
         <translation>Sélection vers la calcu&amp;latrice</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1390" />
+        <location filename="../src/app/MainWindow.cpp" line="1412" />
         <source>Puts the selected bytes' value (hex view) or the selected text (an expression) into the calculator</source>
         <translation>Met dans la calculatrice la valeur des octets sélectionnés (vue hexadécimale) ou le texte sélectionné (une expression)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1391" />
+        <location filename="../src/app/MainWindow.cpp" line="1413" />
         <source>C&amp;alculate Selection</source>
         <translation>C&amp;alculer la sélection</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1394" />
+        <location filename="../src/app/MainWindow.cpp" line="1416" />
         <source>Replaces the selected expression (e.g. 0x400 * 3) with its result</source>
         <translation>Remplace l'expression sélectionnée (p. ex. 0x400 * 3) par son résultat</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1400" />
+        <location filename="../src/app/MainWindow.cpp" line="1422" />
         <source>&amp;Plugins</source>
         <translation>&amp;Extensions</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1418" />
+        <location filename="../src/app/MainWindow.cpp" line="1440" />
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1466" />
+        <location filename="../src/app/MainWindow.cpp" line="1488" />
         <source>Plugin &amp;Manager...</source>
         <translation>&amp;Gestionnaire d'extensions...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1470" />
+        <location filename="../src/app/MainWindow.cpp" line="1492" />
         <source>&amp;Window</source>
         <translation>Fe&amp;nêtre</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1479" />
+        <location filename="../src/app/MainWindow.cpp" line="1501" />
         <source>&amp;Help</source>
         <translation>&amp;Aide</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1480" />
+        <location filename="../src/app/MainWindow.cpp" line="1502" />
+        <source>&amp;User Manual</source>
+        <translation>&amp;Manuel d'utilisation</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="1507" />
         <source>&amp;About w+</source>
         <translation>À &amp;propos de w+</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1512" />
+        <location filename="../src/app/MainWindow.cpp" line="1539" />
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1529" />
+        <location filename="../src/app/MainWindow.cpp" line="1556" />
         <source>Sort by Column A-Z</source>
         <translation>Trier par colonne A-Z</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1533" />
+        <location filename="../src/app/MainWindow.cpp" line="1560" />
         <source>Sorts the rows by the column of the cursor (numbers and dates by value); the header row stays on top</source>
         <translation>Trie les lignes selon la colonne du curseur (nombres et dates par valeur) ; la ligne d'en-tête reste en haut</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1535" />
+        <location filename="../src/app/MainWindow.cpp" line="1562" />
         <source>Sort by Column Z-A</source>
         <translation>Trier par colonne Z-A</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1541" />
+        <location filename="../src/app/MainWindow.cpp" line="1568" />
         <source>Header Row</source>
         <translation>Ligne d'en-tête</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1545" />
+        <location filename="../src/app/MainWindow.cpp" line="1572" />
         <source>The first row holds the column titles (found automatically; switch it here for this file)</source>
         <translation>La première ligne contient les titres des colonnes (détectée automatiquement ; changez-la ici pour ce fichier)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1547" />
+        <location filename="../src/app/MainWindow.cpp" line="1574" />
         <source>Table View</source>
         <translation>Vue tableau</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1551" />
+        <location filename="../src/app/MainWindow.cpp" line="1578" />
         <source>Shows the rows as a table: sorting and filtering there change only the view; a double click edits a cell</source>
         <translation>Affiche les lignes sous forme de tableau : trier et filtrer n'y changent que la vue ; un double-clic modifie une cellule</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1574" />
+        <location filename="../src/app/MainWindow.cpp" line="1601" />
         <source>Path at the cursor: click to copy it, right-click to search with it</source>
         <translation>Chemin au curseur : cliquez pour le copier, clic droit pour rechercher avec</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1583" />
+        <location filename="../src/app/MainWindow.cpp" line="1610" />
         <source>&amp;Copy Path</source>
         <translation>&amp;Copier le chemin</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1584" />
+        <location filename="../src/app/MainWindow.cpp" line="1611" />
         <source>&amp;Search with This Path...</source>
         <translation>&amp;Rechercher avec ce chemin...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1592" />
+        <location filename="../src/app/MainWindow.cpp" line="1619" />
         <source>Format: click to choose another one</source>
         <translation>Format : cliquez pour en choisir un autre</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1612" />
-        <location filename="../src/app/MainWindow.cpp" line="5122" />
+        <location filename="../src/app/MainWindow.cpp" line="1639" />
+        <location filename="../src/app/MainWindow.cpp" line="5185" />
         <source>Line endings: click to convert</source>
         <translation>Fins de ligne : cliquez pour convertir</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1630" />
+        <location filename="../src/app/MainWindow.cpp" line="1657" />
         <source>Encoding: click to interpret or convert</source>
         <translation>Encodage : cliquez pour interpréter ou convertir</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1636" />
+        <location filename="../src/app/MainWindow.cpp" line="1663" />
         <source>Spelling: no dictionary</source>
         <translation>Orthographe : pas de dictionnaire</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1637" />
+        <location filename="../src/app/MainWindow.cpp" line="1664" />
         <source>No dictionary is installed: click to download one</source>
         <translation>Aucun dictionnaire n'est installé : cliquez pour en télécharger un</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1644" />
+        <location filename="../src/app/MainWindow.cpp" line="1671" />
         <source>Read-only</source>
         <translation>Lecture seule</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1645" />
+        <location filename="../src/app/MainWindow.cpp" line="1672" />
         <source>The document is write-protected: click to allow editing</source>
         <translation>Le document est protégé en écriture : cliquez pour autoriser la modification</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1652" />
+        <location filename="../src/app/MainWindow.cpp" line="1679" />
         <source>Following</source>
         <translation>Suivi</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1653" />
+        <location filename="../src/app/MainWindow.cpp" line="1680" />
         <source>New data in the file is shown as it comes: click to stop following</source>
         <translation>Les nouvelles données du fichier s'affichent à leur arrivée : cliquez pour arrêter le suivi</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1660" />
+        <location filename="../src/app/MainWindow.cpp" line="1687" />
         <source>The active environment of the API menu</source>
         <translation>L'environnement actif du menu API</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1705" />
+        <location filename="../src/app/MainWindow.cpp" line="1732" />
         <source>%1 words | %2 characters</source>
         <translation>%1 mots | %2 caractères</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1720" />
+        <location filename="../src/app/MainWindow.cpp" line="1747" />
         <source>No environment</source>
         <translation>Aucun environnement</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1720" />
+        <location filename="../src/app/MainWindow.cpp" line="1747" />
         <source>Environment: %1</source>
         <translation>Environnement : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1777" />
+        <location filename="../src/app/MainWindow.cpp" line="1806" />
         <source>Secret Storage</source>
         <translation>Stockage des secrets</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1778" />
+        <location filename="../src/app/MainWindow.cpp" line="1807" />
         <source>The secrets could not be moved; the storage stays as it was.
 
 %1</source>
@@ -10654,243 +10757,243 @@ Entrée conserve le résultat ; Haut/Bas parcourent l'historique.</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2080" />
+        <location filename="../src/app/MainWindow.cpp" line="2109" />
         <source>The hex view shows the text as UTF-8; the file is stored as %1.</source>
         <translation>La vue hexadécimale affiche le texte en UTF-8 ; le fichier est enregistré en %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2082" />
+        <location filename="../src/app/MainWindow.cpp" line="2111" />
         <source>The byte order mark (%1) at the start of the file is not shown; offsets count after it.</source>
         <translation>La marque d'ordre des octets (%1) au début du fichier n'est pas affichée ; les décalages comptent après elle.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2315" />
+        <location filename="../src/app/MainWindow.cpp" line="2355" />
         <source>new %1</source>
         <translation>nouveau %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2343" />
-        <location filename="../src/app/MainWindow.cpp" line="6509" />
+        <location filename="../src/app/MainWindow.cpp" line="2383" />
+        <location filename="../src/app/MainWindow.cpp" line="6572" />
         <source>Open File</source>
         <translation>Ouvrir un fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2344" />
+        <location filename="../src/app/MainWindow.cpp" line="2384" />
         <source>Cannot open %1:
 %2</source>
         <translation>Impossible d'ouvrir %1 :
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2401" />
-        <location filename="../src/app/MainWindow.cpp" line="2431" />
+        <location filename="../src/app/MainWindow.cpp" line="2441" />
+        <location filename="../src/app/MainWindow.cpp" line="2471" />
         <source>Print</source>
         <translation>Imprimer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2402" />
+        <location filename="../src/app/MainWindow.cpp" line="2442" />
         <source>The document is too large to be printed (more than %1 MB).</source>
         <translation>Le document est trop grand pour être imprimé (plus de %1 Mo).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2422" />
+        <location filename="../src/app/MainWindow.cpp" line="2462" />
         <source>Printing...</source>
         <translation>Impression...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2422" />
+        <location filename="../src/app/MainWindow.cpp" line="2462" />
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2431" />
+        <location filename="../src/app/MainWindow.cpp" line="2471" />
         <source>The printer could not be used.</source>
         <translation>L'imprimante n'a pas pu être utilisée.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2443" />
+        <location filename="../src/app/MainWindow.cpp" line="2483" />
         <source>Print Preview - %1</source>
         <translation>Aperçu avant impression - %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2459" />
+        <location filename="../src/app/MainWindow.cpp" line="2499" />
         <source>Import Intel HEX / S-Record / Base64</source>
         <translation>Importer Intel HEX / S-Record / Base64</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2460" />
+        <location filename="../src/app/MainWindow.cpp" line="2500" />
         <source>Intel HEX (*.hex *.ihx *.ihex *.h86 *.mcs);;Motorola S-Records (*.s19 *.s28 *.s37 *.srec *.mot *.s *.sx);;Base64 (*.b64 *.base64 *.pem *.txt);;All files (*)</source>
         <translation>Intel HEX (*.hex *.ihx *.ihex *.h86 *.mcs);;Motorola S-Records (*.s19 *.s28 *.s37 *.srec *.mot *.s *.sx);;Base64 (*.b64 *.base64 *.pem *.txt);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2467" />
+        <location filename="../src/app/MainWindow.cpp" line="2507" />
         <source>Import</source>
         <translation>Importer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2474" />
+        <location filename="../src/app/MainWindow.cpp" line="2514" />
         <source>%1 is too large to import.</source>
         <translation>%1 est trop grand pour être importé.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2476" />
+        <location filename="../src/app/MainWindow.cpp" line="2516" />
         <source>%1 could not be read.</source>
         <translation>%1 n'a pas pu être lu.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2480" />
+        <location filename="../src/app/MainWindow.cpp" line="2520" />
         <source>%1 is neither Intel HEX, S-Records nor Base64.</source>
         <translation>%1 n'est ni Intel HEX, ni S-Records, ni Base64.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2485" />
+        <location filename="../src/app/MainWindow.cpp" line="2525" />
         <source>%1, line %2: %3</source>
         <translation>%1, ligne %2 : %3</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2486" />
-        <location filename="../src/app/MainWindow.cpp" line="3054" />
-        <location filename="../src/app/MainWindow.cpp" line="5980" />
+        <location filename="../src/app/MainWindow.cpp" line="2526" />
+        <location filename="../src/app/MainWindow.cpp" line="3113" />
         <location filename="../src/app/MainWindow.cpp" line="6043" />
+        <location filename="../src/app/MainWindow.cpp" line="6106" />
         <source>%1: %2</source>
         <translation>%1 : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2495" />
+        <location filename="../src/app/MainWindow.cpp" line="2535" />
         <source>%1: %L2 bytes</source>
         <translation>%1 : %L2 octets</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2497" />
+        <location filename="../src/app/MainWindow.cpp" line="2537" />
         <source> from address 0x%1</source>
         <translation> à partir de l'adresse 0x%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2499" />
+        <location filename="../src/app/MainWindow.cpp" line="2539" />
         <source>, %L1 bytes between the records filled with FF</source>
         <translation>, %L1 octets entre les enregistrements remplis de FF</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2501" />
+        <location filename="../src/app/MainWindow.cpp" line="2541" />
         <source>, start address 0x%1</source>
         <translation>, adresse de départ 0x%1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2528" />
-        <location filename="../src/app/MainWindow.cpp" line="2537" />
-        <location filename="../src/app/MainWindow.cpp" line="2555" />
+        <location filename="../src/app/MainWindow.cpp" line="2568" />
+        <location filename="../src/app/MainWindow.cpp" line="2577" />
+        <location filename="../src/app/MainWindow.cpp" line="2595" />
         <source>Export</source>
         <translation>Exporter</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2528" />
+        <location filename="../src/app/MainWindow.cpp" line="2568" />
         <source>More than %L1 MB cannot be exported as text.</source>
         <translation>Plus de %L1 Mo ne peuvent pas être exportés en texte.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2547" />
+        <location filename="../src/app/MainWindow.cpp" line="2587" />
         <source>Export as %1</source>
         <translation>Exporter en %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2548" />
+        <location filename="../src/app/MainWindow.cpp" line="2588" />
         <source>%1 files (*.%2);;All files (*)</source>
         <translation>Fichiers %1 (*.%2);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2555" />
-        <location filename="../src/app/MainWindow.cpp" line="2593" />
-        <location filename="../src/app/MainWindow.cpp" line="2690" />
+        <location filename="../src/app/MainWindow.cpp" line="2595" />
+        <location filename="../src/app/MainWindow.cpp" line="2633" />
+        <location filename="../src/app/MainWindow.cpp" line="2730" />
         <source>%1 could not be written.</source>
         <translation>%1 n'a pas pu être écrit.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2558" />
-        <location filename="../src/app/MainWindow.cpp" line="2595" />
-        <location filename="../src/app/MainWindow.cpp" line="2692" />
+        <location filename="../src/app/MainWindow.cpp" line="2598" />
+        <location filename="../src/app/MainWindow.cpp" line="2635" />
+        <location filename="../src/app/MainWindow.cpp" line="2732" />
         <source>Exported %1</source>
         <translation>%1 exporté</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2573" />
-        <location filename="../src/app/MainWindow.cpp" line="2593" />
+        <location filename="../src/app/MainWindow.cpp" line="2613" />
+        <location filename="../src/app/MainWindow.cpp" line="2633" />
         <source>Export as PDF</source>
         <translation>Exporter en PDF</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2573" />
+        <location filename="../src/app/MainWindow.cpp" line="2613" />
         <source>PDF files (*.pdf)</source>
         <translation>Fichiers PDF (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2606" />
+        <location filename="../src/app/MainWindow.cpp" line="2646" />
         <source>The document is too large for the HTML export (at most %1 MB).</source>
         <translation>Le document est trop grand pour l'export HTML (au plus %1 Mo).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2619" />
-        <location filename="../src/app/MainWindow.cpp" line="2672" />
-        <location filename="../src/app/MainWindow.cpp" line="2690" />
+        <location filename="../src/app/MainWindow.cpp" line="2659" />
+        <location filename="../src/app/MainWindow.cpp" line="2712" />
+        <location filename="../src/app/MainWindow.cpp" line="2730" />
         <source>Export as HTML</source>
         <translation>Exporter en HTML</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2621" />
+        <location filename="../src/app/MainWindow.cpp" line="2661" />
         <source>As a page, rendered like on GitHub</source>
         <translation>En page, rendue comme sur GitHub</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2622" />
+        <location filename="../src/app/MainWindow.cpp" line="2662" />
         <source>As text in the editor's colors</source>
         <translation>En texte aux couleurs de l'éditeur</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2623" />
+        <location filename="../src/app/MainWindow.cpp" line="2663" />
         <source>Table of contents of the headings</source>
         <translation>Table des matières des titres</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2624" />
+        <location filename="../src/app/MainWindow.cpp" line="2664" />
         <source>Embed images (one file to pass on)</source>
         <translation>Intégrer les images (un seul fichier à transmettre)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2625" />
+        <location filename="../src/app/MainWindow.cpp" line="2665" />
         <source>Line numbers</source>
         <translation>Numéros de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2644" />
+        <location filename="../src/app/MainWindow.cpp" line="2684" />
         <source>The page has its style sheet inside and follows the reader's light or dark mode.</source>
         <translation>La page contient sa feuille de style et suit le mode clair ou sombre du lecteur.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2653" />
+        <location filename="../src/app/MainWindow.cpp" line="2693" />
         <source>Export...</source>
         <translation>Exporter...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2672" />
+        <location filename="../src/app/MainWindow.cpp" line="2712" />
         <source>Web pages (*.html *.htm)</source>
         <translation>Pages web (*.html *.htm)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2714" />
+        <location filename="../src/app/MainWindow.cpp" line="2754" />
         <source>File Associations</source>
         <translation>Associations de fichiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2726" />
+        <location filename="../src/app/MainWindow.cpp" line="2766" />
         <source>Internet Access</source>
         <translation>Accès à Internet</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2727" />
+        <location filename="../src/app/MainWindow.cpp" line="2767" />
         <source>Does this computer have access to the Internet?</source>
         <translation>Cet ordinateur a-t-il accès à Internet ?</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2728" />
+        <location filename="../src/app/MainWindow.cpp" line="2768" />
         <source>In offline mode w+ never connects to the Internet by itself: spelling dictionaries are not downloaded (German and English come with w+) and "Search on the Internet" is hidden. API requests work in both modes.
 
 You can change this later in Preferences &gt; Network.</source>
@@ -10899,175 +11002,190 @@ You can change this later in Preferences &gt; Network.</source>
 Vous pouvez changer cela plus tard dans Préférences &gt; Réseau.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2732" />
+        <location filename="../src/app/MainWindow.cpp" line="2772" />
         <source>&amp;Online</source>
         <translation>&amp;En ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2733" />
+        <location filename="../src/app/MainWindow.cpp" line="2773" />
         <source>O&amp;ffline Mode</source>
         <translation>Mode &amp;hors ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2783" />
+        <location filename="../src/app/MainWindow.cpp" line="2829" />
         <source>(no files yet)</source>
         <translation>(pas encore de fichiers)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2785" />
+        <location filename="../src/app/MainWindow.cpp" line="2831" />
         <source>&amp;Clear List</source>
         <translation>&amp;Effacer la liste</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2797" />
+        <location filename="../src/app/MainWindow.cpp" line="2843" />
         <source>Open</source>
         <translation>Ouvrir</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2809" />
-        <location filename="../src/app/MainWindow.cpp" line="2870" />
+        <location filename="../src/app/MainWindow.cpp" line="2855" />
+        <location filename="../src/app/MainWindow.cpp" line="2929" />
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2809" />
-        <location filename="../src/app/MainWindow.cpp" line="2837" />
-        <location filename="../src/app/MainWindow.cpp" line="2870" />
+        <location filename="../src/app/MainWindow.cpp" line="2855" />
+        <location filename="../src/app/MainWindow.cpp" line="2896" />
+        <location filename="../src/app/MainWindow.cpp" line="2929" />
         <source>Cannot save %1:
 %2</source>
         <translation>Impossible d'enregistrer %1 :
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2831" />
-        <location filename="../src/app/MainWindow.cpp" line="2836" />
+        <location filename="../src/app/MainWindow.cpp" line="2872" />
+        <source>The upload to %1 was cancelled.</source>
+        <translation>Le téléversement vers %1 a été annulé.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="2873" />
+        <source>The upload to %1 failed: %2</source>
+        <translation>Le téléversement vers %1 a échoué : %2</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="2876" />
+        <source>Uploaded to %1</source>
+        <translation>Téléversé vers %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="2890" />
+        <location filename="../src/app/MainWindow.cpp" line="2895" />
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2849" />
-        <location filename="../src/app/MainWindow.cpp" line="2863" />
+        <location filename="../src/app/MainWindow.cpp" line="2908" />
+        <location filename="../src/app/MainWindow.cpp" line="2922" />
         <source>Save Changes</source>
         <translation>Enregistrer les modifications</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2849" />
-        <location filename="../src/app/MainWindow.cpp" line="2863" />
+        <location filename="../src/app/MainWindow.cpp" line="2908" />
+        <location filename="../src/app/MainWindow.cpp" line="2922" />
         <source>Save changes to %1?</source>
         <translation>Enregistrer les modifications de %1 ?</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2943" />
+        <location filename="../src/app/MainWindow.cpp" line="3002" />
         <source>The version on disk was taken over; save to keep it.</source>
         <translation>La version sur disque a été reprise ; enregistrez pour la conserver.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2944" />
+        <location filename="../src/app/MainWindow.cpp" line="3003" />
         <source>Your version was kept; saving it overwrites the file.</source>
         <translation>Votre version a été conservée ; l'enregistrer écrase le fichier.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="2999" />
+        <location filename="../src/app/MainWindow.cpp" line="3058" />
         <source>%1 [%2]</source>
         <translation>%1 [%2]</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3039" />
+        <location filename="../src/app/MainWindow.cpp" line="3098" />
         <source>Send</source>
         <translation>Envoyer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3138" />
-        <location filename="../src/app/MainWindow.cpp" line="3179" />
-        <location filename="../src/app/MainWindow.cpp" line="3257" />
-        <location filename="../src/app/MainWindow.cpp" line="5447" />
-        <location filename="../src/app/MainWindow.cpp" line="5711" />
-        <location filename="../src/app/MainWindow.cpp" line="5971" />
+        <location filename="../src/app/MainWindow.cpp" line="3197" />
+        <location filename="../src/app/MainWindow.cpp" line="3238" />
+        <location filename="../src/app/MainWindow.cpp" line="3316" />
+        <location filename="../src/app/MainWindow.cpp" line="5510" />
+        <location filename="../src/app/MainWindow.cpp" line="5774" />
+        <location filename="../src/app/MainWindow.cpp" line="6034" />
         <source>The document is read-only.</source>
         <translation>Le document est en lecture seule.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3142" />
+        <location filename="../src/app/MainWindow.cpp" line="3201" />
         <source>The document is too large to be reformatted (at most %1 MB).</source>
         <translation>Le document est trop grand pour être remis en forme (au plus %1 Mo).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3151" />
+        <location filename="../src/app/MainWindow.cpp" line="3210" />
         <source>Apply Formatting</source>
         <translation>Appliquer la mise en forme</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3151" />
+        <location filename="../src/app/MainWindow.cpp" line="3210" />
         <source>Remove White Space</source>
         <translation>Supprimer les blancs</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3152" />
+        <location filename="../src/app/MainWindow.cpp" line="3211" />
         <source>The text cannot be reformatted: %1</source>
         <translation>Le texte ne peut pas être remis en forme : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3156" />
+        <location filename="../src/app/MainWindow.cpp" line="3215" />
         <source>The text is formatted like that already.</source>
         <translation>Le texte est déjà mis en forme ainsi.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3164" />
+        <location filename="../src/app/MainWindow.cpp" line="3223" />
         <source>Formatting applied (Ctrl+Z undoes it).</source>
         <translation>Mise en forme appliquée (Ctrl+Z l'annule).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3164" />
+        <location filename="../src/app/MainWindow.cpp" line="3223" />
         <source>White space removed (Ctrl+Z undoes it).</source>
         <translation>Blancs supprimés (Ctrl+Z l'annule).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3175" />
+        <location filename="../src/app/MainWindow.cpp" line="3234" />
         <source>Analyzing the columns...</source>
         <translation>Analyse des colonnes...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3183" />
+        <location filename="../src/app/MainWindow.cpp" line="3242" />
         <source>The document is too large to be sorted (at most %1 MB).</source>
         <translation>Le document est trop grand pour être trié (au plus %1 Mo).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3190" />
+        <location filename="../src/app/MainWindow.cpp" line="3249" />
         <source>Put the cursor into the column to sort by.</source>
         <translation>Placez le curseur dans la colonne de tri.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3204" />
+        <location filename="../src/app/MainWindow.cpp" line="3263" />
         <source>Sorted by column %1, Z-A.</source>
         <translation>Trié par la colonne %1, Z-A.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3204" />
+        <location filename="../src/app/MainWindow.cpp" line="3263" />
         <source>Sorted by column %1, A-Z.</source>
         <translation>Trié par la colonne %1, A-Z.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3262" />
+        <location filename="../src/app/MainWindow.cpp" line="3321" />
         <source>Analyzing the structure...</source>
         <translation>Analyse de la structure...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3276" />
+        <location filename="../src/app/MainWindow.cpp" line="3335" />
         <source>The document is too large for the structure analysis (see Preferences &gt; Performance).</source>
         <translation>Le document est trop grand pour l'analyse de structure (voir Préférences &gt; Performances).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3289" />
+        <location filename="../src/app/MainWindow.cpp" line="3348" />
         <source>Sort Keys</source>
         <translation>Trier les clés</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3293" />
+        <location filename="../src/app/MainWindow.cpp" line="3352" />
         <source>The keys are in this order already.</source>
         <translation>Les clés sont déjà dans cet ordre.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="3308" />
+        <location filename="../src/app/MainWindow.cpp" line="3367" />
         <source>%n key(s) moved (Ctrl+Z undoes it).</source>
         <translation>
             <numerusform>%n clé déplacée (Ctrl+Z l'annule).</numerusform>
@@ -11075,188 +11193,188 @@ Vous pouvez changer cela plus tard dans Préférences &gt; Réseau.</translation
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3605" />
+        <location filename="../src/app/MainWindow.cpp" line="3664" />
         <source>The proposal was taken over (Edit &gt; Undo takes it back).</source>
         <translation>La proposition a été reprise (Édition &gt; Annuler la retire).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3605" />
+        <location filename="../src/app/MainWindow.cpp" line="3664" />
         <source>The proposal was discarded.</source>
         <translation>La proposition a été rejetée.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3633" />
-        <location filename="../src/app/MainWindow.cpp" line="3704" />
-        <location filename="../src/app/MainWindow.cpp" line="4483" />
-        <location filename="../src/app/MainWindow.cpp" line="5518" />
+        <location filename="../src/app/MainWindow.cpp" line="3692" />
+        <location filename="../src/app/MainWindow.cpp" line="3763" />
+        <location filename="../src/app/MainWindow.cpp" line="4548" />
+        <location filename="../src/app/MainWindow.cpp" line="5581" />
         <source>Compare</source>
         <translation>Comparer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3633" />
-        <location filename="../src/app/MainWindow.cpp" line="3704" />
-        <location filename="../src/app/MainWindow.cpp" line="5518" />
+        <location filename="../src/app/MainWindow.cpp" line="3692" />
+        <location filename="../src/app/MainWindow.cpp" line="3763" />
+        <location filename="../src/app/MainWindow.cpp" line="5581" />
         <source>%1 could not be read: %2</source>
         <translation>%1 n'a pas pu être lu : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3638" />
+        <location filename="../src/app/MainWindow.cpp" line="3697" />
         <source>%1 (on disk)</source>
         <translation>%1 (sur disque)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3669" />
+        <location filename="../src/app/MainWindow.cpp" line="3728" />
         <source>&amp;Saved Version</source>
         <translation>Version &amp;enregistrée</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3673" />
+        <location filename="../src/app/MainWindow.cpp" line="3732" />
         <source>&amp;Clipboard</source>
         <translation>&amp;Presse-papiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3678" />
-        <location filename="../src/app/MainWindow.cpp" line="3681" />
+        <location filename="../src/app/MainWindow.cpp" line="3737" />
+        <location filename="../src/app/MainWindow.cpp" line="3740" />
         <source>Clipboard</source>
         <translation>Presse-papiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3683" />
+        <location filename="../src/app/MainWindow.cpp" line="3742" />
         <source>&amp;File...</source>
         <translation>&amp;Fichier...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3687" />
+        <location filename="../src/app/MainWindow.cpp" line="3746" />
         <source>Compare With</source>
         <translation>Comparer avec</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3792" />
-        <location filename="../src/app/MainWindow.cpp" line="3924" />
+        <location filename="../src/app/MainWindow.cpp" line="3851" />
+        <location filename="../src/app/MainWindow.cpp" line="3983" />
         <source>&amp;More Windows...</source>
         <translation>&amp;Plus de fenêtres...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3807" />
+        <location filename="../src/app/MainWindow.cpp" line="3866" />
         <source>Close &amp;Others</source>
         <translation>Fermer les &amp;autres</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3808" />
+        <location filename="../src/app/MainWindow.cpp" line="3867" />
         <source>Close All to the &amp;Left</source>
         <translation>Fermer tout à &amp;gauche</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3810" />
+        <location filename="../src/app/MainWindow.cpp" line="3869" />
         <source>Close All to the &amp;Right</source>
         <translation>Fermer tout à &amp;droite</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3819" />
+        <location filename="../src/app/MainWindow.cpp" line="3878" />
         <source>Un&amp;pin Tab</source>
         <translation>Dés&amp;épingler l'onglet</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3824" />
+        <location filename="../src/app/MainWindow.cpp" line="3883" />
         <source>Copy &amp;Full Path</source>
         <translation>Copier le chemin &amp;complet</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3825" />
+        <location filename="../src/app/MainWindow.cpp" line="3884" />
         <source>Copy File &amp;Name</source>
         <translation>Copier le &amp;nom du fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3827" />
+        <location filename="../src/app/MainWindow.cpp" line="3886" />
         <source>Open Containing &amp;Folder</source>
         <translation>Ouvrir le &amp;dossier parent</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3830" />
+        <location filename="../src/app/MainWindow.cpp" line="3889" />
         <source>Rena&amp;me...</source>
         <translation>Reno&amp;mmer...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3863" />
-        <location filename="../src/app/MainWindow.cpp" line="3869" />
-        <location filename="../src/app/MainWindow.cpp" line="3874" />
+        <location filename="../src/app/MainWindow.cpp" line="3922" />
+        <location filename="../src/app/MainWindow.cpp" line="3928" />
+        <location filename="../src/app/MainWindow.cpp" line="3933" />
         <source>Rename</source>
         <translation>Renommer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3863" />
+        <location filename="../src/app/MainWindow.cpp" line="3922" />
         <source>New name of %1:</source>
         <translation>Nouveau nom de %1 :</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3869" />
+        <location filename="../src/app/MainWindow.cpp" line="3928" />
         <source>The name must not contain a folder.</source>
         <translation>Le nom ne doit pas contenir de dossier.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3874" />
+        <location filename="../src/app/MainWindow.cpp" line="3933" />
         <source>Cannot rename %1:
 %2</source>
         <translation>Impossible de renommer %1 :
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3886" />
+        <location filename="../src/app/MainWindow.cpp" line="3945" />
         <source>&amp;Sort Tabs By</source>
         <translation>&amp;Trier les onglets par</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3889" />
+        <location filename="../src/app/MainWindow.cpp" line="3948" />
         <source>&amp;Name</source>
         <translation>&amp;Nom</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3890" />
+        <location filename="../src/app/MainWindow.cpp" line="3949" />
         <source>File &amp;Type</source>
         <translation>&amp;Type de fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3891" />
+        <location filename="../src/app/MainWindow.cpp" line="3950" />
         <source>&amp;Path</source>
         <translation>&amp;Chemin</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3892" />
+        <location filename="../src/app/MainWindow.cpp" line="3951" />
         <source>&amp;Opening Order</source>
         <translation>Ordre d'&amp;ouverture</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3893" />
+        <location filename="../src/app/MainWindow.cpp" line="3952" />
         <source>&amp;Last Used</source>
         <translation>&amp;Dernière utilisation</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="3894" />
+        <location filename="../src/app/MainWindow.cpp" line="3953" />
         <source>&amp;Unsaved Changes First</source>
         <translation>Modifications non enregistrées en &amp;premier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4075" />
+        <location filename="../src/app/MainWindow.cpp" line="4138" />
         <source>%1 was changed on disk since the last session. Your unsaved version was restored; saving it overwrites the file.</source>
         <translation>%1 a été modifié sur disque depuis la dernière session. Votre version non enregistrée a été restaurée ; l'enregistrer écrase le fichier.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4085" />
+        <location filename="../src/app/MainWindow.cpp" line="4148" />
         <source>%1 could not be reopened: %2</source>
         <translation>%1 n'a pas pu être rouvert : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4282" />
+        <location filename="../src/app/MainWindow.cpp" line="4347" />
         <source>w+ has unsaved documents.</source>
         <translation>w+ a des documents non enregistrés.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4285" />
+        <location filename="../src/app/MainWindow.cpp" line="4350" />
         <source>Shutting down</source>
         <translation>Arrêt</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4286" />
+        <location filename="../src/app/MainWindow.cpp" line="4351" />
         <source>These documents have unsaved changes that w+ does not keep automatically (larger than %1 MB):
 
 %2
@@ -11269,147 +11387,147 @@ Save them before shutting down?</source>
 Les enregistrer avant l'arrêt ?</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4291" />
+        <location filename="../src/app/MainWindow.cpp" line="4356" />
         <source>Cancel Shutdown</source>
         <translation>Annuler l'arrêt</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4398" />
+        <location filename="../src/app/MainWindow.cpp" line="4463" />
         <source>Allow Editing</source>
         <translation>Autoriser la modification</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4449" />
+        <location filename="../src/app/MainWindow.cpp" line="4514" />
         <source>%1 is large (%2), so it was opened read-only. Saving changes rewrites the whole file and needs %2 of free space on the drive (%3 free).</source>
         <translation>%1 est volumineux (%2), il a donc été ouvert en lecture seule. Enregistrer des modifications réécrit tout le fichier et nécessite %2 d'espace libre sur le disque (%3 libres).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4452" />
+        <location filename="../src/app/MainWindow.cpp" line="4517" />
         <source>unknown</source>
         <translation>inconnu</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4454" />
+        <location filename="../src/app/MainWindow.cpp" line="4519" />
         <source>There is not enough free space to save changes.</source>
         <translation>Il n'y a pas assez d'espace libre pour enregistrer les modifications.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4479" />
+        <location filename="../src/app/MainWindow.cpp" line="4544" />
         <source>Close Tab</source>
         <translation>Fermer l'onglet</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4485" />
+        <location filename="../src/app/MainWindow.cpp" line="4550" />
         <source>Shows your version and the one on disk side by side; the disk side follows further changes</source>
         <translation>Affiche votre version et celle du disque côte à côte ; le côté disque suit les modifications ultérieures</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4500" />
+        <location filename="../src/app/MainWindow.cpp" line="4565" />
         <source>Hide this notice (it comes back when the file changes again)</source>
         <translation>Masquer cet avis (il revient quand le fichier change à nouveau)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4667" />
+        <location filename="../src/app/MainWindow.cpp" line="4732" />
         <source>%1 was reloaded because another program changed it.</source>
         <translation>%1 a été rechargé car un autre programme l'a modifié.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4687" />
-        <location filename="../src/app/MainWindow.cpp" line="4773" />
+        <location filename="../src/app/MainWindow.cpp" line="4752" />
+        <location filename="../src/app/MainWindow.cpp" line="4838" />
         <source>Reload</source>
         <translation>Recharger</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4687" />
+        <location filename="../src/app/MainWindow.cpp" line="4752" />
         <source>Cannot reload %1:
 %2</source>
         <translation>Impossible de recharger %1 :
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4761" />
+        <location filename="../src/app/MainWindow.cpp" line="4826" />
         <source>%1 was deleted or renamed by another program.</source>
         <translation>%1 a été supprimé ou renommé par un autre programme.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4762" />
+        <location filename="../src/app/MainWindow.cpp" line="4827" />
         <source>Keep Content</source>
         <translation>Garder le contenu</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4763" />
+        <location filename="../src/app/MainWindow.cpp" line="4828" />
         <source>Keeps the text as an unsaved document; saving creates the file again.</source>
         <translation>Garde le texte comme document non enregistré ; l'enregistrer recrée le fichier.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4765" />
+        <location filename="../src/app/MainWindow.cpp" line="4830" />
         <source>%1 was changed by another program, and you have unsaved changes too.</source>
         <translation>%1 a été modifié par un autre programme, et vous avez aussi des modifications non enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4766" />
+        <location filename="../src/app/MainWindow.cpp" line="4831" />
         <source>Reload (discard my changes)</source>
         <translation>Recharger (abandonner mes modifications)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4767" />
+        <location filename="../src/app/MainWindow.cpp" line="4832" />
         <source>Keep My Version</source>
         <translation>Garder ma version</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4768" />
-        <location filename="../src/app/MainWindow.cpp" line="4775" />
+        <location filename="../src/app/MainWindow.cpp" line="4833" />
+        <location filename="../src/app/MainWindow.cpp" line="4840" />
         <source>Saving it overwrites the changes of the other program.</source>
         <translation>L'enregistrer écrase les modifications de l'autre programme.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4771" />
+        <location filename="../src/app/MainWindow.cpp" line="4836" />
         <source>Another program appended to %1.</source>
         <translation>Un autre programme a ajouté des données à %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4772" />
+        <location filename="../src/app/MainWindow.cpp" line="4837" />
         <source>%1 was changed by another program.</source>
         <translation>%1 a été modifié par un autre programme.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4774" />
+        <location filename="../src/app/MainWindow.cpp" line="4839" />
         <source>Keep This Version</source>
         <translation>Garder cette version</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4780" />
+        <location filename="../src/app/MainWindow.cpp" line="4845" />
         <source>Reload All Unchanged (%1)</source>
         <translation>Recharger tous les non modifiés (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4994" />
+        <location filename="../src/app/MainWindow.cpp" line="5057" />
         <source>Cannot reload %1: %2</source>
         <translation>Impossible de recharger %1 : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="4997" />
+        <location filename="../src/app/MainWindow.cpp" line="5060" />
         <source>%1 was replaced by a new file and loaded again.</source>
         <translation>%1 a été remplacé par un nouveau fichier et rechargé.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5046" />
+        <location filename="../src/app/MainWindow.cpp" line="5109" />
         <source>Indexing... %1 lines so far (read-only until finished)</source>
         <translation>Indexation... %1 lignes jusqu'ici (lecture seule jusqu'à la fin)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5049" />
-        <location filename="../src/app/MainWindow.cpp" line="5052" />
+        <location filename="../src/app/MainWindow.cpp" line="5112" />
+        <location filename="../src/app/MainWindow.cpp" line="5115" />
         <source>%1 lines</source>
         <translation>%1 lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5056" />
+        <location filename="../src/app/MainWindow.cpp" line="5119" />
         <source>Ln %1, Col %2</source>
         <translation>Ln %1, col %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5062" />
+        <location filename="../src/app/MainWindow.cpp" line="5125" />
         <source>%n cursor(s)</source>
         <translation>
             <numerusform>%n curseur</numerusform>
@@ -11417,27 +11535,27 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5070" />
+        <location filename="../src/app/MainWindow.cpp" line="5133" />
         <source>%1 chars</source>
         <translation>%1 caractères</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5074" />
+        <location filename="../src/app/MainWindow.cpp" line="5137" />
         <source>%1 bytes</source>
         <translation>%1 octets</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5075" />
+        <location filename="../src/app/MainWindow.cpp" line="5138" />
         <source>Sel %1 | %2 lines</source>
         <translation>Sél %1 | %2 lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5080" />
+        <location filename="../src/app/MainWindow.cpp" line="5143" />
         <source>%1+ matches</source>
         <translation>%1+ correspondances</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5081" />
+        <location filename="../src/app/MainWindow.cpp" line="5144" />
         <source>%n match(es)</source>
         <translation>
             <numerusform>%n correspondance</numerusform>
@@ -11445,112 +11563,112 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5091" />
+        <location filename="../src/app/MainWindow.cpp" line="5154" />
         <source>Offset 0x%1 (%2)</source>
         <translation>Décalage 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5095" />
+        <location filename="../src/app/MainWindow.cpp" line="5158" />
         <source>Sel %1 bytes</source>
         <translation>Sél %1 octets</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5097" />
-        <location filename="../src/app/MainWindow.cpp" line="5102" />
+        <location filename="../src/app/MainWindow.cpp" line="5160" />
+        <location filename="../src/app/MainWindow.cpp" line="5165" />
         <source>OVR</source>
         <translation>RFP</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5097" />
-        <location filename="../src/app/MainWindow.cpp" line="5102" />
+        <location filename="../src/app/MainWindow.cpp" line="5160" />
+        <location filename="../src/app/MainWindow.cpp" line="5165" />
         <source>INS</source>
         <translation>INS</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5098" />
-        <location filename="../src/app/MainWindow.cpp" line="5103" />
+        <location filename="../src/app/MainWindow.cpp" line="5161" />
+        <location filename="../src/app/MainWindow.cpp" line="5166" />
         <source>Overwrite mode (Insert switches)</source>
         <translation>Mode refrappe (Inser bascule)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5099" />
-        <location filename="../src/app/MainWindow.cpp" line="5104" />
+        <location filename="../src/app/MainWindow.cpp" line="5162" />
+        <location filename="../src/app/MainWindow.cpp" line="5167" />
         <source>Insert mode (Insert switches)</source>
         <translation>Mode insertion (Inser bascule)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5113" />
+        <location filename="../src/app/MainWindow.cpp" line="5176" />
         <source>Windows (CR LF)</source>
         <translation>Windows (CR LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5114" />
+        <location filename="../src/app/MainWindow.cpp" line="5177" />
         <source>Macintosh (CR)</source>
         <translation>Macintosh (CR)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5115" />
+        <location filename="../src/app/MainWindow.cpp" line="5178" />
         <source>Unix (LF)</source>
         <translation>Unix (LF)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5117" />
+        <location filename="../src/app/MainWindow.cpp" line="5180" />
         <source>Mixed (%1)</source>
         <translation>Mixte (%1)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5119" />
+        <location filename="../src/app/MainWindow.cpp" line="5182" />
         <source>The text has CR LF and LF line breaks; new lines get %1. Click to convert all line breaks to one kind.</source>
         <translation>Le texte contient des sauts de ligne CR LF et LF ; les nouvelles lignes reçoivent %1. Cliquez pour convertir tous les sauts de ligne en un seul type.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5130" />
+        <location filename="../src/app/MainWindow.cpp" line="5193" />
         <source>Plain text</source>
         <translation>Texte brut</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5132" />
-        <location filename="../src/app/MainWindow.cpp" line="5134" />
+        <location filename="../src/app/MainWindow.cpp" line="5195" />
+        <location filename="../src/app/MainWindow.cpp" line="5197" />
         <source>%1 · Schema: %2</source>
         <translation>%1 · Schéma : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5150" />
+        <location filename="../src/app/MainWindow.cpp" line="5213" />
         <source>(Index %1 of %2)</source>
         <translation>(Index %1 sur %2)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5160" />
+        <location filename="../src/app/MainWindow.cpp" line="5223" />
         <source>Indexing %1</source>
         <translation>Indexation de %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5181" />
+        <location filename="../src/app/MainWindow.cpp" line="5244" />
         <source>Saving %1</source>
         <translation>Enregistrement de %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5294" />
+        <location filename="../src/app/MainWindow.cpp" line="5357" />
         <source>Load</source>
         <translation>Charger</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5295" />
+        <location filename="../src/app/MainWindow.cpp" line="5358" />
         <source>Always From This Server</source>
         <translation>Toujours depuis ce serveur</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5302" />
+        <location filename="../src/app/MainWindow.cpp" line="5365" />
         <source>Do Not Load</source>
         <translation>Ne pas charger</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5319" />
+        <location filename="../src/app/MainWindow.cpp" line="5382" />
         <source>A document names a schema on %1. Loading it tells that server that the file was opened.</source>
         <translation>Un document indique un schéma sur %1. Le charger indique à ce serveur que le fichier a été ouvert.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="5453" />
+        <location filename="../src/app/MainWindow.cpp" line="5516" />
         <source>%n character(s) cannot be written in %1 and became "?".</source>
         <translation>
             <numerusform>%n caractère ne peut pas être écrit en %1 et est devenu « ? ».</numerusform>
@@ -11558,98 +11676,98 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5473" />
+        <location filename="../src/app/MainWindow.cpp" line="5536" />
         <source>Folder Comparison</source>
         <translation>Comparaison de dossiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5546" />
+        <location filename="../src/app/MainWindow.cpp" line="5609" />
         <source>Spelling and Grammar</source>
         <translation>Orthographe et grammaire</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5546" />
+        <location filename="../src/app/MainWindow.cpp" line="5609" />
         <source>Syntax Errors</source>
         <translation>Erreurs de syntaxe</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5635" />
+        <location filename="../src/app/MainWindow.cpp" line="5698" />
         <source>Strings</source>
         <translation>Chaînes</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5653" />
+        <location filename="../src/app/MainWindow.cpp" line="5716" />
         <source>Disassembly</source>
         <translation>Désassemblage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5706" />
+        <location filename="../src/app/MainWindow.cpp" line="5769" />
         <source>Byte operations work in the hex view.</source>
         <translation>Les opérations sur les octets fonctionnent dans la vue hexadécimale.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5731" />
-        <location filename="../src/app/MainWindow.cpp" line="5737" />
+        <location filename="../src/app/MainWindow.cpp" line="5794" />
+        <location filename="../src/app/MainWindow.cpp" line="5800" />
         <source>Byte Operations</source>
         <translation>Opérations sur les octets</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5731" />
+        <location filename="../src/app/MainWindow.cpp" line="5794" />
         <source>More than %L1 MB cannot be changed at once; select a part.</source>
         <translation>Plus de %L1 Mo ne peuvent pas être modifiés à la fois ; sélectionnez une partie.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5752" />
+        <location filename="../src/app/MainWindow.cpp" line="5815" />
         <source>Find Values</source>
         <translation>Rechercher des valeurs</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5804" />
+        <location filename="../src/app/MainWindow.cpp" line="5867" />
         <source>YARA Rules</source>
         <translation>Règles YARA</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5830" />
+        <location filename="../src/app/MainWindow.cpp" line="5893" />
         <source>%L1 matches highlighted.</source>
         <translation>%L1 correspondances mises en évidence.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5853" />
+        <location filename="../src/app/MainWindow.cpp" line="5916" />
         <source>Calculator</source>
         <translation>Calculatrice</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5859" />
+        <location filename="../src/app/MainWindow.cpp" line="5922" />
         <source>0x%1 is beyond the end of the document.</source>
         <translation>0x%1 est au-delà de la fin du document.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5967" />
+        <location filename="../src/app/MainWindow.cpp" line="6030" />
         <source>Select an expression in the text, e.g. 0x400 * 3.</source>
         <translation>Sélectionnez une expression dans le texte, p. ex. 0x400 * 3.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5985" />
+        <location filename="../src/app/MainWindow.cpp" line="6048" />
         <source>%1 = %2</source>
         <translation>%1 = %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="5994" />
+        <location filename="../src/app/MainWindow.cpp" line="6057" />
         <source>Histogram</source>
         <translation>Histogramme</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6017" />
+        <location filename="../src/app/MainWindow.cpp" line="6080" />
         <source>Apply Structure</source>
         <translation>Appliquer une structure</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6042" />
+        <location filename="../src/app/MainWindow.cpp" line="6105" />
         <source>%1: line %2: %3</source>
         <translation>%1 : ligne %2 : %3</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6046" />
+        <location filename="../src/app/MainWindow.cpp" line="6109" />
         <source>%1: %n part(s)</source>
         <translation>
             <numerusform>%1 : %n partie</numerusform>
@@ -11657,17 +11775,17 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6082" />
+        <location filename="../src/app/MainWindow.cpp" line="6145" />
         <source>The file cannot be read: %1</source>
         <translation>Le fichier ne peut pas être lu : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6089" />
+        <location filename="../src/app/MainWindow.cpp" line="6152" />
         <source>No names found. Supported: .map files of IDA and the Microsoft linker, IDA .lst listings, Ghidra's symbol table as CSV, and lines of "address name".</source>
         <translation>Aucun nom trouvé. Pris en charge : fichiers .map d'IDA et de l'éditeur de liens Microsoft, listings .lst d'IDA, la table des symboles de Ghidra en CSV et des lignes « adresse nom ».</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6106" />
+        <location filename="../src/app/MainWindow.cpp" line="6169" />
         <source>None of the %n name(s) lies in this file: is it the program the export belongs to?</source>
         <translation>
             <numerusform>Le nom (%n) ne se trouve pas dans ce fichier : est-ce le programme auquel appartient l'export ?</numerusform>
@@ -11675,7 +11793,7 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6114" />
+        <location filename="../src/app/MainWindow.cpp" line="6177" />
         <source>%n label(s) loaded</source>
         <translation>
             <numerusform>%n étiquette chargée</numerusform>
@@ -11683,7 +11801,7 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6116" />
+        <location filename="../src/app/MainWindow.cpp" line="6179" />
         <source>(%n outside the file)</source>
         <translation>
             <numerusform>(%n hors du fichier)</numerusform>
@@ -11691,132 +11809,132 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6150" />
+        <location filename="../src/app/MainWindow.cpp" line="6213" />
         <source>No open program contains the address 0x%1. Open the program (EXE, DLL, ELF) as well.</source>
         <translation>Aucun programme ouvert ne contient l'adresse 0x%1. Ouvrez aussi le programme (EXE, DLL, ELF).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6169" />
+        <location filename="../src/app/MainWindow.cpp" line="6232" />
         <source>Patches</source>
         <translation>Correctifs</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6187" />
+        <location filename="../src/app/MainWindow.cpp" line="6250" />
         <source>Select the text to check first.</source>
         <translation>Sélectionnez d'abord le texte à vérifier.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6192" />
+        <location filename="../src/app/MainWindow.cpp" line="6255" />
         <source>No dictionary is installed (Preferences &gt; Spelling).</source>
         <translation>Aucun dictionnaire n'est installé (Préférences &gt; Orthographe).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6193" />
+        <location filename="../src/app/MainWindow.cpp" line="6256" />
         <source>Spelling is still loading.</source>
         <translation>L'orthographe est encore en cours de chargement.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6206" />
+        <location filename="../src/app/MainWindow.cpp" line="6269" />
         <source>The selection is checked in %1.</source>
         <translation>La sélection est vérifiée en %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6228" />
+        <location filename="../src/app/MainWindow.cpp" line="6291" />
         <source>Folder</source>
         <translation>Dossier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6257" />
+        <location filename="../src/app/MainWindow.cpp" line="6320" />
         <source>Outline</source>
         <translation>Plan</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6278" />
+        <location filename="../src/app/MainWindow.cpp" line="6341" />
         <source>Character Table</source>
         <translation>Table des caractères</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6299" />
+        <location filename="../src/app/MainWindow.cpp" line="6362" />
         <source>Clipboard History</source>
         <translation>Historique du presse-papiers</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6320" />
+        <location filename="../src/app/MainWindow.cpp" line="6383" />
         <source>The clipboard history is empty.</source>
         <translation>L'historique du presse-papiers est vide.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6396" />
-        <location filename="../src/app/MainWindow.cpp" line="6433" />
-        <location filename="../src/app/MainWindow.cpp" line="6443" />
+        <location filename="../src/app/MainWindow.cpp" line="6459" />
+        <location filename="../src/app/MainWindow.cpp" line="6496" />
+        <location filename="../src/app/MainWindow.cpp" line="6506" />
         <source>Convert To</source>
         <translation>Convertir en</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6409" />
+        <location filename="../src/app/MainWindow.cpp" line="6472" />
         <source>Only for documents in a data format such as JSON, YAML, XML or INI.</source>
         <translation>Uniquement pour les documents dans un format de données comme JSON, YAML, XML ou INI.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6423" />
+        <location filename="../src/app/MainWindow.cpp" line="6486" />
         <source>The document is too large to be converted (at most %1 MB).</source>
         <translation>Le document est trop grand pour être converti (au plus %1 Mo).</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6433" />
+        <location filename="../src/app/MainWindow.cpp" line="6496" />
         <source>The %1 text cannot be read: %2</source>
         <translation>Le texte %1 ne peut pas être lu : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6443" />
+        <location filename="../src/app/MainWindow.cpp" line="6506" />
         <source>The data cannot be written as %1: %2</source>
         <translation>Les données ne peuvent pas être écrites en %1 : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6447" />
+        <location filename="../src/app/MainWindow.cpp" line="6510" />
         <source>Converted</source>
         <translation>Converti</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6450" />
+        <location filename="../src/app/MainWindow.cpp" line="6513" />
         <source>Converted to %1.</source>
         <translation>Converti en %1.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6451" />
+        <location filename="../src/app/MainWindow.cpp" line="6514" />
         <source>Converted to %1. %2</source>
         <translation>Converti en %1. %2</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6481" />
+        <location filename="../src/app/MainWindow.cpp" line="6544" />
         <source>Copied %1</source>
         <translation>%1 copié</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6533" />
-        <location filename="../src/app/MainWindow.cpp" line="6539" />
-        <location filename="../src/app/MainWindow.cpp" line="6551" />
+        <location filename="../src/app/MainWindow.cpp" line="6596" />
+        <location filename="../src/app/MainWindow.cpp" line="6602" />
+        <location filename="../src/app/MainWindow.cpp" line="6614" />
         <source>Encoding</source>
         <translation>Encodage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6534" />
+        <location filename="../src/app/MainWindow.cpp" line="6597" />
         <source>This document has not been saved yet. Use "Convert To" to change its encoding.</source>
         <translation>Ce document n'a pas encore été enregistré. Utilisez « Convertir en » pour changer son encodage.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6540" />
+        <location filename="../src/app/MainWindow.cpp" line="6603" />
         <source>To show %1 as %2 it must be read again from disk. Unsaved changes will be lost. Continue?</source>
         <translation>Pour afficher %1 en %2, il faut le relire depuis le disque. Les modifications non enregistrées seront perdues. Continuer ?</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6565" />
-        <location filename="../src/app/MainWindow.cpp" line="6575" />
+        <location filename="../src/app/MainWindow.cpp" line="6628" />
+        <location filename="../src/app/MainWindow.cpp" line="6638" />
         <source>Convert</source>
         <translation>Convertir</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="6566" />
+        <location filename="../src/app/MainWindow.cpp" line="6629" />
         <source>%n character(s) cannot be represented in %1 and will be replaced by "?". Convert anyway?</source>
         <translation>
             <numerusform>%n caractère ne peut pas être représenté en %1 et sera remplacé par « ? ». Convertir quand même ?</numerusform>
@@ -11824,173 +11942,265 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6777" />
+        <location filename="../src/app/MainWindow.cpp" line="6713" />
+        <source>User Manual</source>
+        <translation>Manuel d'utilisation</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="6714" />
+        <source>The user manual is missing: %1</source>
+        <translation>Le manuel d'utilisation est introuvable : %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="6931" />
         <source>Tabs: %1</source>
         <translation>Tabulations : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6778" />
+        <location filename="../src/app/MainWindow.cpp" line="6932" />
         <source>Spaces: %1</source>
         <translation>Espaces : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6783" />
+        <location filename="../src/app/MainWindow.cpp" line="6937" />
         <source>Indentation from .editorconfig</source>
         <translation>Indentation depuis .editorconfig</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6784" />
+        <location filename="../src/app/MainWindow.cpp" line="6938" />
         <source>Indentation chosen by you</source>
         <translation>Indentation choisie par vous</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6787" />
+        <location filename="../src/app/MainWindow.cpp" line="6941" />
         <source>Indentation detected from the text</source>
         <translation>Indentation détectée dans le texte</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6790" />
+        <location filename="../src/app/MainWindow.cpp" line="6944" />
         <source>Indentation from the settings (nothing indented yet)</source>
         <translation>Indentation des paramètres (rien n'est encore indenté)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6793" />
+        <location filename="../src/app/MainWindow.cpp" line="6947" />
         <source>%1: click to change or convert</source>
         <translation>%1 : cliquez pour modifier ou convertir</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6813" />
+        <location filename="../src/app/MainWindow.cpp" line="6967" />
         <source>Indent Using &amp;Spaces</source>
         <translation>Indenter avec des &amp;espaces</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6817" />
+        <location filename="../src/app/MainWindow.cpp" line="6971" />
         <source>Indent Using &amp;Tabs</source>
         <translation>Indenter avec des &amp;tabulations</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6821" />
+        <location filename="../src/app/MainWindow.cpp" line="6975" />
         <source>&amp;Width</source>
         <translation>&amp;Largeur</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6830" />
+        <location filename="../src/app/MainWindow.cpp" line="6984" />
         <source>&amp;Detect from Content</source>
         <translation>&amp;Détecter depuis le contenu</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6840" />
+        <location filename="../src/app/MainWindow.cpp" line="6994" />
         <source>Convert Indentation to S&amp;paces</source>
         <translation>Convertir l'indentation en es&amp;paces</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6846" />
+        <location filename="../src/app/MainWindow.cpp" line="7000" />
         <source>Convert Indentation to T&amp;abs</source>
         <translation>Convertir l'indentation en t&amp;abulations</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6896" />
+        <location filename="../src/app/MainWindow.cpp" line="7050" />
         <source>Open Link</source>
         <translation>Ouvrir le lien</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6897" />
+        <location filename="../src/app/MainWindow.cpp" line="7051" />
         <source>The link starts the program registered for "%1:" links.</source>
         <translation>Le lien lance le programme enregistré pour les liens « %1: ».</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="6988" />
+        <location filename="../src/app/MainWindow.cpp" line="7114" />
+        <source>The address names no file: %1</source>
+        <translation>L'adresse ne désigne aucun fichier : %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7132" />
+        <source>%1 could not be opened.</source>
+        <translation>Impossible d'ouvrir %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7144" />
+        <source>%1: saving uploads the file again</source>
+        <translation>%1 : l'enregistrer téléverse à nouveau le fichier</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7145" />
+        <source>%1: the server does not allow writing, opened read-only</source>
+        <translation>%1 : le serveur n'autorise pas l'écriture, ouvert en lecture seule</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7160" />
+        <location filename="../src/app/MainWindow.cpp" line="7209" />
+        <source>Show Source</source>
+        <translation>Afficher la source</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7161" />
+        <source>w+ is in offline mode and does not download anything (Preferences &gt; Network).</source>
+        <translation>w+ est en mode hors ligne et ne télécharge rien (Préférences &gt; Réseau).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7171" />
+        <source>Downloading %1</source>
+        <translation>Téléchargement de %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7187" />
+        <source>The file is larger than %L1 MB.</source>
+        <translation>Le fichier dépasse %L1 Mo.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7204" />
+        <source>The file could not be saved in the temporary folder.</source>
+        <translation>Le fichier n'a pas pu être enregistré dans le dossier temporaire.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7209" />
+        <source>%1 could not be downloaded.</source>
+        <translation>%1 n'a pas pu être téléchargé.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7222" />
+        <source>Source of %1 (a temporary copy, read-only)</source>
+        <translation>Source de %1 (une copie temporaire, en lecture seule)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7235" />
+        <source>Address of a file: http(s) opens the source read-only; ftp, ftps and sftp open the file for editing, saving uploads it (sftp://user@server/path/file):</source>
+        <translation>Adresse d'un fichier : http(s) ouvre la source en lecture seule ; ftp, ftps et sftp ouvrent le fichier pour le modifier, l'enregistrer le téléverse (sftp://utilisateur@serveur/chemin/fichier) :</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7246" />
+        <source>Only http, https, ftp, ftps and sftp addresses can be opened.</source>
+        <translation>Seules les adresses http, https, ftp, ftps et sftp peuvent être ouvertes.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7114" />
+        <location filename="../src/app/MainWindow.cpp" line="7131" />
+        <location filename="../src/app/MainWindow.cpp" line="7234" />
+        <location filename="../src/app/MainWindow.cpp" line="7246" />
+        <source>Open Address</source>
+        <translation>Ouvrir une adresse</translation>
+    </message>
+    <message>
+        <source>Address of a file on the web (http or https); it opens read-only:</source>
+        <translation type="vanished">Adresse d'un fichier sur le web (http ou https) ; il s'ouvre en lecture seule :</translation>
+    </message>
+    <message>
+        <source>Only http and https addresses can be opened.</source>
+        <translation type="vanished">Seules les adresses http et https peuvent être ouvertes.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/MainWindow.cpp" line="7334" />
         <source>Spelling: %1</source>
         <translation>Orthographe : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7003" />
+        <location filename="../src/app/MainWindow.cpp" line="7349" />
         <source>(no suggestions)</source>
         <translation>(aucune suggestion)</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7005" />
+        <location filename="../src/app/MainWindow.cpp" line="7351" />
         <source>&amp;Add to Dictionary</source>
         <translation>&amp;Ajouter au dictionnaire</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7010" />
+        <location filename="../src/app/MainWindow.cpp" line="7356" />
         <source>&amp;Ignore</source>
         <translation>&amp;Ignorer</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7012" />
+        <location filename="../src/app/MainWindow.cpp" line="7358" />
         <source>Until w+ is closed</source>
         <translation>Jusqu'à la fermeture de w+</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7022" />
+        <location filename="../src/app/MainWindow.cpp" line="7368" />
         <source>Grammar: %1</source>
         <translation>Grammaire : %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7042" />
+        <location filename="../src/app/MainWindow.cpp" line="7388" />
         <source>Check Spelling &amp;In</source>
         <translation>Vérifier l'orthographe &amp;en</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7044" />
+        <location filename="../src/app/MainWindow.cpp" line="7390" />
         <source>Checks the selection as text in this language, also words the format normally skips</source>
         <translation>Vérifie la sélection comme texte dans cette langue, y compris les mots que le format ignore normalement</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7055" />
+        <location filename="../src/app/MainWindow.cpp" line="7401" />
         <source>Stop Checking the Selections</source>
         <translation>Arrêter de vérifier les sélections</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7216" />
+        <location filename="../src/app/MainWindow.cpp" line="7564" />
         <source>Text Column Characters</source>
         <translation>Caractères de la colonne texte</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7233" />
+        <location filename="../src/app/MainWindow.cpp" line="7581" />
         <source>Disassemble &amp;Here</source>
         <translation>Désassembler &amp;ici</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7239" />
+        <location filename="../src/app/MainWindow.cpp" line="7587" />
         <source>Apply Structure Here...</source>
         <translation>Appliquer une structure ici...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7306" />
+        <location filename="../src/app/MainWindow.cpp" line="7654" />
         <source>About w+</source>
         <translation>À propos de w+</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7307" />
+        <location filename="../src/app/MainWindow.cpp" line="7655" />
         <source>&lt;h3&gt;w+ %1&lt;/h3&gt;&lt;p&gt;A fast, clear editor for structured plain-text files.&lt;/p&gt;&lt;p&gt;&amp;copy; 2026 Patrick Baumgartner&lt;/p&gt;&lt;p&gt;Built with Qt %2, used under the GNU LGPL v3.&lt;/p&gt;&lt;p&gt;Plugin API %3 (loads plugins built for %4 to %3).&lt;/p&gt;&lt;p&gt;Icons: &lt;a href="https://github.com/nodiscc/fugue-icons"&gt;Fugue Icons&lt;/a&gt; &amp;copy; Yusuke Kamiyamane, licensed under &lt;a href="https://creativecommons.org/licenses/by/3.0/"&gt;CC BY 3.0&lt;/a&gt;; &lt;a href="http://tango.freedesktop.org/"&gt;Tango Icon Theme&lt;/a&gt; (Public Domain).&lt;/p&gt;&lt;p&gt;Encryption: &lt;a href="https://monocypher.org/"&gt;Monocypher&lt;/a&gt; 4.0.2 &amp;copy; Loup Vaillant, Michael Savage, Fabio Scotoni, licensed under the &lt;a href="https://opensource.org/license/bsd-2-clause"&gt;BSD 2-Clause License&lt;/a&gt; (or CC0).&lt;/p&gt;&lt;p&gt;Dictionaries (separate files in the dictionaries folder, under their own licenses): German from &lt;a href="https://www.j3e.de/ispell/igerman98/"&gt;igerman98&lt;/a&gt; &amp;copy; Bj&amp;ouml;rn Jacke, GNU GPL v2 or v3; English from &lt;a href="http://wordlist.aspell.net/"&gt;SCOWL&lt;/a&gt; &amp;copy; Kevin Atkinson and others, MIT/BSD-style licenses.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;w+ %1&lt;/h3&gt;&lt;p&gt;Un éditeur rapide et clair pour les fichiers texte structurés.&lt;/p&gt;&lt;p&gt;&amp;copy; 2026 Patrick Baumgartner&lt;/p&gt;&lt;p&gt;Construit avec Qt %2, utilisé sous la GNU LGPL v3.&lt;/p&gt;&lt;p&gt;API d'extensions %3 (charge les extensions construites pour %4 à %3).&lt;/p&gt;&lt;p&gt;Icônes : &lt;a href="https://github.com/nodiscc/fugue-icons"&gt;Fugue Icons&lt;/a&gt; &amp;copy; Yusuke Kamiyamane, sous licence &lt;a href="https://creativecommons.org/licenses/by/3.0/"&gt;CC BY 3.0&lt;/a&gt; ; &lt;a href="http://tango.freedesktop.org/"&gt;Tango Icon Theme&lt;/a&gt; (domaine public).&lt;/p&gt;&lt;p&gt;Chiffrement : &lt;a href="https://monocypher.org/"&gt;Monocypher&lt;/a&gt; 4.0.2 &amp;copy; Loup Vaillant, Michael Savage, Fabio Scotoni, sous licence &lt;a href="https://opensource.org/license/bsd-2-clause"&gt;BSD 2-Clause&lt;/a&gt; (ou CC0).&lt;/p&gt;&lt;p&gt;Dictionnaires (fichiers séparés dans le dossier dictionaries, sous leurs propres licences) : allemand de &lt;a href="https://www.j3e.de/ispell/igerman98/"&gt;igerman98&lt;/a&gt; &amp;copy; Bj&amp;ouml;rn Jacke, GNU GPL v2 ou v3 ; anglais de &lt;a href="http://wordlist.aspell.net/"&gt;SCOWL&lt;/a&gt; &amp;copy; Kevin Atkinson et autres, licences de type MIT/BSD.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7326" />
+        <location filename="../src/app/MainWindow.cpp" line="7674" />
         <source>&lt;p&gt;Also from other projects: emoji shortcodes from &lt;a href="https://github.com/github/gemoji"&gt;gemoji&lt;/a&gt; &amp;copy; GitHub, Inc. (MIT License); the TLSH and ssdeep hashes follow &lt;a href="https://github.com/trendmicro/tlsh"&gt;TLSH&lt;/a&gt; &amp;copy; Trend Micro and &lt;a href="https://github.com/elceef/ppdeep"&gt;ppdeep&lt;/a&gt; &amp;copy; Marcin Ulikowski (both Apache License 2.0); imphash and the Rich header hash as in &lt;a href="https://github.com/erocarrera/pefile"&gt;pefile&lt;/a&gt; &amp;copy; Ero Carrera (MIT License); JSON and XML schemas from SchemaStore, the W3C and others (licenses in the schemas folder).&lt;/p&gt;&lt;p&gt;w+ is licensed under the &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;Apache License 2.0&lt;/a&gt;. All licenses: THIRD-PARTY-NOTICES.md and the licenses folder next to the program (Linux: share/doc/wplus).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Également issus d'autres projets : raccourcis d'emoji de &lt;a href="https://github.com/github/gemoji"&gt;gemoji&lt;/a&gt; &amp;copy; GitHub, Inc. (licence MIT) ; les hachages TLSH et ssdeep suivent &lt;a href="https://github.com/trendmicro/tlsh"&gt;TLSH&lt;/a&gt; &amp;copy; Trend Micro et &lt;a href="https://github.com/elceef/ppdeep"&gt;ppdeep&lt;/a&gt; &amp;copy; Marcin Ulikowski (tous deux Apache License 2.0) ; imphash et le hachage de l'en-tête Rich comme dans &lt;a href="https://github.com/erocarrera/pefile"&gt;pefile&lt;/a&gt; &amp;copy; Ero Carrera (licence MIT) ; schémas JSON et XML de SchemaStore, du W3C et d’autres (licences dans le dossier schemas).&lt;/p&gt;&lt;p&gt;w+ est sous &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;Apache License 2.0&lt;/a&gt;. Toutes les licences : THIRD-PARTY-NOTICES.md et le dossier licenses à côté du programme (Linux : share/doc/wplus).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7393" />
+        <location filename="../src/app/MainWindow.cpp" line="7741" />
         <source>Stop &amp;Recording</source>
         <translation>Arrêter l'&amp;enregistrement</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7393" />
-        <location filename="../src/app/MainWindow.cpp" line="7411" />
+        <location filename="../src/app/MainWindow.cpp" line="7741" />
+        <location filename="../src/app/MainWindow.cpp" line="7759" />
         <source>Start &amp;Recording</source>
         <translation>Démarrer l'&amp;enregistrement</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7395" />
+        <location filename="../src/app/MainWindow.cpp" line="7743" />
         <source>● Recording macro</source>
         <translation>● Enregistrement de la macro</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/MainWindow.cpp" line="7402" />
+        <location filename="../src/app/MainWindow.cpp" line="7750" />
         <source>Macro recorded: %n step(s). Macro &gt; Play Back runs it, Save Recorded Macro keeps it.</source>
         <translation>
             <numerusform>Macro enregistrée : %n étape. Macro &gt; Lire l'exécute, Enregistrer la macro enregistrée la conserve.</numerusform>
@@ -11998,118 +12208,118 @@ Les enregistrer avant l'arrêt ?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7409" />
+        <location filename="../src/app/MainWindow.cpp" line="7757" />
         <source>&amp;Macro</source>
         <translation>&amp;Macro</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7415" />
+        <location filename="../src/app/MainWindow.cpp" line="7763" />
         <source>Records keys, typed text, commands and searches in the editor until you stop</source>
         <translation>Enregistre les touches, le texte tapé, les commandes et les recherches dans l'éditeur jusqu'à l'arrêt</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7422" />
+        <location filename="../src/app/MainWindow.cpp" line="7770" />
         <source>&amp;Play Back</source>
         <translation>&amp;Lire</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7425" />
+        <location filename="../src/app/MainWindow.cpp" line="7773" />
         <source>Plays the macro recorded last</source>
         <translation>Lit la dernière macro enregistrée</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7428" />
-        <location filename="../src/app/MainWindow.cpp" line="7602" />
+        <location filename="../src/app/MainWindow.cpp" line="7776" />
+        <location filename="../src/app/MainWindow.cpp" line="7950" />
         <source>Recorded macro</source>
         <translation>Macro enregistrée</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7432" />
+        <location filename="../src/app/MainWindow.cpp" line="7780" />
         <source>&amp;Save Recorded Macro...</source>
         <translation>&amp;Enregistrer la macro enregistrée...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7434" />
+        <location filename="../src/app/MainWindow.cpp" line="7782" />
         <source>Run a Macro &amp;Multiple Times...</source>
         <translation>Exécuter une macro &amp;plusieurs fois...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7437" />
+        <location filename="../src/app/MainWindow.cpp" line="7785" />
         <source>New P&amp;rogram Macro...</source>
         <translation>Nouvelle macro de p&amp;rogramme...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7439" />
+        <location filename="../src/app/MainWindow.cpp" line="7787" />
         <source>A macro that runs a program, e.g. a build, with its output in Macro &gt; Output</source>
         <translation>Une macro qui exécute un programme, p. ex. une compilation, avec sa sortie dans Macro &gt; Sortie</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7440" />
+        <location filename="../src/app/MainWindow.cpp" line="7788" />
         <source>Ma&amp;nage Macros...</source>
         <translation>&amp;Gérer les macros...</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7442" />
+        <location filename="../src/app/MainWindow.cpp" line="7790" />
         <source>&amp;Output</source>
         <translation>&amp;Sortie</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7444" />
+        <location filename="../src/app/MainWindow.cpp" line="7792" />
         <source>Shows what the programs of macros wrote</source>
         <translation>Affiche ce que les programmes des macros ont écrit</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7480" />
+        <location filename="../src/app/MainWindow.cpp" line="7828" />
         <source>Global</source>
         <translation>Global</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7481" />
+        <location filename="../src/app/MainWindow.cpp" line="7829" />
         <source>Project %1</source>
         <translation>Projet %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7482" />
+        <location filename="../src/app/MainWindow.cpp" line="7830" />
         <source>Folder %1</source>
         <translation>Dossier %1</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7483" />
+        <location filename="../src/app/MainWindow.cpp" line="7831" />
         <source>This file</source>
         <translation>Ce fichier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7494" />
+        <location filename="../src/app/MainWindow.cpp" line="7842" />
         <source>Global macro</source>
         <translation>Macro globale</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7508" />
+        <location filename="../src/app/MainWindow.cpp" line="7856" />
         <source>The macro could not be started.</source>
         <translation>La macro n'a pas pu être lancée.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7534" />
+        <location filename="../src/app/MainWindow.cpp" line="7882" />
         <source>Save Macro</source>
         <translation>Enregistrer la macro</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7546" />
+        <location filename="../src/app/MainWindow.cpp" line="7894" />
         <source>Macro "%1" saved.</source>
         <translation>Macro « %1 » enregistrée.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7610" />
+        <location filename="../src/app/MainWindow.cpp" line="7958" />
         <source>Run Macro Multiple Times</source>
         <translation>Exécuter la macro plusieurs fois</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7610" />
+        <location filename="../src/app/MainWindow.cpp" line="7958" />
         <source>There is no macro yet: record one first.</source>
         <translation>Il n'y a pas encore de macro : enregistrez-en une d'abord.</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="7625" />
+        <location filename="../src/app/MainWindow.cpp" line="7973" />
         <source>Output</source>
         <translation>Sortie</translation>
     </message>
@@ -12588,17 +12798,17 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
         <translation>Description</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="1636" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="1754" />
         <source>The comment is not closed (--&gt;)</source>
         <translation>Le commentaire n'est pas fermé (--&gt;)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="1643" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="1761" />
         <source>&lt;details&gt; is not closed (&lt;/details&gt;)</source>
         <translation>&lt;details&gt; n'est pas fermé (&lt;/details&gt;)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="1647" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="1765" />
         <source>The code block is not closed</source>
         <translation>Le bloc de code n'est pas fermé</translation>
     </message>
@@ -12637,12 +12847,12 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
 <context>
     <name>wplus::MarkdownPlugin</name>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2110" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2228" />
         <source>Markdown</source>
         <translation>Markdown</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2115" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2233" />
         <source>Formatting, headings, lists and links for Markdown files.</source>
         <translation>Mise en forme, titres, listes et liens pour les fichiers Markdown.</translation>
     </message>
@@ -12650,71 +12860,75 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
 <context>
     <name>wplus::MarkdownSettingsPage</name>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2189" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2307" />
         <source>Code blocks in a box</source>
         <translation>Blocs de code dans un cadre</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2192" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2310" />
         <source>Quotes in a box</source>
         <translation>Citations dans un cadre</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2195" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2313" />
         <source>Tables with columns and a grid</source>
         <translation>Tableaux avec colonnes et grille</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2207" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2325" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2210" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2328" />
         <source>Code blocks</source>
         <translation>Blocs de code</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2213" />
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2218" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2331" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2336" />
         <source>Background:</source>
         <translation>Arrière-plan :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2214" />
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2219" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2332" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2337" />
         <source>Border:</source>
         <translation>Bordure :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2215" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2333" />
         <source>Quotes</source>
         <translation>Citations</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2220" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2338" />
         <source>Tables</source>
         <translation>Tableaux</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2223" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2341" />
         <source>Grid:</source>
         <translation>Grille :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2224" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2342" />
         <source>Header row:</source>
         <translation>Ligne d'en-tête :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2226" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2344" />
         <source>Space inside boxes and cells:</source>
         <translation>Espace dans les cadres et cellules :</translation>
     </message>
     <message>
-        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2227" />
+        <location filename="../src/plugins/MarkdownPlugin.cpp" line="2345" />
+        <source>Shown in the formatted view (View &gt; Formatted View) and when printing. The block with the cursor shows its markup, so it can be edited. Code blocks are highlighted in the language named after the opening fence (```json).</source>
+        <translation>Affiché dans la vue rendue (Affichage &gt; Vue mise en forme) et à l'impression. Le bloc contenant le curseur montre son balisage pour pouvoir être modifié. Les blocs de code sont colorés dans le langage indiqué après la clôture d'ouverture (```json).</translation>
+    </message>
+    <message>
         <source>Shown in the rendered view (View &gt; Word Wrap &gt; Format Automatically) and when printing. The block with the cursor shows its markup, so it can be edited. Code blocks are highlighted in the language named after the opening fence (```json).</source>
-        <translation>Affiché dans la vue rendue (Affichage &gt; Retour à la ligne &gt; Mise en forme automatique) et à l'impression. Le bloc contenant le curseur montre son balisage pour pouvoir être modifié. Les blocs de code sont colorés dans le langage indiqué après la clôture d'ouverture (```json).</translation>
+        <translation type="vanished">Affiché dans la vue rendue (Affichage &gt; Retour à la ligne &gt; Mise en forme automatique) et à l'impression. Le bloc contenant le curseur montre son balisage pour pouvoir être modifié. Les blocs de code sont colorés dans le langage indiqué après la clôture d'ouverture (```json).</translation>
     </message>
 </context>
 <context>
@@ -12844,37 +13058,37 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
 <context>
     <name>wplus::NetworkPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2595" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2600" />
         <source>Online</source>
         <translation>En ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2596" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2601" />
         <source>Offline mode</source>
         <translation>Mode hors ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2600" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2605" />
         <source>Internet access</source>
         <translation>Accès à Internet</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2604" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2609" />
         <source>w+ connects to the Internet only when you ask for it, e.g. to download a spelling dictionary.</source>
         <translation>w+ se connecte à Internet seulement quand vous le demandez, p. ex. pour télécharger un dictionnaire d'orthographe.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2608" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2613" />
         <source>For computers without Internet access: w+ never connects to the Internet by itself. Dictionaries are not downloaded (German and English come with w+, more can be copied into the dictionary folders) and "Search on the Internet" is hidden.</source>
         <translation>Pour les ordinateurs sans accès à Internet : w+ ne se connecte jamais à Internet de lui-même. Les dictionnaires ne sont pas téléchargés (l'allemand et l'anglais sont fournis avec w+, d'autres peuvent être copiés dans les dossiers de dictionnaires) et « Rechercher sur Internet » est masqué.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2618" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2623" />
         <source>Set by the administrator (wplus-defaults.ini next to the program).</source>
         <translation>Défini par l'administrateur (wplus-defaults.ini à côté du programme).</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2622" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2627" />
         <source>API requests are not affected: they go to the addresses you enter, also to servers in the local network.</source>
         <translation>Les requêtes API ne sont pas concernées : elles vont aux adresses que vous saisissez, y compris aux serveurs du réseau local.</translation>
     </message>
@@ -13408,73 +13622,73 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
 <context>
     <name>wplus::PerformancePage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3265" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3270" />
         <source>Structure: folding, outline, block highlighting, path in the status bar</source>
         <translation>Structure : pliage, plan, mise en évidence des blocs, chemin dans la barre d'état</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3266" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3271" />
         <source>Spelling and grammar</source>
         <translation>Orthographe et grammaire</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3267" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3272" />
         <source>Text in the minimap (marks stay)</source>
         <translation>Texte dans la mini-carte (les marques restent)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3269" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3274" />
         <source>Counting the selected text in the whole document</source>
         <translation>Compter le texte sélectionné dans tout le document</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3270" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3275" />
         <source>Open large files read-only</source>
         <translation>Ouvrir les gros fichiers en lecture seule</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3275" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3279" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3280" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3284" />
         <source> MB</source>
         <translation> Mo</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3276" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3281" />
         <source>Never</source>
         <translation>Jamais</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3286" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3291" />
         <source>Large-file mode</source>
         <translation>Mode gros fichiers</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3289" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3294" />
         <source>For documents larger than:</source>
         <translation>Pour les documents de plus de :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3291" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3296" />
         <source>Turned off in them:</source>
         <translation>Désactivé pour eux :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3294" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3299" />
         <source>Highlighting, search and editing always work. Structure can be analyzed up to 256 MB at most: the analysis needs the whole text in memory.</source>
         <translation>La coloration, la recherche et la modification fonctionnent toujours. La structure peut être analysée jusqu'à 256 Mo au plus : l'analyse a besoin de tout le texte en mémoire.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3298" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3303" />
         <source>Read-only</source>
         <translation>Lecture seule</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3302" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3307" />
         <source>Large means more than:</source>
         <translation>Gros signifie plus de :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3304" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3309" />
         <source>Saving rewrites the whole file; the bar above such a document says how much free space that needs. "Allow Editing" lifts the protection.</source>
         <translation>L'enregistrement réécrit tout le fichier ; la barre au-dessus d'un tel document indique l'espace libre nécessaire. « Autoriser la modification » lève la protection.</translation>
     </message>
@@ -13676,37 +13890,37 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
 <context>
     <name>wplus::PreferencesDialog</name>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3403" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3404" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3405" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3406" />
+        <location filename="../src/app/MainWindow.cpp" line="1315" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3408" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3409" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3410" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3411" />
         <source>View</source>
         <translation>Affichage</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1293" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3406" />
+        <location filename="../src/app/MainWindow.cpp" line="1315" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3411" />
         <source>Graphic View</source>
         <translation>Vue graphique</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1330" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3365" />
+        <location filename="../src/app/MainWindow.cpp" line="1352" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3370" />
         <source>Keyboard Shortcuts</source>
         <translation>Raccourcis clavier</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1467" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3374" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3382" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3389" />
+        <location filename="../src/app/MainWindow.cpp" line="1489" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3379" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3387" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3394" />
         <source>Plugins</source>
         <translation>Extensions</translation>
     </message>
     <message>
-        <location filename="../src/app/MainWindow.cpp" line="1639" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3412" />
+        <location filename="../src/app/MainWindow.cpp" line="1666" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3417" />
         <source>Spelling</source>
         <translation>Orthographe</translation>
     </message>
@@ -13716,109 +13930,109 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
         <translation>Préférences</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3353" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3419" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3358" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3424" />
         <source>General</source>
         <translation>Général</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3358" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3363" />
         <source>Profiles</source>
         <translation>Profils</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3359" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3364" />
         <source>New Documents</source>
         <translation>Nouveaux documents</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3360" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3365" />
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3361" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3366" />
         <source>File Associations</source>
         <translation>Associations de fichiers</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3362" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3367" />
         <source>Toolbar</source>
         <translation>Barre d'outils</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3366" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3370" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3402" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3371" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3375" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3407" />
         <source>Appearance</source>
         <translation>Apparence</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3370" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3375" />
         <source>Themes</source>
         <translation>Thèmes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3390" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3395" />
         <source>Plugins for more file types will be listed here.</source>
         <translation>Les extensions pour d'autres types de fichiers seront listées ici.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3392" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3393" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3396" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3399" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3397" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3398" />
         <location filename="../src/app/PreferencesPages.cpp" line="3401" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3404" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3406" />
         <source>Formatting</source>
         <translation>Mise en forme</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3393" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3398" />
         <source>Editor Behavior</source>
         <translation>Comportement de l'éditeur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3396" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3401" />
         <source>Document Types</source>
         <translation>Types de documents</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3399" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3404" />
         <source>Schemas</source>
         <translation>Schémas</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3401" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3406" />
         <source>Log Files</source>
         <translation>Fichiers journaux</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3402" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3407" />
         <source>Colors</source>
         <translation>Couleurs</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3404" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3409" />
         <source>Text Editor</source>
         <translation>Éditeur de texte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3405" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3410" />
         <source>Hex View</source>
         <translation>Vue hexadécimale</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3407" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3412" />
         <source>Search</source>
         <translation>Recherche</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3408" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3413" />
         <source>Projects</source>
         <translation>Projets</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3409" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3414" />
         <source>Notes and Markers</source>
         <translation>Notes et marqueurs</translation>
     </message>
@@ -13827,27 +14041,27 @@ Exemple : {**Table}: {Lignes}, {Résultat}, {Temps}</translation>
         <translation type="vanished">Notes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3410" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3415" />
         <source>Git</source>
         <translation>Git</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3413" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3418" />
         <source>Print</source>
         <translation>Imprimer</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3414" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3419" />
         <source>API</source>
         <translation>API</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3416" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3421" />
         <source>Network</source>
         <translation>Réseau</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3418" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3423" />
         <source>Performance</source>
         <translation>Performances</translation>
     </message>
@@ -14097,7 +14311,7 @@ Replace that file?</source>
 Remplacer ce fichier ?</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="980" />
+        <location filename="../src/app/RemoteControl.cpp" line="983" />
         <source>A program wants to delete the settings profile "%1".
 
 Delete it?</source>
@@ -14106,13 +14320,114 @@ Delete it?</source>
 Le supprimer ?</translation>
     </message>
     <message>
-        <location filename="../src/app/RemoteControl.cpp" line="1027" />
+        <location filename="../src/app/RemoteControl.cpp" line="1030" />
         <source>A program wants to delete the settings restore point "%1".
 
 Delete it?</source>
         <translation>Un programme veut supprimer le point de restauration des paramètres « %1 ».
 
 Le supprimer ?</translation>
+    </message>
+</context>
+<context>
+    <name>wplus::RemoteFiles</name>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="165" />
+        <source>The server does not offer TLS: %1</source>
+        <translation>Le serveur ne propose pas TLS : %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="236" />
+        <source>The server stopped sending.</source>
+        <translation>Le serveur a cessé d'envoyer.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="291" />
+        <source>The server does not answer as an FTP server.</source>
+        <translation>Le serveur ne répond pas comme un serveur FTP.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="329" />
+        <source>The certificate of %1 is not trusted:
+%2
+
+SHA-256 fingerprint:
+%3
+
+Connect anyway?</source>
+        <translation>Le certificat de %1 n'est pas approuvé :
+%2
+
+Empreinte SHA-256 :
+%3
+
+Se connecter quand même ?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="354" />
+        <source>The server offers no passive data connection.</source>
+        <translation>Le serveur ne propose pas de connexion de données passive.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="468" />
+        <location filename="../src/app/RemoteFiles.cpp" line="476" />
+        <source>Connect to %1</source>
+        <translation>Connexion à %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="503" />
+        <source>The file could not be saved in the temporary folder.</source>
+        <translation>Le fichier n'a pas pu être enregistré dans le dossier temporaire.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="507" />
+        <source>Downloading %1</source>
+        <translation>Téléchargement de %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="532" />
+        <source>Uploading to %1...</source>
+        <translation>Téléversement vers %1...</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="532" />
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="534" />
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="561" />
+        <source>Password for %1 on %2:</source>
+        <translation>Mot de passe de %1 sur %2 :</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="614" />
+        <source>The connection failed.</source>
+        <translation>La connexion a échoué.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="636" />
+        <source>The sftp program of OpenSSH is not installed (on Windows: Settings &gt; Optional features &gt; OpenSSH Client).</source>
+        <translation>Le programme sftp d'OpenSSH n'est pas installé (sous Windows : Paramètres &gt; Fonctionnalités facultatives &gt; Client OpenSSH).</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="640" />
+        <source>The address is not valid.</source>
+        <translation>L'adresse n'est pas valide.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="732" />
+        <source>sftp ended with code %1.</source>
+        <translation>sftp s'est terminé avec le code %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/RemoteFiles.cpp" line="745" />
+        <source>sftp could not be started: %1</source>
+        <translation>Impossible de démarrer sftp : %1</translation>
     </message>
 </context>
 <context>
@@ -14211,37 +14526,37 @@ Le supprimer ?</translation>
 <context>
     <name>wplus::SchemaPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2334" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2339" />
         <source>Check JSON, YAML and XML files against their schema (JSON Schema, XSD)</source>
         <translation>Vérifier les fichiers JSON, YAML et XML par rapport à leur schéma (JSON Schema, XSD)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2336" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2341" />
         <source>Find the schema by the file name (e.g. package.json, composer.json, docker-compose.yml, pom.xml, .csproj)</source>
         <translation>Trouver le schéma par le nom du fichier (p. ex. package.json, composer.json, docker-compose.yml, pom.xml, .csproj)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2344" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2349" />
         <source>Own assignments (before the catalog)</source>
         <translation>Associations propres (avant le catalogue)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2347" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2352" />
         <source>One per line: file pattern = schema. The schema is a file (relative paths: in %1) or an address; a .xsd is an XML Schema for XML files. What the document names itself comes first: "$schema" (JSON), "# yaml-language-server: $schema=..." (YAML), xsi:schemaLocation (XML).</source>
         <translation>Une par ligne : motif de fichier = schéma. Le schéma est un fichier (chemins relatifs : dans %1) ou une adresse ; un .xsd est un XML Schema pour les fichiers XML. Ce que le document indique lui-même passe en premier : "$schema" (JSON), "# yaml-language-server: $schema=..." (YAML), xsi:schemaLocation (XML).</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2359" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2364" />
         <source>Download without asking from:</source>
         <translation>Télécharger sans demander depuis :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2361" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2366" />
         <source>A schema that a document names itself is downloaded without asking only from %1 and the servers above; for others w+ asks first, because the download tells the server that the file was opened. The schemas of the catalog and of your assignments are always loaded.</source>
         <translation>Un schéma indiqué par le document lui-même n’est téléchargé sans demander que depuis %1 et les serveurs ci-dessus ; pour les autres, w+ demande d’abord, car le téléchargement indique au serveur que le fichier a été ouvert. Les schémas du catalogue et de vos attributions sont toujours chargés.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2366" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2371" />
         <source>Mismatches are marked as warnings; keys and values of the schema are offered first when completing, and the mouse over a key shows its description. Common schemas come with w+; online, others are downloaded when a document needs them and kept, in offline mode never.</source>
         <translation>Les écarts sont signalés comme avertissements ; les clés et valeurs du schéma sont proposées en premier lors de la complétion, et la souris sur une clé affiche sa description. Les schémas courants sont fournis avec w+ ; en ligne, d'autres sont téléchargés quand un document en a besoin et conservés, jamais en mode hors ligne.</translation>
     </message>
@@ -14941,47 +15256,47 @@ Les documents ouverts dans w+ y sont modifiés (annulable, non enregistrés). To
 <context>
     <name>wplus::ShortcutsPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1863" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1868" />
         <source>Filter by command or key</source>
         <translation>Filtrer par commande ou touche</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1868" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1873" />
         <source>Command</source>
         <translation>Commande</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1868" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1873" />
         <source>Shortcut</source>
         <translation>Raccourci</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1874" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1879" />
         <source>&amp;None</source>
         <translation>&amp;Aucun</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1876" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1881" />
         <source>&amp;Default</source>
         <translation>&amp;Par défaut</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1878" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1883" />
         <source>Reset &amp;All</source>
         <translation>Tout &amp;réinitialiser</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1884" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1889" />
         <source>Shortcut:</source>
         <translation>Raccourci :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1896" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1901" />
         <source>Select a command and press the keys. Commands of formats, plugins and API requests are listed while they are in a menu.</source>
         <translation>Sélectionnez une commande et appuyez sur les touches. Les commandes des formats, extensions et requêtes API sont listées tant qu'elles sont dans un menu.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1995" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2000" />
         <source>%1 was removed from: %2</source>
         <translation>%1 a été retiré de : %2</translation>
     </message>
@@ -15020,140 +15335,140 @@ Les documents ouverts dans w+ y sont modifiés (annulable, non enregistrés). To
 <context>
     <name>wplus::SpellingPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2070" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2075" />
         <source>Check spelling while typing</source>
         <translation>Vérifier l'orthographe pendant la saisie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2072" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2077" />
         <source>Check grammar (repeated words, spaces around punctuation, capitals after a sentence)</source>
         <translation>Vérifier la grammaire (mots répétés, espaces autour de la ponctuation, majuscules après une phrase)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2074" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2300" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2079" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2305" />
         <source>&amp;Download</source>
         <translation>&amp;Télécharger</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2075" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2080" />
         <source>&amp;Remove</source>
         <translation>&amp;Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2077" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2082" />
         <source>Text in strings (only strings with text, not names such as "user_id")</source>
         <translation>Texte dans les chaînes (seulement les chaînes avec du texte, pas les noms comme "user_id")</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2078" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2083" />
         <source>Comments</source>
         <translation>Commentaires</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2079" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2084" />
         <source>Skip words in capitals (HTTP, TODO)</source>
         <translation>Ignorer les mots en majuscules (HTTP, TODO)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2086" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2091" />
         <source>Language</source>
         <translation>Langue</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2086" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2091" />
         <source>Dictionary</source>
         <translation>Dictionnaire</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2096" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2101" />
         <source>One word per line</source>
         <translation>Un mot par ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2101" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2106" />
         <source>Languages</source>
         <translation>Langues</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2110" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2115" />
         <source>Ticked languages are checked; a word is right if one of them knows it. None ticked: the system's language and English. Chinese has no dictionary and is not checked.</source>
         <translation>Les langues cochées sont vérifiées ; un mot est correct si l'une d'elles le connaît. Aucune cochée : la langue du système et l'anglais. Le chinois n'a pas de dictionnaire et n'est pas vérifié.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2115" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2120" />
         <source>In program code and data files</source>
         <translation>Dans le code des programmes et les fichiers de données</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2121" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2126" />
         <source>Own words</source>
         <translation>Mots personnels</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2131" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2136" />
         <source>Download</source>
         <translation>Télécharger</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2134" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2139" />
         <source>Address:</source>
         <translation>Adresse :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2135" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2140" />
         <source>%1 stands for the language. The dictionaries are Hunspell files from LibreOffice and others; their licenses differ (GPL, LGPL, MPL, BSD ...) and are kept next to each dictionary. Only the dictionary is fetched; nothing is sent.</source>
         <translation>%1 représente la langue. Les dictionnaires sont des fichiers Hunspell de LibreOffice et d'autres ; leurs licences diffèrent (GPL, LGPL, MPL, BSD ...) et sont conservées à côté de chaque dictionnaire. Seul le dictionnaire est récupéré ; rien n'est envoyé.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2157" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2162" />
         <source>Downloading %1 ...</source>
         <translation>Téléchargement de %1 ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2164" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2169" />
         <source>%1 removed.</source>
         <translation>%1 supprimé.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2168" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2173" />
         <source>%1 is installed.</source>
         <translation>%1 est installé.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2169" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2174" />
         <source>%1 could not be downloaded: %2</source>
         <translation>%1 n'a pas pu être téléchargé : %2</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2236" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2241" />
         <source>Offline mode: dictionaries are not downloaded. More languages can be copied into one of these folders (a folder per language with index.aff and index.dic):
 %1</source>
         <translation>Mode hors ligne : les dictionnaires ne sont pas téléchargés. D'autres langues peuvent être copiées dans l'un de ces dossiers (un dossier par langue avec index.aff et index.dic) :
 %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2278" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2283" />
         <source>Downloading ...</source>
         <translation>Téléchargement ...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2279" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2284" />
         <source>Not installed</source>
         <translation>Non installé</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2280" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2285" />
         <source>Installed</source>
         <translation>Installé</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2281" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2286" />
         <source>Comes with w+</source>
         <translation>Fourni avec w+</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2300" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2305" />
         <source>Download &amp;Again</source>
         <translation>Télécharger à &amp;nouveau</translation>
     </message>
@@ -15418,31 +15733,36 @@ struct HEADER {
     </message>
     <message>
         <location filename="../src/app/PreferencesPages.cpp" line="1345" />
+        <source>Line numbers and change bar in the reading view</source>
+        <translation>Numéros de ligne et barre des modifications dans le mode lecture</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="1346" />
         <source>Highlight the current line</source>
         <translation>Mettre en évidence la ligne actuelle</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1347" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1348" />
         <source>Highlight other occurrences of the selected text</source>
         <translation>Mettre en évidence les autres occurrences du texte sélectionné</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1348" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1349" />
         <source>Show the page width guide</source>
         <translation>Afficher le guide de largeur de page</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1351" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1352" />
         <source>Mark continued lines in the gutter</source>
         <translation>Marquer les lignes continuées dans la marge</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1353" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1354" />
         <source>Auto-Sign: close brackets and quotes, indent and add commas while typing</source>
         <translation>Auto-Sign : fermer les crochets et guillemets, indenter et ajouter des virgules pendant la saisie</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1355" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1356" />
         <source>Show hints with a dotted underline (e.g. unknown variables in scripts)</source>
         <translation>Afficher les indices avec un soulignement pointillé (p. ex. variables inconnues dans les scripts)</translation>
     </message>
@@ -15451,112 +15771,112 @@ struct HEADER {
         <translation type="vanished">Afficher les noms des paramètres devant les arguments sur la ligne du curseur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1356" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1357" />
         <source>Show the names of parameters in front of arguments</source>
         <translation>Afficher les noms des paramètres devant les arguments</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1359" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1360" />
         <source>Format structured files for display (e.g. minified JSON); the file is not changed</source>
         <translation>Mettre en forme les fichiers structurés pour l'affichage (p. ex. JSON minifié) ; le fichier n'est pas modifié</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1361" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1362" />
         <source>Show spaces and tabs</source>
         <translation>Afficher les espaces et tabulations</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1362" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1363" />
         <source>Show line endings</source>
         <translation>Afficher les fins de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1364" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1365" />
         <source>Show control characters (NUL, ESC, ...)</source>
         <translation>Afficher les caractères de contrôle (NUL, ESC, ...)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1365" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1366" />
         <source>Blinking cursor</source>
         <translation>Curseur clignotant</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1370" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1371" />
         <source> px</source>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1373" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1374" />
         <source> columns</source>
         <translation> colonnes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1375" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1376" />
         <source>Off</source>
         <translation>Désactivé</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1376" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
         <source>At the window width</source>
         <translation>À la largeur de la fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1377" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1378" />
         <source>At the page width</source>
         <translation>À la largeur de page</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1380" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
         <source>On every line</source>
         <translation>Sur toutes les lignes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1381" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1382" />
         <source>Only on the line with the cursor</source>
         <translation>Seulement sur la ligne du curseur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1384" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1385" />
         <source>Editor</source>
         <translation>Éditeur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1390" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1392" />
         <source>Where:</source>
         <translation>Où :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1397" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1399" />
         <source>Cursor</source>
         <translation>Curseur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1400" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1402" />
         <source>Width:</source>
         <translation>Largeur :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1402" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1404" />
         <source>Page width and word wrap</source>
         <translation>Largeur de page et retour à la ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1405" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1407" />
         <source>Page width:</source>
         <translation>Largeur de page :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1406" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1408" />
         <source>Word wrap:</source>
         <translation>Retour à la ligne :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1410" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1412" />
         <source>Invisible characters</source>
         <translation>Caractères invisibles</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="1414" />
+        <location filename="../src/app/PreferencesPages.cpp" line="1416" />
         <source>Bytes that are not valid in the encoding are always shown.</source>
         <translation>Les octets non valides dans l'encodage sont toujours affichés.</translation>
     </message>
@@ -15602,115 +15922,110 @@ struct HEADER {
 <context>
     <name>wplus::ThemesPage</name>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2660" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2665" />
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2660" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2665" />
         <source>Value</source>
         <translation>Valeur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2665" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2670" />
         <source>&amp;New</source>
         <translation>&amp;Nouveau</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2667" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2672" />
         <source>A new theme as a copy of the selected one</source>
         <translation>Un nouveau thème, copie du thème sélectionné</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2668" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2673" />
         <source>&amp;Delete</source>
         <translation>&amp;Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2670" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2675" />
         <source>&amp;Import...</source>
         <translation>&amp;Importer...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2671" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2676" />
         <source>E&amp;xport...</source>
         <translation>E&amp;xporter...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2672" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2677" />
         <source>&amp;Choose Color...</source>
         <translation>&amp;Choisir une couleur...</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2700" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2705" />
         <source>Name:</source>
         <translation>Nom :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2701" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2706" />
         <source>Based on:</source>
         <translation>Basé sur :</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2715" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2720" />
         <source>The ticked theme is used. Built-in themes cannot be changed: make a copy with New. A color is changed by double-clicking its value or with Choose Color.</source>
         <translation>Le thème coché est utilisé. Les thèmes intégrés ne peuvent pas être modifiés : faites-en une copie avec Nouveau. Une couleur se change en double-cliquant sur sa valeur ou avec Choisir une couleur.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
         <location filename="../src/app/PreferencesPages.cpp" line="2776" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2781" />
         <source>Import Theme</source>
         <translation>Importer un thème</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2771" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2788" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2793" />
         <source>Themes (*.json)</source>
         <translation>Thèmes (*.json)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2776" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2781" />
         <source>%1 is not a w+ theme.</source>
         <translation>%1 n'est pas un thème w+.</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2787" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2792" />
         <source>Export Theme</source>
         <translation>Exporter le thème</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2857" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2862" />
         <source>System (light or dark)</source>
         <translation>Système (clair ou sombre)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2859" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2921" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2864" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2926" />
         <source>Dark</source>
         <translation>Sombre</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2860" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2921" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2865" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2926" />
         <source>Light</source>
         <translation>Clair</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2884" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2889" />
         <source>My Theme %1</source>
         <translation>Mon thème %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2948" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2953" />
         <source>Background</source>
         <translation>Arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2948" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2949" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2950" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2951" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2952" />
         <location filename="../src/app/PreferencesPages.cpp" line="2953" />
         <location filename="../src/app/PreferencesPages.cpp" line="2954" />
         <location filename="../src/app/PreferencesPages.cpp" line="2955" />
@@ -15725,110 +16040,110 @@ struct HEADER {
         <location filename="../src/app/PreferencesPages.cpp" line="2964" />
         <location filename="../src/app/PreferencesPages.cpp" line="2965" />
         <location filename="../src/app/PreferencesPages.cpp" line="2966" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2968" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2969" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
         <source>Editor</source>
         <translation>Éditeur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2949" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2954" />
         <source>Text</source>
         <translation>Texte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2950" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2955" />
         <source>Line number area</source>
         <translation>Zone des numéros de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2951" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2956" />
         <source>Line numbers</source>
         <translation>Numéros de ligne</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2952" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2957" />
         <source>Number of the current line</source>
         <translation>Numéro de la ligne actuelle</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2953" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2958" />
         <source>Current line</source>
         <translation>Ligne actuelle</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2954" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2959" />
         <source>Selection</source>
         <translation>Sélection</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2955" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2960" />
         <source>Same text as the selection</source>
         <translation>Même texte que la sélection</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2956" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2961" />
         <source>Cursor</source>
         <translation>Curseur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2957" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2962" />
         <source>Page width line</source>
         <translation>Ligne de largeur de page</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2958" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2963" />
         <source>Change bar: not saved</source>
         <translation>Barre des modifications : non enregistré</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2959" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2964" />
         <source>Change bar: saved</source>
         <translation>Barre des modifications : enregistré</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2960" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2965" />
         <source>Change bar: added since the last commit</source>
         <translation>Barre des modifications : ajouté depuis le dernier commit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2961" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2966" />
         <source>Change bar: changed since the last commit</source>
         <translation>Barre des modifications : modifié depuis le dernier commit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2962" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
         <source>Change bar: deleted since the last commit</source>
         <translation>Barre des modifications : supprimé depuis le dernier commit</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2963" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2968" />
         <source>Blame column: newest changes</source>
         <translation>Colonne blame : modifications les plus récentes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2964" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2969" />
         <source>Invisible characters</source>
         <translation>Caractères invisibles</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2965" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
         <source>Control characters: background</source>
         <translation>Caractères de contrôle : arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2966" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
         <source>Control characters: text</source>
         <translation>Caractères de contrôle : texte</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2972" />
         <source>Keys</source>
         <translation>Touches</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2967" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2968" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2969" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
         <location filename="../src/app/PreferencesPages.cpp" line="2972" />
         <location filename="../src/app/PreferencesPages.cpp" line="2973" />
         <location filename="../src/app/PreferencesPages.cpp" line="2974" />
@@ -15843,425 +16158,430 @@ struct HEADER {
         <location filename="../src/app/PreferencesPages.cpp" line="2983" />
         <location filename="../src/app/PreferencesPages.cpp" line="2984" />
         <location filename="../src/app/PreferencesPages.cpp" line="2985" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2986" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2987" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2988" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2989" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2990" />
         <source>Syntax</source>
         <translation>Syntaxe</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2968" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2973" />
         <source>Strings</source>
         <translation>Chaînes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2969" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2974" />
         <source>Numbers</source>
         <translation>Nombres</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2970" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2975" />
         <source>true / false</source>
         <translation>true / false</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2971" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2976" />
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2972" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2977" />
         <source>Punctuation</source>
         <translation>Ponctuation</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2973" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2978" />
         <source>Comments</source>
         <translation>Commentaires</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2974" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2979" />
         <source>INI sections</source>
         <translation>Sections INI</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2975" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2980" />
         <source>XML/HTML tags</source>
         <translation>Balises XML/HTML</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2976" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2981" />
         <source>XML/HTML attributes</source>
         <translation>Attributs XML/HTML</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2977" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2982" />
         <source>Invalid text</source>
         <translation>Texte non valide</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2978" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2983" />
         <source>Keywords</source>
         <translation>Mots-clés</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2979" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2984" />
         <source>Types</source>
         <translation>Types</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2980" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2985" />
         <source>Built-in commands</source>
         <translation>Commandes intégrées</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2981" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2986" />
         <source>Program calls</source>
         <translation>Appels de programmes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2982" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2987" />
         <source>Variables</source>
         <translation>Variables</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2983" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2988" />
         <source>Directives</source>
         <translation>Directives</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2984" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2989" />
         <source>Labels</source>
         <translation>Étiquettes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2985" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2990" />
         <source>Operators</source>
         <translation>Opérateurs</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2986" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3014" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2991" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3019" />
         <source>Errors</source>
         <translation>Erreurs</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2986" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2987" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2988" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2989" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2990" />
         <location filename="../src/app/PreferencesPages.cpp" line="2991" />
         <location filename="../src/app/PreferencesPages.cpp" line="2992" />
         <location filename="../src/app/PreferencesPages.cpp" line="2993" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2994" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2995" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2996" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2997" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2998" />
         <source>Log files</source>
         <translation>Fichiers journaux</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2987" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3015" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2992" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3020" />
         <source>Warnings</source>
         <translation>Avertissements</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2988" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2993" />
         <source>Information</source>
         <translation>Information</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2989" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2994" />
         <source>Debug</source>
         <translation>Debug</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2990" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2995" />
         <source>Trace</source>
         <translation>Trace</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2991" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2996" />
         <source>Time stamps</source>
         <translation>Horodatages</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2992" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2997" />
         <source>Error lines: background</source>
         <translation>Lignes d'erreur : arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2993" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2998" />
         <source>Warning lines: background</source>
         <translation>Lignes d'avertissement : arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2994" />
+        <location filename="../src/app/PreferencesPages.cpp" line="2999" />
         <source>Headings</source>
         <translation>Titres</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2994" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2995" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2996" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2997" />
-        <location filename="../src/app/PreferencesPages.cpp" line="2998" />
         <location filename="../src/app/PreferencesPages.cpp" line="2999" />
         <location filename="../src/app/PreferencesPages.cpp" line="3000" />
         <location filename="../src/app/PreferencesPages.cpp" line="3001" />
         <location filename="../src/app/PreferencesPages.cpp" line="3002" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3003" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3004" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3005" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3006" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3007" />
         <source>Markdown and links</source>
         <translation>Markdown et liens</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2995" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3000" />
         <source>Links</source>
         <translation>Liens</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2996" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3001" />
         <source>Link under the mouse</source>
         <translation>Lien sous la souris</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2997" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3002" />
         <source>Link under the mouse: background</source>
         <translation>Lien sous la souris : arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2998" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3003" />
         <source>Markup (** # &gt;)</source>
         <translation>Balisage (** # &gt;)</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="2999" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3004" />
         <source>Quotes</source>
         <translation>Citations</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3000" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3005" />
         <source>Code</source>
         <translation>Code</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3001" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3006" />
         <source>Code: background</source>
         <translation>Code : arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3002" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3007" />
         <source>Rules</source>
         <translation>Filets</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3003" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3008" />
         <source>Bytes 00</source>
         <translation>Octets 00</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3003" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3004" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3005" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3006" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3007" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3008" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3009" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3010" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3011" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3012" />
         <source>Hex view</source>
         <translation>Vue hexadécimale</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3004" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3009" />
         <source>Control bytes</source>
         <translation>Octets de contrôle</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3005" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3010" />
         <source>Bytes 80-FF</source>
         <translation>Octets 80-FF</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3006" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3011" />
         <source>Byte at the cursor</source>
         <translation>Octet au curseur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3007" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3012" />
         <source>Changed bytes</source>
         <translation>Octets modifiés</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3008" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3013" />
         <source>Brackets</source>
         <translation>Crochets</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3008" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3009" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3010" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3011" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3012" />
         <location filename="../src/app/PreferencesPages.cpp" line="3013" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3043" />
-        <source>Brackets and folding</source>
-        <translation>Crochets et pliage</translation>
-    </message>
-    <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3009" />
-        <source>Block around the cursor</source>
-        <translation>Bloc autour du curseur</translation>
-    </message>
-    <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3010" />
-        <source>Brackets of that block</source>
-        <translation>Crochets de ce bloc</translation>
-    </message>
-    <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3011" />
-        <source>Fold markers</source>
-        <translation>Marqueurs de pliage</translation>
-    </message>
-    <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3012" />
-        <source>Folded text: background</source>
-        <translation>Texte plié : arrière-plan</translation>
-    </message>
-    <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3013" />
-        <source>Folded text</source>
-        <translation>Texte plié</translation>
-    </message>
-    <message>
         <location filename="../src/app/PreferencesPages.cpp" line="3014" />
         <location filename="../src/app/PreferencesPages.cpp" line="3015" />
         <location filename="../src/app/PreferencesPages.cpp" line="3016" />
         <location filename="../src/app/PreferencesPages.cpp" line="3017" />
         <location filename="../src/app/PreferencesPages.cpp" line="3018" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3048" />
+        <source>Brackets and folding</source>
+        <translation>Crochets et pliage</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="3014" />
+        <source>Block around the cursor</source>
+        <translation>Bloc autour du curseur</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="3015" />
+        <source>Brackets of that block</source>
+        <translation>Crochets de ce bloc</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="3016" />
+        <source>Fold markers</source>
+        <translation>Marqueurs de pliage</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="3017" />
+        <source>Folded text: background</source>
+        <translation>Texte plié : arrière-plan</translation>
+    </message>
+    <message>
+        <location filename="../src/app/PreferencesPages.cpp" line="3018" />
+        <source>Folded text</source>
+        <translation>Texte plié</translation>
+    </message>
+    <message>
         <location filename="../src/app/PreferencesPages.cpp" line="3019" />
         <location filename="../src/app/PreferencesPages.cpp" line="3020" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3045" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3021" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3022" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3023" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3024" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3025" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3050" />
         <source>Marks</source>
         <translation>Marques</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3016" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3021" />
         <source>Hints</source>
         <translation>Indices</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3017" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3022" />
         <source>Spelling mistakes</source>
         <translation>Fautes d'orthographe</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3018" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3023" />
         <source>Grammar mistakes</source>
         <translation>Fautes de grammaire</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3019" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3024" />
         <source>Lines a tooltip points at</source>
         <translation>Lignes désignées par une info-bulle</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3020" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3025" />
         <source>Bookmarks</source>
         <translation>Signets</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3021" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3026" />
         <source>Notes: stripe and frame</source>
         <translation>Notes : trait et cadre</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3021" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3022" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3023" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3024" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3026" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3027" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3028" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3029" />
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3022" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3027" />
         <source>Noted text: background</source>
         <translation>Texte annoté : arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3023" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3028" />
         <source>Notes column</source>
         <translation>Colonne des notes</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3024" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3029" />
         <source>Note: background</source>
         <translation>Note : arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3025" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3030" />
         <source>Changed lines</source>
         <translation>Lignes modifiées</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3025" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3026" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3027" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3028" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3029" />
         <location filename="../src/app/PreferencesPages.cpp" line="3030" />
         <location filename="../src/app/PreferencesPages.cpp" line="3031" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3032" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3033" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3034" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3035" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3036" />
         <source>Compare</source>
         <translation>Comparer</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3026" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3031" />
         <source>Changed words</source>
         <translation>Mots modifiés</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3027" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3032" />
         <source>Lines only on the left</source>
         <translation>Lignes seulement à gauche</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3028" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3033" />
         <source>Lines only on the right</source>
         <translation>Lignes seulement à droite</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3029" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3034" />
         <source>Filler rows</source>
         <translation>Lignes de remplissage</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3030" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3035" />
         <source>Filler rows: hatching</source>
         <translation>Lignes de remplissage : hachures</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3031" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3036" />
         <source>Current difference</source>
         <translation>Différence actuelle</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3043" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3048" />
         <source>Brackets, depth %1</source>
         <translation>Crochets, profondeur %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3045" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3050" />
         <source>Highlight color %1</source>
         <translation>Couleur de surlignage %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3047" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3052" />
         <source>Section %1</source>
         <translation>Section %1</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3047" />
-        <location filename="../src/app/PreferencesPages.cpp" line="3049" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3052" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3054" />
         <source>Binary files</source>
         <translation>Fichiers binaires</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3049" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3054" />
         <source>Field %1 at the cursor</source>
         <translation>Champ %1 au curseur</translation>
     </message>
     <message>
-        <location filename="../src/app/PreferencesPages.cpp" line="3050" />
+        <location filename="../src/app/PreferencesPages.cpp" line="3055" />
         <source>Other</source>
         <translation>Autres</translation>
     </message>
@@ -16803,83 +17123,83 @@ struct HEADER {
 <context>
     <name>wplus::XmlFormat</name>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="297" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="298" />
         <source>The element &lt;%1&gt; is not closed</source>
         <translation>L'élément &lt;%1&gt; n'est pas fermé</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="324" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="325" />
         <source>The id "%1" is used twice in the document</source>
         <translation>L'id « %1 » est utilisé deux fois dans le document</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="354" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="355" />
         <source>A bare &amp; is not allowed in XML: write &amp;amp;</source>
         <translation>Un &amp; isolé n'est pas autorisé en XML : écrivez &amp;amp;</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="375" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="376" />
         <source>The comment is not closed</source>
         <translation>Le commentaire n'est pas fermé</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="377" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="378" />
         <source>The CDATA section is not closed</source>
         <translation>La section CDATA n'est pas fermée</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="379" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="380" />
         <source>The tag is not closed</source>
         <translation>La balise n'est pas fermée</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="390" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="391" />
         <source>A bare &lt; is not allowed in XML: write &amp;lt;</source>
         <translation>Un &lt; isolé n'est pas autorisé en XML : écrivez &amp;lt;</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="423" />
-        <location filename="../src/plugins/XmlPlugin.cpp" line="517" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="424" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="518" />
         <source>The tag is not closed: "&gt;" is missing</source>
         <translation>La balise n'est pas fermée : « &gt; » manque</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="434" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="435" />
         <source>XML allows only one root element</source>
         <translation>XML n'autorise qu'un seul élément racine</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="479" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="480" />
         <source>Unexpected character in the tag</source>
         <translation>Caractère inattendu dans la balise</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="486" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="487" />
         <source>The attribute "%1" is used twice</source>
         <translation>L'attribut « %1 » est utilisé deux fois</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="502" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="503" />
         <source>Attribute values must be in quotes in XML</source>
         <translation>Les valeurs d'attribut doivent être entre guillemets en XML</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="505" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="506" />
         <source>The attribute needs a value: ="..."</source>
         <translation>L'attribut a besoin d'une valeur : ="..."</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="533" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="534" />
         <source>&lt;/%1&gt; has no start tag</source>
         <translation>&lt;/%1&gt; n'a pas de balise de début</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="542" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="543" />
         <source>&lt;/%1&gt; is missing</source>
         <translation>&lt;/%1&gt; manque</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1011" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1205" />
         <source>%n time(s) here</source>
         <translation>
             <numerusform>%n fois ici</numerusform>
@@ -16887,12 +17207,12 @@ struct HEADER {
         </translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1013" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1207" />
         <source>in this file</source>
         <translation>dans ce fichier</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1101" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1295" />
         <source>on %1 of %2 &lt;%3&gt;</source>
         <translation>sur %1 de %2 &lt;%3&gt;</translation>
     </message>
@@ -16930,27 +17250,27 @@ struct HEADER {
 <context>
     <name>wplus::XmlPlugin</name>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1315" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1509" />
         <source>XML and HTML</source>
         <translation>XML et HTML</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1428" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1622" />
         <source>Highlighting, error markers, structure and completion for XML and HTML files.</source>
         <translation>Coloration, marqueurs d'erreur, structure et complétion pour les fichiers XML et HTML.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1472" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1666" />
         <source>HTML: every element needs its end tag (checked as in XHTML)</source>
         <translation>HTML : chaque élément a besoin de sa balise de fin (vérifié comme en XHTML)</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1475" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1669" />
         <source>Warn about an id used twice in the document</source>
         <translation>Avertir d'un id utilisé deux fois dans le document</translation>
     </message>
     <message>
-        <location filename="../src/plugins/XmlPlugin.cpp" line="1478" />
+        <location filename="../src/plugins/XmlPlugin.cpp" line="1672" />
         <source>HTML lets some elements end by themselves (&lt;p&gt;, &lt;li&gt;, &lt;td&gt; ...); with the strict check their missing end tags are marked.</source>
         <translation>HTML permet à certains éléments de se terminer d'eux-mêmes (&lt;p&gt;, &lt;li&gt;, &lt;td&gt; ...) ; avec la vérification stricte, leurs balises de fin manquantes sont signalées.</translation>
     </message>
@@ -17784,33 +18104,33 @@ struct HEADER {
         <translation>Les données compressées sont endommagées.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="381" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="389" />
         <source>A folder has no content of its own.</source>
         <translation>Un dossier n'a pas de contenu propre.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="384" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="392" />
         <source>The entry is a link to %1 and has no content of its own.</source>
         <translation>L'entrée est un lien vers %1 et n'a pas de contenu propre.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="387" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="395" />
         <location filename="../src/plugins/archives/CompoundFile.cpp" line="497" />
         <source>Outside the package</source>
         <translation>Hors du paquet</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="388" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="396" />
         <source>The file is not inside the package: it is installed from a cabinet or folder beside it.</source>
         <translation>Le fichier n'est pas dans le paquet : il est installé depuis un cabinet ou un dossier à côté.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="389" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="397" />
         <source>The content of this file cannot be found in the archive.</source>
         <translation>Le contenu de ce fichier est introuvable dans l'archive.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="405" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="413" />
         <location filename="../src/plugins/archives/ArchivesPlugin.cpp" line="820" />
         <location filename="../src/plugins/archives/ExternalTools.cpp" line="87" />
         <location filename="../src/plugins/archives/ExternalTools.cpp" line="327" />
@@ -17818,9 +18138,9 @@ struct HEADER {
         <translation>Annulé.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="420" />
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="491" />
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="492" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="428" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="499" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="500" />
         <location filename="../src/plugins/archives/ArchiveExtract.cpp" line="92" />
         <location filename="../src/plugins/archives/ArchiveExtract.cpp" line="116" />
         <location filename="../src/plugins/archives/ArchiveExtract.cpp" line="142" />
@@ -17831,12 +18151,12 @@ struct HEADER {
         <translation>Le fichier n'a pas pu être écrit.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="489" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="497" />
         <source>The unpacked content does not match its checksum: the archive is damaged.</source>
         <translation>Le contenu décompressé ne correspond pas à sa somme de contrôle : l'archive est endommagée.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveData.cpp" line="520" />
+        <location filename="../src/plugins/archives/ArchiveData.cpp" line="528" />
         <source>The file is too large.</source>
         <translation>Le fichier est trop volumineux.</translation>
     </message>
@@ -17953,7 +18273,7 @@ struct HEADER {
     </message>
     <message>
         <location filename="../src/plugins/archives/ArchiveInfo.cpp" line="106" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="314" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="315" />
         <source>Link</source>
         <translation>Lien</translation>
     </message>
@@ -18077,63 +18397,63 @@ struct HEADER {
         <translation>Archive</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="75" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="76" />
         <source>The file is encrypted: it can only be unpacked with the password.</source>
         <translation>Le fichier est chiffré : il ne peut être décompressé qu'avec le mot de passe.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="80" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="81" />
         <source>The file is packed with %1, which is not supported.</source>
         <translation>Le fichier est compressé avec %1, qui n'est pas pris en charge.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="85" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="86" />
         <source>The file continues in another part of the archive, which is not supported.</source>
         <translation>Le fichier continue dans une autre partie de l'archive, ce qui n'est pas pris en charge.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="257" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="277" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="328" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="544" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="550" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="798" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="258" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="278" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="329" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="545" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="551" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="803" />
         <source>The archive ends in the middle of an entry.</source>
         <translation>L'archive se termine au milieu d'une entrée.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="263" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="270" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="264" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="271" />
         <source>A header of the TAR archive is damaged.</source>
         <translation>Un en-tête de l'archive TAR est endommagé.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="312" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="313" />
         <source>Hard link</source>
         <translation>Lien physique</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="346" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="511" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="777" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="347" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="512" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="782" />
         <source>Store</source>
         <translation>Stocké</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="356" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="777" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="357" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="782" />
         <source>Method %1</source>
         <translation>Méthode %1</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="373" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="374" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="566" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="572" />
         <source>The archive's directory is missing: the file is incomplete or damaged.</source>
         <translation>Le répertoire de l'archive manque : le fichier est incomplet ou endommagé.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="401" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="402" />
         <location filename="../src/plugins/archives/CompoundFile.cpp" line="22" />
         <location filename="../src/plugins/archives/CompoundFile.cpp" line="553" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="475" />
@@ -18151,72 +18471,78 @@ struct HEADER {
         <translation>Le répertoire de l'archive est endommagé.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="516" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="517" />
         <location filename="../src/plugins/archives/SevenZip.cpp" line="405" />
         <source>The file names are encrypted: they can only be listed with the password.</source>
         <translation>Les noms de fichiers sont chiffrés : ils ne peuvent être listés qu'avec le mot de passe.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="566" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="698" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="567" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="703" />
         <source>This is one part of an archive in several files; only the files of this part are listed.</source>
         <translation>Ceci est une partie d'une archive en plusieurs fichiers ; seuls les fichiers de cette partie sont listés.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="622" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="688" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="623" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="686" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="693" />
         <location filename="../src/plugins/archives/LhaArj.cpp" line="18" />
         <source>A header of the archive is damaged.</source>
         <translation>Un en-tête de l'archive est endommagé.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="813" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="818" />
         <source>Some files continue in the cabinet before or after this one.</source>
         <translation>Certains fichiers continuent dans le cabinet précédent ou suivant.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="829" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="834" />
         <source>Content</source>
         <translation>Contenu</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1259" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1139" />
         <source>The installer's header is damaged.</source>
         <translation>L'en-tête du programme d'installation est endommagé.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1261" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1141" />
         <source>The installer is compressed with %1; listing its files is not supported yet.</source>
         <translation>Le programme d'installation est compressé avec %1 ; la liste de ses fichiers n'est pas encore prise en charge.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1362" />
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1373" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1195" />
+        <source>Decompiled</source>
+        <translation>Décompilé</translation>
+    </message>
+    <message>
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1256" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1268" />
         <source>The installer's data ends early.</source>
         <translation>Les données du programme d'installation se terminent trop tôt.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1431" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1327" />
         <source>This is an Inno Setup installer; listing its files is not supported yet.</source>
         <translation>C'est un programme d'installation Inno Setup ; la liste de ses fichiers n'est pas encore prise en charge.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1473" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1369" />
         <source>Inside the program, at offset %1.</source>
         <translation>Dans le programme, au décalage %1.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1475" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1371" />
         <source>Inside the program.</source>
         <translation>Dans le programme.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1482" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1378" />
         <source>%1 at offset %2</source>
         <translation>%1 au décalage %2</translation>
     </message>
     <message>
-        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1592" />
+        <location filename="../src/plugins/archives/ArchiveList.cpp" line="1488" />
         <source>Program</source>
         <translation>Programme</translation>
     </message>
@@ -18652,37 +18978,37 @@ struct HEADER {
         <translation>Ouvrir le dossier des descriptions personnelles</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1657" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1659" />
         <source>The text must not contain NUL characters.</source>
         <translation>Le texte ne doit pas contenir de caractères NUL.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1684" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1686" />
         <source>The field holds single-byte text: "%1" cannot be written in it.</source>
         <translation>Le champ contient du texte sur un octet : « %1 » ne peut pas y être écrit.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1701" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1703" />
         <source>The text is too long for this field (at most %1 bytes).</source>
         <translation>Le texte est trop long pour ce champ (au plus %1 octets).</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1707" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1709" />
         <source>This field's text cannot be edited.</source>
         <translation>Le texte de ce champ ne peut pas être modifié.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1736" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1738" />
         <source>The field was not found where it was; the file has changed.</source>
         <translation>Le champ n'a pas été trouvé à son emplacement ; le fichier a changé.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1738" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1740" />
         <source>A part around the field has a size that cannot be adjusted, so its text cannot get another length.</source>
         <translation>Une partie autour du champ a une taille qui ne peut pas être ajustée, son texte ne peut donc pas changer de longueur.</translation>
     </message>
     <message>
-        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1756" />
+        <location filename="../src/plugins/binary/DescribedFormat.cpp" line="1758" />
         <source>A size around the field would not fit into its field.</source>
         <translation>Une taille autour du champ ne tiendrait pas dans son champ.</translation>
     </message>

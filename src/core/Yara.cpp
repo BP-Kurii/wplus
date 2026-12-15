@@ -1,5 +1,7 @@
 #include "Yara.h"
 
+#include "core/StackBudget.h"
+
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDir>
@@ -1028,8 +1030,10 @@ private:
         Nesting(Parser &parser, const Token &at)
             : m_parser(parser)
         {
-            if (++m_parser.m_nesting > kMaxNesting)
+            if (++m_parser.m_nesting > kMaxNesting || m_parser.m_stack.exhausted()) {
+                --m_parser.m_nesting;
                 throw CompileError{at.offset, at.length, tr("The condition is nested too deeply.")};
+            }
         }
         ~Nesting() { --m_parser.m_nesting; }
         Parser &m_parser;
@@ -1687,6 +1691,7 @@ private:
     const IncludeReader &m_include;
     int m_depth = 0;
     int m_nesting = 0; // Nesting
+    StackBudget m_stack; // from where compiling started
     int m_ruleCount = 0;
     Rule *m_current = nullptr;
     QHash<QString, int> m_stringIndex;

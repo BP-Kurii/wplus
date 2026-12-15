@@ -1,3 +1,4 @@
+#include "core/StackBudget.h"
 #include "core/template/Parser.h"
 
 #include <QSet>
@@ -150,8 +151,10 @@ private:
         explicit Nesting(Parser &parser)
             : m_parser(parser)
         {
-            if (++m_parser.m_nesting > kMaxNesting)
+            if (++m_parser.m_nesting > kMaxNesting || m_parser.m_stack.exhausted()) {
+                --m_parser.m_nesting;
                 m_parser.fail(QStringLiteral("Nested too deeply."));
+            }
         }
         ~Nesting() { --m_parser.m_nesting; }
         Nesting(const Nesting &) = delete;
@@ -159,6 +162,7 @@ private:
         Parser &m_parser;
     };
     int m_nesting = 0;
+    StackBudget m_stack; // from where parsing started
 
     void adopt(Expr &parent, ExprP kid)
     {

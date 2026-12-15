@@ -55,6 +55,7 @@ struct EditorSettings
     int tabWidth = 4;
 
     bool showLineNumbers = true;
+    bool readingLineNumbers = true; // line numbers (and change bar) also in the reading view
     bool showChangeBar = true;
     bool showPageGuide = true;
     int pageWidthColumns = 80;

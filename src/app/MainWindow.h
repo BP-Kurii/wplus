@@ -35,6 +35,7 @@ class QTabWidget;
 class QToolBar;
 class QToolButton;
 
+class QNetworkAccessManager;
 namespace wplus {
 
 // The options of File > Export as HTML, for tests and the dialog.
@@ -265,6 +266,17 @@ public:
     void openFromOtherStart(const QStringList &files, bool readOnly = false);
     // The same without bringing the window to the front (the program's own arguments).
     void openFileArguments(const QStringList &files, bool readOnly = false);
+    // Help > User Manual: the manual in a window of its own (HelpWindow).
+    void showManual();
+    class HelpWindow *helpWindow() const; // tests
+    // Opens a file in the reading view, at a heading ("#anchor" without '#') if given.
+    void openForReading(const QString &path, const QString &heading, bool writeProtect);
+    // Opens a file (or goes to its tab) and to a heading if given.
+    void openAtHeading(const QString &path, const QString &heading);
+    // The manual's folder: <program>/manual, or share/wplus/manual when installed on Linux;
+    // WPLUS_MANUAL_DIR overrides it (tests).
+    static QString manualFolder();
+    static bool isManualFile(const QString &path);
     // The command line's commands, answered by RemoteControl.
     class RemoteControl *remoteControl() const { return m_remote; }
 
@@ -452,6 +464,9 @@ private:
     FormatRegistry *m_formats = nullptr;
     InlineSuggestionProviders *m_inlineProviders = nullptr;
     ProgressCenter *m_progress = nullptr;
+    QNetworkAccessManager *m_webSource = nullptr; // made with the first Ctrl+Shift+Click on a link
+    QHash<QString, QUrl> m_webSourceBases;         // downloaded copy (path) -> the address it came from
+    class RemoteFiles *m_remoteFiles = nullptr;    // FTP/SFTP copies, made on first use
     PluginManager *m_plugins = nullptr;
     std::unique_ptr<SessionStore> m_session;
     bool m_headless = false;
@@ -585,6 +600,7 @@ private:
     QAction *m_sortKeysAscending = nullptr;
     QAction *m_sortKeysDescending = nullptr;
     QPointer<QObject> m_sortWait; // waiting for the current structure tree
+    QPointer<class HelpWindow> m_help; // Help > User Manual, made on first use
     SchemaLibrary *m_schemas = nullptr;
     // Gives a comparison of call documents the same part tabs on both sides; `page` shows
     // one side, `other` (a call that is no document) the other.
@@ -626,6 +642,19 @@ public:
     static void openUrl(const QUrl &url);
     // A link in a document: http(s) and mailto at once, other schemes after asking.
     bool mayOpenLink(const QUrl &url);
+    // Ctrl+Shift+Click on a web link: downloads the file (at most kMaxWebSource bytes) into a
+    // temporary folder and opens it read-only, to read its source. Only on the user's click;
+    // offline mode refuses.
+    void openWebSource(const QUrl &url);
+    // File > Open Address: asks for an address and shows its source (openWebSource).
+    void openAddress();
+    // An FTP, FTPS or SFTP address: downloads the file into a copy and opens it; saving the copy
+    // uploads it again (RemoteFiles).
+    void openRemote(const QUrl &url);
+    RemoteFiles *remoteFiles();
+    // The file as the user knows it: the address of a copy of a server's file, else the path.
+    QString shownPath(const Document *document) const;
+    static constexpr qint64 kMaxWebSource = 256LL * 1024 * 1024;
     class SpellService *spellChecker() const { return m_spell; } // nullptr until wplus_spelling is loaded
     const EditorTheme &editorTheme() const { return m_editorTheme; }
 private:

@@ -1342,6 +1342,7 @@ public:
         : PreferencesPage(parent)
         , m_lineNumbers(checkBox(QStringLiteral("showLineNumbers"), tr("Show line numbers"), this))
         , m_changeBar(checkBox(QStringLiteral("showChangeBar"), tr("Show the change bar"), this))
+        , m_readingLineNumbers(checkBox(QStringLiteral("readingLineNumbers"), tr("Line numbers and change bar in the reading view"), this))
         , m_currentLine(checkBox(QStringLiteral("highlightCurrentLine"), tr("Highlight the current line"), this))
         , m_occurrences(checkBox(QStringLiteral("highlightOccurrences"),
                                  tr("Highlight other occurrences of the selected text"), this))
@@ -1383,7 +1384,8 @@ public:
 
         auto *editor = new QGroupBox(tr("Editor"), this);
         auto *editorLayout = new QVBoxLayout(editor);
-        for (QWidget *widget : {m_lineNumbers, m_changeBar, m_currentLine, m_occurrences, m_autoSign, m_hints, m_inlayHints})
+        for (QWidget *widget : {m_lineNumbers, m_changeBar, m_readingLineNumbers, m_currentLine, m_occurrences, m_autoSign, m_hints,
+                                m_inlayHints})
             editorLayout->addWidget(widget);
         auto *inlayRow = new QHBoxLayout;
         inlayRow->setContentsMargins(24, 0, 0, 0); // belongs to the box above
@@ -1423,6 +1425,7 @@ public:
         const EditorSettings &e = values.editor;
         m_lineNumbers->setChecked(e.showLineNumbers);
         m_changeBar->setChecked(e.showChangeBar);
+        m_readingLineNumbers->setChecked(e.readingLineNumbers);
         m_currentLine->setChecked(e.highlightCurrentLine);
         m_occurrences->setChecked(e.highlightOccurrences);
         m_pageGuide->setChecked(e.showPageGuide);
@@ -1447,6 +1450,7 @@ public:
         EditorSettings &e = values.editor;
         e.showLineNumbers = m_lineNumbers->isChecked();
         e.showChangeBar = m_changeBar->isChecked();
+        e.readingLineNumbers = m_readingLineNumbers->isChecked();
         e.highlightCurrentLine = m_currentLine->isChecked();
         e.highlightOccurrences = m_occurrences->isChecked();
         e.showPageGuide = m_pageGuide->isChecked();
@@ -1468,6 +1472,7 @@ public:
 private:
     QCheckBox *m_lineNumbers;
     QCheckBox *m_changeBar;
+    QCheckBox *m_readingLineNumbers;
     QCheckBox *m_currentLine;
     QCheckBox *m_occurrences;
     QCheckBox *m_pageGuide;

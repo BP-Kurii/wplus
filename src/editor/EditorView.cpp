@@ -230,6 +230,7 @@ EditorView::EditorView(Document *document, QWidget *parent)
         m_inlineFolds.clear();
         m_topStart = lineStartAt(std::min(m_topStart, m_document->size()));
         m_topRow = 0;
+        m_topPixel = 0;
         updateScrollBars();
     });
     // The view keeps showing the same text when lines above it change.
@@ -287,6 +288,7 @@ EditorView::EditorView(Document *document, QWidget *parent)
             else
                 m_topStart = m_document->lineStart(m_folds.lineAtVisibleIndex(value));
             m_topRow = 0;
+            m_topPixel = 0;
         }
         emit viewportChanged();
     });
@@ -364,6 +366,67 @@ FormatPlugin *EditorView::format() const
 }
 
 void EditorView::setSettings(const EditorSettings &settings)
+{
+    m_userSettings = settings;
+    applySettings(effectiveSettings());
+}
+
+EditorSettings EditorView::effectiveSettings() const
+{
+    EditorSettings s = m_userSettings;
+    if (!m_reading)
+        return s;
+    // Reading: rendered, wrapped, nothing that helps typing or marks the caret's place.
+    s.autoFormat = true;
+    if (s.wrapMode == WrapMode::Off)
+        s.wrapMode = WrapMode::WindowWidth;
+    s.highlightCurrentLine = false;
+    s.highlightOccurrences = false;
+    s.highlightBlock = false;
+    s.showHints = false;
+    s.showInlayHints = false;
+    s.autoCompletion = false;
+    s.ghostText = false;
+    s.autoSign = false;
+    s.showWhitespace = false;
+    s.showLineEndings = false;
+    s.showPageGuide = false;
+    s.gutterColors = false;
+    s.caretBlinking = false;
+    s.clickableLinks = true;
+    if (bareGutter()) {
+        s.showLineNumbers = false;
+        s.showChangeBar = false;
+    }
+    return s;
+}
+
+void EditorView::setReadingView(bool on)
+{
+    if (on == m_reading)
+        return;
+    m_reading = on;
+    m_document->setReading(on);
+    hideCompletions();
+    clearInlineSuggestion();
+    m_extraCursors.clear();
+    applySettings(effectiveSettings());
+    invalidateLayouts();
+    updateGutterWidth();
+    viewport()->update();
+}
+
+void EditorView::setReadingGutter(bool on)
+{
+    if (on == m_readingGutter)
+        return;
+    m_readingGutter = on;
+    applySettings(effectiveSettings());
+    updateGutterWidth();
+    viewport()->update();
+}
+
+void EditorView::applySettings(const EditorSettings &settings)
 {
     if (settings == m_settings)
         return;
@@ -447,12 +510,17 @@ void EditorView::updateGutterWidth()
     // bookmarks | line numbers | gap | change bar | gap | fold margin (with a format) | gap
     m_colorColumnWidth = gutterColorsShown() ? kColorColumnWidth : 0;
     int gutterWidth = kBookmarkWidth + numbersWidth + m_colorColumnWidth + (m_settings.showChangeBar ? 2 + kChangeBarWidth : 0) + 2;
-    const int foldMarginX = m_highlighter ? gutterWidth : -1;
+    int foldMarginX = m_highlighter ? gutterWidth : -1;
     if (m_highlighter)
         gutterWidth += kFoldMarginWidth;
     gutterWidth += 4;
     int annotationX = -1;
-    if (!m_annotations.empty()) {
+    if (bareGutter()) { // the reading view without line numbers: a margin like a page's
+        gutterWidth = 16;
+        numbersWidth = 0;
+        m_colorColumnWidth = 0;
+        foldMarginX = -1;
+    } else if (!m_annotations.empty()) {
         // As wide as the longest text, at most about 32 characters.
         const QFontMetricsF metrics(font());
         qreal widest = 0;
@@ -597,15 +665,7 @@ void EditorView::scrollToLine(qint64 line)
 
 void EditorView::scrollToLinePixel(qint64 line, int pixel)
 {
-    setTopPosition(line, 0);
-    const LineLayout layout = layoutAt(m_topStart);
-    const int limit = rowHeight(layout, 0) - 1;
-    const int value = std::clamp(pixel, 0, std::max(0, limit));
-    if (value != m_topPixel) {
-        m_topPixel = value;
-        viewport()->update();
-        emit viewportChanged();
-    }
+    setTop(m_document->lineStart(std::max<qint64>(0, line)), 0, pixel);
 }
 
 void EditorView::setTheme(const EditorTheme &theme)
@@ -689,9 +749,10 @@ void EditorView::setTopPosition(qint64 line, int row)
     setTop(m_document->lineStart(std::max<qint64>(0, line)), row);
 }
 
-void EditorView::setTop(qint64 lineStart, int row)
+void EditorView::setTop(qint64 lineStart, int row, int pixel)
 {
     lineStart = std::clamp<qint64>(lineStart, 0, m_document->size());
+    const qint64 asked = lineStart;
     // Without varying rows the last line stops at the bottom of the view (once lines are known).
     if (!rowsVary() && !m_document->isIndexing()) {
         const qint64 maxIndex =
@@ -705,6 +766,10 @@ void EditorView::setTop(qint64 lineStart, int row)
     m_topStart = lineStart;
     m_topRow = std::max(0, row);
     m_topPixel = 0;
+    if (pixel > 0 && lineStart == asked) {
+        const LineLayout layout = layoutAt(m_topStart);
+        m_topPixel = std::clamp(pixel, 0, std::max(0, rowHeight(layout, std::min(m_topRow, layout.rowCount() - 1)) - 1));
+    }
     syncScrollBar();
     viewport()->update();
     emit viewportChanged();
@@ -846,16 +911,13 @@ bool EditorView::contains(const LineLayout &layout, qint64 offset)
 
 quint64 EditorView::layoutStamp() const
 {
-    // Inputs that are not events: the width (wrapping, image sizes), the caret in the
-    // rendered view (its line shows markup) and an image being resized.
+    // Inputs that are not events: the width (wrapping, image sizes) and an image being resized.
+    // The caret is not part of it: layoutRange() drops only the lines it changes.
     quint64 stamp = m_layoutSerial;
     const auto mix = [&stamp](quint64 value) { stamp = (stamp ^ value) * 0x100000001B3ULL; };
     mix(quint64(viewport()->width()));
     mix(quint64(m_gutterWidth));
-    if (rendering()) {
-        mix(quint64(m_caret));
-        mix(quint64(m_anchor));
-    }
+    mix(quint64(rendering()));
     mix(quint64(m_resizeImage + 1));
     mix(quint64(m_resizeWidth * 16));
     return stamp;
@@ -867,6 +929,36 @@ EditorView::LineLayout EditorView::layoutRange(qint64 start, qint64 next, bool h
     if (stamp != m_layoutCacheStamp) {
         m_layoutCache.clear();
         m_layoutCacheStamp = stamp;
+        m_layoutCaret = m_caret;
+        m_layoutAnchor = m_anchor;
+    } else if (rendering() && (m_caret != m_layoutCaret || m_anchor != m_layoutAnchor)) {
+        // In the rendered view the lines with the caret or the selection show their markup, and
+        // so does a whole block (a code block, a table) the caret is in. Only those lines, before
+        // and after the move, are laid out again, and only if they render anything: clearing
+        // everything made every arrow key in a page with a huge line lay that line out again
+        // (minified scripts, 850 KB).
+        const auto span = [this](qint64 a, qint64 b) {
+            qint64 from = std::min(a, b);
+            qint64 to = std::max(a, b);
+            if (const BlockDecoration *block = blockAt(from))
+                from = std::min(from, block->start);
+            if (const BlockDecoration *block = blockAt(to))
+                to = std::max(to, block->end);
+            return std::pair<qint64, qint64>(from, to);
+        };
+        const auto before = span(m_layoutCaret, m_layoutAnchor);
+        const auto now = span(m_caret, m_anchor);
+        const auto touches = [](const std::pair<qint64, qint64> &range, qint64 lineStart, qint64 lineNext) {
+            return lineStart <= range.second && lineNext >= range.first;
+        };
+        for (auto it = m_layoutCache.begin(); it != m_layoutCache.end();) {
+            if (it->layout.caretShaped && (touches(before, it.key(), it->next) || touches(now, it.key(), it->next)))
+                it = m_layoutCache.erase(it);
+            else
+                ++it;
+        }
+        m_layoutCaret = m_caret;
+        m_layoutAnchor = m_anchor;
     }
     if (const auto it = m_layoutCache.constFind(start);
         it != m_layoutCache.cend() && it->next == next && it->hasEnding == hasEnding)
@@ -908,6 +1000,50 @@ FormatPlugin *EditorView::formatAt(qint64 offset) const
                 return format;
     }
     return m_structure->format();
+}
+
+void EditorView::addEmbeddedBreaks(qint64 start, QByteArrayView line, const std::vector<Token> &tokens,
+                                   std::vector<LineBreak> &breaks) const
+{
+    // The content of an element in another language (a script, a style sheet: right after a
+    // '>' or going on from an earlier line, not an attribute's value) is formatted by that
+    // language, one level below the row its host gave it. The host's own rows never split it.
+    const std::vector<EmbeddedRange> &parts = embeddedParts();
+    if (parts.empty())
+        return;
+    const qint64 end = start + line.size();
+    bool added = false;
+    auto it = std::upper_bound(parts.begin(), parts.end(), start, [](qint64 value, const EmbeddedRange &part) { return value < part.end; });
+    for (; it != parts.end() && it->start < end; ++it) {
+        const qsizetype a = qsizetype(std::max(it->start, start) - start);
+        const qsizetype b = qsizetype(std::min(it->end, end) - start);
+        qsizetype before = a - 1;
+        while (before >= 0 && (line[before] == ' ' || line[before] == '\t'))
+            --before;
+        FormatPlugin *format = m_structure->embeddedFormat(it->language);
+        if (b - a < 2 || (before >= 0 && line[before] != '>') || !format)
+            continue;
+        std::erase_if(breaks, [&](const LineBreak &host) { return host.offset > a && host.offset < b; });
+        std::vector<Token> own;
+        for (const Token &token : tokens)
+            if (token.start >= a && token.start < b)
+                own.push_back({token.start - a, std::min(token.length, b - token.start), token.kind, token.style});
+        std::vector<LineBreak> inner;
+        format->formatLine(line.sliced(a, b - a), own, inner);
+        int base = 0; // the depth of the host's row the part starts in
+        for (const LineBreak &host : breaks)
+            if (host.offset <= a + 1 || (host.offset <= b && host.offset - a <= 64 && std::all_of(line.begin() + a, line.begin() + host.offset,
+                                                                                       [](char c) { return c == ' ' || c == '\t'; })))
+                base = host.depth;
+        for (const LineBreak &row : inner)
+            breaks.push_back({row.offset + a, row.depth + base});
+        added = added || !inner.empty();
+    }
+    if (added) {
+        std::stable_sort(breaks.begin(), breaks.end(), [](const LineBreak &x, const LineBreak &y) { return x.offset < y.offset; });
+        breaks.erase(std::unique(breaks.begin(), breaks.end(), [](const LineBreak &x, const LineBreak &y) { return x.offset == y.offset; }),
+                     breaks.end());
+    }
 }
 
 void EditorView::highlightWithEmbedded(SyntaxHighlighter *highlighter, bool inCode, qint64 start, QByteArrayView line,
@@ -1121,9 +1257,15 @@ EditorView::LineLayout EditorView::layoutLineUncached(qint64 start, qint64 next,
                 const qint64 offset = start + layout.units[index].byteOffset;
                 if (offset < range->start || offset >= range->end)
                     continue;
-                layout.colors[index] = quint8(1 + int(range->kind));
                 if (layout.styles.empty())
                     layout.styles.assign(layout.units.size(), 0);
+                // Plain with a style adds it (Markdown emphasis over several lines); anything
+                // else replaces the line's colors and styles.
+                if (range->kind == TokenKind::Plain && range->style != 0) {
+                    layout.styles[index] |= range->style;
+                    continue;
+                }
+                layout.colors[index] = quint8(1 + int(range->kind));
                 layout.styles[index] = range->style;
             }
         }
@@ -1141,6 +1283,7 @@ EditorView::LineLayout EditorView::layoutLineUncached(qint64 start, qint64 next,
     if (!tokens.empty() && formatting()) {
         std::vector<LineBreak> breaks;
         m_structure->format()->formatLine(layout.bytes, tokens, breaks);
+        addEmbeddedBreaks(start, layout.bytes, tokens, breaks);
         if (!breaks.empty()) {
             qreal base = 0; // the line's own indentation
             for (const DisplayUnit &unit : layout.units) {
@@ -1418,11 +1561,27 @@ const BlockDecoration *EditorView::blockAt(qint64 offset) const
 
 bool EditorView::blockRevealed(const BlockDecoration &block) const
 {
-    if (m_printing)
+    if (!showsMarkupAtCaret())
         return false;
     if (m_caret >= block.start && m_caret <= block.end)
         return true;
     return hasSelection() && selectionStart() <= block.end && selectionEnd() >= block.start;
+}
+
+QColor EditorView::blockColor(const QColor &color) const
+{
+    // The boxes of formats (Markdown code, quotes, tables, alerts) have colors made for a light
+    // page, like GitHub's; the text on them has the theme's color. On a dark theme a light box
+    // color becomes a dark one of the same hue, as far above the background as it was below
+    // white; pale tints lose most of their saturation, strong colors (borders) keep it.
+    const int page = m_theme.background.lightness();
+    if (!color.isValid() || page >= 128 || color.lightness() < 128)
+        return color;
+    const QColor hsl = color.toHsl();
+    const int distance = 255 - hsl.lightness();
+    const int lightness = std::min(255, page + distance + 8);
+    const int saturation = distance > 60 ? hsl.hslSaturation() : hsl.hslSaturation() / 3;
+    return QColor::fromHsl(std::max(0, hsl.hslHue()), saturation, lightness, color.alpha());
 }
 
 void EditorView::applyBlock(LineLayout &layout) const
@@ -1430,13 +1589,14 @@ void EditorView::applyBlock(LineLayout &layout) const
     const BlockDecoration *block = blockAt(layout.start);
     if (!block)
         return;
+    layout.caretShaped = true;
     const bool revealed = blockRevealed(*block);
     if (block->kind == BlockDecoration::Kind::Table && revealed)
         return; // edited as text
     if (block->kind == BlockDecoration::Kind::Columns) {
         // CSV: only the line with the caret (or the selection) is shown as written; a field
         // with a line break leaves its lines as they are.
-        const bool caretHere = !m_printing && ((m_caret >= layout.start && m_caret <= layout.contentEnd)
+        const bool caretHere = showsMarkupAtCaret() && ((m_caret >= layout.start && m_caret <= layout.contentEnd)
                                                || (hasSelection() && selectionStart() <= layout.contentEnd && selectionEnd() >= layout.start));
         bool open = false;
         if (caretHere || block->language.size() != 1)
@@ -1448,9 +1608,9 @@ void EditorView::applyBlock(LineLayout &layout) const
     layout.block = int(block->kind);
     layout.blockFirst = layout.start == block->start;
     layout.blockLast = layout.contentEnd >= block->end;
-    layout.blockBackground = block->background;
-    layout.blockBorder = block->border;
-    layout.tableHeaderBackground = block->headerBackground;
+    layout.blockBackground = blockColor(block->background);
+    layout.blockBorder = blockColor(block->border);
+    layout.tableHeaderBackground = blockColor(block->headerBackground);
     const qreal pad = block->padding;
     const int count = int(layout.units.size());
     const auto conceal = [&](int unit) {
@@ -1576,7 +1736,7 @@ void EditorView::applyBlock(LineLayout &layout) const
     }
     case BlockDecoration::Kind::Quote: {
         // "> " is drawn as the box (unless this line holds the caret).
-        const bool caretHere = !m_printing && contains(layout, m_caret);
+        const bool caretHere = showsMarkupAtCaret() && contains(layout, m_caret);
         if (!caretHere) {
             int i = 0;
             while (i < count && layout.units[size_t(i)].codePoint == ' ')
@@ -1770,9 +1930,13 @@ void EditorView::applyRendering(LineLayout &layout, const std::vector<Token> &to
 
     // The lines with the caret or the selection show their markup, so it can be edited. A
     // list marker stays drawn unless the caret or the selection is inside it.
+    std::vector<InlineObject> objects;
+    m_structure->format()->inlineObjects(layout.bytes, objects);
+    if (!objects.empty() || std::any_of(layout.styles.begin(), layout.styles.end(), [](quint8 style) { return style & StyleConceal; }))
+        layout.caretShaped = true;
     qsizetype renderTo = layout.bytes.size(); // markup before this byte is rendered
-    const bool selected = !m_printing && hasSelection() && selectionStart() <= layout.contentEnd && selectionEnd() >= layout.start;
-    if ((!m_printing && contains(layout, m_caret)) || selected) {
+    const bool selected = showsMarkupAtCaret() && hasSelection() && selectionStart() <= layout.contentEnd && selectionEnd() >= layout.start;
+    if ((showsMarkupAtCaret() && contains(layout, m_caret)) || selected) {
         const qint64 markerEnd = layout.start + lineFormat.markerEnd;
         const bool inMarker = (contains(layout, m_caret) && m_caret < markerEnd)
                               || (hasSelection() && selectionStart() < markerEnd && selectionEnd() > layout.start);
@@ -1791,8 +1955,6 @@ void EditorView::applyRendering(LineLayout &layout, const std::vector<Token> &to
             }
         }
     }
-    std::vector<InlineObject> objects;
-    m_structure->format()->inlineObjects(layout.bytes, objects);
     for (InlineObject &object : objects) {
         const int first = unitAt(object.start);
         const int last = unitAt(object.start + object.length);
@@ -1955,6 +2117,19 @@ int EditorView::contentsEntryAt(const LayoutObject &object, const QRectF &rect, 
     return index >= 0 && index < int(object.entries.size()) ? index : -1;
 }
 
+quint8 EditorView::displayedStyleAt(qint64 offset) const
+{
+    const qint64 line = m_document->lineOfOffset(offset);
+    if (line < 0)
+        return 0;
+    const LineLayout layout = layoutLine(line);
+    for (size_t i = 0; i < layout.units.size(); ++i) {
+        if (layout.start + layout.units[i].byteOffset == offset)
+            return layout.styles.empty() ? 0 : layout.styles[i];
+    }
+    return 0;
+}
+
 QString EditorView::displayedLineText(qint64 line) const
 {
     const LineLayout layout = layoutLine(line);
@@ -2039,6 +2214,20 @@ int EditorView::rowCountOfLine(qint64 line) const
     if (!rowsVary())
         return 1;
     return layoutLine(line).rowCount();
+}
+
+QStringList EditorView::rowsOfLine(qint64 line) const
+{
+    const LineLayout &layout = layoutLine(line);
+    QStringList rows;
+    for (int row = 0; row < layout.rowCount(); ++row) {
+        const int begin = layout.rowBegin(row);
+        const int end = layout.rowEnd(row);
+        const qint32 from = begin < int(layout.units.size()) ? layout.units[size_t(begin)].byteOffset : qint32(layout.bytes.size());
+        const qint32 to = end < int(layout.units.size()) ? layout.units[size_t(end)].byteOffset : qint32(layout.bytes.size());
+        rows << QStringLiteral("%1:%2").arg(qRound(row < int(layout.rowIndents.size()) ? layout.rowIndent(row) : 0.0)).arg(QString::fromUtf8(layout.bytes.sliced(from, to - from)).trimmed());
+    }
+    return rows;
 }
 
 int EditorView::unitIndexAt(const LineLayout &layout, qint64 offset)
@@ -2428,7 +2617,7 @@ void EditorView::ensureCaretVisible()
     } else {
         // Pixels from the top of the view down to the bottom of the caret row (counting
         // stops once it is off screen). Rows can differ in height (headings, images).
-        qint64 distance = 0;
+        qint64 distance = -m_topPixel; // the part of the top row scrolled out
         if (layout.start == m_topStart) {
             for (int r = m_topRow; r <= row; ++r)
                 distance += rowHeight(layout, r);
@@ -3591,6 +3780,8 @@ bool EditorView::event(QEvent *event)
 
 void EditorView::keyPressEvent(QKeyEvent *event)
 {
+    if (m_reading && readingKey(event))
+        return;
     const bool shift = event->modifiers() & Qt::ShiftModifier;
     const bool control = event->modifiers() & Qt::ControlModifier;
     const bool readOnly = m_document->isReadOnly();
@@ -3771,7 +3962,7 @@ QVariant EditorView::inputMethodQuery(Qt::InputMethodQuery query) const
         // Walk the visible rows to find where the caret is drawn.
         const LineLayout layout = layoutAt(m_caret);
         LineLayout current = layoutAt(m_topStart);
-        int y = 0;
+        int y = -m_topPixel;
         for (int row = 0; row < std::min(m_topRow, current.rowCount()); ++row)
             y -= rowHeight(current, row);
         while (current.start < layout.start && y < viewport()->height()) {
@@ -3808,12 +3999,16 @@ void EditorView::mousePressEvent(QMouseEvent *event)
         return;
     }
     m_extraCursors.clear();
-    if ((event->modifiers() & Qt::ControlModifier) && point.x() >= m_gutterWidth) {
+    // Ctrl+Click follows a link; in the reading view a plain click does.
+    if ((m_reading || (event->modifiers() & Qt::ControlModifier)) && point.x() >= m_gutterWidth) {
         if (const auto link = linkAtOffset(offsetAtPoint(point))) {
-            openLink(link->target);
+            if (const QUrl url(link->target); (event->modifiers() & Qt::ShiftModifier) && isWebLink(url))
+                emit linkSourceRequested(url); // the source in w+ instead of the browser
+            else
+                openLink(link->target);
             return;
         }
-        if (goToDefinition(offsetAtPoint(point)))
+        if (!m_reading && goToDefinition(offsetAtPoint(point)))
             return;
     }
     // Rendered view: a click on a checkbox toggles it, a click on an image selects it, and
@@ -3826,6 +4021,7 @@ void EditorView::mousePressEvent(QMouseEvent *event)
                                ? objectLayout.start + objectLayout.units[size_t(object.last)].byteOffset
                                : objectLayout.decodedEnd;
         if (object.object.kind == InlineObject::Kind::Checkbox) {
+            const Document::ReadingEdit allowed(m_document); // the reading view lets checkboxes change
             if (!m_document->isReadOnly() && !object.object.toggled.isEmpty())
                 replaceElsewhere(start, end - start, object.object.toggled);
             return;
@@ -4011,7 +4207,9 @@ void EditorView::mouseMoveEvent(QMouseEvent *event)
     const bool changed = link.has_value() != m_hoverLink.has_value()
                          || (link && (link->start != m_hoverLink->start || link->end != m_hoverLink->end));
     m_hoverLink = link;
-    Qt::CursorShape cursor = link && (event->modifiers() & Qt::ControlModifier) ? Qt::PointingHandCursor : Qt::IBeamCursor;
+    Qt::CursorShape cursor = link && (m_reading || (event->modifiers() & Qt::ControlModifier)) ? Qt::PointingHandCursor
+                             : m_reading                                                     ? Qt::ArrowCursor
+                                                                                             : Qt::IBeamCursor;
     qint64 hoverEntry = -1;
     if (!link && rendering()) {
         QRectF rect;
@@ -4543,6 +4741,25 @@ bool EditorView::convertTabs(TabConversion conversion, int width)
     });
 }
 
+QUrl EditorView::webLinkFor(const QString &target) const
+{
+    if (!m_linkBase.isValid() || target.startsWith(QLatin1Char('#')))
+        return {};
+    const QUrl relative(target);
+    if (relative.scheme().size() > 1) // a link of its own (http:, mailto:, ...)
+        return {};
+    const QUrl resolved = m_linkBase.resolved(relative);
+    return isWebLink(resolved) ? resolved : QUrl();
+}
+
+bool EditorView::isWebLink(const QUrl &url)
+{
+    const QString scheme = url.scheme().toLower();
+    return (scheme == QLatin1String("http") || scheme == QLatin1String("https") || scheme == QLatin1String("ftp")
+            || scheme == QLatin1String("ftps") || scheme == QLatin1String("sftp"))
+           && !url.host().isEmpty();
+}
+
 std::optional<EditorView::Link> EditorView::linkAtOffset(qint64 offset) const
 {
     if (!m_settings.clickableLinks)
@@ -4648,12 +4865,19 @@ void EditorView::openLink(const QString &target)
         }
         return;
     }
+    if (const QUrl web = webLinkFor(target); web.isValid()) { // a page from the web: its neighbours, in w+ too
+        emit linkSourceRequested(web);
+        return;
+    }
     const QUrl url(target);
     if (url.scheme().size() > 1) { // http:, mailto:, ... (not a drive letter)
         emit linkActivated(url);
         return;
     }
-    emit linkActivated(QUrl::fromLocalFile(resolvePath(target)));
+    QUrl file = QUrl::fromLocalFile(resolvePath(target));
+    if (const QString heading = target.section(QLatin1Char('#'), 1); !heading.isEmpty())
+        file.setFragment(heading); // "other.md#usage": the window goes to that heading
+    emit linkActivated(file);
 }
 
 void EditorView::mouseDoubleClickEvent(QMouseEvent *event)
@@ -4786,34 +5010,93 @@ void EditorView::wheelEvent(QWheelEvent *event)
     QAbstractScrollArea::wheelEvent(event);
 }
 
+bool EditorView::readingKey(QKeyEvent *event)
+{
+    if (event->matches(QKeySequence::Copy) || event->matches(QKeySequence::SelectAll))
+        return false; // the normal handling
+    const bool control = event->modifiers() & Qt::ControlModifier;
+    const int page = std::max(1, viewport()->height() / std::max(1, m_lineHeight) - 2);
+    switch (event->key()) {
+    case Qt::Key_Up:
+        scrollRows(-1);
+        return true;
+    case Qt::Key_Down:
+        scrollRows(1);
+        return true;
+    case Qt::Key_PageUp:
+        scrollRows(-page);
+        return true;
+    case Qt::Key_PageDown:
+        scrollRows(page);
+        return true;
+    case Qt::Key_Space:
+        if (control)
+            break;
+        scrollRows(event->modifiers() & Qt::ShiftModifier ? -page : page);
+        return true;
+    case Qt::Key_Left:
+    case Qt::Key_Right:
+        horizontalScrollBar()->triggerAction(event->key() == Qt::Key_Left ? QAbstractSlider::SliderSingleStepSub
+                                                                           : QAbstractSlider::SliderSingleStepAdd);
+        return true;
+    case Qt::Key_Home:
+        setSelection(0, 0);
+        setTop(0, 0);
+        return true;
+    case Qt::Key_End:
+        setSelection(m_document->size(), m_document->size());
+        ensureCaretVisible();
+        return true;
+    default:
+        break;
+    }
+    event->ignore(); // nothing is typed; the window's shortcuts still work
+    return true;
+}
+
 void EditorView::scrollRows(int rows)
 {
     qint64 start = m_topStart;
-    int row = m_topRow;
     LineLayout layout = layoutAt(start);
+    int row = std::min(m_topRow, layout.rowCount() - 1);
+    int pixel = m_topPixel;
+    // A row taller than a line (an image, a large heading) is passed in steps of one line
+    // height, so the view does not jump by the whole image: stops at 0, h, 2h, ... while at
+    // least half a line of the row stays below. Rows up to two lines high are passed at once.
+    const int step = std::max(1, m_lineHeight);
+    const auto hasStop = [step](int height, int pixel) { return height > 2 * step && pixel + step / 2 < height; };
+    const auto lastStop = [step](int height) { return height > 2 * step ? (height - step / 2 - 1) / step * step : 0; };
     for (; rows > 0; --rows) {
-        if (row + 1 < layout.rowCount()) {
+        if (hasStop(rowHeight(layout, row), pixel + step)) {
+            pixel += step;
+        } else if (row + 1 < layout.rowCount()) {
             ++row;
+            pixel = 0;
         } else if (const qint64 next = nextLineStart(layout); next >= 0) {
             layout = layoutAt(next);
             start = next;
             row = 0;
+            pixel = 0;
         } else {
             break;
         }
     }
     for (; rows < 0; ++rows) {
-        if (row > 0) {
+        if (pixel > 0) {
+            pixel = std::max(0, pixel - step);
+        } else if (row > 0) {
             --row;
+            pixel = lastStop(rowHeight(layout, row));
         } else if (const qint64 previous = previousLineStart(start); previous >= 0) {
             layout = layoutAt(previous);
             start = previous;
             row = layout.rowCount() - 1;
+            pixel = lastStop(rowHeight(layout, row));
         } else {
             break;
         }
     }
-    setTop(start, row);
+    setTop(start, row, pixel);
 }
 
 void EditorView::focusInEvent(QFocusEvent *event)
@@ -5855,8 +6138,16 @@ bool EditorView::viewportEvent(QEvent *event)
                 messages << error->message;
         }
         if (const auto link = linkAtOffset(offset); link && messages.isEmpty()) {
-            if (link->target.startsWith(QLatin1String("wplus-address:"))) // decompiled code
+            if (m_reading)
+                messages << link->target << tr("Click to open");
+            else if (link->target.startsWith(QLatin1String("wplus-address:"))) // decompiled code
                 messages << tr("Address 0x%1").arg(link->target.mid(14)) << tr("Ctrl+Click shows it in the open program");
+            else if (const QUrl web = webLinkFor(link->target); web.isValid())
+                messages << web.toString() << tr("Ctrl+Click shows its source in w+");
+            else if (const QUrl url(link->target); isWebLink(url) && url.scheme().startsWith(QLatin1String("http")))
+                messages << link->target << tr("Ctrl+Click opens it in the browser, Ctrl+Shift+Click shows its source in w+");
+            else if (isWebLink(url))
+                messages << link->target << tr("Ctrl+Shift+Click opens the file in w+ (saving uploads it)");
             else
                 messages << link->target << tr("Ctrl+Click to open");
         }
@@ -6201,7 +6492,7 @@ void EditorView::paintEvent(QPaintEvent *)
     std::vector<qint64> layoutLines;       // line number of each layout (-1: not known yet)
     std::vector<std::pair<int, int>> rows; // (index into layouts, row)
     std::vector<int> rowY;                 // top of each row (rows differ in height with headings and images)
-    int bottom = -m_topPixel; // compare mode: scrolled into the filler rows of the first line
+    int bottom = -m_topPixel; // scrolled into a tall top row (compare mode: its filler rows)
     qint64 line = firstLine;
     size_t startIndex = 0; // index into `starts` of `line`
     qint64 position = m_topStart;
@@ -6314,15 +6605,17 @@ void EditorView::paintEvent(QPaintEvent *)
     }
 
     // Pass 2: text and caret.
-    const bool caretShown = m_caretVisible && hasFocus();
+    const bool caretShown = m_caretVisible && hasFocus() && !m_reading;
     for (size_t k = 0; k < rows.size(); ++k) {
         const auto [index, row] = rows[k];
         const LineLayout &layout = layouts[size_t(index)];
         const int y = rowY[k];
         const qreal textTop = y + rowBaseline(layout, row) - m_ascent;
         paintRowText(painter, layout, row, originX, y);
-        paintErrors(painter, layout, row, originX, y);
-        paintSpelling(painter, layout, row, originX, y);
+        if (!m_reading) { // reading: no marks of mistakes
+            paintErrors(painter, layout, row, originX, y);
+            paintSpelling(painter, layout, row, originX, y);
+        }
         if (row + 1 == layout.rowCount() && isFolded(layoutLines[size_t(index)])) {
             // "⋯ }," after a folded line: what the closing line holds.
             const QString text = foldPlaceholder(layoutLines[size_t(index)]);
@@ -6425,7 +6718,8 @@ void EditorView::paintEvent(QPaintEvent *)
         gutterRow.fold = open < 0 ? 0 : isInlineFolded(open) ? 2 : 1;
         gutterRows.push_back(gutterRow);
     }
-    paintGutter(painter, gutterRows, caretLine);
+    if (!bareGutter())
+        paintGutter(painter, gutterRows, caretLine);
     if (m_notesColumn->isVisible() && !m_printing)
         m_notesColumn->setLines(std::move(noteLines));
     if (!layouts.empty()) // CSV: the header row stays on top

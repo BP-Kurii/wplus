@@ -61,6 +61,7 @@ private:
     void randomText();
     void dateTime(bool ask);
     void message(const QString &text);
+    void openResult(EditorAccess *editor, const QByteArray &output); // read-only documents: a new tab
 
     PluginHost *m_host = nullptr;
 };

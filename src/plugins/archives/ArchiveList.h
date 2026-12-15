@@ -52,6 +52,8 @@ struct PackedData
     int inside = -1;      // another PackedData (an OLE stream) that holds these bytes; -1: the file
     bool zipHeader = false; // `offset` is a ZIP local header, the data follows it
     QString unsupported;  // why we cannot unpack it (a method, encryption); empty: we can
+    QByteArray content;   // made by the listing itself (the decompiled script of an NSIS installer):
+                          // the bytes that are read instead of the file's; offset 0, coder Store
 };
 
 // Helpers of the listings: DOS date and time (invalid ones give an invalid QDateTime), Unix

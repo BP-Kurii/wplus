@@ -227,7 +227,7 @@ PackedData oleData(quint32 index, quint64 size)
     QByteArray properties(4, '\0');
     for (int i = 0; i < 4; ++i)
         properties[i] = char(index >> (8 * i));
-    return PackedData{0, -1, {{PackedData::Method::OleStream, properties, qint64(size)}}, -1, false, {}};
+    return PackedData{0, -1, {{PackedData::Method::OleStream, properties, qint64(size)}}, -1, false, {}, {}};
 }
 
 // MSI packs stream names: two characters of [0-9A-Za-z._] in one of 0x3800-0x47FF, one in

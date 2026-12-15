@@ -3,6 +3,7 @@
 #include "JsonPlugin.h"
 #include "SimpleSettingsPage.h"
 
+#include <QRegularExpression>
 #include <QCheckBox>
 #include <QLabel>
 #include <QVBoxLayout>
@@ -780,6 +781,33 @@ int XmlFormat::detect(const QString &fileName, QByteArrayView head) const
     return 0;
 }
 
+std::optional<LinkSpan> XmlFormat::linkAt(QByteArrayView line, qsizetype offset) const
+{
+    if (!m_html || line.size() > 100000)
+        return std::nullopt;
+    // Bytes as Latin-1: offsets stay byte offsets (the attribute names are ASCII).
+    static const QRegularExpression attribute(QStringLiteral("(?:^|[\\s\"'])(?:href|src)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')"),
+                                              QRegularExpression::CaseInsensitiveOption);
+    const QString text = QString::fromLatin1(line);
+    for (QRegularExpressionMatchIterator it = attribute.globalMatch(text); it.hasNext();) {
+        const QRegularExpressionMatch match = it.next();
+        const int group = match.capturedStart(1) >= 0 ? 1 : 2;
+        const qsizetype start = match.capturedStart(group);
+        const qsizetype length = match.capturedLength(group);
+        if (start > offset)
+            break;
+        if (offset >= start + length)
+            continue;
+        const QString value = QString::fromUtf8(line.sliced(start, length)).trimmed();
+        // Scripts and inline data are no place to go; "#" alone is no anchor.
+        if (value.isEmpty() || value == QLatin1String("#") || value.startsWith(QLatin1String("javascript:"), Qt::CaseInsensitive)
+            || value.startsWith(QLatin1String("data:"), Qt::CaseInsensitive))
+            return std::nullopt;
+        return LinkSpan{start, length, value};
+    }
+    return std::nullopt;
+}
+
 SyntaxHighlighter *XmlFormat::createHighlighter() const
 {
     return new XmlHighlighter;
@@ -790,10 +818,176 @@ StructureTree XmlFormat::analyze(QByteArrayView text, const std::atomic_bool &ca
     return Parser(text, m_html, cancelled, options()).run();
 }
 
+namespace {
+
+// HTML for the formatted view: which elements flow with the text and which have no end tag.
+bool isInlineElement(QByteArrayView name)
+{
+    static const char *const names[] = {"a", "abbr", "b", "bdi", "bdo", "br", "button", "cite", "code", "data", "dfn", "em",
+                                        "font", "i", "img", "input", "kbd", "label", "mark", "q", "s", "samp", "select",
+                                        "small", "span", "strike", "strong", "sub", "sup", "svg", "time", "tt", "u", "var",
+                                        "wbr", "option", "path", "use"};
+    for (const char *n : names)
+        if (name == QByteArrayView(n))
+            return true;
+    return false;
+}
+
+bool isVoidElement(QByteArrayView name)
+{
+    static const char *const names[] = {"area", "base", "col", "embed", "hr", "link", "meta", "param", "source", "track"};
+    for (const char *n : names)
+        if (name == QByteArrayView(n))
+            return true;
+    return false;
+}
+
+// The rows of one long HTML line: block elements start rows and indent what they hold, text
+// and inline elements flow in one row, a short element stays whole (<title>Page</title>). The
+// content of <script> and <style> gets a row of its own; the editor lets its language format
+// it. <pre> and <textarea> keep their content as it is.
+void htmlBreaks(QByteArrayView line, std::vector<LineBreak> &breaks)
+{
+    enum class Kind { Open, Close, Single, Flow };
+    struct Item
+    {
+        Kind kind;
+        qsizetype start;
+        qsizetype end;
+    };
+    std::vector<Item> items;
+    const qsizetype n = line.size();
+    const auto lower = [](QByteArrayView name) { return name.toByteArray().toLower(); };
+    const auto addFlow = [&](qsizetype start, qsizetype end) {
+        if (!items.empty() && items.back().kind == Kind::Flow)
+            items.back().end = end;
+        else
+            items.push_back({Kind::Flow, start, end});
+    };
+    qsizetype i = 0;
+    while (i < n) {
+        while (i < n && (line[i] == ' ' || line[i] == '\t' || line[i] == '\r'))
+            ++i;
+        if (i >= n)
+            break;
+        const bool tag = line[i] == '<' && i + 1 < n
+                         && (QChar::isLetter(uchar(line[i + 1])) || line[i + 1] == '/' || line[i + 1] == '!' || line[i + 1] == '?');
+        if (!tag) { // text up to the next tag
+            qsizetype next = line.indexOf('<', i + 1);
+            if (next < 0)
+                next = n;
+            addFlow(i, next);
+            i = next;
+            continue;
+        }
+        if (startsWithAt(line, i, "<!--")) {
+            const qsizetype close = line.indexOf("-->", i + 4);
+            const qsizetype end = close < 0 ? n : close + 3;
+            items.push_back({Kind::Single, i, end});
+            i = end;
+            continue;
+        }
+        qsizetype gt = -1;
+        for (qsizetype j = i + 1; j < n; ++j) { // the tag's end, outside quotes
+            if (line[j] == '"' || line[j] == '\'') {
+                const qsizetype close = line.indexOf(line[j], j + 1);
+                if (close < 0)
+                    break;
+                j = close;
+            } else if (line[j] == '>') {
+                gt = j;
+                break;
+            }
+        }
+        if (gt < 0) { // a broken tag: the rest as it is
+            addFlow(i, n);
+            break;
+        }
+        const bool closing = line[i + 1] == '/';
+        qsizetype nameEnd = i + (closing ? 2 : 1);
+        while (nameEnd < gt && (QChar::isLetterOrNumber(uchar(line[nameEnd])) || line[nameEnd] == '-' || line[nameEnd] == ':'))
+            ++nameEnd;
+        const QByteArray name = lower(line.sliced(i + (closing ? 2 : 1), nameEnd - i - (closing ? 2 : 1)));
+        const qsizetype end = gt + 1;
+        if (line[i + 1] == '!' || line[i + 1] == '?') { // <!DOCTYPE>, <?xml ?>
+            items.push_back({Kind::Single, i, end});
+        } else if (isInlineElement(name)) {
+            addFlow(i, end);
+        } else if (closing) {
+            items.push_back({Kind::Close, i, end});
+        } else if (isVoidElement(name) || line[gt - 1] == '/') {
+            items.push_back({Kind::Single, i, end});
+        } else if (name == "script" || name == "style" || name == "pre" || name == "textarea") {
+            // Raw content up to the end tag: no tags inside.
+            const QByteArray endTag = "</" + name;
+            qsizetype close = end;
+            for (;; ++close) {
+                close = line.indexOf('<', close);
+                if (close < 0 || (close + endTag.size() <= n && lower(line.sliced(close, endTag.size())) == endTag))
+                    break;
+            }
+            if (close < 0)
+                close = n;
+            qsizetype content = end;
+            while (content < close && (line[content] == ' ' || line[content] == '\t'))
+                ++content;
+            if (name == "pre" || name == "textarea" || content >= close) { // kept whole
+                const qsizetype closeEnd = close < n ? std::max(close, line.indexOf('>', close) + 1) : n;
+                items.push_back({Kind::Single, i, closeEnd > close ? closeEnd : n});
+                i = closeEnd > close ? closeEnd : n;
+                continue;
+            }
+            items.push_back({Kind::Open, i, end});
+            items.push_back({Kind::Single, content, close}); // the script or style itself
+            i = close;
+            continue;
+        } else {
+            items.push_back({Kind::Open, i, end});
+        }
+        i = end;
+    }
+    if (items.size() < 3)
+        return;
+    int depth = 0;
+    const auto add = [&](qsizetype offset) {
+        qsizetype before = 0;
+        while (before < offset && (line[before] == ' ' || line[before] == '\t'))
+            ++before;
+        if (before < offset)
+            breaks.push_back({offset, std::max(0, depth)});
+    };
+    for (size_t k = 0; k < items.size(); ++k) {
+        const Item &item = items[k];
+        // A short element stays in one row: <title>Page</title>, <li>item</li>, <div></div>.
+        if (item.kind == Kind::Open) {
+            size_t last = k + 1;
+            if (last < items.size() && items[last].kind == Kind::Flow)
+                ++last;
+            if (last < items.size() && items[last].kind == Kind::Close && items[last].end - item.start <= 100) {
+                add(item.start);
+                k = last;
+                continue;
+            }
+        }
+        if (item.kind == Kind::Close)
+            --depth;
+        add(item.start);
+        if (item.kind == Kind::Open)
+            ++depth;
+    }
+}
+
+} // namespace
+
 void XmlFormat::formatLine(QByteArrayView line, const std::vector<Token> &tokens, std::vector<LineBreak> &breaks) const
 {
     Q_UNUSED(tokens);
-    if (m_html || line.size() < 80) // HTML mixes text and elements: its lines stay as they are
+    if (m_html) {
+        if (line.size() >= 100) // a long line: written on one line or minified
+            htmlBreaks(line, breaks);
+        return;
+    }
+    if (line.size() < 80)
         return;
     int depth = 0;
     qsizetype previousEnd = -1;

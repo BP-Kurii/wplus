@@ -23,7 +23,7 @@ public:
 };
 
 // Separated values: *.csv, *.tsv, *.tab, *.psv and text that looks like them. Each
-// column in its own color; with View > Format Automatically the columns are aligned (a
+// column in its own color; with View > Formatted View the columns are aligned (a
 // BlockDecoration of kind Columns) with the header row on top.
 class CsvFormat : public FormatPlugin
 {

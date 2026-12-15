@@ -43,11 +43,13 @@ add_library(wplus_app STATIC
     DisassemblyPanel.cpp DisassemblyPanel.h
     BundledLibrary.cpp BundledLibrary.h
     GraphicActions.cpp GraphicActions.h
+    HelpWindow.cpp HelpWindow.h
     SettingsProfiles.cpp SettingsProfiles.h
     RemoteControlTools.cpp RemoteControlSession.cpp RemoteControlCall.h
     SettingsProfilesPage.cpp SettingsProfilesPage.h
     ImageAdjustDialog.cpp ImageAdjustDialog.h
     RemoteControl.cpp RemoteControl.h
+    RemoteFiles.cpp RemoteFiles.h
     MacroController.cpp MacroController.h
     MacroDialogs.cpp MacroDialogs.h
     ValueSearchPanel.cpp ValueSearchPanel.h
@@ -147,6 +149,14 @@ else()
 endif()
 file(RELATIVE_PATH _schemas_from_bin "/root/${CMAKE_INSTALL_BINDIR}" "/root/${WPLUS_SCHEMA_INSTALL_DIR}")
 target_compile_definitions(wplus_app PRIVATE WPLUS_INSTALLED_SCHEMA_DIR="${_schemas_from_bin}")
+# The user manual (manual/, Markdown with its pictures; Help > User Manual): the same places.
+if(WIN32)
+    set(WPLUS_MANUAL_INSTALL_DIR "${CMAKE_INSTALL_BINDIR}/manual")
+else()
+    set(WPLUS_MANUAL_INSTALL_DIR "${CMAKE_INSTALL_DATADIR}/wplus/manual")
+endif()
+file(RELATIVE_PATH _manual_from_bin "/root/${CMAKE_INSTALL_BINDIR}" "/root/${WPLUS_MANUAL_INSTALL_DIR}")
+target_compile_definitions(wplus_app PRIVATE WPLUS_INSTALLED_MANUAL_DIR="${_manual_from_bin}")
 get_property(_bundled_plugins GLOBAL PROPERTY WPLUS_BUNDLED_PLUGIN_TARGETS)
 
 qt_add_translations(TARGETS wplus_app
@@ -173,6 +183,8 @@ add_custom_command(TARGET wplus POST_BUILD
             "$<TARGET_FILE_DIR:wplus>/dictionaries"
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${PROJECT_SOURCE_DIR}/resources/schemas"
             "$<TARGET_FILE_DIR:wplus>/schemas"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${PROJECT_SOURCE_DIR}/manual"
+            "$<TARGET_FILE_DIR:wplus>/manual"
     VERBATIM)
 # The version and build number come from the generated wplus_version.h.
 set_target_properties(wplus PROPERTIES WIN32_EXECUTABLE ON)
@@ -200,6 +212,8 @@ install(DIRECTORY "${PROJECT_SOURCE_DIR}/resources/dictionaries/" DESTINATION "$
     COMPONENT Runtime)
 install(DIRECTORY "${PROJECT_SOURCE_DIR}/resources/schemas/" DESTINATION "${WPLUS_SCHEMA_INSTALL_DIR}"
     COMPONENT Runtime)
+install(DIRECTORY "${PROJECT_SOURCE_DIR}/manual/" DESTINATION "${WPLUS_MANUAL_INSTALL_DIR}"
+    COMPONENT Runtime PATTERN "examples" EXCLUDE) # the screenshots' files stay in the source
 # The translations as a starting point for the user's own: .ts without source paths,
 # next to the program on Windows, under share/wplus on Linux.
 if(WIN32)

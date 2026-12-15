@@ -122,10 +122,12 @@ std::vector<Command> makeCommands()
          true});
 
     // --- views
-    add({QStringLiteral("view.mode"), Level::Change, QStringLiteral("Text, hex or graphic view."),
-         QStringLiteral("text, hex, split (text and hex side by side), graphic (the picture alone), beside (the picture next to "
-                        "the text or hex view), nographic."),
-         {positional(QStringLiteral("mode"), T::String, QStringLiteral("text | hex | split | graphic | beside | nographic"))}, true});
+    add({QStringLiteral("view.mode"), Level::Change, QStringLiteral("Text, reading, hex or graphic view."),
+         QStringLiteral("text, reading (rendered, not editable; a click follows links), hex, split (text and hex side by side), "
+                        "graphic (the picture alone), beside (the picture next to the text or hex view), nographic."),
+         {positional(QStringLiteral("mode"), T::String,
+                     QStringLiteral("text | reading | hex | split | graphic | beside | nographic"))},
+         true});
     add({QStringLiteral("view.language"), Level::Change, QStringLiteral("The language of a document: shown without a value, set with one."),
          QStringLiteral("\"auto\" detects it again, \"text\" is plain text."),
          {positional(QStringLiteral("language"), T::String, QStringLiteral("A language id (see \"view languages\"), auto or text."), false)},

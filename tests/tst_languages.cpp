@@ -17,6 +17,7 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QTemporaryDir>
+#include <QElapsedTimer>
 #include <QtTest>
 
 using namespace wplus;
@@ -297,6 +298,25 @@ private slots:
         QCOMPARE(tokens(m_languages.get("pascal"), "  if x <> nil then Exit; // done"), QStringLiteral("if=kw <>=op nil=kw then=kw Exit=cmd // done=com"));
         QCOMPARE(tokens(m_languages.get("swift"), "let s = \"Hi \\(name)\""), QStringLiteral("let=kw ==op \"Hi =str \\(name)=var \"=str"));
         QCOMPARE(tokens(m_languages.get("objc"), "NSLog(@\"%@\", self);"), QStringLiteral("NSLog=cmd (=br @\"%@\"=str self=const )=br"));
+    }
+
+    // A web page's script on one line (YouTube: 850 KB) must not take minutes: every anchored
+    // match used to check the whole line for valid UTF-16 again, quadratic in the line's length
+    // (user report 2026-12-15). Linear, 400 KB take well under a second; quadratic, many seconds.
+    void longLinesAreLexedInLinearTime()
+    {
+        QByteArray line = "var ytInitialData = {";
+        for (int i = 0; line.size() < 400000; ++i)
+            line += "\"key" + QByteArray::number(i) + "\": [1, 2.5, true, null, \"text \\u0041\"], ";
+        line += "\"end\": 0};";
+        const DescribedLanguage *js = m_languages.get("javascript");
+        QElapsedTimer timer;
+        timer.start();
+        std::vector<Token> out;
+        std::unique_ptr<SyntaxHighlighter>(js->createHighlighter())->highlightLine(line, out);
+        QVERIFY(out.size() > 50000);
+        const StructureTree tree = analyze(js, line + "\n");
+        QVERIFY2(timer.elapsed() < 8000, qPrintable(QStringLiteral("%1 ms").arg(timer.elapsed())));
     }
 
     void batch()

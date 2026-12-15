@@ -39,6 +39,7 @@ struct SessionTab
     QString graphic;       // the graphic view: "only", "beside" (empty: off)
     bool pinned = false;   // pinned tab
     QString format;        // chosen in the Language menu: a format id, "text", or empty (detected)
+    QString remote;        // a copy of a file on a server: its address (ftp, ftps, sftp), saving uploads it
     std::vector<qint64> bookmarks;        // line start offsets
     std::vector<TextHighlight> highlights; // highlighted ranges
     // the split editor's second half, and an indentation the user chose in the status

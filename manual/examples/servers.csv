@@ -1,0 +1,15 @@
+host;environment;region;cpu cores;memory GB;disk used %;last deploy;owner
+web-01;production;eu-central;8;32;71;2026-12-11 09:14;Anna
+web-02;production;eu-central;8;32;68;2026-12-11 09:16;Anna
+web-03;production;us-east;8;32;83;2026-12-10 17:02;Bert
+api-01;production;eu-central;16;64;45;2026-12-12 11:40;Cem
+api-02;production;us-east;16;64;52;2026-12-12 11:43;Cem
+db-01;production;eu-central;32;256;91;2026-11-28 22:05;Dana
+db-02;production;us-east;32;256;88;2026-11-28 22:31;Dana
+cache-01;production;eu-central;4;16;12;2026-12-01 08:00;Bert
+web-test;test;eu-central;2;8;35;2026-12-14 15:20;Anna
+api-test;test;eu-central;4;16;40;2026-12-14 15:25;Cem
+db-test;test;eu-central;8;32;64;2026-12-09 10:12;Dana
+build-01;tools;eu-central;16;32;77;2026-12-13 07:45;Emil
+build-02;tools;us-east;16;32;74;2026-12-13 07:47;Emil
+monitor;tools;eu-central;4;8;58;2026-12-02 13:30;Emil

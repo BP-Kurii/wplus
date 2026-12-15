@@ -445,11 +445,17 @@ bool ConverterPlugin::apply(Target target, const std::function<std::optional<QBy
     }
     if (*output == input)
         return true;
-    if (!editor->replaceSelection(*output)) {
-        message(tr("The document is read-only."));
-        return false;
-    }
+    if (!editor->replaceSelection(*output))
+        openResult(editor, *output);
     return true;
+}
+
+void ConverterPlugin::openResult(EditorAccess *editor, const QByteArray &output)
+{
+    // A read-only document (a downloaded page, a large file, the reading view) keeps its text:
+    // the result opens in a new tab instead.
+    m_host->openText(tr("Result from %1").arg(editor->displayName()), editor->decodeText(output).toUtf8(), QString());
+    m_host->showStatusMessage(tr("The document is read-only: the result is in a new tab."), 5000);
 }
 
 bool ConverterPlugin::insert(const QString &text)
@@ -814,7 +820,7 @@ void ConverterPlugin::decodeBytes()
     if (!editor->hasSelection())
         editor->setSelection(0, editor->size());
     if (!editor->replaceSelection(result))
-        message(tr("The document is read-only."));
+        openResult(editor, result);
 }
 
 // ---------------------------------------------------------------- random text, date and time

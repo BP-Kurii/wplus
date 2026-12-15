@@ -115,6 +115,7 @@ void DocumentPage::setSecondEditor(EditorView *view)
     m_textSplitter->addWidget(m_second);
     m_second->setSettings(m_settings);
     m_second->setZoomPercent(m_zoomPercent);
+    m_second->setReadingView(m_mode == Mode::Reading);
     m_second->installEventFilter(this);
     const int half = std::max(1, m_textSplitter->height() / 2);
     m_textSplitter->setSizes({half, half});
@@ -170,8 +171,11 @@ void DocumentPage::setMode(Mode mode)
     if (mode == m_mode)
         return;
     m_mode = mode;
-    if (mode != Mode::Text)
+    if (hexShown())
         ensureHex();
+    m_editor->setReadingView(mode == Mode::Reading);
+    if (m_second)
+        m_second->setReadingView(mode == Mode::Reading);
     applyVisibility();
     if (mode == Mode::Split) {
         const int half = std::max(1, m_splitter->width() / 2);
@@ -194,7 +198,7 @@ void DocumentPage::applyVisibility()
     // The text side: the editor, or both halves of a split editor.
     (m_textSplitter ? static_cast<QWidget *>(m_textSplitter) : m_editor)->setVisible(!only && m_mode != Mode::Hex);
     if (m_hex)
-        m_hex->setVisible(!only && m_mode != Mode::Text);
+        m_hex->setVisible(!only && hexShown());
     if (m_graphic)
         m_graphic->setVisible(graphicShown());
 }
@@ -492,6 +496,8 @@ QString DocumentPage::modeKey(Mode mode)
         return QStringLiteral("hex");
     case Mode::Split:
         return QStringLiteral("split");
+    case Mode::Reading:
+        return QStringLiteral("reading");
     case Mode::Text:
         break;
     }
@@ -504,6 +510,8 @@ DocumentPage::Mode DocumentPage::modeFromKey(const QString &key)
         return Mode::Hex;
     if (key == QLatin1String("split"))
         return Mode::Split;
+    if (key == QLatin1String("reading"))
+        return Mode::Reading;
     return Mode::Text;
 }
 

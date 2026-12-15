@@ -273,7 +273,7 @@ QString CsvPlugin::name() const
 
 QString CsvPlugin::description() const
 {
-    return tr("Columns in colors, aligned with View > Format Automatically, and conversion to JSON, YAML and XML for CSV and TSV files.");
+    return tr("Columns in colors, aligned with View > Formatted View, and conversion to JSON, YAML and XML for CSV and TSV files.");
 }
 
 void CsvPlugin::initialize(PluginHost &host)

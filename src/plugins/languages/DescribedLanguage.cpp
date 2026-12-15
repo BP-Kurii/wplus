@@ -135,7 +135,8 @@ std::unique_ptr<DescribedLanguage> DescribedLanguage::fromJson(const QByteArray 
             const QString text = display.value(QLatin1String(key)).toString();
             return text.size() == 1 && text[0].unicode() < 0x80 ? char(text[0].unicode()) : char(0);
         };
-        language->m_displayFormat = {character("open"), character("close"), character("separator")};
+        language->m_displayFormat = {character("open"), character("close"), character("separator"), character("list"),
+                                     display.value(QStringLiteral("keepShort")).toInt()};
     }
     // Names that hold an address (FUN_00401000, sub_401000): Ctrl+Click goes to it in the
     // program; the first capture group is the hex address.
@@ -536,7 +537,8 @@ int DescribedLanguage::detect(const QString &fileName, QByteArrayView head) cons
 
 // ---------------------------------------------------------------- lexing
 
-void DescribedLanguage::emitString(const QString &line, qsizetype from, qsizetype to, std::vector<Token> &tokens, bool interpolate) const
+void DescribedLanguage::emitString(const QString &line, qsizetype from, qsizetype to, std::vector<Token> &tokens, bool interpolate,
+                                   QRegularExpression::MatchOptions anchored) const
 {
     if (!interpolate || m_stringRules.empty()) {
         tokens.push_back({from, to - from, TokenKind::String});
@@ -546,8 +548,7 @@ void DescribedLanguage::emitString(const QString &line, qsizetype from, qsizetyp
     for (qsizetype i = from; i < to;) {
         bool matched = false;
         for (const Rule &rule : m_stringRules) {
-            const QRegularExpressionMatch m = rule.pattern.match(line, i, QRegularExpression::NormalMatch,
-                                                                 QRegularExpression::AnchorAtOffsetMatchOption);
+            const QRegularExpressionMatch m = rule.pattern.match(line, i, QRegularExpression::NormalMatch, anchored);
             if (m.hasMatch() && m.capturedLength() > 0 && i + m.capturedLength() <= to) {
                 if (i > piece)
                     tokens.push_back({piece, i - piece, TokenKind::String});
@@ -649,6 +650,7 @@ void DescribedLanguage::lex(const QString &line, LexState &state, std::vector<To
     const qsizetype n = line.size();
     qsizetype i = 0;
     state.openString = -1;
+    const QRegularExpression::MatchOptions anchored = anchoredIn(line); // checked once, not per token
     // What the line before left open.
     if (!state.heredoc.isEmpty()) {
         QString text = line;
@@ -682,7 +684,7 @@ void DescribedLanguage::lex(const QString &line, LexState &state, std::vector<To
         bool closed = false;
         qsizetype j = scanString(kind, line, i, closed);
         if (j > i)
-            emitString(line, i, j, tokens, kind.interpolate);
+            emitString(line, i, j, tokens, kind.interpolate, anchored);
         if (!closed)
             return;
         state.string = -1;
@@ -739,7 +741,7 @@ void DescribedLanguage::lex(const QString &line, LexState &state, std::vector<To
             break;
         // A heredoc (<<EOF): the next lines up to the terminator are a string.
         if (m_heredoc.isValid() && !m_heredoc.pattern().isEmpty()) {
-            const QRegularExpressionMatch m = m_heredoc.match(line, i, QRegularExpression::NormalMatch, QRegularExpression::AnchorAtOffsetMatchOption);
+            const QRegularExpressionMatch m = m_heredoc.match(line, i, QRegularExpression::NormalMatch, anchored);
             if (m.hasMatch() && m.capturedLength() > 0) {
                 tokens.push_back({i, m.capturedLength(), TokenKind::Operator});
                 pendingHeredoc = m.captured(1);
@@ -754,7 +756,7 @@ void DescribedLanguage::lex(const QString &line, LexState &state, std::vector<To
         for (const Rule &rule : m_rules) {
             if (rule.afterOperator && !valueCanStart(line, i, tokens))
                 continue;
-            const QRegularExpressionMatch m = rule.pattern.match(line, i, QRegularExpression::NormalMatch, QRegularExpression::AnchorAtOffsetMatchOption);
+            const QRegularExpressionMatch m = rule.pattern.match(line, i, QRegularExpression::NormalMatch, anchored);
             if (m.hasMatch() && m.capturedLength() > 0) {
                 tokens.push_back({i, m.capturedLength(), rule.kind});
                 i += m.capturedLength();
@@ -774,7 +776,7 @@ void DescribedLanguage::lex(const QString &line, LexState &state, std::vector<To
                 continue;
             bool closed = false;
             const qsizetype j = scanString(kind, line, i + kind.open.size(), closed);
-            emitString(line, i, j, tokens, kind.interpolate);
+            emitString(line, i, j, tokens, kind.interpolate, anchored);
             if (!closed && kind.multiLine)
                 state.string = int(k);
             else if (!closed)
@@ -789,7 +791,7 @@ void DescribedLanguage::lex(const QString &line, LexState &state, std::vector<To
         }
         // Numbers (not inside a word).
         if ((c.isDigit() || (c == QLatin1Char('.') && i + 1 < n && line[i + 1].isDigit())) && (i == 0 || !isIdentifierChar(line[i - 1]))) {
-            const QRegularExpressionMatch m = m_number.match(line, i, QRegularExpression::NormalMatch, QRegularExpression::AnchorAtOffsetMatchOption);
+            const QRegularExpressionMatch m = m_number.match(line, i, QRegularExpression::NormalMatch, anchored);
             if (m.hasMatch() && m.capturedLength() > 0) {
                 tokens.push_back({i, m.capturedLength(), TokenKind::Number});
                 i += m.capturedLength();
@@ -798,7 +800,7 @@ void DescribedLanguage::lex(const QString &line, LexState &state, std::vector<To
             }
         }
         // Words.
-        const QRegularExpressionMatch word = m_identifier.match(line, i, QRegularExpression::NormalMatch, QRegularExpression::AnchorAtOffsetMatchOption);
+        const QRegularExpressionMatch word = m_identifier.match(line, i, QRegularExpression::NormalMatch, anchored);
         if (word.hasMatch() && word.capturedLength() > 0) {
             const auto kind = m_words.constFind(normalized(word.captured(0)));
             tokens.push_back({i, word.capturedLength(), kind != m_words.cend() ? *kind : TokenKind::Plain});
@@ -1381,10 +1383,10 @@ StructureTree DescribedLanguage::analyzeText(QByteArrayView text, const QString 
                 defined.insert(normalized(name));
                 addSymbol(Symbol::Kind::Variable, name, {}, offset, -1);
             };
+            const QRegularExpression::MatchOptions anchored = hasVariableUse ? anchoredIn(line) : QRegularExpression::MatchOptions();
             for (const Token &t : tokens) {
                 if (hasVariableUse && t.kind == TokenKind::Variable) {
-                    const QRegularExpressionMatch m = m_variableUse.match(line, t.start, QRegularExpression::NormalMatch,
-                                                                          QRegularExpression::AnchorAtOffsetMatchOption);
+                    const QRegularExpressionMatch m = m_variableUse.match(line, t.start, QRegularExpression::NormalMatch, anchored);
                     if (m.hasMatch() && m.capturedEnd(u"name") <= t.start + t.length && !m.captured(u"name").isEmpty()) {
                         QString written = line.mid(t.start, t.length);
                         if (written.endsWith(QLatin1Char('\r')))
@@ -2077,43 +2079,86 @@ void DescribedLanguage::formatLine(QByteArrayView line, const std::vector<Token>
         }
         breaks.push_back({rest, depth}); // the row starts at the next non-blank byte
     };
-    // Strings and comments are left alone; so is the inside of parentheses (url(data:...;...)).
-    size_t next = 0;
-    const auto masked = [&](qsizetype offset) {
-        while (next < tokens.size() && tokens[next].start + tokens[next].length <= offset)
-            ++next;
-        return next < tokens.size() && tokens[next].start <= offset
-               && (tokens[next].kind == TokenKind::String || tokens[next].kind == TokenKind::Comment);
+    // The characters that matter, outside strings and comments, with the partner of each block.
+    struct Mark
+    {
+        qsizetype offset;
+        char c;
+        qsizetype partner = -1; // index of the closing mark of a block
     };
+    std::vector<Mark> marks;
+    {
+        size_t next = 0;
+        std::vector<size_t> open;
+        for (qsizetype i = 0; i < line.size(); ++i) {
+            const char c = line[i];
+            if (c != f.open && c != f.close && c != '(' && c != ')' && c != '[' && c != ']' && c != f.separator
+                && (!f.list || c != f.list))
+                continue;
+            while (next < tokens.size() && tokens[next].start + tokens[next].length <= i)
+                ++next;
+            if (next < tokens.size() && tokens[next].start <= i
+                && (tokens[next].kind == TokenKind::String || tokens[next].kind == TokenKind::Comment))
+                continue;
+            if (c == f.open) {
+                open.push_back(marks.size());
+            } else if (c == f.close && !open.empty()) {
+                marks[open.back()].partner = qsizetype(marks.size());
+                open.pop_back();
+            }
+            marks.push_back({i, c});
+        }
+    }
+    // The next non-blank byte after `offset`.
+    const auto following = [&](qsizetype offset) {
+        while (offset < line.size() && (line[offset] == ' ' || line[offset] == '\t'))
+            ++offset;
+        return offset < line.size() ? line[offset] : '\0';
+    };
+    // After a block a new row starts, unless what follows belongs to it: "};", "},", "})".
+    const auto afterBlock = [&](qsizetype offset, int depth) {
+        const char c = following(offset);
+        if (c != f.separator && c != ')' && c != ']' && (!f.list || c != f.list))
+            add(offset, depth);
+    };
+    // Brackets: '{' (blocks, counting the depth), '(' and '[' (inside them a separator is no new
+    // row: for(;;), url(data:...;...)), but a block inside one still is (callbacks).
+    std::vector<char> stack;
     int depth = 0;
-    int parentheses = 0;
-    for (qsizetype i = 0; i < line.size(); ++i) {
-        if (masked(i))
-            continue;
-        const char c = line[i];
-        if (c == '(') {
-            ++parentheses;
-        } else if (c == ')') {
-            parentheses = std::max(0, parentheses - 1);
-        } else if (parentheses > 0) {
-            continue;
+    const auto inBlock = [&] { return stack.empty() || stack.back() == f.open; };
+    for (size_t k = 0; k < marks.size(); ++k) {
+        const Mark &m = marks[k];
+        const char c = m.c;
+        if (c == '(' || c == '[') {
+            stack.push_back(c);
+        } else if (c == ')' || c == ']') {
+            const char opening = c == ')' ? '(' : '[';
+            if (!stack.empty() && stack.back() == opening)
+                stack.pop_back();
         } else if (c == f.open) {
-            qsizetype after = i + 1;
-            while (after < line.size() && (line[after] == ' ' || line[after] == '\t'))
-                ++after;
-            if (after < line.size() && line[after] == f.close) { // "{}" stays on one row
-                i = after;
-                add(i + 1, depth);
+            const qsizetype close = m.partner >= 0 ? marks[size_t(m.partner)].offset : -1;
+            bool flat = close >= 0;
+            for (qsizetype j = qsizetype(k) + 1; flat && j < m.partner; ++j)
+                flat = marks[size_t(j)].c != f.open;
+            const bool empty = close >= 0 && following(m.offset + 1) == f.close;
+            if (empty || (flat && close - m.offset <= f.keepShort)) { // "{}", "{x: 1}" stay in one row
+                k = size_t(m.partner);
+                afterBlock(close + 1, depth);
                 continue;
             }
+            stack.push_back(c);
             ++depth;
-            add(i + 1, depth);
+            add(m.offset + 1, depth);
         } else if (c == f.close) {
+            while (!stack.empty() && stack.back() != f.open) // a bracket left open inside the block
+                stack.pop_back();
+            if (!stack.empty())
+                stack.pop_back();
             --depth;
-            add(i, depth);
-            add(i + 1, depth);
-        } else if (f.separator && c == f.separator) {
-            add(i + 1, depth);
+            add(m.offset, depth);
+            afterBlock(m.offset + 1, depth);
+        } else if (c == f.separator ? inBlock() : !stack.empty() && stack.back() == f.open) { // "var a, b" stays
+            add(m.offset + 1, depth);
         }
     }
 }

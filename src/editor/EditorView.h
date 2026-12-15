@@ -62,7 +62,7 @@ public:
     void setSettings(const EditorSettings &settings);
     // Filters that hide text in the display (from plugins); not owned.
     void setDisplayFilters(DisplayFilterSet *filters);
-    const EditorSettings &settings() const { return m_settings; }
+    const EditorSettings &settings() const { return m_userSettings; } // as set, not as the reading view changes them
 
     // The file format: highlighting, error markers and the structure
     // tree (block highlighting, status bar path). nullptr: plain text. Not owned.
@@ -287,6 +287,14 @@ public:
         qint64 definitionLength = 0;
     };
     std::optional<Link> linkAtOffset(qint64 offset) const;
+    // http(s), ftp(s) or sftp with a host: Ctrl+Shift+Click opens it in w+.
+    static bool isWebLink(const QUrl &url);
+    // The address a document was downloaded from: its relative links lead there (shown in w+
+    // by linkSourceRequested), not to files beside the temporary copy.
+    void setLinkBase(const QUrl &base) { m_linkBase = base; }
+    QUrl linkBase() const { return m_linkBase; }
+    // A relative link of a document from the web, resolved against its address (else invalid).
+    QUrl webLinkFor(const QString &target) const;
     // Where the word at `offset` is defined in this document (labels, macros, functions ...).
     std::optional<Link> definitionAt(qint64 offset) const;
     // Jumps to the definition of the word at `offset` (Ctrl+Click, F12); false if there is none.
@@ -360,6 +368,8 @@ public:
 
     // Visual rows of a logical line under the current wrap settings (for tests).
     int rowCountOfLine(qint64 line) const;
+    // The rows' text and indentation in pixels, "indent:text" (for tests).
+    QStringList rowsOfLine(qint64 line) const;
     // Height in pixels of a visual row (headings and images make rows taller; for tests).
     int rowHeightOfLine(qint64 line, int row = 0) const;
     // Where a visual row starts (pixels from the text area's left edge; for tests).
@@ -382,6 +392,8 @@ public:
     // In the rendered view concealed markup is left out and objects are shown as
     // "☐"/"☑" (checkbox), "•" (bullet), "―" (rule) and "[image]".
     QString displayedLineText(qint64 line) const;
+    // The style bits (StyleBold ...) the character at `offset` is drawn with (tests).
+    quint8 displayedStyleAt(qint64 offset) const;
 
 public slots:
     void undo();
@@ -403,6 +415,22 @@ public:
     // line), and the view shows the text from a position without the end-of-text clamping
     // of scrolling.
     void setPrinting(bool printing);
+    // The reading view: the text rendered and formatted (wrapped, Markdown without markup,
+    // tables as tables) and not editable; no caret, no markup shown at the caret, no hints,
+    // marks or block highlight. A click follows a link, a click on a checkbox toggles it
+    // (the only change it allows). The document is read-only while it is on.
+    void setReadingView(bool on);
+    bool readingView() const { return m_reading; }
+    // Line numbers, change bar and fold margin in the reading view (EditorSettings::
+    // readingLineNumbers); false hides them whatever the setting says (the manual).
+    void setReadingGutter(bool on);
+
+protected:
+    // The reading view's keys: the arrows, Page Up/Down, Space, Home and End scroll like a
+    // browser; copying and selecting all work; anything else is left to the window.
+    bool readingKey(QKeyEvent *event);
+
+public:
     // Where the character at `offset` is drawn: its x from the text's left edge (tests).
     qreal characterX(qint64 offset) const;
     void showForPrinting(const PrintPosition &top);
@@ -425,6 +453,8 @@ signals:
     void foldingChanged();
     // Ctrl+Click on a link to a web page or a file (the window opens it).
     void linkActivated(const QUrl &url);
+    // Ctrl+Shift+Click on a web link (http, https): the window shows the file's source in w+.
+    void linkSourceRequested(const QUrl &url);
     void annotationClicked(qint64 line); // a click on the annotation column (0-based line)
 
 protected:
@@ -484,6 +514,7 @@ private:
         std::vector<qreal> x;       // left edge of each unit, relative to its row
         std::vector<qreal> advance; // width of each unit
         std::vector<int> rowStarts{0}; // index of the first unit of each visual row
+        bool caretShaped = false;      // rendered differently with the caret or the selection in it
         std::vector<qreal> rowIndents{0}; // x where each row starts (display formatting indents rows)
         std::vector<SpellWord> spellWords; // the words spell checking looks at
         std::vector<GrammarIssue> grammarIssues;
@@ -581,6 +612,9 @@ private:
     // boxes for code and quotes, tables with columns (after the line is laid out).
     void applyBlock(LineLayout &layout) const;
     const BlockDecoration *blockAt(qint64 offset) const;
+    // Display formatting: rows of embedded languages (HTML's scripts and styles) added to the host's.
+    void addEmbeddedBreaks(qint64 start, QByteArrayView line, const std::vector<Token> &tokens, std::vector<LineBreak> &breaks) const;
+    QColor blockColor(const QColor &color) const; // a format's box color fitted to the theme
     // While the tree is analysed again: its blocks moved along with the edits since (bug 2026-11-22).
     std::vector<BlockDecoration> m_movedBlocks;
     bool m_blocksMoved = false;
@@ -631,7 +665,8 @@ private:
     bool formatting() const;
     // Lines can have several rows (word wrap or display formatting).
     bool rowsVary() const { return wrapWidth() > 0 || formatting() || m_diff != nullptr; }
-    // Scrolls by visual rows (mouse wheel), also inside one long formatted line.
+    // Scrolls by visual rows (mouse wheel), also inside one long formatted line; a row
+    // taller than a line (an image, a large heading) is passed in steps of one line height.
     void scrollRows(int rows);
     qreal unitAdvance(const DisplayUnit &unit, qreal x, quint8 style = 0, quint8 size = 0) const;
     // Bold, italic, ... for TokenStyle flags; `size` a heading level (0: normal size).
@@ -760,7 +795,7 @@ private:
     void updateMinimapGeometry();
     void ensureCaretVisible();
     void setTopPosition(qint64 line, int row);
-    void setTop(qint64 lineStart, int row);
+    void setTop(qint64 lineStart, int row, int pixel = 0); // pixel: of that row scrolled out
     void syncScrollBar(); // the scroll bar shows m_topStart
     void restartBlinking();
     int fullyVisibleRows() const;
@@ -782,7 +817,14 @@ private:
 
     Document *m_document;
     EditorTheme m_theme;
-    EditorSettings m_settings;
+    EditorSettings m_settings;     // in effect: the reading view changes some
+    EditorSettings m_userSettings; // as setSettings() gave them
+    EditorSettings effectiveSettings() const;
+    void applySettings(const EditorSettings &settings);
+    bool m_reading = false;
+    bool m_readingGutter = true;
+    bool bareGutter() const { return m_reading && (!m_readingGutter || !m_userSettings.readingLineNumbers); }
+    bool showsMarkupAtCaret() const { return !m_printing && !m_reading; }
     MinimapView *m_minimap;
     NotesColumn *m_notesColumn;
     DisplayFilterSet *m_filters = nullptr;
@@ -902,10 +944,11 @@ private:
     // are scrolled out. An offset (not a line number), so the view can move in huge files
     // before their line index is complete.
     bool m_printing = false;
+    QUrl m_linkBase; // see setLinkBase
     qint64 m_topStart = 0;
     int m_topRow = 0;
-    int m_topPixel = 0;         // compare mode: pixels of the top line scrolled out (see scrollToLinePixel)
-    int m_wheelRemainder = 0;   // wheel delta not yet scrolled (high-resolution wheels)           // rows of the first visible line scrolled out at the top
+    int m_topPixel = 0;         // pixels of the top row scrolled out (a tall row; compare mode: scrollToLinePixel)
+    int m_wheelRemainder = 0;   // wheel delta not yet scrolled (high-resolution wheels)
     bool m_settingTop = false;  // true while the scroll position is set programmatically
     qint64 m_visibleLines = 1;  // logical lines painted last time
 
@@ -922,8 +965,8 @@ private:
     mutable std::array<qreal, 512> m_controlAdvance{}; // [invalid ? 256 : 0 + byte], 0: not measured yet
     mutable QHash<quint64, QPixmap> m_controlBoxes;     // (kind, byte, size) -> the box with its label
     // Line layouts, reused while nothing that shapes them changes. The stamp holds
-    // what changes them: text, settings, structure, filters, folds, preview, font, width, caret
-    // (rendered view only) and image sizes.
+    // what changes them: text, settings, structure, filters, folds, preview, font, width and
+    // image sizes; a caret move in the rendered view drops the lines it touches.
     struct CachedLayout
     {
         qint64 next = 0;
@@ -932,6 +975,8 @@ private:
     };
     mutable QHash<qint64, CachedLayout> m_layoutCache;
     mutable quint64 m_layoutCacheStamp = 0;
+    mutable qint64 m_layoutCaret = 0; // the caret and anchor the cached layouts were made with
+    mutable qint64 m_layoutAnchor = 0;
     quint64 m_layoutSerial = 0; // raised by every event that changes layouts
     quint64 layoutStamp() const;
     void invalidateLayouts() { ++m_layoutSerial; }

@@ -1,3 +1,4 @@
+#include "core/StackBudget.h"
 #include "core/template/Interpreter.h"
 
 #include "core/template/Parser.h"
@@ -1441,6 +1442,8 @@ private:
     Flow exec(const Stmt &stmt)
     {
         step();
+        if (m_stack.exhausted()) // nested blocks and functions calling functions
+            fail(QStringLiteral("The template is nested too deeply."), stmt.place);
         switch (stmt.kind) {
         case StmtKind::Block: {
             m_scopes.emplace_back();
@@ -1562,6 +1565,9 @@ private:
     // Like eval(), but template variables stay references (for members, indexes, startof, ...).
     Value reference(const Expr &e)
     {
+        // Deep expression trees recurse here (each level a large frame in MSVC debug builds).
+        if (m_stack.exhausted())
+            fail(QStringLiteral("The expression is nested too deeply."), e.place);
         switch (e.kind) {
         case ExprKind::Int: return Value::integer(e.i, e.isUnsigned);
         case ExprKind::Float: return Value::real(e.f);
@@ -1678,7 +1684,23 @@ private:
             store(target, binary(e.op == "++" ? "+" : "-", old, Value::integer(1), e.place), e.place);
             return old;
         }
-        case ExprKind::Binary: return binary(e.op, eval(*e.kids[0]), eval(*e.kids[1]), e.place);
+        case ExprKind::Binary: {
+            // "a + b + c + ..." is a tree leaning left as deep as the chain is long: walked here
+            // without recursion, left to right (a recursion per link ran a Windows debug build
+            // out of its 1 MB stack after a few hundred).
+            std::vector<const Expr *> chain;
+            const Expr *left = &e;
+            while (left->kind == ExprKind::Binary && left->kids.size() == 2 && left->kids[0] && left->kids[1]) {
+                chain.push_back(left);
+                left = left->kids[0].get();
+            }
+            Value value = eval(*left);
+            for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
+                Value right = eval(*(*it)->kids[1]);
+                value = binary((*it)->op, std::move(value), std::move(right), (*it)->place);
+            }
+            return value;
+        }
         case ExprKind::Logical: {
             const bool left = truthy(eval(*e.kids[0]), e.place);
             if (e.op == "&&")
@@ -2472,6 +2494,7 @@ private:
     qint64 m_steps = 0;
     int m_callDepth = 0;
     int m_attributeDepth = 0;
+    StackBudget m_stack; // from where the run started
 
     std::vector<Var> m_vars;
     std::vector<TemplateNode> m_nodes;

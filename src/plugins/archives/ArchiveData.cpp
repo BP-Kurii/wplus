@@ -153,6 +153,14 @@ private:
 bool sourceOf(const ArchiveListing &listing, const PackedData &data, const Reader &read, qint64 fileSize, Reader &source,
               qint64 &sourceSize, QString &error, int depth = 0)
 {
+    if (!data.content.isEmpty()) {
+        const QByteArray content = data.content;
+        source = [content](qint64 offset, qint64 count) {
+            return offset < 0 || offset >= content.size() ? QByteArray() : content.mid(offset, count);
+        };
+        sourceSize = content.size();
+        return true;
+    }
     if (data.inside < 0) {
         source = read;
         sourceSize = fileSize;

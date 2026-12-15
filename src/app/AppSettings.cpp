@@ -270,6 +270,7 @@ AppSettings::Values AppSettings::readFrom(QSettings &s, NetworkLock *lock) const
 
     e.showLineNumbers = s.value(QStringLiteral("view/showLineNumbers"), d.showLineNumbers).toBool();
     e.showChangeBar = s.value(QStringLiteral("view/showChangeBar"), d.showChangeBar).toBool();
+    e.readingLineNumbers = s.value(QStringLiteral("view/readingLineNumbers"), d.readingLineNumbers).toBool();
     e.showPageGuide = s.value(QStringLiteral("view/showPageGuide"), d.showPageGuide).toBool();
     e.pageWidthColumns = std::clamp(s.value(QStringLiteral("view/pageWidthColumns"), d.pageWidthColumns).toInt(),
                                     kMinPageWidth, kMaxPageWidth);
@@ -539,6 +540,7 @@ void AppSettings::writeTo(QSettings &s, const Values &v, bool storage) const
 
     s.setValue(QStringLiteral("view/showLineNumbers"), e.showLineNumbers);
     s.setValue(QStringLiteral("view/showChangeBar"), e.showChangeBar);
+    s.setValue(QStringLiteral("view/readingLineNumbers"), e.readingLineNumbers);
     s.setValue(QStringLiteral("view/showPageGuide"), e.showPageGuide);
     s.setValue(QStringLiteral("view/pageWidthColumns"), e.pageWidthColumns);
     s.setValue(QStringLiteral("view/highlightCurrentLine"), e.highlightCurrentLine);

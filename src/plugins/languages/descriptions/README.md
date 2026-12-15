@@ -34,10 +34,15 @@ Descriptions".
     "indent": false                    // Python-like: a line ending with ":" and the deeper lines after it
   },
   "indentAfterColon": false,           // Enter after ":" indents one level deeper
-  "displayFormat": {"open": "{", "close": "}", "separator": ";"}
-                                       // View > Format Automatically: rows after "{" and ";" and
-                                       // around "}", indented by depth (not in strings, comments
-                                       // and parentheses); the file is not changed
+  "displayFormat": {"open": "{", "close": "}", "separator": ";", "list": ",", "keepShort": 40}
+                                       // View > Formatted View: rows after "{" and ";" and
+                                       // around "}", indented by depth (not in strings and
+                                       // comments; no separator rows inside parentheses or
+                                       // square brackets, but blocks there still get rows);
+                                       // "list": a row after each "," directly inside a block
+                                       // (object literals); "keepShort": a block up to that many
+                                       // bytes without blocks inside stays in one row; the file
+                                       // is not changed; in HTML the scripts and styles too
   "addressLinks": ["\\bFUN_([0-9A-Fa-f]{4,16})\\b"]
                                        // names holding an address (group 1, hex): Ctrl+Click goes
                                        // there in an open program's hex view

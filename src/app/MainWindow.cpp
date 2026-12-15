@@ -72,6 +72,7 @@
 #include "ZoomControl.h"
 
 #include "core/Document.h"
+#include "core/NetworkPath.h"
 #include "core/LineDecoder.h"
 #include "editor/DisplayFilterSet.h"
 #include "app/LogFilterPanel.h"
@@ -81,6 +82,8 @@
 #include "app/CsvTableView.h"
 #include "app/HtmlPage.h"
 #include "app/GitActions.h"
+#include "app/HelpWindow.h"
+#include "app/RemoteFiles.h"
 
 #include <QTableView>
 #include "editor/DocumentStructure.h"
@@ -163,6 +166,11 @@
 #endif
 #include <QToolBar>
 #include <QToolButton>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QStandardPaths>
+#include <QTemporaryDir>
 
 namespace wplus {
 
@@ -503,6 +511,7 @@ MainWindow::MainWindow(AppSettings *settings, QWidget *parent)
 
 MainWindow::~MainWindow()
 {
+    delete m_help; // a window of its own, not a child
     // Compare tabs show documents of other tabs: they go first.
     for (int i = m_tabs->count() - 1; i >= 0; --i) {
         if (auto *compare = qobject_cast<ComparePage *>(m_tabs->widget(i)))
@@ -713,7 +722,13 @@ void MainWindow::createActions()
 void MainWindow::createMenus()
 {
     QMenu *file = menuBar()->addMenu(tr("&File"));
-    file->addActions({m_newAction, m_openAction, m_saveAction, m_saveAsAction});
+    file->addActions({m_newAction, m_openAction});
+    QAction *openAddress = file->addAction(tr("Open A&ddress..."), this, &MainWindow::openAddress);
+    openAddress->setObjectName(QStringLiteral("openAddress"));
+    openAddress->setIcon(themedIcon(QStringLiteral("network-server"), palette()));
+    openAddress->setToolTip(tr("Opens a file on the web (http, https: its source, read-only) or on a server (ftp, ftps, sftp: "
+                               "saving uploads it)"));
+    file->addActions({m_saveAction, m_saveAsAction});
     m_saveAllAction = file->addAction(tr("Sa&ve All"), this, [this] { saveAll(); });
     m_saveAllAction->setObjectName(QStringLiteral("saveAll"));
     m_saveAllAction->setToolTip(tr("Saves all modified documents that have a file"));
@@ -1183,6 +1198,14 @@ void MainWindow::createMenus()
     view->addAction(m_followAction);
     view->addSeparator();
 
+    // Rendered Markdown, CSV columns, formatted JSON/XML, or the raw text: a view mode of its own
+    // (it changes far more than line breaks), switched quickly with Ctrl+Shift+M.
+    QAction *formatted = makeToggle(QStringLiteral("toggleAutoFormat"), tr("&Formatted View"), &EditorSettings::autoFormat);
+    formatted->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_M));
+    formatted->setToolTip(tr("Markdown rendered, CSV in columns, long JSON and XML lines indented. "
+                             "Off: the text exactly as it is in the file"));
+    view->addAction(formatted);
+
     QMenu *wrap = view->addMenu(tr("&Word Wrap"));
     m_wrapGroup = new QActionGroup(this);
     const std::tuple<WrapMode, QString, const char *> wrapModes[] = {
@@ -1196,9 +1219,6 @@ void MainWindow::createMenus()
         action->setData(int(mode));
         m_wrapGroup->addAction(action);
     }
-    wrap->addSeparator();
-    wrap->addAction(makeToggle(QStringLiteral("toggleAutoFormat"), tr("&Format Automatically"),
-                               &EditorSettings::autoFormat));
     connect(m_wrapGroup, &QActionGroup::triggered, this, [this](QAction *action) {
         const WrapMode mode = WrapMode(action->data().toInt());
         changeEditorSetting(QStringLiteral("wrapMode"), [mode](EditorSettings &e) { e.wrapMode = mode; },
@@ -1248,6 +1268,8 @@ void MainWindow::createMenus()
     show->setObjectName(QStringLiteral("showMenu"));
     show->addAction(makeToggle(QStringLiteral("toggleLineNumbers"), tr("Show Line &Numbers"),
                                &EditorSettings::showLineNumbers));
+    show->addAction(makeToggle(QStringLiteral("toggleReadingLineNumbers"), tr("Line Numbers in the &Reading View"),
+                               &EditorSettings::readingLineNumbers));
     show->addAction(makeToggle(QStringLiteral("togglePageGuide"), tr("Show Page &Guide"),
                                &EditorSettings::showPageGuide));
     show->addAction(makeToggle(QStringLiteral("toggleMinimap"), tr("Show &Minimap"), &EditorSettings::showMinimap));
@@ -1277,13 +1299,13 @@ void MainWindow::createMenus()
                 updateViewMode();
                 return;
             }
-            // The hex shortcut switches back and forth.
-            page->setMode(mode == DocumentPage::Mode::Hex && page->mode() == DocumentPage::Mode::Hex ? DocumentPage::Mode::Text
-                                                                                                     : mode);
+            // The hex and reading shortcuts switch back and forth.
+            page->setMode(mode != DocumentPage::Mode::Text && page->mode() == mode ? DocumentPage::Mode::Text : mode);
             updateViewMode();
         });
     };
     addMode(DocumentPage::Mode::Text, tr("&Text View"), {});
+    addMode(DocumentPage::Mode::Reading, tr("&Reading View"), QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_R));
     addMode(DocumentPage::Mode::Hex, tr("&Hex View"), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_H));
     addMode(DocumentPage::Mode::Split, tr("Text and Hex &Side by Side"), {});
     // The graphic view: pictures and videos with LoupeMediaBox, loaded on first use.
@@ -1477,6 +1499,11 @@ void MainWindow::createMenus()
     connect(m_git, &GitActions::message, this, [this](const QString &text) { statusBar()->showMessage(text, 8000); });
 
     QMenu *help = menuBar()->addMenu(tr("&Help"));
+    QAction *manual = help->addAction(themedIcon(QStringLiteral("help-contents"), QWidget::palette()), tr("&User Manual"), this,
+                                      &MainWindow::showManual);
+    manual->setObjectName(QStringLiteral("userManual"));
+    manual->setShortcut(QKeySequence(Qt::Key_F1));
+    help->addSeparator();
     help->addAction(tr("&About w+"), this, &MainWindow::showAbout)->setObjectName(QStringLiteral("about"));
 
     // Keyboard shortcuts: every named command can get one; these menus come and go.
@@ -1743,6 +1770,8 @@ void MainWindow::applyNotesOptions()
 void MainWindow::applySettings()
 {
     applyNotesOptions();
+    if (m_help)
+        m_help->reapply();
     if (m_git)
         m_git->setOptions({m_settings->values().gitEnabled, m_settings->values().gitChangeBar, m_settings->values().gitBlame,
                            m_settings->values().gitIssueUrl, m_settings->values().gitProtect});
@@ -2227,6 +2256,9 @@ void MainWindow::prepareView(EditorView *view)
     view->setInlineSuggestionProviders(m_inlineProviders);
     view->setSettings(m_settings->values().editor);
     view->setZoomPercent(m_settings->values().zoomPercent);
+    view->setReadingGutter(!isManualFile(view->document()->filePath())); // the manual reads like a page
+    if (const auto base = m_webSourceBases.constFind(view->document()->filePath()); base != m_webSourceBases.cend())
+        view->setLinkBase(*base); // a page from the web: its relative links lead back there
     // Insert switches overwrite mode for every editor of the window, as in other editors.
     view->setOverwriteMode(m_textOverwrite);
     connect(view, &EditorView::overwriteModeChanged, this, [this, view] {
@@ -2259,11 +2291,19 @@ void MainWindow::connectViewSignals(EditorView *view)
                 goToProgramAddress(*address, view->document()->filePath());
             return;
         }
-        if (url.isLocalFile())
-            openFiles({url.toLocalFile()});
-        else if (mayOpenLink(url))
+        if (url.isLocalFile()) {
+            // A folder (on this computer) opens in the file manager; from the reading view a
+            // file opens for reading too (the manual's pages).
+            if (networkHost(url.toLocalFile()).isEmpty() && QFileInfo(url.toLocalFile()).isDir())
+                openUrl(QUrl::fromLocalFile(url.toLocalFile()));
+            else if (view->readingView())
+                openForReading(url.toLocalFile(), url.fragment(), isManualFile(url.toLocalFile()));
+            else
+                openAtHeading(url.toLocalFile(), url.fragment());
+        } else if (mayOpenLink(url))
             openUrl(url);
     });
+    connect(view, &EditorView::linkSourceRequested, this, &MainWindow::openWebSource);
     connect(view, &EditorView::zoomRequested, this,
             [this](int steps) { setZoom(m_settings->values().zoomPercent + steps * EditorView::kZoomStep); });
     connect(view, &EditorView::caretPositionChanged, this, [this, view] {
@@ -2751,6 +2791,12 @@ void MainWindow::addRecentFile(const QString &path)
     const int limit = m_settings->values().recentFilesCount;
     if (limit <= 0 || path.isEmpty())
         return;
+    // Downloaded copies (web pages, files on servers) are not the user's files.
+    const QString clean0 = QFileInfo(path).absoluteFilePath();
+    for (const QString &copies : {RemoteFiles::copiesFolder(),
+                                  QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).filePath(QStringLiteral("wplus-web"))})
+        if (clean0.startsWith(QFileInfo(copies).absoluteFilePath() + QLatin1Char('/')))
+            return;
     QStringList files = recentFiles();
     const QString clean = QDir::cleanPath(path);
     files.erase(std::remove_if(files.begin(), files.end(),
@@ -2816,6 +2862,19 @@ bool MainWindow::saveTo(EditorView *view, const QString &path, QString *error)
 {
     if (!saveDocument(view->document(), path, error))
         return false;
+    // A copy of a file on a server: it goes back there. If that fails, the text counts as
+    // unsaved again (the copy on this computer is written).
+    if (const QUrl address = m_remoteFiles ? m_remoteFiles->addressOf(path) : QUrl(); address.isValid()) {
+        QString problem;
+        if (!m_remoteFiles->upload(path, address, &problem)) {
+            view->document()->markUnsaved();
+            if (error)
+                *error = problem.isEmpty() ? tr("The upload to %1 was cancelled.").arg(address.host())
+                                           : tr("The upload to %1 failed: %2").arg(RemoteFiles::displayAddress(address), problem);
+            return false;
+        }
+        statusBar()->showMessage(tr("Uploaded to %1").arg(RemoteFiles::displayAddress(address)), 5000);
+    }
     m_external.remove(view); // the file is ours again
     watchFiles();
     updateExternalChangeUi();
@@ -4042,6 +4101,10 @@ void MainWindow::restoreSession()
             info.modified = tab.modified;
             info.readOnly = tab.readOnly;
             info.pinned = tab.pinned;
+            if (const QUrl address(tab.remote); !tab.remote.isEmpty() && RemoteFiles::isRemote(address) && !tab.path.isEmpty()) {
+                remoteFiles()->track(tab.path, address); // saving the copy uploads it again
+                info.path = RemoteFiles::displayAddress(address);
+            }
             m_tabs->setInfo(index, info);
             m_tabs->setTabToolTip(index, info.path);
             if (tab.path.isEmpty()) // continue "new N" numbering after the restored ones
@@ -4208,6 +4271,8 @@ SessionTab MainWindow::sessionTab(int index) const
     tab.graphic = pageAt(index)->graphicShown() ? DocumentPage::graphicKey(pageAt(index)->graphicMode()) : QString();
     tab.pinned = m_tabs->isPinned(index);
     tab.format = view->property(kFormatProperty).toString();
+    if (m_remoteFiles)
+        tab.remote = m_remoteFiles->addressOf(view->document()->filePath()).toString();
     // the split editor's second half and an indentation chosen in the status bar.
     if (const EditorView *second = pageAt(index)->secondEditor()) {
         tab.split = true;
@@ -4791,7 +4856,7 @@ void MainWindow::updateTabTitle(EditorView *view)
         return;
     const Document *document = view->document();
     // The tab's icon shows unsaved changes (red), so the title has no "*".
-    m_tabs->setTitle(index, document->displayName(), QDir::toNativeSeparators(document->filePath()));
+    m_tabs->setTitle(index, document->displayName(), shownPath(document));
     m_tabs->setModified(index, document->isModified());
     m_tabs->setReadOnly(index, document->isWriteProtected());
 }
@@ -4799,9 +4864,7 @@ void MainWindow::updateTabTitle(EditorView *view)
 void MainWindow::updateWindowTitle()
 {
     const EditorView *view = currentView();
-    const QString name = view ? (view->document()->filePath().isEmpty()
-                                     ? view->document()->displayName()
-                                     : QDir::toNativeSeparators(view->document()->filePath()))
+    const QString name = view ? (view->document()->filePath().isEmpty() ? view->document()->displayName() : shownPath(view->document()))
                               : QString();
     const bool modified = view && view->document()->isModified();
     setWindowTitle(name.isEmpty() ? QStringLiteral("w+")
@@ -6615,6 +6678,97 @@ void MainWindow::openFileArguments(const QStringList &files, bool readOnly)
     }
 }
 
+QString MainWindow::manualFolder()
+{
+    if (qEnvironmentVariableIsSet("WPLUS_MANUAL_DIR"))
+        return qEnvironmentVariable("WPLUS_MANUAL_DIR");
+    const QString besideProgram = QCoreApplication::applicationDirPath() + QStringLiteral("/manual");
+#ifdef WPLUS_INSTALLED_MANUAL_DIR
+    const QString installed =
+        QDir::cleanPath(QCoreApplication::applicationDirPath() + QLatin1Char('/') + QStringLiteral(WPLUS_INSTALLED_MANUAL_DIR));
+    if (!QFileInfo::exists(besideProgram) && QFileInfo::exists(installed))
+        return installed;
+#endif
+    return besideProgram;
+}
+
+bool MainWindow::isManualFile(const QString &path)
+{
+    if (path.isEmpty())
+        return false;
+    const QString folder = QFileInfo(manualFolder()).canonicalFilePath();
+    const QString file = QFileInfo(path).canonicalFilePath();
+    return !folder.isEmpty() && file.startsWith(folder + QLatin1Char('/'));
+}
+
+HelpWindow *MainWindow::helpWindow() const
+{
+    return m_help;
+}
+
+void MainWindow::showManual()
+{
+    const QString start = manualFolder() + QStringLiteral("/README.md");
+    if (!QFileInfo::exists(start)) {
+        QMessageBox::warning(this, tr("User Manual"),
+                             tr("The user manual is missing: %1").arg(QDir::toNativeSeparators(start)));
+        return;
+    }
+    if (!m_help) {
+        HelpWindow::Hooks hooks;
+        hooks.formatFor = [this](const QString &path, const QByteArray &head) { return m_formats->formatFor(path, head); };
+        hooks.prepare = [this](EditorView *view) {
+            view->setLanguageFormats(languageFormats()); // code blocks in their language
+            view->setDisplayFilters(m_filters);
+            EditorSettings settings = m_settings->values().editor;
+            settings.showMinimap = false; // the contents on the left do its job
+            settings.wrapMode = WrapMode::WindowWidth; // a paragraph is one line in the manual's files
+            settings.showWrapMarkers = false;
+            view->setSettings(settings);
+            view->setZoomPercent(m_settings->values().zoomPercent);
+        };
+        hooks.openElsewhere = [this](const QUrl &url) {
+            if (url.isLocalFile())
+                openFiles({url.toLocalFile()});
+            else if (mayOpenLink(url))
+                openUrl(url);
+        };
+        // A window of its own (no parent: the main window's views never include it).
+        m_help = new HelpWindow(manualFolder(), std::move(hooks));
+        m_help->setAttribute(Qt::WA_DeleteOnClose, false);
+        m_help->setTheme(m_editorTheme);
+        m_help->showPage(start);
+    }
+    m_help->show();
+    m_help->raise();
+    m_help->activateWindow();
+}
+
+void MainWindow::openAtHeading(const QString &path, const QString &heading)
+{
+    openFiles({path});
+    if (heading.isEmpty())
+        return;
+    const int index = documentTab(QFileInfo(path).absoluteFilePath());
+    if (EditorView *view = index >= 0 ? tabEditor(index) : nullptr)
+        view->structure()->whenReady(view, [view, heading] { view->openLink(QLatin1Char('#') + heading); });
+}
+
+void MainWindow::openForReading(const QString &path, const QString &heading, bool writeProtect)
+{
+    openAtHeading(path, heading);
+    const int index = documentTab(QFileInfo(path).absoluteFilePath());
+    DocumentPage *page = index >= 0 ? pageAt(index) : nullptr;
+    if (!page)
+        return;
+    if (writeProtect) // the manual belongs to the program
+        page->editor()->document()->setWriteProtected(true);
+    if (page->graphicShown())
+        page->setGraphicMode(DocumentPage::Graphic::Off);
+    page->setMode(DocumentPage::Mode::Reading);
+    updateViewMode();
+}
+
 // ---------------------------------------------------------------- command palette
 
 void MainWindow::showCommandPalette()
@@ -6903,6 +7057,198 @@ bool MainWindow::mayOpenLink(const QUrl &url)
     return box.exec() == QMessageBox::Open;
 }
 
+namespace {
+
+// The name of a downloaded file: the last part of the address, else the host; an extension from
+// the content type when it has none, so the right format opens. Only safe characters.
+QString webSourceName(const QUrl &url, const QByteArray &contentType)
+{
+    QString name = QFileInfo(url.path()).fileName();
+    if (name.isEmpty())
+        name = url.host();
+    name.replace(QRegularExpression(QStringLiteral("[^\\w.+-]")), QStringLiteral("_"));
+    name = name.left(100);
+    while (name.startsWith(QLatin1Char('.')))
+        name.remove(0, 1);
+    if (name.isEmpty())
+        name = QStringLiteral("download");
+    if (QFileInfo(name).suffix().isEmpty() || name == url.host()) {
+        const QByteArray type = contentType.split(';').first().trimmed().toLower();
+        static const std::pair<const char *, const char *> kinds[] = {
+            {"text/html", ".html"}, {"application/xhtml+xml", ".html"}, {"application/json", ".json"},
+            {"text/xml", ".xml"},   {"application/xml", ".xml"},         {"text/css", ".css"},
+            {"text/javascript", ".js"}, {"application/javascript", ".js"}, {"text/markdown", ".md"},
+            {"application/yaml", ".yaml"}, {"text/yaml", ".yaml"},       {"text/csv", ".csv"},
+            {"text/plain", ".txt"}};
+        for (const auto &[kind, suffix] : kinds)
+            if (type == kind) {
+                name += QLatin1String(suffix);
+                break;
+            }
+    }
+    return name;
+}
+
+} // namespace
+
+RemoteFiles *MainWindow::remoteFiles()
+{
+    if (!m_remoteFiles)
+        m_remoteFiles = new RemoteFiles(this, m_progress);
+    return m_remoteFiles;
+}
+
+QString MainWindow::shownPath(const Document *document) const
+{
+    if (m_remoteFiles) {
+        if (const QUrl address = m_remoteFiles->addressOf(document->filePath()); address.isValid())
+            return RemoteFiles::displayAddress(address);
+    }
+    return QDir::toNativeSeparators(document->filePath());
+}
+
+void MainWindow::openRemote(const QUrl &url)
+{
+    // Started by the user, so also in offline mode (like API requests): servers in the local network.
+    if (!RemoteFiles::isRemote(url)) {
+        QMessageBox::warning(this, tr("Open Address"), tr("The address names no file: %1").arg(RemoteFiles::displayAddress(url)));
+        return;
+    }
+    // Already open: show that tab.
+    if (m_remoteFiles) {
+        const QUrl wanted = url.adjusted(QUrl::RemovePassword);
+        const QHash<QString, QUrl> tracked = m_remoteFiles->tracked();
+        for (auto it = tracked.cbegin(); it != tracked.cend(); ++it) {
+            if (it.value() == wanted && QFileInfo::exists(it.key())) {
+                openFileArguments(QStringList{it.key()});
+                return;
+            }
+        }
+    }
+    remoteFiles()->download(url, [this, url](const RemoteFiles::Download &result) {
+        if (result.localPath.isEmpty()) {
+            if (!result.error.isEmpty()) {
+                QMessageBox box(QMessageBox::Warning, tr("Open Address"),
+                                tr("%1 could not be opened.").arg(RemoteFiles::displayAddress(url).left(300)), QMessageBox::Ok, this);
+                box.setObjectName(QStringLiteral("remoteError"));
+                box.setTextFormat(Qt::PlainText);
+                box.setInformativeText(result.error);
+                box.exec();
+            }
+            return;
+        }
+        m_remoteFiles->track(result.localPath, url);
+        openFileArguments({result.localPath}, !result.writable);
+        if (EditorView *view = currentEditor(); view && view->document()->filePath() == QFileInfo(result.localPath).absoluteFilePath())
+            updateTabTitle(view);
+        statusBar()->showMessage(result.writable ? tr("%1: saving uploads the file again").arg(RemoteFiles::displayAddress(url))
+                                                 : tr("%1: the server does not allow writing, opened read-only").arg(RemoteFiles::displayAddress(url)),
+                                 8000);
+        scheduleSessionSave();
+    });
+}
+
+void MainWindow::openWebSource(const QUrl &url)
+{
+    if (!EditorView::isWebLink(url))
+        return;
+    if (url.scheme() != QLatin1String("http") && url.scheme() != QLatin1String("https")) {
+        openRemote(url);
+        return;
+    }
+    if (m_settings->values().offline) {
+        QMessageBox::information(this, tr("Show Source"),
+                                 tr("w+ is in offline mode and does not download anything (Preferences > Network)."));
+        return;
+    }
+    if (!m_webSource)
+        m_webSource = new QNetworkAccessManager(this);
+    QNetworkRequest request(url);
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+    request.setTransferTimeout(30000);
+    request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("w+"));
+    QNetworkReply *reply = m_webSource->get(request);
+    QPointer<ProgressTask> task = m_progress->begin(tr("Downloading %1").arg(url.host()));
+    connect(reply, &QNetworkReply::downloadProgress, reply, [reply, task](qint64 received, qint64 total) {
+        if (received > kMaxWebSource) {
+            reply->abort();
+            return;
+        }
+        if (task && total > 0) {
+            task->setRange(total);
+            task->setValue(received);
+        }
+    });
+    connect(reply, &QNetworkReply::finished, this, [this, reply, url, task] {
+        reply->deleteLater();
+        const QByteArray content = reply->readAll();
+        QString problem;
+        if (reply->error() == QNetworkReply::OperationCanceledError)
+            problem = tr("The file is larger than %L1 MB.").arg(kMaxWebSource / (1024 * 1024));
+        else if (reply->error() != QNetworkReply::NoError)
+            problem = reply->errorString();
+        // A folder of its own per download: the same name twice never collides. Old downloads
+        // (a day) go; only folders w+ made itself, below its own folder in the temporary directory.
+        const QString base = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).filePath(QStringLiteral("wplus-web"));
+        QString path;
+        if (problem.isEmpty()) {
+            QDir(base).mkpath(QStringLiteral("."));
+            for (const QFileInfo &old : QDir(base).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot))
+                if (old.lastModified().secsTo(QDateTime::currentDateTime()) > 24 * 3600 && !old.isSymLink())
+                    QDir(old.absoluteFilePath()).removeRecursively();
+            QTemporaryDir folder(QDir(base).filePath(QStringLiteral("XXXXXX")));
+            folder.setAutoRemove(false);
+            path = QDir(folder.path()).filePath(webSourceName(url, reply->header(QNetworkRequest::ContentTypeHeader).toByteArray()));
+            QFile file(path);
+            if (!folder.isValid() || !file.open(QIODevice::WriteOnly) || file.write(content) != content.size())
+                problem = tr("The file could not be saved in the temporary folder.");
+        }
+        if (!problem.isEmpty()) {
+            if (task)
+                task->fail(problem);
+            QMessageBox box(QMessageBox::Warning, tr("Show Source"), tr("%1 could not be downloaded.").arg(url.toString().left(300)),
+                            QMessageBox::Ok, this);
+            box.setObjectName(QStringLiteral("webSourceError"));
+            box.setTextFormat(Qt::PlainText);
+            box.setInformativeText(problem);
+            box.exec();
+            return;
+        }
+        if (task)
+            task->finish();
+        // Relative links of the page go to the address it really came from (after redirects).
+        m_webSourceBases.insert(QFileInfo(path).absoluteFilePath(), reply->url().isValid() ? reply->url() : url);
+        openFileArguments({path}, true); // read-only: a copy, saving it would only change the copy
+        statusBar()->showMessage(tr("Source of %1 (a temporary copy, read-only)").arg(url.toString().left(300)), 8000);
+    });
+}
+
+void MainWindow::openAddress()
+{
+    // An address on the clipboard is offered.
+    QString suggestion = QGuiApplication::clipboard()->text().trimmed();
+    if (!EditorView::isWebLink(QUrl(suggestion)) || suggestion.contains(QLatin1Char('\n')))
+        suggestion.clear();
+    QInputDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("openAddressDialog"));
+    dialog.setWindowTitle(tr("Open Address"));
+    dialog.setLabelText(tr("Address of a file: http(s) opens the source read-only; ftp, ftps and sftp open the file "
+                           "for editing, saving uploads it (sftp://user@server/path/file):"));
+    dialog.setTextValue(suggestion);
+    dialog.resize(560, dialog.sizeHint().height());
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    QString text = dialog.textValue().trimmed();
+    if (!text.contains(QLatin1String("://")))
+        text.prepend(QLatin1String("https://"));
+    const QUrl url(text, QUrl::TolerantMode);
+    if (!EditorView::isWebLink(url)) {
+        QMessageBox::warning(this, tr("Open Address"), tr("Only http, https, ftp, ftps and sftp addresses can be opened."));
+        return;
+    }
+    openWebSource(url);
+}
+
 void MainWindow::searchOnTheInternet()
 {
     const EditorView *view = currentView();
@@ -7097,6 +7443,8 @@ void MainWindow::applyTheme(bool force)
 #endif
     m_editorTheme = theme.colors;
     m_appliedTheme = id;
+    if (m_help)
+        m_help->setTheme(m_editorTheme);
     for (EditorView *view : findChildren<EditorView *>())
         view->setTheme(m_editorTheme);
     for (HexView *hex : findChildren<HexView *>())

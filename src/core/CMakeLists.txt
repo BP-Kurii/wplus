@@ -6,6 +6,8 @@ add_library(wplus_core SHARED
     template/Ast.h template/Lexer.cpp template/Lexer.h template/Parser.cpp template/Parser.h
     template/Interpreter.cpp template/Interpreter.h
     ExecutableMap.cpp ExecutableMap.h
+    FtpReply.cpp FtpReply.h
+    StackBudget.h
     BytePatches.cpp BytePatches.h
     ProgramSymbols.cpp ProgramSymbols.h
     StringScan.cpp StringScan.h

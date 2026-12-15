@@ -86,6 +86,22 @@ private slots:
         QCOMPARE(unicodeUnescape("Gr\\u00fc\\u00dfe \\ud83d\\ude00 \\u{1F600} \\U0001F600 \\uZZ"), QStringLiteral("Grüße 😀 😀 😀 \\uZZ"));
     }
 
+    // A read-only document keeps its text: the result opens in a new tab.
+    void readOnlyDocumentsGetTheResultInANewTab()
+    {
+        EditorView *view = openText("{\"a\":\"x\\u0026y \\\"q\\\"\"}");
+        Document *document = view->document();
+        document->setWriteProtected(true);
+        view->setSelection(6, document->size() - 2); // the escaped value
+        const QByteArray before = contents(view);
+        run("jsonUnescape");
+        QCOMPARE(contents(view), before);
+        EditorView *result = m_window->currentEditor();
+        QVERIFY(result != view);
+        QCOMPARE(contents(result), QByteArray("x&y \"q\""));
+        QVERIFY(!result->document()->isReadOnly());
+    }
+
     void jwt()
     {
         // {"alg":"HS256","typ":"JWT"} . {"sub":"1234567890","name":"John Doe","iat":1516239022}

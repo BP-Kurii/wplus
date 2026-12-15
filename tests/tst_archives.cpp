@@ -55,6 +55,11 @@ bool nsisSampleMissing(const QString &name)
     return true;
 }
 
+Reader readerOf(const QByteArray &bytes)
+{
+    return [bytes](qint64 offset, qint64 length) { return bytes.mid(qsizetype(offset), qsizetype(length)); };
+}
+
 ArchiveListing list(const QByteArray &bytes, const QString &fileName = {})
 {
     const Reader read = [bytes](qint64 offset, qint64 length) { return bytes.mid(qsizetype(offset), qsizetype(length)); };
@@ -647,7 +652,14 @@ private slots:
         QCOMPARE(listing.kind, kind);
         QVERIFY2(listing.error.isEmpty(), qPrintable(listing.error));
         QCOMPARE(paths(listing), (QStringList{"$INSTDIR/readme.txt", "$INSTDIR/app.ini", QString::fromUtf8("$INSTDIR/docs/Übersicht/manual.txt"),
-                                              "$APPDATA/wplus-sample/settings.json"}));
+                                              "$APPDATA/wplus-sample/settings.json", "[NSIS].nsi"}));
+        // The decompiled script: both sections with their SetOutPath and File lines.
+        QString error;
+        const QString script = QString::fromUtf8(unpackEntry(listing, 4, readerOf(bytes), bytes.size(), error));
+        QVERIFY2(error.isEmpty(), qPrintable(error));
+        for (const char *line : {"Section \"Main\"", "  SetOutPath \"$INSTDIR\"", "  File \"readme.txt\"",
+                                 "  SetOutPath \"$APPDATA\\wplus-sample\"", "Section \"Again\"", "SectionEnd"})
+            QVERIFY2(script.contains(QString::fromUtf8(line)), qPrintable(script));
         const QList<qint64> sizes{21, 800, 16690, 18};
         for (int i = 0; i < 4; ++i) {
             const ArchiveEntry &entry = listing.entries[size_t(i)];
@@ -670,6 +682,62 @@ private slots:
         } else {
             QCOMPARE(listing.entries[2].method, method);
         }
+    }
+
+    // The script of an installer made by NSIS 3.09 (tools/testassets/nsis/script.nsi): functions
+    // with labels and jumps, callbacks by name, registry, shortcuts, calls, ExecWait.
+    void nsisScript()
+    {
+        if (nsisSampleMissing("archives/nsis/script.exe"))
+            QSKIP("sample missing (virus scanner)");
+        const QByteArray bytes = test::readFile(asset("archives/nsis/script.exe"));
+        const ArchiveListing listing = listFile("archives/nsis/script.exe");
+        QVERIFY2(listing.error.isEmpty(), qPrintable(listing.error));
+        QCOMPARE(listing.entries.back().path, QStringLiteral("[NSIS].nsi"));
+        QString error;
+        const QString script = QString::fromUtf8(unpackEntry(listing, int(listing.entries.size()) - 1, readerOf(bytes), bytes.size(), error));
+        QVERIFY2(error.isEmpty(), qPrintable(error));
+        QVERIFY(script.startsWith(QChar(0xFEFF)) || script.startsWith(QStringLiteral("; Decompiled")));
+        const QStringList expected{
+            "InstallDir \"$PROGRAMFILES\\wplus-script\"",
+            "Var var0",
+            "Function .onInit",
+            "  StrCpy $var0 \"0\"",
+            "  ReadRegStr $0 HKLM \"Software\\wplus\" \"Path\"",
+            "  StrCmp \"$0\" \"\" label_5 0",
+            "  MessageBox MB_YESNO \"Already installed in $0. Continue?\" IDYES label_5",
+            "  label_5:",
+            "  IfFileExists \"$INSTDIR\\wplus.exe\" 0 label_8",
+            "  IntCmp \"$1\" \"3\" label_10 label_10 label_11",
+            "  Abort \"Too short\"",
+            "  IntOp $var0 \"$var0\" + \"1\"",
+            "  Pop $2",
+            "Section \"Main\"",
+            "  File \"script-readme.txt\"",
+            "  WriteRegStr HKCU \"Software\\wplus\" \"Path\" \"$INSTDIR\"",
+            "  WriteRegDWORD HKCU \"Software\\wplus\" \"Runs\" \"7\"",
+            "  CreateShortCut \"$DESKTOP\\w+.lnk\" \"$INSTDIR\\wplus.exe\" \"\" \"\"",
+            "  ExecWait \"$\\\"$INSTDIR\\setup.exe$\\\" /quiet\" $1",
+            "  WriteINIStr \"$INSTDIR\\app.ini\" \"app\" \"lang\" \"de\"",
+            "  ReadINIStr $3 \"$INSTDIR\\app.ini\" \"app\" \"lang\"",
+            "  FileOpen $4 \"$INSTDIR\\log.txt\" w",
+            "  FileWrite $4 \"installed$\\r$\\n\"",
+            "  ExpandEnvStrings $5 \"%WINDIR%\"",
+            "  ExecShell \"open\" \"https://example.org\" \"\"",
+            "  WriteUninstaller \"$INSTDIR\\uninstall.exe\"",
+            "SectionEnd",
+        };
+        // In this order, each on a line of its own.
+        const QStringList lines = script.split(QStringLiteral("\r\n"));
+        qsizetype at = 0;
+        for (const QString &line : expected) {
+            const qsizetype found = lines.indexOf(line, at);
+            QVERIFY2(found >= 0, qPrintable(line + QStringLiteral("\n---\n") + script));
+            at = found + 1;
+        }
+        // Calls name the function they call; the page's leave function is one of its own.
+        QVERIFY(script.contains(QStringLiteral("  Call func_")));
+        QCOMPARE(script.count(QStringLiteral("\r\nFunction ")), 3);
     }
 
     // Zstandard (step 4): our decoder against what the zstd program wrote (make_zstd_samples.py):
@@ -1751,7 +1819,8 @@ private slots:
         job.fileSize = bytes.size();
         job.archivePath = asset("archives/deflate64.7z");
         job.tools = {{ToolKind::SevenZip, QDir(m_dir->path()).filePath("missing-7z" EXE_SUFFIX)}};
-        for (const ToolKind kind : {ToolKind::SevenZip, ToolKind::Unar, ToolKind::Bsdtar})
+        // bsdtar (libarchive, also Windows' tar.exe) cannot unpack Deflate64 in 7z: not one of them.
+        for (const ToolKind kind : {ToolKind::SevenZip, ToolKind::Unar})
             if (const QString program = findTool(kind); !program.isEmpty())
                 job.tools.push_back({kind, program});
         if (job.tools.size() == 1)

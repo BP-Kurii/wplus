@@ -1484,6 +1484,103 @@ SyntaxHighlighter *MarkdownFormat::createHighlighter() const
     return new MarkdownHighlighter;
 }
 
+namespace {
+
+// Emphasis and code spans whose markup opens on one line of a paragraph and closes on a later
+// one: the line-by-line highlighting cannot see them, so they become ranges of the tree (the
+// markup concealed, the text between styled). Pairs on one line are the highlighter's.
+void addParagraphRanges(QByteArrayView text, const std::vector<std::pair<qint64, qint64>> &lines,
+                        std::vector<StyledRange> &ranges)
+{
+    if (lines.size() < 2)
+        return;
+    struct Delimiter
+    {
+        qint64 at = 0;
+        int length = 0;
+        char c = 0;
+        int line = 0;
+        bool open = false;
+        bool close = false;
+    };
+    std::vector<Delimiter> delimiters;
+    for (int l = 0; l < int(lines.size()); ++l) {
+        const auto [start, end] = lines[size_t(l)];
+        for (qint64 i = start; i < end;) {
+            const char c = text[i];
+            if (c == '\\') {
+                i += 2;
+                continue;
+            }
+            if (c != '*' && c != '_' && c != '~' && c != '`') {
+                ++i;
+                continue;
+            }
+            qint64 run = i;
+            while (run < end && text[run] == c)
+                ++run;
+            const int length = int(run - i);
+            const char before = i > start ? text[i - 1] : ' ';
+            const char after = run < end ? text[run] : ' ';
+            Delimiter d{i, length, c, l, !isBlank(after), !isBlank(before)};
+            if (c == '_') { // not inside words (snake_case)
+                d.open = d.open && !isWordChar(before);
+                d.close = d.close && !isWordChar(after);
+            }
+            if ((c == '~' && length != 2) || (c != '`' && length > 3))
+                d.open = d.close = false;
+            if (d.open || d.close || c == '`')
+                delimiters.push_back(d);
+            i = run;
+        }
+    }
+    const auto add = [&](const Delimiter &open, const Delimiter &close, int length, quint8 style, TokenKind kind) {
+        if (open.line == close.line)
+            return; // the highlighter's
+        ranges.push_back({open.at, open.at + length, TokenKind::Plain, StyleConceal});
+        ranges.push_back({open.at + length, close.at, kind, style});
+        ranges.push_back({close.at, close.at + length, TokenKind::Plain, StyleConceal});
+    };
+    // Code spans first: nothing inside them is markup.
+    std::vector<Delimiter> rest;
+    for (size_t i = 0; i < delimiters.size(); ++i) {
+        if (delimiters[i].c != '`') {
+            rest.push_back(delimiters[i]);
+            continue;
+        }
+        size_t match = i + 1;
+        while (match < delimiters.size() && !(delimiters[match].c == '`' && delimiters[match].length == delimiters[i].length))
+            ++match;
+        if (match >= delimiters.size())
+            continue; // a lone backtick is text
+        add(delimiters[i], delimiters[match], delimiters[i].length, StyleCode, TokenKind::Code);
+        i = match;
+    }
+    // Emphasis: a closer takes the nearest opener of the same kind and length.
+    std::vector<Delimiter> stack;
+    for (const Delimiter &d : rest) {
+        bool matched = false;
+        if (d.close) {
+            for (size_t k = stack.size(); k-- > 0;) {
+                if (stack[k].c != d.c || stack[k].length != d.length)
+                    continue;
+                const quint8 style = d.c == '~'       ? StyleStrikethrough
+                                     : d.length == 1 ? StyleItalic
+                                     : d.length == 2 ? StyleBold
+                                                     : quint8(StyleBold | StyleItalic);
+                add(stack[k], d, d.length, style, TokenKind::Plain);
+                stack.resize(k); // openers in between stay text
+                matched = true;
+                break;
+            }
+        }
+        if (!matched && d.open)
+            stack.push_back(d);
+    }
+}
+
+} // namespace
+
 StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_bool &cancelled) const
 {
     StructureTree tree;
@@ -1496,6 +1593,11 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
     qint64 fenceLine = -1;
     qint64 commentStart = -1; // an HTML comment over several lines
     std::vector<int> details; // open <details> blocks (nodes)
+    std::vector<std::pair<qint64, qint64>> paragraph; // its lines: emphasis may span them
+    const auto endParagraph = [&] {
+        addParagraphRanges(text, paragraph, tree.ranges);
+        paragraph.clear();
+    };
 
     const auto closeSections = [&](int level) {
         while (!open.empty() && levels[size_t(open.back())] >= level) {
@@ -1532,6 +1634,7 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
 
         // Inside an HTML comment: nothing is Markdown until "-->".
         if (commentStart >= 0) {
+            endParagraph();
             if (const qsizetype close = line.indexOf("-->"); close >= 0) {
                 tree.ranges.push_back({commentStart, qint64(lineStart + close + 3), TokenKind::Comment, StyleConceal});
                 commentStart = -1;
@@ -1541,6 +1644,7 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
         }
         // Fenced code blocks: nothing inside is Markdown.
         if (fence > 0) {
+            endParagraph();
             const qsizetype closing = fenceAt(line, i);
             if (closing >= fence && line[i] == fenceChar && skipBlanks(line, i + closing) >= end) {
                 if (codeStart < lineStart)
@@ -1552,6 +1656,7 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
             continue;
         }
         if (const qsizetype opening = fenceAt(line, i); opening > 0 && !(line[i] == '`' && line.sliced(i + opening).contains('`'))) {
+            endParagraph();
             fence = opening;
             fenceChar = line[i];
             codeStart = next;
@@ -1561,6 +1666,7 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
             continue;
         }
         if (i >= end) {
+            endParagraph();
             lineStart = next;
             continue;
         }
@@ -1605,6 +1711,7 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
                 --nameEnd;
             while (nameEnd > textStart && isBlank(line[nameEnd - 1]))
                 --nameEnd;
+            endParagraph();
             addHeading(lineStart, lineStart + end, lineStart + textStart, lineStart + nameEnd, level);
             contentEnd = lineStart + end; // after closing the sections before: they end above this line
             lineStart = next;
@@ -1617,6 +1724,7 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
             if (underlineEnd < 0)
                 underlineEnd = text.size();
             if (const int level = setextLevel(text.sliced(next, underlineEnd - next)); level > 0) {
+                endParagraph();
                 const QByteArrayView underline = text.sliced(next, underlineEnd - next);
                 addHeading(lineStart, next + trimEnd(underline), lineStart + i, lineStart + end, level);
                 contentEnd = next + trimEnd(underline);
@@ -1627,11 +1735,21 @@ StructureTree MarkdownFormat::analyze(QByteArrayView text, const std::atomic_boo
             }
         }
 
+        // A list item, a quote line or a table row starts a block of its own; quote lines and
+        // table rows are not joined with the next line.
+        const auto item = itemAt(line);
+        const bool row = line[i] == '|';
+        if (item || row)
+            endParagraph();
+        paragraph.emplace_back(lineStart + i, lineStart + end);
+        if ((item && item->quote) || row)
+            endParagraph();
         contentEnd = lineStart + end;
         for (int section : open)
             tree.nodes[size_t(section)].end = contentEnd;
         lineStart = next;
     }
+    endParagraph();
     if (commentStart >= 0) {
         tree.errors.push_back({commentStart, 4, message(QT_TRANSLATE_NOOP("wplus::MarkdownFormat", "The comment is not closed (-->)")),
                                SyntaxError::Severity::Warning});
@@ -2224,7 +2342,7 @@ public:
         tableForm->addRow(tr("Header row:"), m_tableHeader);
         auto *spacing = new QFormLayout;
         spacing->addRow(tr("Space inside boxes and cells:"), m_padding);
-        auto *note = new QLabel(tr("Shown in the rendered view (View > Word Wrap > Format Automatically) and when "
+        auto *note = new QLabel(tr("Shown in the formatted view (View > Formatted View) and when "
                                    "printing. The block with the cursor shows its markup, so it can be edited. Code "
                                    "blocks are highlighted in the language named after the opening fence (```json)."),
                                 this);

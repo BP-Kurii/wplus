@@ -68,6 +68,7 @@ Session SessionStore::load() const
         tab.graphic = object.value(QStringLiteral("graphic")).toString();
         tab.pinned = object.value(QStringLiteral("pinned")).toBool();
         tab.format = object.value(QStringLiteral("format")).toString();
+        tab.remote = object.value(QStringLiteral("remote")).toString();
         for (const QJsonValue &bookmark : object.value(QStringLiteral("bookmarks")).toArray())
             tab.bookmarks.push_back(bookmark.toInteger());
         for (const QJsonValue &entry : object.value(QStringLiteral("highlights")).toArray()) {
@@ -171,6 +172,7 @@ bool SessionStore::save(const Session &session) const
             {QStringLiteral("graphic"), tab.graphic},
             {QStringLiteral("pinned"), tab.pinned},
             {QStringLiteral("format"), tab.format},
+            {QStringLiteral("remote"), tab.remote},
             {QStringLiteral("split"), tab.split},
             {QStringLiteral("secondCaret"), tab.secondCaret},
             {QStringLiteral("secondAnchor"), tab.secondAnchor},

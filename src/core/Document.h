@@ -140,12 +140,35 @@ public:
     int unrepresentableIn(TextEncoding encoding) const;
 
     bool isIndexing() const { return m_indexing; }
-    // Read-only while indexing, or write-protected by the user (or because the
-    // file is large). Changes by other programs are still loaded.
-    bool isReadOnly() const { return m_indexing || m_writeProtected; }
+    // Read-only while indexing, write-protected by the user (or because the file is large),
+    // or shown in the reading view. Changes by other programs are still loaded.
+    bool isReadOnly() const { return m_indexing || m_writeProtected || m_reading; }
     bool isWriteProtected() const { return m_writeProtected; }
     void setWriteProtected(bool on);
+    // The reading view: nothing can be typed, but deliberate changes of the view (a checkbox
+    // clicked) still go through a ReadingEdit.
+    bool isReading() const { return m_reading; }
+    void setReading(bool on);
+    class ReadingEdit
+    {
+    public:
+        explicit ReadingEdit(Document *document)
+            : m_document(document), m_was(document->m_reading)
+        {
+            document->m_reading = false;
+        }
+        ~ReadingEdit() { m_document->m_reading = m_was; }
+        ReadingEdit(const ReadingEdit &) = delete;
+        ReadingEdit &operator=(const ReadingEdit &) = delete;
+
+    private:
+        Document *m_document;
+        bool m_was;
+    };
     bool isModified() const { return m_undoIndex != m_cleanIndex; }
+    // The text counts as unsaved again (a copy of a file on a server that could not be uploaded);
+    // no undo step leads back to the saved state.
+    void markUnsaved();
 
     void insert(qint64 position, const QByteArray &bytes) { replace(position, 0, bytes); }
     void remove(qint64 position, qint64 length) { replace(position, length, {}); }
@@ -251,6 +274,7 @@ private:
 
     bool m_indexing = false;
     bool m_writeProtected = false; // kept when the file is loaded again
+    bool m_reading = false;        // shown in the reading view
     TextMarks *m_marks = nullptr;
     quint64 m_indexGeneration = 0;
     std::jthread m_indexThread;

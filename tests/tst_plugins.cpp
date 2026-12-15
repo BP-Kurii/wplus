@@ -424,8 +424,8 @@ private slots:
         remove->click();
         QVERIFY(!manager.isRemovable(package.id, user));
         QVERIFY(!menu.findChild<QAction *>("plugin:org.wplus.test.sample:upperCase"));
-        QVERIFY(std::none_of(manager.plugins().begin(), manager.plugins().end(),
-                             [&](const PluginManager::Info &info) { return info.id == package.id; }));
+        const std::vector<PluginManager::Info> left = manager.plugins(); // a copy: one list for begin and end
+        QVERIFY(std::none_of(left.begin(), left.end(), [&](const PluginManager::Info &info) { return info.id == package.id; }));
 #ifndef Q_OS_WIN // Windows keeps the loaded library: deleted at the next start
         QVERIFY(!QFileInfo::exists(folder));
 #endif

@@ -90,6 +90,13 @@ private slots:
         const QList<QAction *> top = view->actions();
         const auto entries = std::count_if(top.begin(), top.end(), [](QAction *a) { return !a->isSeparator(); });
         QVERIFY2(entries <= 22, qPrintable(QString::number(entries)));
+        // The formatted view (rendered Markdown) or the raw text: a view mode of its own, not part of
+        // Word Wrap, with a shortcut (user 2026-12-15).
+        QVERIFY(top.contains(action("toggleAutoFormat")));
+        QCOMPARE(action("toggleAutoFormat")->shortcut(), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_M));
+        for (QAction *entry : top)
+            if (entry->menu() && entry->menu()->actions().contains(action("wrapOff")))
+                QVERIFY(!entry->menu()->actions().contains(action("toggleAutoFormat")));
     }
 
     // Insert switches every editor of the window; the status bar says which mode is on.

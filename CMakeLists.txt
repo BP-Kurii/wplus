@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 # The version is set here by hand for each release (major.minor.patch); the build number comes
 # from build-number.txt, which create_release.bat/.sh raise by one for every release build.
-project(wplus VERSION 1.0.0 LANGUAGES C CXX) # C: third_party/monocypher
+project(wplus VERSION 1.1.0 LANGUAGES C CXX) # C: third_party/monocypher
 if(POLICY CMP0177)
     cmake_policy(SET CMP0177 NEW) # install destinations like "./plugins" are normalized (Windows layout)
 endif()
@@ -15,6 +15,9 @@ option(WPLUS_BUILD_FUZZERS "Build the libFuzzer program wplus_fuzz" OFF)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Network PrintSupport Test LinguistTools)
 qt_standard_project_setup(I18N_SOURCE_LANGUAGE en I18N_TRANSLATED_LANGUAGES de es fr it pl ru ja zh_CN zh_TW da nl)
+# w+ builds with Qt 6.8 and every newer 6.x: nothing Qt had deprecated up to 6.8 may be used
+# (newer deprecations only warn, their replacements may not exist in 6.8 yet).
+add_compile_definitions(QT_DISABLE_DEPRECATED_UP_TO=0x060800)
 
 include(GNUInstallDirs)
 include(GenerateExportHeader)

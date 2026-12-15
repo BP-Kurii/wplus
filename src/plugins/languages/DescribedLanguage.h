@@ -196,6 +196,8 @@ private:
         char open = 0;      // e.g. '{'; 0: no display formatting
         char close = 0;     // '}'
         char separator = 0; // ';'
+        char list = 0;      // ',': also a row per entry inside a block (object literals)
+        int keepShort = 0;  // a block up to this many bytes without blocks inside stays in one row
     };
     DisplayFormat m_displayFormat;
     std::vector<QRegularExpression> m_addressLinks; // "addressLinks"
@@ -361,7 +363,17 @@ private:
     bool startsAt(const QString &line, qsizetype at, const QString &text) const;
     bool isIdentifierChar(QChar c) const;
     QString normalized(const QString &word) const;
-    void emitString(const QString &line, qsizetype from, qsizetype to, std::vector<Token> &tokens, bool interpolate) const;
+    void emitString(const QString &line, qsizetype from, qsizetype to, std::vector<Token> &tokens, bool interpolate,
+                    QRegularExpression::MatchOptions anchored) const;
+    // Options for a match anchored at an offset of `line`. PCRE2 checks the whole subject for
+    // valid UTF-16 before every match: per token that made lexing a line quadratic (a web page's
+    // 850 KB line of script took minutes). The line is checked once here instead.
+    static QRegularExpression::MatchOptions anchoredIn(const QString &line)
+    {
+        return QStringView(line).isValidUtf16()
+                   ? QRegularExpression::AnchorAtOffsetMatchOption | QRegularExpression::DontCheckSubjectStringMatchOption
+                   : QRegularExpression::MatchOptions(QRegularExpression::AnchorAtOffsetMatchOption);
+    }
 
     QString m_id;
     QString m_name;

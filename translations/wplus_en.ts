@@ -236,7 +236,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
 <context>
     <name>wplus::EditorView</name>
     <message numerus="yes">
-        <location filename="../../../../../src/editor/EditorView.cpp" line="2875" />
+        <location filename="../../../../../src/editor/EditorView.cpp" line="3064" />
         <source>⏎ +%n line(s)</source>
         <translation>
             <numerusform>⏎ +%n line</numerusform>
@@ -339,7 +339,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
 <context>
     <name>wplus::HexPage</name>
     <message numerus="yes">
-        <location filename="../../../../../src/app/PreferencesPages.cpp" line="1682" />
+        <location filename="../../../../../src/app/PreferencesPages.cpp" line="1687" />
         <source>%n byte(s)</source>
         <translation>
             <numerusform>%n byte</numerusform>
@@ -472,7 +472,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
 <context>
     <name>wplus::MainWindow</name>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="417" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="425" />
         <source>%n marker(s) not found again.</source>
         <translation>
             <numerusform>%n marker not found again.</numerusform>
@@ -480,7 +480,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="419" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="427" />
         <source>%n marker(s) found again by their text.</source>
         <translation>
             <numerusform>%n marker found again by its text.</numerusform>
@@ -488,7 +488,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="3308" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="3367" />
         <source>%n key(s) moved (Ctrl+Z undoes it).</source>
         <translation>
             <numerusform>%n key moved (Ctrl+Z undoes it).</numerusform>
@@ -496,7 +496,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="5062" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="5125" />
         <source>%n cursor(s)</source>
         <translation>
             <numerusform>%n cursor</numerusform>
@@ -504,7 +504,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="5081" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="5144" />
         <source>%n match(es)</source>
         <translation>
             <numerusform>%n match</numerusform>
@@ -512,7 +512,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="5453" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="5516" />
         <source>%n character(s) cannot be written in %1 and became "?".</source>
         <translation>
             <numerusform>%n character cannot be written in %1 and became "?".</numerusform>
@@ -520,7 +520,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="6046" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="6109" />
         <source>%1: %n part(s)</source>
         <translation>
             <numerusform>%1: %n part</numerusform>
@@ -528,7 +528,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="6106" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="6169" />
         <source>None of the %n name(s) lies in this file: is it the program the export belongs to?</source>
         <translation>
             <numerusform>The name does not lie in this file: is it the program the export belongs to?</numerusform>
@@ -536,7 +536,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="6114" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="6177" />
         <source>%n label(s) loaded</source>
         <translation>
             <numerusform>%n label loaded</numerusform>
@@ -544,7 +544,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="6116" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="6179" />
         <source>(%n outside the file)</source>
         <translation>
             <numerusform>(%n outside the file)</numerusform>
@@ -552,7 +552,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="6566" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="6629" />
         <source>%n character(s) cannot be represented in %1 and will be replaced by "?". Convert anyway?</source>
         <translation>
             <numerusform>%n character cannot be represented in %1 and will be replaced by "?". Convert anyway?</numerusform>
@@ -560,7 +560,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../../../src/app/MainWindow.cpp" line="7402" />
+        <location filename="../../../../../src/app/MainWindow.cpp" line="7750" />
         <source>Macro recorded: %n step(s). Macro &gt; Play Back runs it, Save Recorded Macro keeps it.</source>
         <translation>
             <numerusform>Macro recorded: %n step. Macro &gt; Play Back runs it, Save Recorded Macro keeps it.</numerusform>
@@ -738,7 +738,7 @@ Offset %2 to %3 (%n bytes)</numerusform>
 <context>
     <name>wplus::XmlFormat</name>
     <message numerus="yes">
-        <location filename="../../../../../src/plugins/XmlPlugin.cpp" line="1011" />
+        <location filename="../../../../../src/plugins/XmlPlugin.cpp" line="1205" />
         <source>%n time(s) here</source>
         <translation>
             <numerusform>once here</numerusform>

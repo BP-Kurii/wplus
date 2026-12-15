@@ -33,7 +33,7 @@ class DocumentPage : public QWidget
     Q_OBJECT
 
 public:
-    enum class Mode { Text, Hex, Split };
+    enum class Mode { Text, Hex, Split, Reading }; // Reading: the editor's reading view
     // The graphic view: off, alone, or beside the text/hex views of the mode.
     enum class Graphic { Off, Only, Beside };
 
@@ -53,7 +53,7 @@ public:
     void setHexContextMenuBuilder(std::function<void(QMenu *, qint64)> builder);
     Mode mode() const { return m_mode; }
     void setMode(Mode mode);
-    bool hexShown() const { return m_mode != Mode::Text; }
+    bool hexShown() const { return m_mode == Mode::Hex || m_mode == Mode::Split; }
     // The hex view has (or last had) the focus, or it is the only view.
     bool hexActive() const;
     void setSettings(const EditorSettings &settings, int zoomPercent);
@@ -108,7 +108,7 @@ public:
     void setBottomPanel(QWidget *panel);
     QWidget *bottomPanel() const { return m_bottom; }
 
-    static QString modeKey(Mode mode); // "text", "hex", "split" (session)
+    static QString modeKey(Mode mode); // "text", "hex", "split", "reading" (session)
     static Mode modeFromKey(const QString &key);
 
     // The graphic view: the window makes it (the library is loaded on demand) and gives

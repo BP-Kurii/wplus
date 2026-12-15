@@ -39,10 +39,11 @@ SEEDS = {
     "yara": ["languages"],
     "template": ["templates"],
     "userfiles": [],
+    "network": [],
 }
 TARGETS = list(SEEDS)
 # Text targets: long inputs only make each run slower.
-MAX_LEN = {"text": 65536, "languages": 65536, "yara": 65536, "template": 65536, "userfiles": 262144, "encoding": 262144}
+MAX_LEN = {"text": 65536, "languages": 65536, "yara": 65536, "template": 65536, "userfiles": 262144, "encoding": 262144, "network": 65536}
 
 
 def clang_flags():

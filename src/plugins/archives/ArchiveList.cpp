@@ -5,6 +5,7 @@
 #include "LhaArj.h"
 #include "Lz4.h"
 #include "Lzx.h"
+#include "NsisScript.h"
 #include "Quantum.h"
 #include "Bzip2.h"
 #include "CompoundFile.h"
@@ -1041,8 +1042,8 @@ Hit findEmbedded(const Reader &read, qint64 from, qint64 to, qint64 limit, bool 
 // as one stream instead. The file list comes from the script: SetOutPath (CreateDir that sets
 // the output folder) and File (ExtractFile) commands, in order. Shown, never run.
 
-constexpr quint32 kNsisCreateDir = 11;
-constexpr quint32 kNsisExtractFile = 20;
+constexpr quint32 kNsisCreateDir = NsisScript::kCreateDir;
+constexpr quint32 kNsisExtractFile = NsisScript::kExtractFile;
 
 QString nsisMethod(const QByteArray &start);
 
@@ -1101,131 +1102,6 @@ PackedData::Method nsisCoder(const QString &method)
         return PackedData::Method::Lz4;
     return PackedData::Method::Deflate;
 }
-
-class NsisScript
-{
-public:
-    NsisScript(QByteArray header, bool bi)
-        : m_header(std::move(header))
-        , m_width(bi ? 36 : 28)
-    {
-        m_entries = qsizetype(le(m_header, 4 + 2 * 8, 4));
-        m_count = qsizetype(le(m_header, 4 + 2 * 8 + 4, 4));
-        m_strings = qsizetype(le(m_header, 4 + 3 * 8, 4));
-        m_unicode = m_strings + 1 < m_header.size() && m_header[m_strings] == 0 && m_header[m_strings + 1] == 0;
-    }
-    bool valid() const
-    {
-        return m_entries > 0 && m_strings > 0 && m_strings < m_header.size() && m_count >= 0
-               && m_entries + qint64(m_count) * m_width <= m_header.size();
-    }
-    qsizetype count() const { return m_count; }
-    quint32 parameter(qsizetype entry, int i) const { return quint32(le(m_header, m_entries + entry * m_width + 4 * i, 4)); }
-
-    // A string of the script, its variables and folders as NSIS writes them ($INSTDIR ...).
-    QString string(quint32 offset) const
-    {
-        QString out;
-        qsizetype i = m_strings + qsizetype(offset) * (m_unicode ? 2 : 1);
-        // The codes 1 (language string), 2 (shell folder), 3 (variable), 4 (skip: the next
-        // character as it is); ANSI with two bytes after them (skip: one), Unicode with one unit
-        // (its two bytes the same as in ANSI). Unicode forks of NSIS 2 used 0xE000-0xE003.
-        constexpr uint lang = 1, shell = 2, var = 3, skip = 4;
-        while (true) {
-            uint c = character(i);
-            if (c == 0)
-                break;
-            if (m_unicode && c >= 0xE000 && c <= 0xE003)
-                c = c == 0xE000 ? skip : c == 0xE001 ? var : c == 0xE002 ? shell : lang;
-            if (c > skip) {
-                out += m_unicode ? QChar(char16_t(c)) : QChar::fromLatin1(char(c));
-                continue;
-            }
-            uint b1 = 0, b2 = 0;
-            if (m_unicode) {
-                const uint unit = character(i);
-                if (c == skip) {
-                    out += QChar(char16_t(unit));
-                    continue;
-                }
-                b1 = unit & 0xFF;
-                b2 = unit >> 8;
-            } else {
-                b1 = character(i);
-                if (c == skip) {
-                    out += QChar::fromLatin1(char(b1));
-                    continue;
-                }
-                b2 = character(i);
-            }
-            if (c == var)
-                out += variable((b1 & 0x7F) | ((b2 & 0x7F) << 7));
-            else if (c == shell)
-                out += folder(b1, b2);
-            else
-                out += QStringLiteral("$(%1)").arg((b1 & 0x7F) | ((b2 & 0x7F) << 7));
-        }
-        return out;
-    }
-
-private:
-    uint character(qsizetype &i) const // the next character (ANSI: byte, Unicode: UTF-16 unit); 0 at the end
-    {
-        if (i + (m_unicode ? 1 : 0) >= m_header.size())
-            return 0;
-        const uint c = m_unicode ? uint(le(m_header, i, 2)) : uchar(m_header[i]);
-        i += m_unicode ? 2 : 1;
-        return c;
-    }
-    static QString variable(uint n)
-    {
-        static const char *const kNames[] = {"CMDLINE", "INSTDIR", "OUTDIR", "EXEDIR", "LANGUAGE", "TEMP", "PLUGINSDIR",
-                                             "EXEPATH", "EXEFILE", "HWNDPARENT", "_CLICK", "_OUTDIR"};
-        if (n < 10)
-            return QStringLiteral("$%1").arg(n);
-        if (n < 20)
-            return QStringLiteral("$R%1").arg(n - 10);
-        if (n < 32)
-            return QLatin1Char('$') + QLatin1String(kNames[n - 20]);
-        return QStringLiteral("$var%1").arg(n - 32);
-    }
-    // Shell folders: two CSIDLs (all users, current user); with bit 7 a registry value (offset
-    // of its name in the strings) such as ProgramFilesDir, bit 6 for the 64-bit view.
-    QString folder(uint b1, uint b2) const
-    {
-        if (b1 & 0x80) {
-            const QString value = string(b1 & 0x3F);
-            const QString suffix = b1 & 0x40 ? QStringLiteral("64") : QString();
-            if (value == QLatin1String("ProgramFilesDir"))
-                return QStringLiteral("$PROGRAMFILES") + suffix;
-            if (value == QLatin1String("CommonFilesDir"))
-                return QStringLiteral("$COMMONFILES") + suffix;
-            return QLatin1Char('$') + value;
-        }
-        static const QHash<uint, QString> kFolders = {
-            {0x02, "$SMPROGRAMS"}, {0x17, "$SMPROGRAMS"}, {0x03, "$PROGRAMFILES"}, {0x04, "$QUICKLAUNCH"},
-            {0x05, "$DOCUMENTS"}, {0x2E, "$DOCUMENTS"}, {0x06, "$FAVORITES"}, {0x1F, "$FAVORITES"},
-            {0x07, "$SMSTARTUP"}, {0x18, "$SMSTARTUP"}, {0x08, "$RECENT"}, {0x09, "$SENDTO"},
-            {0x0A, "$COMMONFILES"}, {0x0B, "$STARTMENU"}, {0x16, "$STARTMENU"}, {0x0D, "$MUSIC"},
-            {0x35, "$MUSIC"}, {0x0E, "$VIDEOS"}, {0x37, "$VIDEOS"}, {0x10, "$DESKTOP"}, {0x19, "$DESKTOP"},
-            {0x13, "$NETHOOD"}, {0x14, "$FONTS"}, {0x15, "$TEMPLATES"}, {0x2D, "$TEMPLATES"},
-            {0x1A, "$APPDATA"}, {0x23, "$APPDATA"}, {0x1B, "$PRINTHOOD"}, {0x1C, "$LOCALAPPDATA"},
-            {0x20, "$INTERNET_CACHE"}, {0x21, "$COOKIES"}, {0x22, "$HISTORY"}, {0x24, "$WINDIR"},
-            {0x25, "$SYSDIR"}, {0x27, "$PICTURES"}, {0x36, "$PICTURES"}, {0x2F, "$ADMINTOOLS"},
-            {0x30, "$ADMINTOOLS"}, {0x38, "$RESOURCES"}, {0x39, "$RESOURCES_LOCALIZED"}, {0x3B, "$CDBURN_AREA"}};
-        for (const uint csidl : {b1, b2})
-            if (const auto it = kFolders.constFind(csidl); it != kFolders.cend())
-                return *it;
-        return QStringLiteral("$SHELL%1").arg(b1);
-    }
-
-    QByteArray m_header;
-    int m_width;
-    qsizetype m_entries = 0;
-    qsizetype m_count = 0;
-    qsizetype m_strings = 0;
-    bool m_unicode = false;
-};
 
 // "$INSTDIR\docs\.\a.txt" -> "$INSTDIR/docs/a.txt".
 QString nsisPath(const QString &folder, const QString &name)
@@ -1307,6 +1183,20 @@ ArchiveListing listNsis(const Reader &read, qint64 at, qint64 end, const std::at
         listing.error = damaged;
         return listing;
     }
+    // The script itself, decompiled (after the files; nothing on the disk is named like it).
+    const auto addScript = [&] {
+        ArchiveEntry entry;
+        entry.path = QStringLiteral("[NSIS].nsi");
+        PackedData data{-1, -1, {{PackedData::Method::Store, {}, -1}}, -1, false, {}, script.decompile()};
+        data.size = data.content.size();
+        if (data.content.isEmpty())
+            return;
+        entry.size = data.size;
+        entry.method = tr("Decompiled");
+        entry.data = int(listing.data.size());
+        listing.data.push_back(std::move(data));
+        listing.entries.push_back(entry);
+    };
 
     // The script: each file once (plugins are often extracted again and again).
     QString folder = QStringLiteral("$INSTDIR");
@@ -1361,9 +1251,10 @@ ArchiveListing listNsis(const Reader &read, qint64 at, qint64 end, const std::at
             entry.method = method;
             entry.offset = -1; // inside the compressed stream
         }
-        listing.data.push_back(PackedData{start, dataEnd - start, {{nsisCoder(method), {}, -1}}, -1, false, {}});
+        listing.data.push_back(PackedData{start, dataEnd - start, {{nsisCoder(method), {}, -1}}, -1, false, {}, {}});
         if (next < byOffset.size() && !cancelled)
             listing.error = tr("The installer's data ends early.");
+        addScript();
         return listing;
     }
     const qint64 data = start + lengthSize + length; // after the header's block
@@ -1379,7 +1270,7 @@ ArchiveListing listNsis(const Reader &read, qint64 at, qint64 end, const std::at
             continue;
         }
         entry.data = int(listing.data.size());
-        listing.data.push_back(PackedData{entry.offset + lengthSize, entry.packedSize, {{PackedData::Method::Store, {}, -1}}, -1, false, {}});
+        listing.data.push_back(PackedData{entry.offset + lengthSize, entry.packedSize, {{PackedData::Method::Store, {}, -1}}, -1, false, {}, {}});
         if (!(block & compressedBit)) {
             entry.size = entry.packedSize;
             entry.method = QStringLiteral("Store");
@@ -1397,6 +1288,7 @@ ArchiveListing listNsis(const Reader &read, qint64 at, qint64 end, const std::at
         if (progress)
             progress(entry.offset);
     }
+    addScript();
     return listing;
 }
 
@@ -1617,7 +1509,7 @@ ArchiveListing listArchive(ArchiveKind kind, const QString &fileName, qint64 siz
         break;
     case ArchiveKind::Tar: {
         FileTar source(read, size);
-        listing.data.push_back(PackedData{0, size, {{PackedData::Method::Store, {}, size}}, -1, false, {}});
+        listing.data.push_back(PackedData{0, size, {{PackedData::Method::Store, {}, size}}, -1, false, {}, {}});
         listTar(source, listing, cancelled, progress, 0);
         break;
     }
@@ -1641,7 +1533,7 @@ ArchiveListing listArchive(ArchiveKind kind, const QString &fileName, qint64 siz
                                           : outer == ArchiveKind::Xz ? PackedData::Method::Xz
                                           : outer == ArchiveKind::Zstd ? PackedData::Method::Zstd
                                           : outer == ArchiveKind::Lz4 ? PackedData::Method::Lz4Frame : PackedData::Method::Bzip2;
-        listing.data.push_back(PackedData{0, size, {{method, {}, -1}}, -1, false, {}});
+        listing.data.push_back(PackedData{0, size, {{method, {}, -1}}, -1, false, {}, {}});
         // A TAR inside? Its first header tells.
         const std::unique_ptr<DecoderTar> probe = compressedContent(outer, read, size);
         char first[512];

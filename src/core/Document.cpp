@@ -676,6 +676,16 @@ void Document::setInitialEncoding(TextEncoding encoding)
         setEncoding(encoding);
 }
 
+void Document::markUnsaved()
+{
+    if (m_cleanIndex == -1)
+        return;
+    const bool was = isModified();
+    m_cleanIndex = -1;
+    if (!was)
+        emit modificationChanged(true);
+}
+
 void Document::setWriteProtected(bool on)
 {
     if (on == m_writeProtected)
@@ -683,6 +693,16 @@ void Document::setWriteProtected(bool on)
     m_writeProtected = on;
     m_mergeAllowed = false;
     emit writeProtectionChanged(on);
+    emit undoAvailabilityChanged();
+}
+
+void Document::setReading(bool on)
+{
+    if (on == m_reading)
+        return;
+    m_reading = on;
+    m_mergeAllowed = false;
+    emit writeProtectionChanged(m_writeProtected);
     emit undoAvailabilityChanged();
 }
 
