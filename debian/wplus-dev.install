@@ -1,0 +1,5 @@
+usr/include/wplus
+usr/lib/*/libwplus_core.so
+usr/lib/*/libwplus_editor.so
+usr/lib/*/libwplus_embed.so*
+usr/lib/*/cmake/WPlus

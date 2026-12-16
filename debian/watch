@@ -1,0 +1,3 @@
+version=4
+opts="filenamemangle=s%(?:.*?)?v?(\d[\d.]*)\.tar\.gz%wplus-$1.tar.gz%,repacksuffix=+ds,dversionmangle=s/\+ds\d*$//,compression=xz" \
+  https://github.com/BP-Kurii/wplus/tags (?:.*?/)?v?(\d[\d.]*)\.tar\.gz

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=w+
+GenericName=Text Editor
+GenericName[de]=Texteditor
+Comment=Edit text, structured data, logs and binary files
+Comment[de]=Text, strukturierte Daten, Logs und Binärdateien bearbeiten
+Exec=wplus %F
+Icon=wplus
+Terminal=false
+Categories=Utility;TextEditor;Development;
+MimeType=text/plain;text/markdown;application/json;application/x-yaml;application/xml;text/xml;text/html;text/csv;application/toml;text/x-log;
+Keywords=editor;text;markdown;json;yaml;xml;hex;log;

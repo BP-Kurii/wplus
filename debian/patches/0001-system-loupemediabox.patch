@@ -1,0 +1,83 @@
+Description: Use the installed LoupeMediaBox (-DWPLUS_LOUPEMEDIABOX_DIR=system) and
+ leave out the tests (-DWPLUS_BUILD_TESTS=OFF); upstream after 1.1.0.
+Author: Kurii <55897377+BP-Kurii@users.noreply.github.com>
+Forwarded: not-needed
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index dd9c35e..f1f2eee 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -12,6 +12,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
+ 
+ # The libFuzzer program (tests/fuzz, preset linux-fuzz: clang with -fsanitize=fuzzer-no-link,address,undefined).
+ option(WPLUS_BUILD_FUZZERS "Build the libFuzzer program wplus_fuzz" OFF)
++# The tests (on by default; packages built without running them can leave them out).
++option(WPLUS_BUILD_TESTS "Build the tests" ON)
+ 
+ find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Network PrintSupport Test LinguistTools)
+ qt_standard_project_setup(I18N_SOURCE_LANGUAGE en I18N_TRANSLATED_LANGUAGES de es fr it pl ru ja zh_CN zh_TW da nl)
+@@ -115,7 +117,9 @@ add_subdirectory(src/plugins)
+ add_subdirectory(src/embed)
+ add_subdirectory(src/cli)
+ add_subdirectory(src/app)
+-add_subdirectory(tests)
++if(WPLUS_BUILD_TESTS OR WPLUS_BUILD_FUZZERS)
++    add_subdirectory(tests)
++endif()
+ 
+ # ---------------------------------------------------------------- CMake package
+ # Other projects use the libraries with:
+diff --git a/cmake/LoupeMediaBox.cmake b/cmake/LoupeMediaBox.cmake
+index 17999db..fb33ea8 100644
+--- a/cmake/LoupeMediaBox.cmake
++++ b/cmake/LoupeMediaBox.cmake
+@@ -5,16 +5,26 @@
+ #
+ #   -DWPLUS_LOUPEMEDIABOX_DIR=<path to LoupeMediaBox>   (default: a LoupeMediaBox folder next to
+ #                                                         w+ or one level above; "none" turns it off)
++#   -DWPLUS_LOUPEMEDIABOX_DIR=system                     the installed package (find_package, e.g.
++#                                                         Debian's liblmb-dev): only when it was built
++#                                                         with the same compiler and Qt as w+, as a
++#                                                         distribution's packages are
+ set(_lmb_default "")
+ foreach(_candidate "${PROJECT_SOURCE_DIR}/../LoupeMediaBox" "${PROJECT_SOURCE_DIR}/../../LoupeMediaBox")
+     if(NOT _lmb_default AND EXISTS "${_candidate}/core/include/lmb/loupe_media_box.h")
+         get_filename_component(_lmb_default "${_candidate}" ABSOLUTE)
+     endif()
+ endforeach()
+-set(WPLUS_LOUPEMEDIABOX_DIR "${_lmb_default}" CACHE PATH "LoupeMediaBox sources for the graphic view (empty or none: without)")
++set(WPLUS_LOUPEMEDIABOX_DIR "${_lmb_default}" CACHE STRING # not PATH: CMake would make "system" an absolute path
++    "LoupeMediaBox sources for the graphic view (a folder; system: the installed package; empty or none: without)")
+ 
+ set(WPLUS_HAS_LOUPEMEDIABOX OFF)
+-if(WPLUS_LOUPEMEDIABOX_DIR AND NOT WPLUS_LOUPEMEDIABOX_DIR STREQUAL "none"
++if(WPLUS_LOUPEMEDIABOX_DIR STREQUAL "system")
++    find_package(LoupeMediaBox 1.0 REQUIRED COMPONENTS qt6)
++    set(WPLUS_HAS_LOUPEMEDIABOX ON)
++    set(WPLUS_LOUPEMEDIABOX_LIBRARIES LoupeMediaBox::qt6 LoupeMediaBox::core)
++    message(STATUS "w+: graphic view with the installed LoupeMediaBox ${LoupeMediaBox_VERSION}")
++elseif(WPLUS_LOUPEMEDIABOX_DIR AND NOT WPLUS_LOUPEMEDIABOX_DIR STREQUAL "none"
+    AND EXISTS "${WPLUS_LOUPEMEDIABOX_DIR}/core/include/lmb/loupe_media_box.h")
+     # Only the library and its Qt adapter: no tests, demos, Win32 adapter; its warnings are its own.
+     set(BUILD_SHARED_LIBS ON)
+@@ -27,6 +37,7 @@ if(WPLUS_LOUPEMEDIABOX_DIR AND NOT WPLUS_LOUPEMEDIABOX_DIR STREQUAL "none"
+     unset(BUILD_SHARED_LIBS)
+     if(TARGET lmb_core AND TARGET lmb_qt6)
+         set(WPLUS_HAS_LOUPEMEDIABOX ON)
++        set(WPLUS_LOUPEMEDIABOX_LIBRARIES lmb_qt6 lmb_core)
+         # Beside w+'s own libraries: next to the program (Windows), in lib/ (Linux).
+         foreach(_lmb_target lmb_core lmb_qt6)
+             set_target_properties(${_lmb_target} PROPERTIES
+diff --git a/src/imageview/CMakeLists.txt b/src/imageview/CMakeLists.txt
+index 661a5e8..0b4c150 100644
+--- a/src/imageview/CMakeLists.txt
++++ b/src/imageview/CMakeLists.txt
+@@ -19,7 +19,7 @@ set_target_properties(wplus_imageview PROPERTIES
+     VISIBILITY_INLINES_HIDDEN ON
+     INSTALL_RPATH "$ORIGIN")
+ target_include_directories(wplus_imageview PRIVATE "${PROJECT_SOURCE_DIR}/src" "${WPLUS_GENERATED_INCLUDE_DIR}")
+-target_link_libraries(wplus_imageview PRIVATE wplus_core lmb_qt6 lmb_core Qt6::Widgets)
++target_link_libraries(wplus_imageview PRIVATE wplus_core ${WPLUS_LOUPEMEDIABOX_LIBRARIES} Qt6::Widgets)
+ if(TARGET wplus_not_running)
+     add_dependencies(wplus_imageview wplus_not_running)
+ endif()

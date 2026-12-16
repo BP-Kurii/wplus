@@ -1,0 +1,7 @@
+wplus (1.1.0+ds-1~ppa1~resolute1) resolute; urgency=medium
+
+  * First Debian packaging of w+ 1.1.0 for Ubuntu 26.04 (Qt 6.10).
+  * Repacked source without the optional plugins, C# bindings and test files.
+  * The graphic view uses the installed LoupeMediaBox (liblmb-dev).
+
+ -- Kurii <55897377+BP-Kurii@users.noreply.github.com>  Tue, 15 Dec 2026 20:30:00 +0100

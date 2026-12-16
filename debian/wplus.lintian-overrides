@@ -1,0 +1,3 @@
+# w+'s own libraries, used only by w+ and its plugins; not meant as a shared library package.
+wplus: package-name-doesnt-match-sonames *
+wplus: no-symbols-control-file *

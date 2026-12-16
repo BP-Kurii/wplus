@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+# The graphic view uses the installed LoupeMediaBox (liblmb-dev). The tests run upstream
+# for every release; the source package leaves out their test files (Files-Excluded in debian/copyright).
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+		-DWPLUS_BUILD_TESTS=OFF \
+		-DWPLUS_LOUPEMEDIABOX_DIR=system
+
+override_dh_auto_test:
+
+override_dh_installchangelogs:
+	dh_installchangelogs CHANGELOG.md

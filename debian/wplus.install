@@ -1,0 +1,10 @@
+usr/bin/wplus
+usr/lib/*/libwplus_core.so.*
+usr/lib/*/libwplus_editor.so.*
+usr/lib/*/libwplus_spelling.so.*
+usr/lib/*/libwplus_imageview.so.*
+usr/lib/*/wplus
+usr/share/wplus
+usr/share/doc/wplus
+usr/share/icons
+debian/wplus.desktop usr/share/applications

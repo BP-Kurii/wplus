@@ -1,0 +1,46 @@
+Source: wplus
+Section: editors
+Priority: optional
+Maintainer: Kurii <55897377+BP-Kurii@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.25),
+               ninja-build,
+               qt6-base-dev (>= 6.8),
+               qt6-base-dev-tools (>= 6.8),
+               qt6-tools-dev (>= 6.8),
+               qt6-tools-dev-tools (>= 6.8),
+               qt6-l10n-tools (>= 6.8),
+               liblmb-dev (>= 1.0)
+Standards-Version: 4.7.0
+Homepage: https://github.com/BP-Kurii/wplus
+Vcs-Browser: https://github.com/BP-Kurii/wplus/tree/debian/latest
+Vcs-Git: https://github.com/BP-Kurii/wplus.git -b debian/latest
+Rules-Requires-Root: no
+
+Package: wplus
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland, git, openssh-client
+Suggests: 7zip, zstd
+Description: editor for text, structured data, logs and binary files
+ w+ (W Plus) is a fast text editor with its own editor widget. It shows
+ Markdown, JSON, YAML, XML/HTML, INI, TOML and CSV formatted while you edit
+ them, with structure, folding, JSON/XML schemas, JSONPath/XPath queries and
+ conversion between the formats.
+ .
+ It opens files of many gigabytes at once, follows growing log files and
+ filters them, compares files and folders, and has a hex view with binary
+ format analysis, archive contents, a disassembler, YARA rules and binary
+ templates. Further: about 35 programming languages, spell checking, an API
+ client, Git, macros, files on FTP/SFTP servers, a command line and plugins.
+
+Package: wplus-dev
+Section: devel
+Architecture: any
+Depends: wplus (= ${binary:Version}), qt6-base-dev (>= 6.8), ${shlibs:Depends}, ${misc:Depends}
+Description: editor for text, structured data, logs and binary files - development files
+ w+ (W Plus) is a fast text editor with its own editor widget.
+ .
+ This package contains the plugin API headers, the headers and CMake package
+ of the editor libraries (find_package(WPlus)) and wplus_embed, a C API around
+ the editor widget for other programs.
